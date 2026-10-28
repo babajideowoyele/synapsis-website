@@ -1,6 +1,30 @@
 User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=no
 Allow: /
 Disallow: /survey/
 Disallow: /demos_carbon_maskingops/
+Disallow: /masking-lite/
+
+# No AI training on this site's content
+User-agent: GPTBot
+User-agent: CCBot
+User-agent: ClaudeBot
+User-agent: anthropic-ai
+User-agent: Claude-Web
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: Bytespider
+User-agent: meta-externalagent
+User-agent: FacebookBot
+User-agent: Amazonbot
+User-agent: cohere-ai
+User-agent: cohere-training-data-crawler
+User-agent: Diffbot
+User-agent: AI2Bot
+User-agent: omgili
+User-agent: Omgilibot
+User-agent: Timpibot
+User-agent: PanguBot
+Disallow: /
 
 Sitemap: https://synapsismasking.org/sitemap.xml
