@@ -3,4 +3,4 @@ Allow: /
 Disallow: /survey/
 Disallow: /demos_carbon_maskingops/
 
-Sitemap: https://synapsis.codeberg.page/sitemap.xml
+Sitemap: https://synapsismasking.org/sitemap.xml

@@ -4,7 +4,7 @@ PRODID:-//SYNAPSIS//Masking Lab 2026//EN
 CALSCALE:GREGORIAN
 METHOD:PUBLISH
 BEGIN:VEVENT
-UID:masking-lab-2026@synapsis.codeberg.page
+UID:masking-lab-2026@synapsismasking.org
 DTSTAMP:20261002T000000Z
 DTSTART:20261019T070000Z
 DTEND:20261019T153000Z
@@ -15,7 +15,7 @@ DESCRIPTION:Privacy-preserving audiovisual research data — from anonymiza
  .page/events/masking-lab/
 LOCATION:VU Amsterdam\, Nieuw Universiteitsgebouw (NU)\, 4th floor\, De Boe
  lelaan 1111\, 1081 HV Amsterdam
-URL:https://synapsis.codeberg.page/events/masking-lab/
+URL:https://synapsismasking.org/events/masking-lab/
 STATUS:CONFIRMED
 TRANSP:OPAQUE
 END:VEVENT
