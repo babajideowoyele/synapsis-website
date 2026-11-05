@@ -273,52 +273,6 @@
          </section>
     -->
 
-    <!-- What masking looks like (samples) -->
-    <section id="samples" class="py-16 px-6 border-b border-carbon-border" data-sample-strip hidden>
-        <div class="container mx-auto max-w-5xl">
-            <div class="mb-8">
-                <span class="text-xs font-mono uppercase tracking-widest text-carbon-text-secondary">In practice</span>
-                <h2 class="text-3xl font-semibold mt-4">What masking actually looks like</h2>
-                <p class="text-carbon-text-secondary mt-3 max-w-2xl leading-relaxed">
-                    Same recording, three strategies. How much identity you remove and how much behaviour you keep is
-                    a choice, not a setting the tool makes for you.
-                </p>
-            </div>
-            <div class="grid md:grid-cols-3 gap-6">
-                <figure class="sample" hidden>
-                    <video class="w-full border border-carbon-border bg-carbon-bg-hover" autoplay muted loop playsinline preload="metadata">
-                        <source src="demos/sample-blur.mp4" type="video/mp4">
-                    </video>
-                    <figcaption class="text-sm mt-3">
-                        <span class="font-semibold">Blur</span>
-                        <span class="text-carbon-text-secondary block mt-1">Fast, runs on any laptop, keeps gross body movement readable. Masked-Piper.</span>
-                    </figcaption>
-                </figure>
-                <figure class="sample" hidden>
-                    <video class="w-full border border-carbon-border bg-carbon-bg-hover" autoplay muted loop playsinline preload="metadata">
-                        <source src="demos/sample-silhouette.mp4" type="video/mp4">
-                    </video>
-                    <figcaption class="text-sm mt-3">
-                        <span class="font-semibold">Silhouette &amp; skeleton</span>
-                        <span class="text-carbon-text-secondary block mt-1">Removes appearance entirely, keeps kinematics for gesture analysis. Masked-Piper.</span>
-                    </figcaption>
-                </figure>
-                <figure class="sample" hidden>
-                    <video class="w-full border border-carbon-border bg-carbon-bg-hover" autoplay muted loop playsinline preload="metadata">
-                        <source src="demos/sample-sam2.mp4" type="video/mp4">
-                    </video>
-                    <figcaption class="text-sm mt-3">
-                        <span class="font-semibold">SAM2 precision mask</span>
-                        <span class="text-carbon-text-secondary block mt-1">Pixel-accurate, person-by-person, holds up when people overlap. MaskAnyone.</span>
-                    </figcaption>
-                </figure>
-            </div>
-            <div class="mt-8">
-                <a href="demo.html" class="btn-secondary px-6 py-3 font-medium inline-block">More comparisons <i class="fas fa-arrow-right ml-2"></i></a>
-            </div>
-        </div>
-    </section>
-
     <!-- Starting points -->
     <section id="routes" class="py-20 px-6 reveal">
         <div class="container mx-auto max-w-5xl lg:pr-32 xl:pr-44">
@@ -818,21 +772,6 @@
         </div>
     </footer>
     <script>
-        // The sample strip stays hidden until a clip actually loads, so the page never
-        // shows empty players while demos/*.mp4 are not installed.
-        document.addEventListener('DOMContentLoaded', function () {
-            var strip = document.querySelector('[data-sample-strip]');
-            if (!strip) return;
-            strip.querySelectorAll('figure.sample').forEach(function (fig) {
-                var video = fig.querySelector('video');
-                if (!video) return;
-                video.addEventListener('loadeddata', function () {
-                    fig.hidden = false;
-                    strip.hidden = false;
-                });
-                video.addEventListener('error', function () { fig.remove(); }, true);
-            });
-        });
     </script>
 
     <script type="importmap">
