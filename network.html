@@ -226,7 +226,7 @@
                     Stakeholder Network
                 </h1>
                 <p class="text-xl text-carbon-text-secondary max-w-2xl leading-relaxed">
-                    Interactive visualization of the SYNAPSIS ecosystem. Click nodes for details, drag to reorganize, scroll to zoom.
+                    Who SYNAPSIS works with. Click nodes for details, drag to reorganize, scroll to zoom.
                 </p>
             </div>
         </section>
@@ -447,7 +447,7 @@
                 // { id: 'clariah', label: 'CLARIAH', type: 'infrastructure', size: 25 }, // future partner
                 { id: 'odissei', label: 'ODISSEI', type: 'infrastructure', size: 25 },
                 { id: 'researchers', label: 'Researchers', type: 'user', size: 30 },
-                { id: 'early_career', label: 'Early Career\nResearchers', type: 'user', size: 28 },
+                { id: 'early_career', label: 'Early-career\nResearchers', type: 'user', size: 28 },
                 { id: 'stewards', label: 'Data\nStewards', type: 'user', size: 25 },
                 { id: 'developers', label: 'Developers', type: 'user', size: 25 },
                 { id: 'nwo', label: 'NWO', type: 'funding', size: 30 }
@@ -486,40 +486,40 @@
         // Node details
         const nodeDetails = {
             synapsis: {
-                title: 'SYNAPSIS Platform',
-                role: 'Core Project',
-                description: 'Central platform integrating privacy-aware masking tools, secure infrastructure, and training programs for SSH researchers.',
-                details: ['MaskAnyone toolkit', 'Training programs', 'Community building', 'Standards development']
+                title: "SYNAPSIS",
+                role: "NWO TDCC-SSH project",
+                description: "A project building privacy-aware infrastructure for audiovisual research data: the people, agreements and open tools that let researchers mask, share and archive video of people responsibly.",
+                details: ["Open tools: MaskAnyone, Masking Lite, Masked-Piper, MaskBench", "University pilots", "Training and the Masking Lab", "Terms of Use and governance for shared instances"]
             },
             radboud: {
-                title: 'Radboud University',
-                role: 'Lead Institution',
-                description: 'Project coordination, Humanities Lab hosting, and technical platform development.',
-                details: ['Project lead', 'Technical development', 'Summer/Winter School', 'Pilot implementation']
+                title: "Radboud University",
+                role: "Lead institution",
+                description: "Project lead (Centre for Language Studies) and home of the reference deployment: MaskAnyone on the Humanities Lab's Ponyland servers, installed with Ansible playbooks by TSG Humlab.",
+                details: ["Project lead", "Hosted MaskAnyone on Ponyland (partners and pilot participants)", "Privacy assessment (ASPI, pre-DPIA) with the Faculty of Arts", "Reference deployment for other universities"]
             },
             vu: {
-                title: 'VU Amsterdam',
-                role: 'Partner University',
-                description: 'Communication linguistics research and Masking Lab co-creation forum host. Following the Masking Lab 2026 keynote, exploratory conversations are under way on masking for observational de-escalation and video-analysis research.',
-                details: ['Masking Lab', 'Ethics expertise', 'Training delivery', 'De-escalation video research — exploratory (2027)']
+                title: "VU Amsterdam",
+                role: "Partner university",
+                description: "Host of the Masking Lab 2026 co-creation day (19 October 2026). Following its keynote, exploratory conversations are under way on masking for observational de-escalation and video-analysis research.",
+                details: ["Masking Lab 2026 host", "De-escalation video research: exploratory (2027)"]
             },
             uva: {
-                title: 'University of Amsterdam',
-                role: 'Partner University',
-                description: 'ILLC multimodal analysis research and hands-on workshop delivery.',
-                details: ['ILLC research', 'Hands-on workshops', 'Voice anonymization', 'Training programs']
+                title: "University of Amsterdam",
+                role: "Partner university",
+                description: "Consortium partner.",
+                details: []
             },
             eur: {
-                title: 'Erasmus University Rotterdam',
-                role: 'Partner University',
-                description: 'Design science methodology and responsible innovation through DRIFT institute.',
-                details: ['Co-lead', 'DRIFT institute', 'Ethics research', 'Policy development']
+                title: "Erasmus University Rotterdam",
+                role: "Partner university",
+                description: "Consortium partner.",
+                details: []
             },
             hpi: {
-                title: 'Hasso Plattner Institute',
-                role: 'International Partner',
-                description: 'German partner providing technical architecture expertise and method development.',
-                details: ['Technical architecture', 'International collaboration', 'Method development']
+                title: "Hasso Plattner Institute",
+                role: "International partner",
+                description: "Co-development of the masking tools and their evaluation, with Gerard de Melo's group (MaskAnyone, MaskBench, MaskingOPS).",
+                details: ["MaskAnyone co-development", "MaskBench and the MaskingOPS tutorial"]
             },
             rug: {
                 title: 'University of Groningen',
@@ -528,46 +528,46 @@
                 details: ['First masked videos: November 2026', 'Campus visit, colloquium + hands-on workshop: 23–24 Nov 2026', 'Extra-secured dedicated VRE (provisioning)', 'DCC privacy & data protection', 'Behavioural research pilots']
             },
             tilburg: {
-                title: 'Tilburg University',
-                role: 'Pilot Institution',
-                description: 'Pilot testing with educational and classroom observation data.',
-                details: ['Pilot demonstration: February 2027', 'Educational research pilots', 'Privacy compliance testing', 'User feedback']
+                title: "Tilburg University",
+                role: "Pilot institution",
+                description: "Dedicated MaskAnyone instance on SURF Research Cloud, deployed with the Radboud playbooks; the Masking School ran at the Tilburg summer school in July 2026.",
+                details: ["Instance due December 2026", "Masking School, July 2026", "Pilot demonstration: February 2027"]
             },
             eindhoven: {
-                title: 'TU Eindhoven',
-                role: 'Pilot Institution',
-                description: 'Pilot demonstration of the SYNAPSIS platform and hands-on masking session.',
-                details: ['Pilot demonstration: March 2027']
+                title: "TU Eindhoven",
+                role: "Pilot institution",
+                description: "Pilot demonstration planned; scope and deployment route to be agreed with the local team.",
+                details: ["Pilot demonstration: March 2027"]
             },
             delft: {
-                title: 'TU Delft',
-                role: 'Pilot Institution',
-                description: 'Pilot demonstration of the SYNAPSIS platform and hands-on masking session, building on the MaskingOPS presentation to the Human-Machine Interaction group.',
-                details: ['Pilot demonstration: May 2027', 'HoMI group contact (talk given 2026)']
+                title: "TU Delft",
+                role: "Pilot institution",
+                description: "Pilot demonstration planned, building on the MaskingOPS presentation to the Human-Machine Interaction group.",
+                details: ["Pilot demonstration: May 2027", "HoMI group contact (talk given 2026)"]
             },
             maastricht: {
-                title: 'Maastricht University',
-                role: 'Pilot Institution',
-                description: 'Pilot demonstration of the SYNAPSIS platform and hands-on masking session.',
-                details: ['Pilot demonstration: Q2 2027']
+                title: "Maastricht University",
+                role: "Pilot institution",
+                description: "Pilot demonstration planned; scope and date to be agreed.",
+                details: ["Pilot demonstration: Q2 2027 (date to be set)"]
             },
             leiden: {
-                title: 'Leiden University',
-                role: 'Pilot Institution',
-                description: 'Pilot demonstration of the SYNAPSIS platform and hands-on masking session.',
-                details: ['Pilot demonstration: June 2027']
+                title: "Leiden University",
+                role: "Pilot institution",
+                description: "Pilot demonstration planned; scope and deployment route to be agreed with the local team.",
+                details: ["Pilot demonstration: June 2027"]
             },
             surf: {
-                title: 'SURF',
-                role: 'Infrastructure Partner',
-                description: 'Dutch national ICT cooperative providing SURF SANE secure cloud computing. MaskAnyone is confirmed for availability in the SANE secure analysis environment (GPU support in progress).',
-                details: ['Cloud infrastructure', 'MaskAnyone in SANE (confirmed 2026)', 'GPU resources', 'Encrypted storage', 'Technical support']
+                title: "SURF",
+                role: "Infrastructure partner",
+                description: "Dutch cooperative for research ICT. MaskAnyone runs in the SANE secure analysis environment (confirmed October 2026; GPU support in progress), and SURFconext provides institutional login for hosted instances.",
+                details: ["MaskAnyone in SANE (GPU pending)", "SURFconext login", "SURF Research Cloud (Tilburg instance)", "Exploring SRAM / SURF Access for project membership"]
             },
             dans: {
-                title: 'DANS',
-                role: 'Archiving Partner',
-                description: 'Long-term FAIR preservation, DOI assignment, and metadata standards.',
-                details: ['Data archiving', 'DOI assignment', 'FAIR metadata', 'Access control']
+                title: "DANS",
+                role: "Archiving partner",
+                description: "Dutch national centre for research data: where masked datasets can be deposited for long-term, FAIR preservation with persistent identifiers.",
+                details: ["Data archiving", "Persistent identifiers", "FAIR metadata"]
             },
             clariah: {
                 title: 'CLARIAH',
@@ -576,41 +576,41 @@
                 details: ['Tool interoperability', 'Community coordination', 'Standards development']
             },
             odissei: {
-                title: 'ODISSEI',
-                role: 'Research Infrastructure',
-                description: 'Social science data infrastructure enabling cross-dataset discovery.',
-                details: ['Data discovery', 'Cross-dataset integration', 'Method sharing']
+                title: "ODISSEI",
+                role: "Research infrastructure",
+                description: "Dutch social science research infrastructure; with SURF it offers the SANE secure analysis environment used for sensitive data.",
+                details: ["SANE secure environment", "Social science data access"]
             },
             researchers: {
-                title: 'Researchers',
-                role: 'End Users',
-                description: 'SSH researchers using SYNAPSIS for privacy-aware audiovisual data management.',
-                details: ['Platform users', 'Video de-identification', 'Data archiving', 'Training participants']
+                title: "Researchers",
+                role: "Users",
+                description: "Social science and humanities researchers who record people and want to reuse and share their data.",
+                details: ["Masking their recordings", "Checking what survives masking", "Archiving masked data"]
             },
             early_career: {
-                title: 'Early Career Researchers',
-                role: 'Pilot Users',
-                description: 'PhD candidates and postdocs testing the platform in real research contexts.',
-                details: ['Pilot participants', 'Feedback providers', 'Use case developers', 'Community ambassadors']
+                title: "Early-career researchers",
+                role: "Pilot users",
+                description: "PhD candidates and postdocs who try the tools on real projects in the pilots and tell us what is missing.",
+                details: ["Pilot participants", "Feedback on the tools", "Use cases"]
             },
             stewards: {
-                title: 'Data Stewards',
-                role: 'Support Staff',
-                description: 'Data management professionals supporting researchers with GDPR compliance.',
-                details: ['Data governance', 'GDPR compliance', 'Policy development', 'Training delivery']
+                title: "Data stewards",
+                role: "Support staff",
+                description: "Data management and privacy staff who help researchers decide what may be recorded, masked, stored and shared.",
+                details: ["Consent and DMP templates", "DPIA screening", "Rules for shared instances"]
             },
             developers: {
-                title: 'Developers',
-                role: 'Contributors',
-                description: 'Technical contributors to the open-source platform.',
-                details: ['Open-source contributions', 'Algorithm development', 'Tool integration', 'Maskathon (mid 2027, RSSF fellowship)']
+                title: "Developers",
+                role: "Contributors",
+                description: "Research software engineers and developers who contribute to the open-source tools.",
+                details: ["Open-source contributions", "Masking models and deployment recipes", "Maskathon (Q2 2027, eScience Center fellowship)"]
             },
             nwo: {
-                title: 'NWO',
-                role: 'Funding Organization',
-                description: 'Dutch Research Council funding through TDCC-SSH program.',
-                details: ['Project funding', 'TDCC-SSH program', '24-month grant', 'SSH support']
-            }
+                title: "NWO",
+                role: "Funder",
+                description: "Dutch Research Council, through the Thematic Digital Competence Centre for the social sciences and humanities (TDCC-SSH).",
+                details: ["File ICT.001.TDCC.013", "24 months, 2026-2027"]
+            },
         };
 
         // Monochrome colors by type
