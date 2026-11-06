@@ -195,6 +195,7 @@
 
         /* Dark mode: metric-value red needs lighter shade for contrast */
         html.dark .metric-value[style*="da1e28"] { color: #ff8389 !important; }
+        html.dark .metric-green { color: #42be65 !important; }
         /* Dark mode: metric-value amber/yellow */
         html.dark .metric-value[style*="b28600"] { color: #f1c21b !important; }
     </style>
@@ -502,7 +503,7 @@
             <!-- Metric highlights -->
             <div class="grid md:grid-cols-3 gap-6 mb-12">
                 <div class="metric-card" style="border-left-color: #198038;">
-                    <div class="metric-value" style="color: #42be65;">~86%</div>
+                    <div class="metric-value metric-green" style="color: #198038;">~86%</div>
                     <p class="text-sm text-carbon-text-secondary mt-2">Pose information preserved with <strong class="text-carbon-text">Gaussian blur</strong></p>
                 </div>
                 <div class="metric-card" style="border-left-color: #f1c21b;">

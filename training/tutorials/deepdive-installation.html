@@ -105,23 +105,23 @@
                 <p>Step one — install Docker Desktop. Go to <code>docker.com/products/docker-desktop</code>, download for your operating system, run the installer.</p>
                 <p>On Windows, enable WSL 2 when prompted, then restart. On Mac, drag Docker into Applications and grant the permissions it asks for. On Linux, install via your package manager.</p>
                 <p>Verify with the version check and a test container:</p>
-                <pre>docker --version
+                <pre tabindex="0">docker --version
 docker run hello-world</pre>
                 <p>If you see "Hello from Docker", you're done with step one.</p>
 
                 <h3>GPU support — optional</h3>
                 <p>If you don't have an NVIDIA GPU, skip this section. Everyone else, this is where you wire your GPU into Docker.</p>
                 <p>On Linux, four commands install the NVIDIA Container Toolkit and configure Docker to use it. On Windows with WSL 2, GPU access is automatic if your NVIDIA drivers are current.</p>
-                <pre>docker run --rm --gpus all nvidia/cuda:12.4.1-base-ubuntu22.04 nvidia-smi</pre>
+                <pre tabindex="0">docker run --rm --gpus all nvidia/cuda:12.4.1-base-ubuntu22.04 nvidia-smi</pre>
                 <p>If that command returns a GPU table, you're set.</p>
 
                 <h3>Start MaskAnyone</h3>
                 <p>Step two — get the infrastructure repo and set a database password. Copy the example settings file, open <code>.env</code> and replace the password placeholder with your own.</p>
-                <pre>git clone https://github.com/MaskAnyone/MaskAnyoneProdInfrastructure.git maskanyone
+                <pre tabindex="0">git clone https://github.com/MaskAnyone/MaskAnyoneProdInfrastructure.git maskanyone
 cd maskanyone
 cp .env.dist .env</pre>
                 <p>Step three — pull the images, start the database, wait about ten seconds, then start everything else. Use <code>docker-compose-local.yml</code> without a GPU, or <code>docker-compose-local-gpu.yml</code> with one (that version adds SAM2 and OpenPose).</p>
-                <pre>docker compose -f docker-compose-local.yml pull
+                <pre tabindex="0">docker compose -f docker-compose-local.yml pull
 docker compose -f docker-compose-local.yml up -d postgres
 docker compose -f docker-compose-local.yml up -d</pre>
                 <p><strong>Heads-up</strong>: the first pull downloads several gigabytes of images and models (the setup guide recommends 50 GB of free disk). Depending on your internet this can take a while. After this, future starts are quick.</p>

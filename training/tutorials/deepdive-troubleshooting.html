@@ -120,7 +120,7 @@
                 <h3 id="daemon">1. "Cannot connect to Docker daemon"</h3>
                 <p>If you see this error, Docker isn't running.</p>
                 <p>On Mac and Windows: launch Docker Desktop. Wait 30 seconds for it to come up — the whale icon in the menu bar should stop animating. On Linux:</p>
-                <pre>sudo systemctl start docker</pre>
+                <pre tabindex="0">sudo systemctl start docker</pre>
                 <p>If it still won't connect on Linux, check <code>systemctl status docker</code> to see what the service is complaining about.</p>
 
                 <h3 id="port">2. "Port already in use"</h3>
@@ -129,7 +129,7 @@
 
                 <h3 id="restart">3. Containers keep restarting</h3>
                 <p>If a container keeps cycling — restarting, exiting, restarting again — look at its logs. That's where the real error is.</p>
-                <pre>docker compose -f docker-compose-local.yml logs backend</pre>
+                <pre tabindex="0">docker compose -f docker-compose-local.yml logs backend</pre>
                 <p>Nine times out of ten on Mac or Windows: Docker doesn't have enough RAM. Open Docker Desktop → Settings → Resources → Memory. Bump it to at least 8 GB. 16 GB if you can.</p>
 
                 <h3 id="oom">4. "Out of memory" during processing</h3>
@@ -146,7 +146,7 @@
                 <h3 id="gpu">7. GPU isn't being used</h3>
                 <p>If your processing speed is way below what your hardware can do, you probably installed MaskAnyone but the GPU isn't wired into Docker.</p>
                 <p>Test it:</p>
-                <pre>docker run --rm --gpus all nvidia/cuda:12.4.1-base-ubuntu22.04 nvidia-smi</pre>
+                <pre tabindex="0">docker run --rm --gpus all nvidia/cuda:12.4.1-base-ubuntu22.04 nvidia-smi</pre>
                 <p>If this command fails, your container can't see the GPU. Go back to the <a href="deepdive-installation.html">installation deep dive</a>, section on the NVIDIA Container Toolkit.</p>
 
                 <h3>Recap</h3>
