@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MaskAnyone Terms of Use</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <link rel="stylesheet" href="theme.css">
+    <script src="theme.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'sans': ['IBM Plex Sans', 'sans-serif'],
+                        'mono': ['IBM Plex Mono', 'monospace'],
+                    },
+                    colors: {
+                        'carbon': {
+                            'bg': 'var(--color-bg)',
+                            'bg-hover': 'var(--color-bg-hover)',
+                            'border': 'var(--color-border)',
+                            'text': 'var(--color-text)',
+                            'text-secondary': 'var(--color-text-secondary)',
+                            'interactive': '#0f62fe',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'IBM Plex Sans', sans-serif;
+            background-color: var(--color-bg);
+            color: var(--color-text);
+        }
+        .accent-bar { height: 3px; background: var(--color-accent); }
+        .card {
+            border: 1px solid var(--color-border);
+            transition: all 0.15s ease;
+        }
+        .card:hover {
+            border-color: var(--color-text);
+            box-shadow: 0 4px 14px rgba(0,0,0,0.06);
+        }
+        .btn-primary {
+            background: var(--color-accent);
+            color: var(--color-inverse);
+            transition: all 0.15s ease;
+        }
+        .btn-primary:hover { background: var(--color-accent-hover); }
+        .nav-link {
+            position: relative;
+            padding-bottom: 4px;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0;
+            width: 0; height: 2px;
+            background: var(--color-accent);
+            transition: width 0.2s ease;
+        }
+        .nav-link:hover::after { width: 100%; }
+
+        .label-mono {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: var(--color-text-secondary);
+        }
+
+        /* News feed row */
+        .news-row {
+            display: grid;
+            grid-template-columns: 120px 1fr;
+            gap: 1.5rem;
+            padding: 1.25rem 0;
+            border-bottom: 1px solid var(--color-border);
+            align-items: start;
+        }
+        .news-row:last-child { border-bottom: 0; }
+        .news-date {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 11px;
+            color: var(--color-text-secondary);
+            padding-top: 4px;
+            white-space: nowrap;
+        }
+
+        /* Tag chip */
+        .tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 10px;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            padding: 2px 6px;
+            border: 1px solid var(--color-border);
+            color: var(--color-text-secondary);
+            margin-right: 4px;
+        }
+        .tag.event { border-color: #0f62fe; color: #0f62fe; }
+        html.dark .tag.event { border-color: #78a9ff; color: #78a9ff; }
+        .tag.press { border-color: var(--color-text); color: var(--color-text); background: var(--color-text); color: var(--color-bg); }
+        .tag.coverage { border-color: #198038; color: #198038; }
+        html.dark .tag.coverage { border-color: #42be65; color: #42be65; }
+        .tag.grant { border-color: #8a3ffc; color: #8a3ffc; }
+        html.dark .tag.grant { border-color: #be95ff; color: #be95ff; }
+        .tag.paper { border-color: #007d79; color: #007d79; }
+        html.dark .tag.paper { border-color: #08bdba; color: #08bdba; }
+
+        /* Prose for press release */
+        .prose h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-top: 1.75rem;
+            margin-bottom: 0.6rem;
+        }
+        .prose p {
+            margin-bottom: 1rem;
+            line-height: 1.75;
+            color: var(--color-text-secondary);
+        }
+        .prose blockquote {
+            border-left: 3px solid var(--color-accent);
+            padding-left: 1.25rem;
+            margin: 1.25rem 0;
+            font-style: italic;
+        }
+        .prose blockquote p { color: var(--color-text); }
+
+        @media (max-width: 640px) {
+            .news-row { grid-template-columns: 1fr; gap: 0.5rem; }
+        }
+        /* Terms page: accessibility-first */
+        .skip-link { position:absolute; left:-9999px; top:0; padding:.75rem 1rem; background:var(--color-text); color:var(--color-bg); z-index:100; }
+        .skip-link:focus { left:1rem; top:1rem; }
+        .terms { font-size:1.125rem; line-height:1.7; }
+        .terms a { text-decoration:underline; text-underline-offset:3px; }
+        .terms a:focus-visible, .terms summary:focus-visible { outline:3px solid var(--color-accent); outline-offset:3px; }
+        .terms .lead { font-size:1.2rem; margin-bottom:2.5rem; }
+        .draft-banner { display:flex; gap:1rem; align-items:flex-start; border:2px solid var(--color-text); padding:1rem 1.25rem; margin-bottom:2.5rem; }
+        .draft-banner i { font-size:1.5rem; margin-top:.2rem; }
+        .rule { display:grid; grid-template-columns:3.5rem 1fr; gap:1.25rem; padding:1.75rem 0; border-top:1px solid var(--color-border); }
+        .rule-icon { font-size:2.25rem; text-align:center; padding-top:.25rem; }
+        .rule h2 { font-size:1.5rem; font-weight:600; margin-bottom:.5rem; }
+        .rule ul { list-style:disc; padding-left:1.25rem; }
+        .rule li { margin-bottom:.4rem; }
+        .note { border-top:1px solid var(--color-border); padding-top:1.5rem; margin-top:.5rem; color:var(--color-text-secondary); }
+        .full-title { font-size:1.75rem; font-weight:600; margin-top:3rem; margin-bottom:1rem; }
+        .full-terms summary { cursor:pointer; font-weight:600; padding:.75rem 0; }
+        .full-terms ol { list-style:decimal; padding-left:2rem; margin:1rem 0; }
+        .full-terms ol li { margin-bottom:.75rem; }
+        .full-terms p { margin:1rem 0; }
+        .full-terms h3 { font-size:1.25rem; font-weight:600; margin-top:2rem; }
+        .contacts { display:grid; grid-template-columns:max-content 1fr; gap:.4rem 1.5rem; margin:1.5rem 0; }
+        .contacts dt { font-weight:600; }
+        .refs { font-size:1rem; }
+        .small { font-size:.95rem; color:var(--color-text-secondary); }
+        .todo { background:var(--color-bg-hover); padding:0 .25rem; }
+        @media (max-width:640px) { .rule { grid-template-columns:1fr; gap:.5rem; } .rule-icon { text-align:left; } .contacts { grid-template-columns:1fr; } }
+    </style>
+    <meta name="description" content="Draft Terms of Use for the MaskAnyone service at Radboud University, in plain English, with the full Acceptable Use Policy.">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="tdm-reservation" content="1">
+</head>
+<body class="min-h-screen">
+
+    <!-- Header -->
+    <header class="border-b border-carbon-border sticky top-0 z-50 bg-white">
+        <div class="accent-bar"></div>
+        <nav class="container mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <a href="index.html" class="flex items-center gap-2 text-xl font-semibold tracking-tight">
+                    <img src="logo-mark.svg" alt="" class="h-7 w-auto">
+                    SYNAPSIS
+                </a>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="index.html" class="nav-link text-sm font-medium text-carbon-text-secondary hover:text-carbon-text">Home</a>
+                    <a href="index.html#routes" class="nav-link text-sm font-medium text-carbon-text-secondary hover:text-carbon-text">Start here</a>
+                    <a href="platform.html" class="nav-link text-sm font-medium text-carbon-text-secondary hover:text-carbon-text">Platform</a>
+                    <a href="demo.html" class="nav-link text-sm font-medium text-carbon-text-secondary hover:text-carbon-text">Demo</a>
+                    <a href="training.html" class="nav-link text-sm font-medium text-carbon-text-secondary hover:text-carbon-text">Training</a>
+                    <a href="resources.html" class="nav-link text-sm font-medium text-carbon-text-secondary hover:text-carbon-text">Resources</a>
+                    <a href="press.html" class="nav-link text-sm font-medium text-carbon-text-secondary hover:text-carbon-text">News</a>
+                </div>
+                <div class="flex items-center gap-3">
+                    <button class="md:hidden p-2 -mr-2" onclick="toggleMobileMenu()" aria-label="Toggle menu">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                    <button onclick="toggleTheme()" class="theme-toggle" title="Toggle dark mode">
+                        <i class="fas fa-moon"></i><i class="fas fa-sun"></i>
+                    </button>
+                </div>
+            </div>
+        </nav>
+        <div id="mobile-menu" class="hidden md:hidden border-t border-carbon-border">
+            <a href="index.html" class="block px-6 py-3 text-sm font-medium text-carbon-text-secondary hover:bg-carbon-bg-hover">Home</a>
+            <a href="index.html#routes" class="block px-6 py-3 text-sm font-medium text-carbon-text-secondary hover:bg-carbon-bg-hover">Start here</a>
+            <a href="platform.html" class="block px-6 py-3 text-sm font-medium text-carbon-text-secondary hover:bg-carbon-bg-hover">Platform</a>
+            <a href="demo.html" class="block px-6 py-3 text-sm font-medium text-carbon-text-secondary hover:bg-carbon-bg-hover">Demo</a>
+            <a href="training.html" class="block px-6 py-3 text-sm font-medium text-carbon-text-secondary hover:bg-carbon-bg-hover">Training</a>
+            <a href="resources.html" class="block px-6 py-3 text-sm font-medium text-carbon-text-secondary hover:bg-carbon-bg-hover">Resources</a>
+            <a href="press.html" class="block px-6 py-3 text-sm font-medium text-carbon-text-secondary hover:bg-carbon-bg-hover">News</a>
+        </div>
+    </header>
+    <a href="#content" class="skip-link">Skip to content</a>
+    <main id="content" class="container mx-auto max-w-3xl px-6 py-12 terms">
+
+        <div class="draft-banner" role="note">
+            <i class="fas fa-triangle-exclamation" aria-hidden="true"></i>
+            <p><strong>Draft, 6 November 2026. Not in force yet.</strong> These rules will be reviewed in January 2027 with the Netherlands eScience Center, SURF and Radboud University.</p>
+        </div>
+
+        <p class="label-mono mb-3">MaskAnyone · Terms of Use</p>
+        <h1 class="text-4xl font-semibold tracking-tight mb-4">The rules, in plain English</h1>
+        <p class="lead">MaskAnyone hides people in videos so that you can use recordings for research, teaching or archiving. Here is what you agree to when you use the MaskAnyone service at Radboud University. The <a href="#full">full Terms of Use</a> are further down this page.</p>
+
+        <section class="rule" aria-labelledby="r-who">
+            <i class="fas fa-id-card rule-icon" aria-hidden="true"></i>
+            <div>
+                <h2 id="r-who">Who can use it</h2>
+                <ul>
+                    <li>You log in with your university account (SURFconext).</li>
+                    <li>At the moment, the service is for Radboud University staff and students.</li>
+                    <li>The first time you log in, you agree to these rules.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="rule" aria-labelledby="r-human">
+            <i class="fas fa-fingerprint rule-icon" aria-hidden="true"></i>
+            <div>
+                <h2 id="r-human">Only people, no robots</h2>
+                <ul>
+                    <li>You start every job yourself, in your web browser.</li>
+                    <li>You confirm each job just before it starts, for example with your fingerprint or a security key.</li>
+                    <li>Do not use scripts, bots or AI agents. Do not let anyone else use your account.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="rule" aria-labelledby="r-allowed">
+            <i class="fas fa-file-signature rule-icon" aria-hidden="true"></i>
+            <div>
+                <h2 id="r-allowed">Only upload videos you are allowed to use</h2>
+                <ul>
+                    <li>Everyone you can see or hear in the video must have agreed that it can be masked by a computer.</li>
+                    <li>Before each upload, you tick a box to confirm this. We save your confirmation.</li>
+                    <li>Children under 16, patients or other vulnerable people: only if your ethics approval covers this step.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="rule" aria-labelledby="r-check">
+            <i class="fas fa-eye rule-icon" aria-hidden="true"></i>
+            <div>
+                <h2 id="r-check">Always check the result</h2>
+                <ul>
+                    <li>Masking can fail. A face can show for a moment. A voice, a name or a room can still give someone away.</li>
+                    <li>Watch the whole masked video before you share it. You decide whether it is safe to use.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="rule" aria-labelledby="r-never">
+            <i class="fas fa-ban rule-icon" aria-hidden="true"></i>
+            <div>
+                <h2 id="r-never">Never use MaskAnyone to</h2>
+                <ul>
+                    <li>make fake videos of real people (deepfakes, face swaps);</li>
+                    <li>find out who someone is, or try to undo the masking;</li>
+                    <li>watch or follow people (surveillance);</li>
+                    <li>judge people, for example on their emotions, behaviour or health.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="rule" aria-labelledby="r-data">
+            <i class="fas fa-server rule-icon" aria-hidden="true"></i>
+            <div>
+                <h2 id="r-data">What happens to your videos</h2>
+                <ul>
+                    <li>Your videos stay on Radboud University computers in the Netherlands.</li>
+                    <li>No other company sees them. No cloud service is used.</li>
+                    <li>Your videos are never used to train AI. MaskAnyone does not create fake people.</li>
+                    <li>We delete your videos automatically after a short time. Download your results promptly.</li>
+                    <li>We log who did what, and when. This helps us keep the service safe.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="rule" aria-labelledby="r-wrong">
+            <i class="fas fa-bell rule-icon" aria-hidden="true"></i>
+            <div>
+                <h2 id="r-wrong">If something goes wrong</h2>
+                <ul>
+                    <li>Report a problem, a security issue or misuse straight away: <span class="todo">[contact]</span>.</li>
+                    <li>If you break these rules, we can close your account and inform your university.</li>
+                </ul>
+            </div>
+        </section>
+
+        <p class="note"><i class="fas fa-circle-info" aria-hidden="true"></i> This summary helps you understand the rules. If it ever differs from the full Terms of Use below, the full Terms of Use apply.</p>
+
+        <h2 id="full" class="full-title">Full Terms of Use</h2>
+        <details class="full-terms">
+            <summary>Show the full Terms of Use (Acceptable Use Policy and Conditions of Use)</summary>
+
+            <p>Clauses 1 to 10 are the <strong>WISE Baseline Acceptable Use Policy</strong>, a shared standard for research infrastructures, used without changes. Clauses 11 to 22 are specific to MaskAnyone. Text in [square brackets] is still to be decided.</p>
+
+            <p>This Acceptable Use Policy and Conditions of Use (&ldquo;AUP&rdquo;) defines the rules and conditions that govern your access to and use (including transmission, processing, and storage of data) of the resources and services (&ldquo;Services&rdquo;) as granted by <strong>Radboud University, Faculty of Arts (Humanities Lab), on behalf of the SYNAPSIS project</strong> for the purpose of <strong>de-identifying (masking) audiovisual recordings of people for bona fide research, education and research-data archiving, using the MaskAnyone platform hosted by Radboud University</strong>.</p>
+            <p>To further define and limit what constitutes acceptable use, additional rules and conditions are given in clauses 11&ndash;22. These additions do not conflict with clauses 1&ndash;10 below.</p>
+
+            <ol>
+                <li>You shall only use the Services in a manner consistent with the purposes and limitations described above; you shall show consideration towards other users including by not causing harm to the Services; you have an obligation to collaborate in the resolution of issues arising from your use of the Services.</li>
+                <li>You shall only use the Services for lawful purposes and not breach, attempt to breach, nor circumvent administrative or security controls.</li>
+                <li>You shall respect intellectual property and confidentiality agreements.</li>
+                <li>You shall protect your access credentials (e.g. passwords, private keys or multi-factor tokens); no intentional sharing is permitted.</li>
+                <li>You shall keep your registered information correct and up to date.</li>
+                <li>You shall promptly report known or suspected security breaches, credential compromise, or misuse to the security contact stated below; and report any compromised credentials to the relevant issuing authorities.</li>
+                <li>Reliance on the Services shall only be to the extent specified by any applicable service level agreements listed below. Use without such agreements is at your own risk.</li>
+                <li>Your personal data will be processed in accordance with the privacy statements referenced below.</li>
+                <li>Your use of the Services may be restricted or suspended, for administrative, operational, or security reasons, without prior notice and without compensation.</li>
+                <li>If you violate these rules, you may be liable for the consequences, which may include your account being suspended and a report being made to your home organisation or to law enforcement.</li>
+                <li><strong>Eligibility.</strong> You log in with your institutional account through SURFconext. Access is limited to [staff and students of Radboud University] in this version of the Service. Access is granted automatically on the basis of the affiliation your institution releases; no manual approval is involved. You must accept this AUP before first use, and again when it changes materially.</li>
+                <li><strong>Human use only.</strong> Processing jobs may only be started by you, in person, through the web interface. Each job requires a fresh confirmation by you (for example with a passkey) immediately before it starts. You shall not use scripts, bots, automated clients or AI agents to upload recordings, start jobs or download results, and you shall not let anyone else, or any software, act through your session. The Service provides no API keys, service accounts or unattended batch access; requests for batch processing are assessed individually by the administrator. This clause does not apply to automated tests run by the operators of the Service on synthetic or sample data in a separate test environment.</li>
+                <li><strong>Legal basis.</strong> You shall only upload recordings that you are entitled to process for de-identification, under a valid legal basis for your research or teaching (normally documented, informed consent of every identifiable person that covers computational de-identification). Before each upload you confirm this in a declaration, which is recorded with the job.</li>
+                <li><strong>Sensitive data and vulnerable persons.</strong> Recordings may reveal special categories of personal data (for example ethnic origin, religious beliefs, political opinions or health). If your recordings contain such data, or show children under 16, patients or other vulnerable persons, you shall only upload them if your ethics approval and, where required, your DPIA or data management plan explicitly cover this processing step.</li>
+                <li><strong>No masking guarantee.</strong> De-identification is never guaranteed. Faces, bodies, voices, clothing, backgrounds, names in speech or on-screen text, and context can still identify people. You shall review every masked output in full before you use, publish, archive or share it, and you remain responsible for that decision.</li>
+                <li><strong>Prohibited uses.</strong> You shall not use the Service, or its outputs: (a) to create synthetic or manipulated media of identifiable people (for example deepfakes or face swaps); (b) to identify, re-identify or track people, or to attempt to reverse the masking of any recording; (c) for surveillance or systematic monitoring of people, including in publicly accessible spaces; (d) for biometric identification, profiling, or assessing people on personal characteristics (for example emotion, behaviour, health or performance) with consequences for them; (e) for any purpose that conflicts with the Netherlands Code of Conduct for Research Integrity.</li>
+                <li><strong>Processing location.</strong> All processing takes place on Radboud University infrastructure in the Netherlands. The Service uses pre-trained computer-vision models (person detection, pose estimation, segmentation) for inference only: your recordings are not used to train or change any model, are not sent to third parties, and are not processed in any cloud service. The Service does not use generative AI for masking: it does not swap faces or synthesise people. Where the Service draws a replacement figure (for example a skeleton), this is conventional computer graphics driven by the estimated pose, not AI-generated imagery.</li>
+                <li><strong>Retention.</strong> Source recordings are deleted automatically [N days] after upload. Masked outputs are deleted [N days] after creation or when you delete them, whichever comes first. Accounts inactive for [N months] are removed. Download what you need; the Service is not an archive.</li>
+                <li><strong>Quotas.</strong> Storage and compute are limited per user [quota to be set]. Requests above the quota are assessed individually.</li>
+                <li><strong>Logging.</strong> For security and accountability the Service records who uploaded, processed and downloaded which file and when, together with the declarations in clause 13 and the confirmations in clause 12. These logs are kept for [N months] and are accessible only to the administrators and the auditor. Administrators with elevated rights must switch into an elevated mode with a fresh confirmation; elevated sessions are time-limited and logged, and an administrator may only view a user's recording to handle a specific incident, after approval by a second person.</li>
+                <li><strong>No warranty.</strong> The Service is a research service provided without a service level agreement (see clause 7). [Liability wording to be provided by Legal Affairs.]</li>
+                <li><strong>Changes.</strong> This AUP may be updated. Material changes are announced on this website and require renewed acceptance at your next login.</li>
+            </ol>
+
+            <dl class="contacts">
+                <dt>Administrative contact</dt><dd class="todo">[functional mailbox to be created]</dd>
+                <dt>Security contact</dt><dd class="todo">[Radboud University security contact, to be confirmed]</dd>
+                <dt>Privacy statement</dt><dd class="todo">[link to the MaskAnyone privacy notice]</dd>
+                <dt>Service level agreements</dt><dd>None (research service)</dd>
+            </dl>
+
+            <h3>Sources</h3>
+            <ol class="refs">
+                <li>WISE Information Security for e-Infrastructures, SCI Working Group. <em>WISE Baseline Acceptable Use Policy and Conditions of Use.</em> <a href="https://wise-community.org/sci/">wise-community.org/sci</a>. Clauses 1&ndash;10 and the preamble are used under a CC BY-NC-SA licence from the Members of the WISE Community SCI Working Group.</li>
+                <li>Groep, D., Neilson, I., &amp; WISE SCI Working Group members (2019). <em>Implementers Guide to the WISE Baseline Acceptable Use Policy</em> (AARC-I044). <a href="https://aarc-community.org/guidelines/aarc-i044/">aarc-community.org/guidelines/aarc-i044</a></li>
+                <li>Regulation (EU) 2016/679 (General Data Protection Regulation). <a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj">eur-lex.europa.eu/eli/reg/2016/679/oj</a></li>
+                <li>KNAW, NFU, NWO, TO2-Federatie, Vereniging Hogescholen, &amp; VSNU (2018). <em>Netherlands Code of Conduct for Research Integrity.</em> DANS. <a href="https://doi.org/10.17026/dans-2cj-nvwu">doi.org/10.17026/dans-2cj-nvwu</a></li>
+                <li>Owoyele, B. A., Schilling, M., Sawahn, R., Kammer, N., Zherebenkov, P., Verma, B., Pouw, W., &amp; de Melo, G. (2024). <em>MaskAnyone Toolkit: Offering strategies for minimizing privacy risks and maximizing utility in audio-visual data archiving.</em> <a href="https://hdl.handle.net/2066/311609">hdl.handle.net/2066/311609</a></li>
+            </ol>
+            <p class="small">This page is licensed under CC BY-NC-SA, because it builds on the WISE Baseline AUP.</p>
+        </details>
+    </main>
+
+
+    <!-- Footer -->
+    <footer class="border-t border-carbon-border py-12 px-6">
+        <div class="container mx-auto max-w-4xl px-6">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-8">
+                <div>
+                    <div class="font-semibold text-lg mb-1">SYNAPSIS</div>
+                    <div class="text-sm text-carbon-text-secondary">Funded by NWO TDCC-SSH</div>
+                </div>
+                <div class="flex gap-8">
+                    <a href="index.html" class="text-sm text-carbon-text-secondary hover:text-carbon-text">Home</a>
+                    <a href="platform.html" class="text-sm text-carbon-text-secondary hover:text-carbon-text">Platform</a>
+                    <a href="resources.html" class="text-sm text-carbon-text-secondary hover:text-carbon-text">Resources</a>
+                    <a href="https://github.com/MaskAnyone/MaskAnyone" class="text-sm text-carbon-text-secondary hover:text-carbon-text">GitHub</a>
+                </div>
+            </div>
+            <div class="mt-8 pt-8 border-t border-carbon-border text-xs text-carbon-text-secondary">
+                &copy; 2026 SYNAPSIS Project · Radboud University
+            </div>
+        </div>
+    </footer>
+
+<script data-goatcounter="https://synapsis-masking.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

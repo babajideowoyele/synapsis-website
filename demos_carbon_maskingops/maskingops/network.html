@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>MaskingOPS - Network Coordinator</title>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="governance.css">
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to main content</a>
+<div class="accent-bar"></div>
+<header class="app-header">
+  <a class="app-logo" href="dashboard.html"><i class="fa-solid fa-layer-group" aria-hidden="true"></i> MaskingOPS · SYNAPSIS network</a>
+  <nav class="header-nav" aria-label="Governance">
+    <a href="dashboard.html"><i class="fa-solid fa-gauge" aria-hidden="true"></i><span>Operations</span></a>
+    <a href="meta-admin.html"><i class="fa-solid fa-user-shield" aria-hidden="true"></i><span>Meta admin</span></a>
+    <a href="auditor.html"><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i><span>Auditor</span></a>
+    <a href="network.html" aria-current="page"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i><span>Network</span></a>
+    <a href="developer.html"><i class="fa-solid fa-flask" aria-hidden="true"></i><span>Developer</span></a>
+  </nav>
+  <div class="who"><i class="fa-solid fa-circle-user" aria-hidden="true"></i>Network coordinator</div>
+</header>
+
+<main id="main" class="main">
+  <p class="page-label">Design mock-up · not built yet · example data</p>
+  <h1 class="page-title"><strong>Network coordinator</strong> · SYNAPSIS</h1>
+  <p class="page-desc">Universities are anonymised examples; statuses and numbers are invented. Coordinates the universities that run MaskingOPS: shared templates, links between projects, and combined counts. It proposes; each university decides.</p>
+
+  <div class="banner info"><i class="fa-solid fa-building-shield" aria-hidden="true"></i><div><strong>No access inside any university's instance.</strong>You only see what each university chooses to share: version, template status and counts. No videos, no member lists, no logs.</div></div>
+
+  <div class="stats">
+    <div class="stat"><div class="stat-value">4</div><div class="stat-label">Connected universities</div></div>
+    <div class="stat"><div class="stat-value">2</div><div class="stat-label">Cross-university projects</div></div>
+    <div class="stat"><div class="stat-value">1,284</div><div class="stat-label">Jobs this quarter (all)</div></div>
+    <div class="stat"><div class="stat-value">0</div><div class="stat-label">Videos moved between universities</div></div>
+  </div>
+
+  <section class="panel" aria-labelledby="uni-title">
+    <div class="panel-head"><h2 id="uni-title"><i class="fa-solid fa-building-columns" aria-hidden="true"></i> Connected universities</h2></div>
+    <table>
+      <caption>Status shared by each university's instance</caption>
+      <thead><tr><th scope="col">University</th><th scope="col">Instance</th><th scope="col">MaskAnyone</th><th scope="col">Login</th><th scope="col">Last usage report</th></tr></thead>
+      <tbody>
+        <tr><td>University A</td><td><span class="tag tag-ok">Live</span></td><td class="mono">0.4.6</td><td>SURFconext</td><td>1 Nov 2026</td></tr>
+        <tr><td>University B</td><td><span class="tag tag-warn">Setting up</span></td><td class="mono">—</td><td>SURFconext</td><td>—</td></tr>
+        <tr><td>University C</td><td><span class="tag tag-warn">Pilot</span></td><td class="mono">0.4.6</td><td>Local accounts</td><td>15 Oct 2026</td></tr>
+        <tr><td>Example partner (abroad)</td><td><span class="tag tag-def">Invited</span></td><td class="mono">—</td><td>eduGAIN / SRAM</td><td>—</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="panel" aria-labelledby="tpl-title">
+    <div class="panel-head"><h2 id="tpl-title"><i class="fa-solid fa-file-contract" aria-hidden="true"></i> Shared templates</h2><button class="btn btn-secondary btn-sm"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i> Propose new version</button></div>
+    <table>
+      <caption>Universities accept or decline each version themselves</caption>
+      <thead><tr><th scope="col">Template</th><th scope="col">Version</th><th scope="col">University A</th><th scope="col">University B</th><th scope="col">University C</th></tr></thead>
+      <tbody>
+        <tr><td>Terms of Use (WISE Baseline AUP + MaskAnyone clauses)</td><td class="mono">1.0</td><td><span class="tag tag-warn">Proposed</span></td><td><span class="tag tag-warn">Proposed</span></td><td><span class="tag tag-def">Not yet</span></td></tr>
+        <tr><td>Retention defaults (30 days source / 90 days output)</td><td class="mono">1.0</td><td><span class="tag tag-ok">Accepted</span></td><td><span class="tag tag-warn">Proposed</span></td><td><span class="tag tag-err">Declined: 14 days</span></td></tr>
+        <tr><td>Quota defaults (50 GB, 600 GPU-min/month)</td><td class="mono">0.9</td><td><span class="tag tag-ok">Accepted</span></td><td><span class="tag tag-def">Not yet</span></td><td><span class="tag tag-ok">Accepted</span></td></tr>
+      </tbody>
+    </table>
+    <p class="panel-note">Example values only. Real defaults are still to be decided.</p>
+  </section>
+
+  <section class="panel" aria-labelledby="link-title">
+    <div class="panel-head"><h2 id="link-title"><i class="fa-solid fa-link" aria-hidden="true"></i> Cross-university projects</h2></div>
+    <table>
+      <caption>One collaboration, a linked project at each university. Videos stay where they were recorded.</caption>
+      <thead><tr><th scope="col">Collaboration</th><th scope="col">Linked projects</th><th scope="col">Shared</th><th scope="col">Not shared</th></tr></thead>
+      <tbody>
+        <tr><td>Multimodal interaction corpus</td><td>University A ↔ University B</td><td>Purpose, presets, job counts</td><td>Videos, results, member lists</td></tr>
+        <tr><td>Classroom gesture study</td><td>University A ↔ University C</td><td>Purpose, presets</td><td>Videos, results, member lists</td></tr>
+      </tbody>
+    </table>
+  </section>
+</main>
+<script data-goatcounter="https://synapsis-masking.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

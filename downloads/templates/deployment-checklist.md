@@ -126,7 +126,7 @@ docker compose -f docker-compose.yml -f docker-compose.production.yml up -d
 ### Data Management
 
 - [ ] Confirm data retention policy with privacy officer
-- [ ] Set `RETENTION_DAYS` environment variable
+- [ ] Set up a scheduled clean-up job for old uploads and results (MaskAnyone does not yet delete data automatically; `RETENTION_DAYS` is documented but not read by the code)
 - [ ] Verify cascade deletes work (delete test video, check results removed)
 - [ ] Schedule regular backups of postgres volume
 

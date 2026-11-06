@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>MaskingOPS - Developer Sandbox</title>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="governance.css">
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to main content</a>
+<div class="accent-bar"></div>
+<header class="app-header">
+  <a class="app-logo" href="dashboard.html"><i class="fa-solid fa-layer-group" aria-hidden="true"></i> MaskingOPS · staging</a>
+  <nav class="header-nav" aria-label="Governance">
+    <a href="dashboard.html"><i class="fa-solid fa-gauge" aria-hidden="true"></i><span>Operations</span></a>
+    <a href="meta-admin.html"><i class="fa-solid fa-user-shield" aria-hidden="true"></i><span>Meta admin</span></a>
+    <a href="auditor.html"><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i><span>Auditor</span></a>
+    <a href="network.html"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i><span>Network</span></a>
+    <a href="developer.html" aria-current="page"><i class="fa-solid fa-flask" aria-hidden="true"></i><span>Developer</span></a>
+  </nav>
+  <div class="who"><i class="fa-solid fa-circle-user" aria-hidden="true"></i>Developer · sandbox</div>
+</header>
+
+<main id="main" class="main">
+  <p class="page-label">Design mock-up · example data, except the responsible-deployment checks (real code state, 6 Nov 2026)</p>
+  <h1 class="page-title"><strong>Developer sandbox</strong> · staging instance</h1>
+  <p class="page-desc">For research software engineers and maintainers. Runs on a separate staging instance with synthetic and sample videos only. This is the one place where automated jobs (CI, test scripts) are allowed.</p>
+
+  <div class="banner warn"><i class="fa-solid fa-flask" aria-hidden="true"></i><div><strong>Sandbox: synthetic data only. Not connected to any real user data.</strong>Logs below have user identifiers removed. Production instances never accept automated jobs (Terms of Use clause 12).</div></div>
+
+  <div class="stats">
+    <div class="stat"><div class="stat-value">3</div><div class="stat-label">Jobs in queue</div></div>
+    <div class="stat"><div class="stat-value">1/1</div><div class="stat-label">GPU workers online</div></div>
+    <div class="stat"><div class="stat-value">96%</div><div class="stat-label">CI pass rate (7 days)</div></div>
+    <div class="stat"><div class="stat-value">1</div><div class="stat-label">Failing check</div></div>
+  </div>
+
+  <div class="grid-2">
+    <section class="panel" aria-labelledby="q-title">
+      <div class="panel-head"><h2 id="q-title"><i class="fa-solid fa-list-ol" aria-hidden="true"></i> Job queue</h2></div>
+      <table>
+        <caption>Sandbox jobs</caption>
+        <thead><tr><th scope="col">Job</th><th scope="col">Source</th><th scope="col">State</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">J-sbx-881</td><td>CI · synthetic clip 03</td><td><span class="tag tag-info">Running</span></td></tr>
+          <tr><td class="mono">J-sbx-882</td><td>CI · synthetic clip 07</td><td><span class="tag tag-def">Queued</span></td></tr>
+          <tr><td class="mono">J-sbx-883</td><td>Manual · sample TED clip</td><td><span class="tag tag-def">Queued</span></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="panel" aria-labelledby="w-title">
+      <div class="panel-head"><h2 id="w-title"><i class="fa-solid fa-microchip" aria-hidden="true"></i> Workers</h2></div>
+      <table>
+        <caption>GPU workers on staging</caption>
+        <thead><tr><th scope="col">Worker</th><th scope="col">GPU</th><th scope="col">Last heartbeat</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">gpu-stg-01</td><td>1 × GPU, 62% busy</td><td class="mono">4 s ago</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </div>
+
+  <section class="panel" aria-labelledby="m-title">
+    <div class="panel-head"><h2 id="m-title"><i class="fa-solid fa-cubes" aria-hidden="true"></i> Models in use</h2></div>
+    <table>
+      <caption>Pre-trained, inference only. Weights are fixed and never trained on user data.</caption>
+      <thead><tr><th scope="col">Task</th><th scope="col">Model</th><th scope="col">Pinned version</th></tr></thead>
+      <tbody>
+        <tr><td>Person detection, pose</td><td>YOLOv11 (Ultralytics)</td><td class="mono">ultralytics 8.3.78 · weights v8.3.0</td></tr>
+        <tr><td>Segmentation, landmarks</td><td>MediaPipe</td><td class="mono">to record</td></tr>
+        <tr><td>Pose / skeleton</td><td>OpenPose</td><td class="mono">to record</td></tr>
+        <tr><td>Video segmentation and tracking</td><td>SAM2</td><td class="mono">to record</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="panel" aria-labelledby="c-title">
+    <div class="panel-head"><h2 id="c-title"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Responsible-deployment checks</h2></div>
+    <div class="panel-body">
+      <div class="check"><i class="fa-solid fa-circle-xmark" style="color:var(--err)" aria-hidden="true"></i><div><strong>No outbound traffic: failing.</strong> Ultralytics usage analytics is on by default in the Docker images. Fix: turn off the Ultralytics settings <span class="mono">sync</span> option at build time.</div></div>
+      <div class="check"><i class="fa-solid fa-circle-xmark" style="color:var(--err)" aria-hidden="true"></i><div><strong>Token only in header: failing.</strong> The backend still accepts <span class="mono">?token=</span> in the URL.</div></div>
+      <div class="check"><i class="fa-solid fa-circle-xmark" style="color:var(--err)" aria-hidden="true"></i><div><strong>Per-job human confirmation: not built.</strong> Job creation accepts any valid token.</div></div>
+      <div class="check"><i class="fa-solid fa-circle-xmark" style="color:var(--err)" aria-hidden="true"></i><div><strong>Upload declaration stored on the server: not built.</strong> The check happens in the browser only.</div></div>
+      <div class="check"><i class="fa-solid fa-circle-exclamation" style="color:var(--warn)" aria-hidden="true"></i><div><strong>Users see only their own data: partly.</strong> Job endpoints check ownership; the prompts endpoints do not yet.</div></div>
+    </div>
+    <p class="panel-note">Unlike the rest of this mock-up, these checks reflect the real state of the code on 6 November 2026, so they double as a to-do list.</p>
+  </section>
+
+  <section class="panel" aria-labelledby="l-title">
+    <div class="panel-head"><h2 id="l-title"><i class="fa-solid fa-terminal" aria-hidden="true"></i> Logs</h2><span class="tag tag-def">User identifiers removed</span></div>
+    <ul class="log">
+      <li>09:41:02  worker gpu-stg-01  job J-sbx-881  stage=pose  model=yolo11m-pose  frames=900  ok</li>
+      <li>09:40:57  backend  POST /jobs/create  user=[removed]  source=ci  sandbox=true</li>
+      <li>09:38:10  worker gpu-stg-01  job J-sbx-880  finished  gpu_seconds=41.2</li>
+    </ul>
+  </section>
+</main>
+<script data-goatcounter="https://synapsis-masking.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

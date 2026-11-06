@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>MaskingOPS - Auditor View</title>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="governance.css">
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to main content</a>
+<div class="accent-bar"></div>
+<header class="app-header">
+  <a class="app-logo" href="dashboard.html"><i class="fa-solid fa-layer-group" aria-hidden="true"></i> MaskingOPS · Radboud University</a>
+  <nav class="header-nav" aria-label="Governance">
+    <a href="dashboard.html"><i class="fa-solid fa-gauge" aria-hidden="true"></i><span>Operations</span></a>
+    <a href="meta-admin.html"><i class="fa-solid fa-user-shield" aria-hidden="true"></i><span>Meta admin</span></a>
+    <a href="auditor.html" aria-current="page"><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i><span>Auditor</span></a>
+    <a href="network.html"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i><span>Network</span></a>
+    <a href="developer.html"><i class="fa-solid fa-flask" aria-hidden="true"></i><span>Developer</span></a>
+  </nav>
+  <div class="who"><i class="fa-solid fa-circle-user" aria-hidden="true"></i>Privacy officer · auditor</div>
+</header>
+
+<main id="main" class="main">
+  <p class="page-label">Design mock-up · not built yet · example data</p>
+  <h1 class="page-title"><strong>Auditor</strong> · Radboud University</h1>
+  <p class="page-desc">Read-only view for the privacy officer and data stewards: what each project is for, its legal basis, who has used elevated access, and whether the rules are being followed.</p>
+
+  <div class="banner warn"><i class="fa-solid fa-compass-drafting" aria-hidden="true"></i><div><strong>Planned design.</strong>None of these checks exists yet; the developer page lists what is still to be built. Numbers are invented.</div></div>
+  <div class="banner info"><i class="fa-solid fa-eye-slash" aria-hidden="true"></i><div><strong>Read-only. You cannot see or download videos.</strong>You see projects, declarations and logs.</div></div>
+
+  <div class="stats">
+    <div class="stat"><div class="stat-value">27</div><div class="stat-label">Active projects</div></div>
+    <div class="stat"><div class="stat-value">412</div><div class="stat-label">Upload declarations (30 days)</div></div>
+    <div class="stat"><div class="stat-value">6</div><div class="stat-label">Meta admin sessions (30 days)</div></div>
+    <div class="stat"><div class="stat-value">0</div><div class="stat-label">Videos viewed by admins</div></div>
+  </div>
+
+  <section class="panel" aria-labelledby="alerts-title">
+    <div class="panel-head"><h2 id="alerts-title"><i class="fa-solid fa-bell" aria-hidden="true"></i> Notifications</h2></div>
+    <div class="panel-body">
+      <div class="check"><i class="fa-solid fa-user-shield" aria-hidden="true"></i><div><strong>Meta admin mode started</strong> by the technical operator, today 09:12. Reason: "Weekly review of requests and incident INC-014".</div></div>
+      <div class="check"><i class="fa-solid fa-user-check" aria-hidden="true"></i><div><strong>Second approval requested</strong> to view video V-2291 (incident INC-014). <button class="btn btn-secondary btn-sm">Review request</button></div></div>
+      <div class="check"><i class="fa-solid fa-robot" aria-hidden="true"></i><div><strong>Account suspended</strong> for automated job submissions (Terms of Use clause 12).</div></div>
+    </div>
+  </section>
+
+  <section class="panel" aria-labelledby="proj-title">
+    <div class="panel-head"><h2 id="proj-title"><i class="fa-solid fa-folder-open" aria-hidden="true"></i> Projects and their legal basis</h2><button class="btn btn-secondary btn-sm"><i class="fa-solid fa-file-csv" aria-hidden="true"></i> Export CSV</button></div>
+    <table>
+      <caption>Recorded when the PI creates the project</caption>
+      <thead><tr><th scope="col">Project</th><th scope="col">Purpose</th><th scope="col">Legal basis</th><th scope="col">Ethics / DPIA</th><th scope="col">Members</th><th scope="col">Retention</th></tr></thead>
+      <tbody>
+        <tr><td>Gesture corpus</td><td>Research: co-speech gesture</td><td>Consent</td><td class="mono">ETC-2025-118</td><td>4</td><td>30 / 90 days</td></tr>
+        <tr><td>Classroom talk 2025</td><td>Teaching study</td><td>Consent</td><td class="mono">ETC-2024-077</td><td>2</td><td><span class="tag tag-warn">Deletion pending</span></td></tr>
+        <tr><td>Theology archive</td><td>Archiving</td><td>Public interest</td><td><span class="tag tag-err">Missing</span></td><td>3</td><td>30 / 90 days</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="panel" aria-labelledby="priv-title">
+    <div class="panel-head"><h2 id="priv-title"><i class="fa-solid fa-user-shield" aria-hidden="true"></i> Elevated access log</h2></div>
+    <table>
+      <caption>All meta admin sessions, last 30 days</caption>
+      <thead><tr><th scope="col">When</th><th scope="col">Who (role)</th><th scope="col">Scope</th><th scope="col">Reason</th><th scope="col">Duration</th><th scope="col">Actions</th></tr></thead>
+      <tbody>
+        <tr><td class="mono">06-11 09:12</td><td>Technical operator</td><td>Instance</td><td>Weekly review; INC-014</td><td class="mono">18 min</td><td>4</td></tr>
+        <tr><td class="mono">03-11 14:40</td><td>Head of department</td><td>Department</td><td>Approve deletion request</td><td class="mono">6 min</td><td>1</td></tr>
+        <tr><td class="mono">28-10 11:05</td><td>Principal investigator</td><td>Own projects</td><td>Remove member who left</td><td class="mono">3 min</td><td>1</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="panel" aria-labelledby="rules-title">
+    <div class="panel-head"><h2 id="rules-title"><i class="fa-solid fa-clipboard-check" aria-hidden="true"></i> Rule checks</h2></div>
+    <div class="panel-body">
+      <div class="check"><i class="fa-solid fa-circle-check" style="color:var(--ok)" aria-hidden="true"></i><div>Every job in the last 30 days had a fresh in-person confirmation.</div></div>
+      <div class="check"><i class="fa-solid fa-circle-check" style="color:var(--ok)" aria-hidden="true"></i><div>Every upload had a recorded declaration.</div></div>
+      <div class="check"><i class="fa-solid fa-circle-exclamation" style="color:var(--err)" aria-hidden="true"></i><div>One project has no ethics or DPIA reference (Theology archive).</div></div>
+      <div class="check"><i class="fa-solid fa-circle-check" style="color:var(--ok)" aria-hidden="true"></i><div>Retention clean-up ran every night this month.</div></div>
+    </div>
+  </section>
+</main>
+<script data-goatcounter="https://synapsis-masking.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

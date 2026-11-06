@@ -18,14 +18,14 @@
 
 ## 1. Executive Summary
 
-This report documents the de-identification procedures applied to audiovisual research data using the SYNAPSIS platform. The masking was performed to enable GDPR-compliant data sharing while preserving research utility.
+This report documents the de-identification procedures applied to audiovisual research data using [tool name and version, e.g. MaskAnyone 0.4.6]. The masking was performed to enable GDPR-compliant data sharing while preserving research utility.
 
 | Metric | Value |
 |--------|-------|
 | **Total files processed** | [X] |
 | **Total duration** | [X hours X minutes] |
 | **Processing date** | [DD/MM/YYYY] |
-| **Primary masking method** | [Face swap / Blur / Pixelate] |
+| **Primary masking method** | [Blur / Pixelate / Solid fill / Skeleton / Other] |
 | **Quality assessment** | [Excellent / Good / Acceptable] |
 
 ---
@@ -80,7 +80,7 @@ This report documents the de-identification procedures applied to audiovisual re
 | **Expression preservation** | [Yes / No] | For face swap methods |
 
 **Rationale for method selection:**
-[Explain why this method was chosen - e.g., "Face swap selected to preserve facial expressions important for emotion research while ensuring privacy protection."]
+[Explain why this method was chosen - e.g., "Skeleton replacement selected to preserve body movement for gesture analysis while removing appearance."]
 
 ### 3.2 Voice Anonymization
 
@@ -121,9 +121,9 @@ This report documents the de-identification procedures applied to audiovisual re
 
 | Property | Value |
 |----------|-------|
-| **Platform** | SYNAPSIS |
+| **Tool** | [e.g. MaskAnyone, Masking Lite, Masked-Piper] |
 | **Version** | [X.X.X] |
-| **Processing location** | SURF Infrastructure, Netherlands |
+| **Processing location** | [e.g. researcher's own computer / servers of (institution), (country)] |
 | **Processing date** | [DD/MM/YYYY] |
 | **Processing duration** | [X hours X minutes] |
 | **Workflow ID** | [Unique identifier] |
@@ -132,8 +132,8 @@ This report documents the de-identification procedures applied to audiovisual re
 
 | Original File | Duration | Faces Detected | Masking Applied | Output File | Status |
 |---------------|----------|----------------|-----------------|-------------|--------|
-| recording_001.mp4 | 00:15:32 | 2 | Face swap, Pitch shift | recording_001_masked.mp4 | Complete |
-| recording_002.mp4 | 00:22:45 | 3 | Face swap, Pitch shift | recording_002_masked.mp4 | Complete |
+| recording_001.mp4 | 00:15:32 | 2 | Blur, audio removed | recording_001_masked.mp4 | Complete |
+| recording_002.mp4 | 00:22:45 | 3 | Skeleton, audio removed | recording_002_masked.mp4 | Complete |
 | [Add more rows] | | | | | |
 
 ### 4.3 Extracted Data
@@ -314,7 +314,7 @@ Comments: _________________________________
 [Include sample screenshots showing masking quality - ensure these are from masked outputs only]
 
 ### Appendix D: Configuration Export
-[Include or link to the exported SYNAPSIS configuration file]
+[Include or link to the exported configuration of the masking tool]
 
 ---
 

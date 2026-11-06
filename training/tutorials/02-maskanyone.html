@@ -108,7 +108,7 @@
 
                 <h3>What MaskAnyone is, in plain terms</h3>
                 <p>MaskAnyone is a free, open-source tool that takes a video of people and produces a de-identified version, while preserving the behavioural information you care about — gesture, posture, gaze, movement.</p>
-                <p>Under the hood, it's nine Docker services working together. A React web interface for researchers. A Python backend. Workers that run SAM2 for segmentation, OpenPose for pose estimation, and ANNY/Mesh3D for body modelling. You don't have to know any of that to use it — but it's good to know it's not a black box.</p>
+                <p>Under the hood, it's a set of Docker services working together. A React web interface for researchers. A Python backend with a database. Workers that run MediaPipe and YOLO for detection and pose, and, on a GPU, SAM2 for segmentation and OpenPose for pose estimation. You don't have to know any of that to use it — but it's good to know it's not a black box.</p>
                 <p>What goes in: a video with one or more people. What comes out: the same video, with the people masked in your chosen style, plus a pose-data file for analysis. <strong>Privacy preserved, science preserved.</strong></p>
 
                 <h3>Where it fits in the SYNAPSIS pipeline</h3>

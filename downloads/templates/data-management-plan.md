@@ -52,7 +52,7 @@ This project will collect/generate the following audiovisual data:
 
 | Category | Present | Handling Measures |
 |----------|---------|-------------------|
-| Personal data (GDPR) | Yes/No | De-identification via SYNAPSIS |
+| Personal data (GDPR) | Yes/No | De-identification with a masking tool (e.g. MaskAnyone) |
 | Special category data | Yes/No | [Specify measures] |
 | Identifiable faces | Yes/No | Face masking/swapping |
 | Identifiable voices | Yes/No | Voice anonymization |
@@ -71,17 +71,17 @@ This project will collect/generate the following audiovisual data:
 | Audio recording | [Microphone] | [Sample rate] | [Name/Role] |
 | [Other] | | | |
 
-### 3.2 De-identification Workflow (SYNAPSIS Platform)
+### 3.2 De-identification Workflow
 
 ```
 ┌─────────────────┐     ┌─────────────────┐     ┌─────────────────┐
-│  Raw Recording  │ ──▶ │    SYNAPSIS     │ ──▶ │  Masked Output  │
+│  Raw Recording  │ ──▶ │  Masking tool   │ ──▶ │  Masked Output  │
 │   (Original)    │     │   Processing    │     │ (De-identified) │
 └─────────────────┘     └─────────────────┘     └─────────────────┘
          │                      │                        │
          ▼                      ▼                        ▼
    Secure upload         Face masking            Quality review
-   to SURF SANE         Voice anonymization      Pose extraction
+   to own store         Voice masking (opt)      Pose extraction
                         Pose extraction          Metadata generation
 ```
 
@@ -103,8 +103,8 @@ This project will collect/generate the following audiovisual data:
 
 | Data Stage | Storage Location | Access Level | Retention |
 |------------|------------------|--------------|-----------|
-| Raw (unmasked) | SURF SANE | PI + designated researchers | Until processing complete + [X] days |
-| Processing | SYNAPSIS/SURF | System only | Temporary |
+| Raw (unmasked) | [Storage approved by your institution] | PI + designated researchers | Until processing complete + [X] days |
+| Processing | [Tool and location, e.g. MaskAnyone on (institution) servers] | System only | Temporary |
 | Masked outputs | [Institutional storage] | Project team | Duration of project + [X] years |
 | Archived | DANS | Controlled/Open | Long-term |
 
@@ -114,8 +114,8 @@ This project will collect/generate the following audiovisual data:
 - [ ] **Encryption in transit**: TLS 1.3 for all transfers
 - [ ] **Access control**: Role-based access with institutional SSO
 - [ ] **Audit logging**: All access and modifications logged
-- [ ] **Two-factor authentication**: Required for SYNAPSIS platform access
-- [ ] **Physical security**: Data centers in Netherlands (SURF)
+- [ ] **Two-factor authentication**: Required for access to the masking service
+- [ ] **Physical security**: Data centres in [country] ([provider])
 
 ### 4.3 Backup Strategy
 
@@ -146,7 +146,7 @@ This project follows:
 | `date` | Recording date | "2026-03-15" |
 | `format` | File format | "video/mp4" |
 | `duration` | Length in seconds | 1800 |
-| `maskingMethod` | De-identification applied | "face_swap, pitch_shift" |
+| `maskingMethod` | De-identification applied | "blur, audio_removed" |
 | `maskingDate` | When masking was performed | "2026-03-20" |
 | `poseDataExtracted` | Whether pose was extracted | true |
 | `consentReference` | Link to consent form | "consent_001.pdf" |
@@ -157,10 +157,10 @@ This project follows:
 [ProjectCode]_[DataType]_[SessionID]_[Version].[ext]
 
 Examples:
-SYNAPSIS_video_001_raw.mp4       (original recording)
-SYNAPSIS_video_001_masked.mp4   (de-identified version)
-SYNAPSIS_pose_001.json          (extracted pose data)
-SYNAPSIS_meta_001.json          (metadata file)
+[PROJECT]_video_001_raw.mp4       (original recording)
+[PROJECT]_video_001_masked.mp4   (de-identified version)
+[PROJECT]_pose_001.json          (extracted pose data)
+[PROJECT]_meta_001.json          (metadata file)
 ```
 
 ---
@@ -253,7 +253,7 @@ Users accessing controlled data must agree to:
 | Role | Name | Responsibilities |
 |------|------|------------------|
 | Principal Investigator | [Name] | Overall DMP oversight, ethics compliance |
-| Data Manager | [Name] | Day-to-day data management, SYNAPSIS operations |
+| Data Manager | [Name] | Day-to-day data management, masking operations |
 | Data Steward | [Name] | Institutional guidance, archiving coordination |
 | Technical Support | [Name] | Infrastructure, security |
 
@@ -264,7 +264,7 @@ Users accessing controlled data must agree to:
 | Item | Cost | Funding Source |
 |------|------|----------------|
 | SURF SANE storage | €[X]/year | [Grant/Institutional] |
-| SYNAPSIS platform access | Free (NWO partners) | N/A |
+| Masking service access | [Cost, if any] | [Source] |
 | DANS archiving | €[X] | [Grant/Institutional] |
 | Data management personnel | €[X] | [Grant] |
 | **Total** | €[X] | |
@@ -288,7 +288,7 @@ This DMP will be reviewed:
 - [ ] A: Consent form template
 - [ ] B: Metadata schema documentation
 - [ ] C: Data use agreement template
-- [ ] D: SYNAPSIS processing configuration
+- [ ] D: Masking tool configuration
 
 ---
 
@@ -299,4 +299,4 @@ This DMP will be reviewed:
 **References**:
 - NWO Data Management Protocol: https://www.nwo.nl/en/data-management
 - DANS: https://dans.knaw.nl
-- SYNAPSIS: https://synapsis.nl
+- SYNAPSIS: https://synapsismasking.org

@@ -97,7 +97,7 @@
                 <h2 class="text-2xl font-semibold mt-12 mb-2">Transcript</h2>
 
                 <h3>Cold open</h3>
-                <p>Five minutes from now, you'll have MaskAnyone running on your own machine. Let's go.</p>
+                <p>By the end of this tutorial, you'll have MaskAnyone running on your own machine. Let's go.</p>
 
                 <h3>Check your hardware</h3>
                 <p>Two checkpoints before you start. <strong>Minimum</strong>: 16 GB RAM, modern multi-core CPU, 50 GB free disk. <strong>Recommended for serious work</strong>: 32 GB RAM, an NVIDIA GPU with 8 GB or more of VRAM, an SSD. CPU-only works — it's just slow.</p>
@@ -114,22 +114,26 @@ docker run hello-world</pre>
                 <h3>GPU support — optional</h3>
                 <p>If you don't have an NVIDIA GPU, skip this section. Everyone else, this is where you wire your GPU into Docker.</p>
                 <p>On Linux, four commands install the NVIDIA Container Toolkit and configure Docker to use it. On Windows with WSL 2, GPU access is automatic if your NVIDIA drivers are current.</p>
-                <pre>docker run --rm --gpus all nvidia/cuda:11.0-base nvidia-smi</pre>
+                <pre>docker run --rm --gpus all nvidia/cuda:12.4.1-base-ubuntu22.04 nvidia-smi</pre>
                 <p>If that command returns a GPU table, you're set.</p>
 
                 <h3>Start MaskAnyone</h3>
-                <p>Step two — clone the infrastructure repo. One git command, one <code>cd</code>, one <code>docker-compose up -d</code>. That's it.</p>
-                <pre>git clone https://github.com/MaskAnyone/MaskAnyoneProdInfrastructure.git
-cd MaskAnyoneProdInfrastructure
-docker-compose up -d</pre>
-                <p><strong>Heads-up</strong>: first start downloads roughly 15 GB of machine-learning models. Plan for 10 to 30 minutes depending on your internet. After this, future starts take seconds.</p>
-                <p>Once it's done, <code>docker-compose ps</code> should show five containers up and healthy: frontend, backend, sam2, openpose, db. If any say "restarting" or "exited", you have a problem — see the <a href="deepdive-troubleshooting.html">troubleshooting deep-dive</a>.</p>
+                <p>Step two — get the infrastructure repo and set a database password. Copy the example settings file, open <code>.env</code> and replace the password placeholder with your own.</p>
+                <pre>git clone https://github.com/MaskAnyone/MaskAnyoneProdInfrastructure.git maskanyone
+cd maskanyone
+cp .env.dist .env</pre>
+                <p>Step three — pull the images, start the database, wait about ten seconds, then start everything else. Use <code>docker-compose-local.yml</code> without a GPU, or <code>docker-compose-local-gpu.yml</code> with one (that version adds SAM2 and OpenPose).</p>
+                <pre>docker compose -f docker-compose-local.yml pull
+docker compose -f docker-compose-local.yml up -d postgres
+docker compose -f docker-compose-local.yml up -d</pre>
+                <p><strong>Heads-up</strong>: the first pull downloads several gigabytes of images and models (the setup guide recommends 50 GB of free disk). Depending on your internet this can take a while. After this, future starts are quick.</p>
+                <p>Once it's done, <code>docker compose -f docker-compose-local.yml ps</code> should show the containers up: proxy, frontend, postgres, backend and the workers (plus SAM2 and OpenPose in the GPU version). If any say "restarting" or "exited", you have a problem — see the <a href="deepdive-troubleshooting.html">troubleshooting deep-dive</a>.</p>
 
                 <h3>Open the interface</h3>
-                <p>Open <code>localhost:8080</code> in your browser. You should see the MaskAnyone dashboard. Upload area in the middle, project list below. <strong>You're done.</strong></p>
+                <p>Open <code>https://localhost</code> in your browser. You should see the MaskAnyone dashboard. Upload area in the middle, project list below. <strong>You're done.</strong></p>
 
                 <h3>Recap</h3>
-                <p>Three things to remember. <strong>One</strong>: Docker is the foundation — install it first, run hello-world, prove it works. <strong>Two</strong>: <code>docker-compose up -d</code> from the MaskAnyone infrastructure repo brings the whole stack up. <strong>Three</strong>: first run is slow, every run after is fast.</p>
+                <p>Three things to remember. <strong>One</strong>: Docker is the foundation — install it first, run hello-world, prove it works. <strong>Two</strong>: <code>docker compose -f docker-compose-local.yml up -d</code> from the MaskAnyone infrastructure repo brings the whole stack up. <strong>Three</strong>: first run is slow, every run after is fast.</p>
                 <blockquote>If anything failed — port collision, memory error, GPU not detected — the <a href="deepdive-troubleshooting.html">troubleshooting deep-dive</a> walks through every common installation problem we've seen.</blockquote>
             </article>
 

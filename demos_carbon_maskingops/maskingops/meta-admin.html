@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>MaskingOPS - Meta Admin Mode</title>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="governance.css">
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to main content</a>
+<div class="accent-bar"></div>
+<header class="app-header">
+  <a class="app-logo" href="dashboard.html"><i class="fa-solid fa-layer-group" aria-hidden="true"></i> MaskingOPS · Radboud University</a>
+  <nav class="header-nav" aria-label="Governance">
+    <a href="dashboard.html"><i class="fa-solid fa-gauge" aria-hidden="true"></i><span>Operations</span></a>
+    <a href="meta-admin.html" aria-current="page"><i class="fa-solid fa-user-shield" aria-hidden="true"></i><span>Meta admin</span></a>
+    <a href="auditor.html"><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i><span>Auditor</span></a>
+    <a href="network.html"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i><span>Network</span></a>
+    <a href="developer.html"><i class="fa-solid fa-flask" aria-hidden="true"></i><span>Developer</span></a>
+  </nav>
+  <div class="who"><i class="fa-solid fa-circle-user" aria-hidden="true"></i><span id="header-who">Not elevated</span></div>
+</header>
+
+<main id="main" class="main">
+  <p class="page-label">Design mock-up · not built yet · example data</p>
+  <h1 class="page-title"><strong>Meta admin mode</strong> · Radboud University</h1>
+  <p class="page-desc">Elevated mode for the people this university has named as meta admins: the technical operator, heads of department and principal investigators. Each has a scope. Only the technical operator can do technical actions. Everyone switches in on purpose, the session ends automatically, and every action is logged and visible to the privacy officer.</p>
+
+  <!-- Locked state -->
+  <section id="locked" class="locked" aria-labelledby="locked-title">
+    <i class="fa-solid fa-lock big" aria-hidden="true"></i>
+    <h2 id="locked-title">You are not in meta admin mode</h2>
+    <p>Switching in needs a fresh passkey confirmation and a reason. The session lasts at most 30 minutes. The privacy officer is notified.</p>
+    <button id="enter-btn" class="btn btn-primary"><i class="fa-solid fa-fingerprint" aria-hidden="true"></i> Enter meta admin mode</button>
+  </section>
+
+  <!-- Elevated state -->
+  <div id="elevated" class="hidden">
+    <div class="banner err" role="status" aria-live="polite">
+      <i class="fa-solid fa-user-shield" aria-hidden="true"></i>
+      <div>
+        <strong>Meta admin mode is on: <span id="who-label"></span></strong>
+        Scope: <span id="scope-label"></span>. Ends automatically in <span id="countdown" class="mono">30:00</span>. Every action is logged and visible to the auditor.
+      </div>
+      <div class="actions"><button id="leave-btn" class="btn btn-secondary btn-sm"><i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i> Leave</button></div>
+    </div>
+    <h2 tabindex="-1" class="sr-only">Meta admin actions</h2>
+
+    <div class="stats">
+      <div class="stat"><div class="stat-value">27</div><div class="stat-label">Active projects</div></div>
+      <div class="stat"><div class="stat-value">3</div><div class="stat-label">Open requests</div></div>
+      <div class="stat"><div class="stat-value">1</div><div class="stat-label">Open incident</div></div>
+      <div class="stat"><div class="stat-value">71%</div><div class="stat-label">Storage used</div></div>
+    </div>
+
+    <div class="grid-2">
+      <section class="panel" aria-labelledby="req-title">
+        <div class="panel-head"><h2 id="req-title"><i class="fa-solid fa-inbox" aria-hidden="true"></i> Requests</h2></div>
+        <table>
+          <caption>Requests within your scope</caption>
+          <thead><tr><th scope="col">Request</th><th scope="col">Project</th><th scope="col">Action</th></tr></thead>
+          <tbody>
+            <tr data-row-scope="own"><td>Quota +20 GB storage</td><td>Gesture corpus</td><td><button class="btn btn-secondary btn-sm" data-action="quota" data-needs="project" data-log="APPROVE quota +20 GB for project Gesture corpus">Approve</button></td></tr>
+            <tr data-row-scope="dept"><td>Delete all data (project ended)</td><td>Classroom talk 2025</td><td><button class="btn btn-secondary btn-sm" data-action="delete" data-needs="department" data-log="APPROVE deletion request for project Classroom talk 2025">Approve</button></td></tr>
+            <tr data-row-scope="other-dept"><td>Batch access (40 videos)</td><td>Theology archive</td><td><button class="btn btn-secondary btn-sm" data-action="batch" data-needs="instance" data-log="DECLINE batch access for Theology archive: per-job human confirmation stays required">Decline</button></td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="panel" aria-labelledby="acc-title">
+        <div class="panel-head"><h2 id="acc-title"><i class="fa-solid fa-users-gear" aria-hidden="true"></i> Accounts</h2></div>
+        <table>
+          <caption>Accounts flagged in your scope</caption>
+          <thead><tr><th scope="col">Account</th><th scope="col">Why flagged</th><th scope="col">Action</th></tr></thead>
+          <tbody>
+            <tr data-row-scope="own"><td class="mono">u-48xx (member)</td><td>Left the project</td><td><button class="btn btn-secondary btn-sm" data-action="remove" data-needs="project" data-log="REMOVE member u-48xx from Gesture corpus">Remove</button></td></tr>
+            <tr data-row-scope="dept"><td class="mono">u-17xx</td><td>Inactive 11 months</td><td><button class="btn btn-secondary btn-sm" data-action="deactivate" data-needs="department" data-log="DEACTIVATE inactive account u-17xx">Deactivate</button></td></tr>
+            <tr data-row-scope="other-dept"><td class="mono">u-92xx</td><td>Automated requests detected</td><td><button class="btn btn-danger btn-sm" data-action="suspend" data-needs="instance" data-log="SUSPEND account u-92xx: automated job submissions (Terms of Use clause 12)">Suspend</button></td></tr>
+          </tbody>
+        </table>
+      </section>
+    </div>
+
+    <section class="panel" aria-labelledby="inc-title">
+      <div class="panel-head"><h2 id="inc-title"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> Incident INC-014</h2><span class="tag tag-warn">Open</span></div>
+      <div class="panel-body">
+        <dl class="kv">
+          <dt>Report</dt><dd>A participant says their face is visible for about 2 seconds in a masked video shared at a conference.</dd>
+          <dt>Project</dt><dd>Gesture corpus</dd>
+          <dt>Video</dt><dd class="mono">V-2291</dd>
+          <dt>Rule</dt><dd>Viewing a video in meta admin mode needs a second person's approval and is logged.</dd>
+        </dl>
+      </div>
+      <div class="panel-note">
+        <button class="btn btn-secondary btn-sm" data-action="video" data-needs="project"><i class="fa-solid fa-eye" aria-hidden="true"></i> Request access to video</button>
+        <button class="btn btn-secondary btn-sm" data-action="notify" data-needs="project" data-log="NOTIFY project PI and privacy officer about INC-014">Notify PI and privacy officer</button>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="tech-title">
+      <div class="panel-head"><h2 id="tech-title"><i class="fa-solid fa-server" aria-hidden="true"></i> Technical (operator only)</h2></div>
+      <div class="panel-body">
+        <dl class="kv">
+          <dt>MaskAnyone version</dt><dd class="mono">running 0.4.6 · 0.5.0 available (example)</dd>
+          <dt>Terms of Use</dt><dd>v0.1 (draft) · network proposes v1.0</dd>
+          <dt>Workers</dt><dd>1 GPU worker online</dd>
+        </dl>
+      </div>
+      <div class="panel-note">
+        <button class="btn btn-secondary btn-sm" data-action="upgrade" data-needs="technical" data-log="SCHEDULE upgrade to MaskAnyone 1.5.0 (Sunday 02:00)">Schedule upgrade</button>
+        <button class="btn btn-secondary btn-sm" data-action="tou" data-needs="technical" data-log="ACCEPT Terms of Use v1.0 for this instance (users re-accept at next login)">Accept Terms of Use v1.0</button>
+        <button class="btn btn-secondary btn-sm" data-action="restart" data-needs="technical" data-log="RESTART GPU worker gpu-01">Restart worker</button>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="log-title">
+      <div class="panel-head"><h2 id="log-title"><i class="fa-solid fa-list-check" aria-hidden="true"></i> This session's log</h2><span class="tag tag-def">Visible to auditor</span></div>
+      <ul id="session-log" class="log" aria-live="polite"></ul>
+    </section>
+
+    <section class="panel" aria-labelledby="holders-title">
+      <div class="panel-head"><h2 id="holders-title"><i class="fa-solid fa-id-badge" aria-hidden="true"></i> Meta admins at this university</h2></div>
+      <table>
+        <caption>Granted by the university; reviewed every 12 months</caption>
+        <thead><tr><th scope="col">Role</th><th scope="col">Scope</th><th scope="col">Technical actions</th><th scope="col">Review due</th></tr></thead>
+        <tbody>
+          <tr><td>Technical operator</td><td>Whole instance</td><td><span class="tag tag-ok">Yes</span></td><td>Sep 2027</td></tr>
+          <tr><td>Head of department (CLS)</td><td>Department</td><td><span class="tag tag-def">No</span></td><td>Jan 2027</td></tr>
+          <tr><td>Principal investigator</td><td>Own projects</td><td><span class="tag tag-def">No</span></td><td>Mar 2027</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </div>
+</main>
+
+<!-- Enter dialog -->
+<div id="enter-dialog" class="dialog-backdrop" role="dialog" aria-modal="true" aria-labelledby="enter-title">
+  <div class="dialog">
+    <h2 id="enter-title"><i class="fa-solid fa-fingerprint" aria-hidden="true"></i> Confirm with your passkey</h2>
+    <p class="page-desc">In the planned service your browser would ask for your fingerprint, face or security key here. Passkey confirmation is not built yet.</p>
+    <label for="persona">Demo: enter as</label>
+    <select id="persona">
+      <option value="operator">Technical operator (whole instance)</option>
+      <option value="head">Head of department (department)</option>
+      <option value="pi">Principal investigator (own projects)</option>
+    </select>
+    <label for="reason">Reason (required, goes into the log)</label>
+    <textarea id="reason" rows="2">Weekly review of requests and incident INC-014</textarea>
+    <p id="reason-error" class="hidden" style="color:var(--err);font-size:12px" role="alert">Please give a reason.</p>
+    <div class="row">
+      <button id="cancel-enter" class="btn btn-secondary">Cancel</button>
+      <button id="confirm-enter" class="btn btn-primary">Confirm and enter</button>
+    </div>
+  </div>
+</div>
+
+<!-- Second approval dialog -->
+<div id="approval-dialog" class="dialog-backdrop" role="dialog" aria-modal="true" aria-labelledby="approval-title">
+  <div class="dialog">
+    <h2 id="approval-title"><i class="fa-solid fa-user-check" aria-hidden="true"></i> Second approval needed</h2>
+    <p class="page-desc">You can only view video V-2291 after a second person approves. Both names, the reason and the viewing time are logged.</p>
+    <label for="approver">Ask for approval from</label>
+    <select id="approver">
+      <option>Privacy officer</option>
+      <option>Project PI</option>
+      <option>Another meta admin</option>
+    </select>
+    <div class="row">
+      <button id="cancel-approval" class="btn btn-secondary">Cancel</button>
+      <button id="send-approval" class="btn btn-primary">Send request</button>
+    </div>
+  </div>
+</div>
+
+<script src="governance.js"></script>
+<script data-goatcounter="https://synapsis-masking.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

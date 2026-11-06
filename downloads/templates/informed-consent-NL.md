@@ -35,17 +35,17 @@ U wordt gevraagd deel te nemen aan een onderzoek dat het volgende omvat:
 
 ## Gegevensverwerking en De-identificatie
 
-Uw audiovisuele gegevens worden verwerkt met het SYNAPSIS platform (https://synapsis.nl), dat privacybeschermende technieken toepast:
+Uw audiovisuele gegevens worden gede-identificeerd met [naam van de tool, bijv. MaskAnyone, Masking Lite of Masked-Piper]. De onderzoekers passen de hieronder aangevinkte technieken toe. De-identificatie verkleint de kans dat u herkend wordt, maar kan niet garanderen dat niemand u ooit herkent.
 
 ### Gezichts De-identificatie
 - [ ] **Gezichtsvervaging**: Gezichten worden vervaagd om identificatie te voorkomen
-- [ ] **Gezichtsvervanging**: Gezichten worden vervangen door synthetische gezichten met behoud van expressies
 - [ ] **Pixelatie**: Gezichtsregio's worden gepixeleerd
+- [ ] **Afdekken**: Gezichten of hele lichamen worden afgedekt met een egale vorm of omtrek
+- [ ] **Stokfiguur**: Personen worden vervangen door een getekend skelet dat alleen hun bewegingen toont
 - [ ] **Anders**: [specificeer methode]
 
 ### Stemanonimisering
-- [ ] **Toonhoogteverschuiving**: Stemtoonhoogte wordt aangepast
-- [ ] **Formantmodificatie**: Stemkenmerken worden gewijzigd
+- [ ] **Stemaanpassing**: De stem wordt aangepast met [methode, bijv. McAdams-stemmaskering]
 - [ ] **Geen stemaanpassing**: Audio blijft ongewijzigd
 - [ ] **Audioverwijdering**: Audiospoor wordt volledig verwijderd
 
@@ -58,8 +58,8 @@ Uw audiovisuele gegevens worden verwerkt met het SYNAPSIS platform (https://syna
 
 ## Gegevensopslag en Beveiliging
 
-- **Verwerkingslocatie**: Gegevens worden verwerkt op SURF-infrastructuur in Nederland
-- **Versleuteling**: Alle gegevens zijn versleuteld tijdens overdracht en opslag
+- **Verwerkingslocatie**: Gegevens worden verwerkt [op de eigen computer van de onderzoeker / op servers van (instelling) in (land)]
+- **Beveiliging**: [Beschrijf de beveiligingsmaatregelen die uw instelling heeft bevestigd, bijv. versleutelde verbinding bij uploaden, toegang alleen voor genoemde onderzoekers]
 - **Bewaartermijn**:
   - Originele (niet-gemaskeerde) gegevens: Verwijderd na [X dagen/maanden] of op uw verzoek
   - Gede-identificeerde gegevens: Bewaard voor [X jaar] voor onderzoeksdoeleinden
@@ -170,10 +170,6 @@ Door hieronder te tekenen, bevestig ik dat:
 **Voor vragen over uw rechten:**
 [Functionaris Gegevensbescherming van de instelling]
 [E-mail] | [Telefoon]
-
-**Voor vragen over het SYNAPSIS platform:**
-SYNAPSIS Project Team
-babajide.owoyele@ru.nl
 
 ---
 

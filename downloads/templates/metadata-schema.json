@@ -3,7 +3,7 @@
     "@vocab": "https://schema.org/",
     "dc": "http://purl.org/dc/elements/1.1/",
     "dcterms": "http://purl.org/dc/terms/",
-    "synapsis": "https://synapsis.nl/schema/",
+    "synapsis": "https://synapsismasking.org/schema/",
     "dans": "https://dans.knaw.nl/schema/"
   },
   "@type": "synapsis:MaskedAudiovisualDataset",

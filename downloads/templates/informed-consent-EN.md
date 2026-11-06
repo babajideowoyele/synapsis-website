@@ -35,17 +35,17 @@ You are being asked to participate in a research study that involves:
 
 ## Data Processing and De-identification
 
-Your audiovisual data will be processed using the SYNAPSIS platform (https://synapsis.nl), which applies privacy-preserving techniques:
+Your audiovisual data will be de-identified using [name of tool, e.g. MaskAnyone, Masking Lite or Masked-Piper]. The researchers will apply the techniques ticked below. De-identification reduces the chance that you can be recognised, but it cannot guarantee that nobody will ever recognise you.
 
 ### Face De-identification
 - [ ] **Face blurring**: Faces will be blurred to prevent identification
-- [ ] **Face swapping**: Faces will be replaced with synthetic faces while preserving expressions
 - [ ] **Pixelation**: Facial regions will be pixelated
+- [ ] **Covering**: Faces or whole bodies will be covered with a solid shape or outline
+- [ ] **Stick figure**: People will be replaced by a drawn skeleton showing only their movements
 - [ ] **Other**: [specify method]
 
 ### Voice Anonymization
-- [ ] **Pitch shifting**: Voice pitch will be modified
-- [ ] **Formant modification**: Voice characteristics will be altered
+- [ ] **Voice alteration**: The voice will be altered with [method, e.g. McAdams voice masking]
 - [ ] **No voice modification**: Audio will remain unaltered
 - [ ] **Audio removal**: Audio track will be removed entirely
 
@@ -58,8 +58,8 @@ Your audiovisual data will be processed using the SYNAPSIS platform (https://syn
 
 ## Data Storage and Security
 
-- **Processing Location**: Data will be processed on SURF infrastructure within the Netherlands
-- **Encryption**: All data is encrypted during transfer and storage
+- **Processing Location**: Data will be processed [on the researcher's own computer / on servers of (institution) in (country)]
+- **Security**: [Describe the security measures your institution has confirmed, e.g. encrypted connection during upload, access limited to named researchers]
 - **Retention Period**:
   - Original (unmasked) data: Deleted after [X days/months] or upon your request
   - De-identified data: Retained for [X years] for research purposes
@@ -170,10 +170,6 @@ By signing below, I confirm that:
 **For questions about your rights:**
 [Institution Data Protection Officer]
 [Email] | [Phone]
-
-**For questions about SYNAPSIS platform:**
-SYNAPSIS Project Team
-babajide.owoyele@ru.nl
 
 ---
 

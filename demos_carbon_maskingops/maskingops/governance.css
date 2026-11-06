@@ -1,0 +1,98 @@
+/* MaskingOPS governance pages (meta admin, network, developer, auditor).
+   Same Carbon tokens as dashboard.html. Static demo, example data only. */
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#fff;--bg-hover:#f4f4f4;--bg-dark:#f5f5f5;--border:#e0e0e0;
+  --text:#161616;--text-2:#393939;--focus:#0f62fe;
+  --ok:#198038;--ok-l:#defbe6;--warn:#8e6a00;--warn-l:#fff8e1;
+  --err:#da1e28;--err-l:#fff1f1;--info:#0f62fe;--info-l:#edf5ff;
+}
+body{font-family:'IBM Plex Sans',sans-serif;background:var(--bg-dark);color:var(--text);line-height:1.5}
+*:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.skip-link{position:absolute;top:-40px;left:0;background:var(--text);color:#fff;padding:8px 16px;z-index:100}
+.skip-link:focus{top:0}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* Header */
+.accent-bar{height:3px;background:var(--text)}
+.app-header{display:flex;align-items:center;justify-content:space-between;padding:0 24px;height:48px;background:var(--text);color:#f4f4f4}
+.app-logo{font-size:14px;font-weight:600;display:flex;align-items:center;gap:10px;color:#f4f4f4;text-decoration:none}
+.header-nav{display:flex;height:100%}
+.header-nav a{display:flex;align-items:center;gap:6px;height:100%;padding:0 14px;font-size:13px;color:#c6c6c6;text-decoration:none;border-bottom:2px solid transparent}
+.header-nav a:hover{color:#fff;background:rgba(255,255,255,.08)}
+.header-nav a[aria-current="page"]{color:#fff;border-bottom-color:#fff;font-weight:500}
+.who{font-size:12px;color:#c6c6c6;display:flex;align-items:center;gap:8px}
+
+/* Layout */
+.main{max-width:1200px;margin:0 auto;padding:24px 32px 64px}
+.page-label{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-2);margin-bottom:4px}
+.page-title{font-size:28px;font-weight:300}
+.page-title strong{font-weight:600}
+.page-desc{font-size:14px;color:var(--text-2);margin:4px 0 20px;max-width:75ch}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:16px}
+.stat{background:#fff;border:1px solid var(--border);padding:16px 20px}
+.stat-value{font-family:'IBM Plex Mono',monospace;font-size:28px;font-weight:600;line-height:1.1}
+.stat-label{font-size:12px;color:var(--text-2)}
+.panel{background:#fff;border:1px solid var(--border);margin-bottom:16px}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px;border-bottom:1px solid var(--border)}
+.panel-head h2{font-size:16px;font-weight:600;display:flex;align-items:center;gap:10px}
+.panel-body{padding:16px 20px}
+.panel-note{font-size:12px;color:var(--text-2);padding:10px 20px;border-top:1px solid var(--border)}
+
+/* Banners */
+.banner{display:flex;gap:14px;align-items:flex-start;padding:14px 20px;margin-bottom:20px;border-left:4px solid var(--text);background:#fff;border-top:1px solid var(--border);border-right:1px solid var(--border);border-bottom:1px solid var(--border)}
+.banner i{font-size:20px;margin-top:2px}
+.banner strong{display:block}
+.banner.info{border-left-color:var(--info)}
+.banner.warn{border-left-color:#f1c21b;background:var(--warn-l)}
+.banner.err{border-left-color:var(--err);background:var(--err-l)}
+.banner .actions{margin-left:auto;display:flex;gap:8px;align-items:center;flex-shrink:0}
+
+/* Tables */
+table{width:100%;border-collapse:collapse;font-size:13px}
+caption{text-align:left;font-size:12px;color:var(--text-2);padding:0 20px 8px}
+th,td{text-align:left;padding:10px 20px;border-bottom:1px solid var(--border);vertical-align:top}
+th{font-weight:600;font-size:12px;background:var(--bg-hover)}
+tr:last-child td{border-bottom:0}
+.mono{font-family:'IBM Plex Mono',monospace;font-size:12px}
+
+/* Tags and buttons */
+.tag{display:inline-flex;align-items:center;gap:5px;padding:2px 10px;font-size:11px;font-weight:500;white-space:nowrap}
+.tag-ok{background:var(--ok-l);color:var(--ok)}
+.tag-warn{background:var(--warn-l);color:var(--warn)}
+.tag-err{background:var(--err-l);color:var(--err)}
+.tag-info{background:var(--info-l);color:var(--info)}
+.tag-def{background:var(--bg-hover);color:var(--text-2)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:6px 16px;font:inherit;font-size:13px;font-weight:500;cursor:pointer;border:none;text-decoration:none}
+.btn-primary{background:var(--text);color:#fff}
+.btn-primary:hover{background:#393939}
+.btn-secondary{background:#fff;color:var(--text);border:1px solid var(--text)}
+.btn-secondary:hover{background:var(--bg-hover)}
+.btn-danger{background:var(--err);color:#fff}
+.btn-sm{min-height:30px;padding:3px 12px;font-size:12px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+
+/* Lists */
+.kv{display:grid;grid-template-columns:max-content 1fr;gap:6px 20px;font-size:13px}
+.kv dt{color:var(--text-2)}
+.log{font-family:'IBM Plex Mono',monospace;font-size:12px;max-height:240px;overflow:auto;padding:12px 20px;background:var(--bg-hover)}
+.log li{list-style:none;padding:3px 0;border-bottom:1px dashed var(--border)}
+.check{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--border);font-size:13px}
+.check:last-child{border-bottom:0}
+.check i{margin-top:3px}
+
+/* Locked state and dialog */
+.locked{text-align:center;padding:56px 24px;background:#fff;border:1px solid var(--border)}
+.locked i.big{font-size:48px;margin-bottom:12px}
+.locked p{max-width:60ch;margin:8px auto 20px;color:var(--text-2);font-size:14px}
+.dialog-backdrop{position:fixed;inset:0;background:rgba(22,22,22,.6);display:none;align-items:center;justify-content:center;z-index:200}
+.dialog-backdrop.open{display:flex}
+.dialog{background:#fff;width:min(520px,92vw);padding:24px}
+.dialog h2{font-size:18px;font-weight:600;margin-bottom:8px}
+.dialog label{display:block;font-size:12px;font-weight:600;margin:14px 0 4px}
+.dialog select,.dialog textarea{width:100%;font:inherit;font-size:13px;padding:8px;border:1px solid var(--text-2)}
+.dialog .row{display:flex;gap:8px;justify-content:flex-end;margin-top:18px}
+.hidden{display:none !important}
+
+@media (max-width:900px){.stats{grid-template-columns:1fr 1fr}.grid-2{grid-template-columns:1fr}.header-nav a span{display:none}}

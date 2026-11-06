@@ -234,11 +234,11 @@
                         <div class="w-12 h-12 border border-carbon-border flex items-center justify-center mb-4">
                             <i class="fas fa-microphone-slash text-xl"></i>
                         </div>
-                        <h3 class="font-semibold mb-2">Voice Anonymization</h3>
-                        <p class="text-sm text-carbon-text-secondary mb-4">Protect speaker identity through pitch shifting and formant modification while maintaining prosodic patterns.</p>
-                        <div class="flex flex-wrap gap-2">
-                            <span class="text-xs font-mono px-2 py-1 bg-carbon-bg-hover">Pitch Shift</span>
-                            <span class="text-xs font-mono px-2 py-1 bg-carbon-bg-hover">Formant</span>
+                        <h3 class="font-semibold mb-2">Voice</h3>
+<p class="text-sm text-carbon-text-secondary mb-4">MaskAnyone can keep or remove the audio track. Masking Lite alters voices in the browser with McAdams voice masking.</p>
+<div class="flex flex-wrap gap-2">
+<span class="text-xs font-mono px-2 py-1 bg-carbon-bg-hover">Audio removal</span>
+<span class="text-xs font-mono px-2 py-1 bg-carbon-bg-hover">McAdams (Masking Lite)</span>
                         </div>
                     </div>
                     <div class="card bg-white p-6">
@@ -257,11 +257,12 @@
                         <div class="w-12 h-12 border border-carbon-border flex items-center justify-center mb-4">
                             <i class="fas fa-cloud text-xl"></i>
                         </div>
-                        <h3 class="font-semibold mb-2">Cloud Infrastructure</h3>
-                        <p class="text-sm text-carbon-text-secondary mb-4">Secure cloud-based processing via SURF infrastructure with encrypted storage and GDPR compliance.</p>
-                        <div class="flex flex-wrap gap-2">
-                            <span class="text-xs font-mono px-2 py-1 bg-carbon-bg-hover">SURF</span>
-                            <span class="text-xs font-mono px-2 py-1 bg-carbon-bg-hover">Encrypted</span>
+                        <h3 class="font-semibold mb-2">Where It Runs</h3>
+<p class="text-sm text-carbon-text-secondary mb-4">On your own machine with Docker, or on a university server (currently Radboud University's Ponyland). Running it in SURF SANE is being tested.</p>
+<div class="flex flex-wrap gap-2">
+<span class="text-xs font-mono px-2 py-1 bg-carbon-bg-hover">Local</span>
+<span class="text-xs font-mono px-2 py-1 bg-carbon-bg-hover">University server</span>
+<span class="text-xs font-mono px-2 py-1 bg-carbon-bg-hover">SURF (testing)</span>
                         </div>
                     </div>
                     <div class="card bg-white p-6">
@@ -301,7 +302,7 @@
                     <div class="space-y-8">
                         <div class="workflow-step" data-step="1">
                             <h3 class="font-semibold mb-2">Upload Data</h3>
-                            <p class="text-sm text-carbon-text-secondary">Securely upload audiovisual research data via encrypted connection. Supports multiple video formats and batch processing.</p>
+                            <p class="text-sm text-carbon-text-secondary">Upload audiovisual recordings over a secure (HTTPS) connection, or work on your own machine. Supports common video formats.</p>
                         </div>
                         <div class="workflow-step" data-step="2">
                             <h3 class="font-semibold mb-2">Configure Masking</h3>
@@ -317,7 +318,7 @@
                         </div>
                         <div class="workflow-step" data-step="5">
                             <h3 class="font-semibold mb-2">Archive & Share</h3>
-                            <p class="text-sm text-carbon-text-secondary">Export to DANS for long-term archiving or share via secure links. Generate metadata and DOIs.</p>
+                            <p class="text-sm text-carbon-text-secondary">Download the masked videos and pose data and archive them, for example with DANS. Our templates help you document the masking for the archive.</p>
                         </div>
                     </div>
                     <div class="border border-carbon-border p-8 bg-white">
@@ -402,7 +403,7 @@
                             <div class="text-center p-6 bg-carbon-bg-hover">
                                 <i class="fas fa-database text-3xl mb-4"></i>
                                 <h4 class="font-medium mb-2">Storage</h4>
-                                <p class="text-sm text-carbon-text-secondary">SURF SANE secure storage with DANS archiving</p>
+                                <p class="text-sm text-carbon-text-secondary">On the hosting university's servers; archive the masked output with, for example, DANS</p>
                             </div>
                         </div>
                     </div>
@@ -440,12 +441,11 @@
                                         </div>
                                     </div>
                                     <div class="border border-carbon-border p-4">
-                                        <h5 class="font-medium mb-2">DeepPrivacy2</h5>
-                                        <p class="text-sm text-carbon-text-secondary mb-2">GAN-based realistic face synthesis</p>
-                                        <div class="flex gap-2">
-                                            <span class="text-xs font-mono px-2 py-1 bg-carbon-bg-hover">Realistic</span>
-                                            <span class="text-xs font-mono px-2 py-1 bg-carbon-bg-hover">State-of-art</span>
-                                        </div>
+                                        <h5 class="font-medium mb-2">Not offered: synthetic faces</h5>
+<p class="text-sm text-carbon-text-secondary mb-2">MaskAnyone does not generate replacement faces (as GAN-based tools such as DeepPrivacy2 do). It only hides, covers or abstracts.</p>
+<div class="flex gap-2">
+<span class="text-xs font-mono px-2 py-1 bg-carbon-bg-hover">No generative AI</span>
+</div>
                                     </div>
                                 </div>
                             </div>
@@ -453,12 +453,12 @@
                                 <h4 class="font-medium mb-4">Audio Masking Methods</h4>
                                 <div class="grid md:grid-cols-2 gap-4">
                                     <div class="border border-carbon-border p-4">
-                                        <h5 class="font-medium mb-2">Pitch Shifting</h5>
-                                        <p class="text-sm text-carbon-text-secondary">Modify voice pitch while maintaining prosody</p>
+                                        <h5 class="font-medium mb-2">Audio Removal (MaskAnyone)</h5>
+<p class="text-sm text-carbon-text-secondary">Keep or remove the audio track of the masked video</p>
                                     </div>
                                     <div class="border border-carbon-border p-4">
-                                        <h5 class="font-medium mb-2">Formant Modification</h5>
-                                        <p class="text-sm text-carbon-text-secondary">Change vocal tract characteristics</p>
+                                        <h5 class="font-medium mb-2">Voice Masking (Masking Lite)</h5>
+<p class="text-sm text-carbon-text-secondary">McAdams voice masking, applied in the browser</p>
                                     </div>
                                 </div>
                             </div>
@@ -475,11 +475,11 @@
                                 <div class="space-y-3">
                                     <div class="flex items-center gap-3">
                                         <i class="fas fa-check text-green-600"></i>
-                                        <span class="text-sm">GDPR Compliant</span>
+                                        <span class="text-sm">Built for GDPR-compliant workflows</span>
                                     </div>
                                     <div class="flex items-center gap-3">
                                         <i class="fas fa-check text-green-600"></i>
-                                        <span class="text-sm">End-to-End Encryption</span>
+                                        <span class="text-sm">Encrypted connection (HTTPS)</span>
                                     </div>
                                     <div class="flex items-center gap-3">
                                         <i class="fas fa-check text-green-600"></i>
@@ -487,7 +487,7 @@
                                     </div>
                                     <div class="flex items-center gap-3">
                                         <i class="fas fa-check text-green-600"></i>
-                                        <span class="text-sm">SURF Infrastructure</span>
+                                        <span class="text-sm">SURF SANE (being tested)</span>
                                     </div>
                                     <div class="flex items-center gap-3">
                                         <i class="fas fa-check text-green-600"></i>
@@ -507,12 +507,12 @@
                                         <div class="text-xs text-carbon-text-secondary">accelerated</div>
                                     </div>
                                     <div class="text-center p-4 bg-carbon-bg-hover">
-                                        <div class="text-2xl font-mono font-semibold">Batch</div>
-                                        <div class="text-xs text-carbon-text-secondary">processing</div>
+                                        <div class="text-2xl font-mono font-semibold">CLI</div>
+<div class="text-xs text-carbon-text-secondary">for local runs</div>
                                     </div>
                                     <div class="text-center p-4 bg-carbon-bg-hover">
-                                        <div class="text-2xl font-mono font-semibold">4K</div>
-                                        <div class="text-xs text-carbon-text-secondary">max resolution</div>
+                                        <div class="text-2xl font-mono font-semibold">Local</div>
+<div class="text-xs text-carbon-text-secondary">or hosted</div>
                                     </div>
                                 </div>
                             </div>
@@ -527,7 +527,7 @@
                             <div class="border border-carbon-border p-4 text-center">
                                 <i class="fas fa-cloud text-2xl mb-2"></i>
                                 <h5 class="font-medium">SURF SANE</h5>
-                                <p class="text-xs text-carbon-text-secondary">Cloud computing</p>
+<p class="text-xs text-carbon-text-secondary">Secure analysis environment (being tested)</p>
                             </div>
                             <div class="border border-carbon-border p-4 text-center">
                                 <i class="fas fa-box-archive text-2xl mb-2"></i>
@@ -546,35 +546,16 @@
                 <div class="tab-content" id="api">
                     <div class="border border-carbon-border bg-white p-8">
                         <h3 class="font-semibold mb-6">API & Integration</h3>
-                        <p class="text-carbon-text-secondary mb-6">For advanced users, SYNAPSIS provides a REST API for programmatic access to masking capabilities.</p>
-                        <div class="code-block p-6 rounded mb-6">
-                            <pre><span class="text-gray-500"># Example Python API usage</span>
-<span class="text-blue-400">import</span> synapsis
-
-<span class="text-gray-500"># Initialize client</span>
-client = synapsis.Client(api_key=<span class="text-green-400">"your_api_key"</span>)
-
-<span class="text-gray-500"># Upload and process video</span>
-video = client.upload(<span class="text-green-400">"path/to/video.mp4"</span>)
-result = video.mask(
-    face_method=<span class="text-green-400">"face_swap"</span>,
-    audio_method=<span class="text-green-400">"pitch_shift"</span>,
-    extract_pose=<span class="text-blue-400">True</span>
-)
-
-<span class="text-gray-500"># Download results</span>
-result.download_video(<span class="text-green-400">"masked_output.mp4"</span>)
-result.download_pose_data(<span class="text-green-400">"pose_data.json"</span>)</pre>
-                        </div>
-                        <div class="bg-yellow-50 border-l-4 border-yellow-400 p-4">
-                            <div class="flex items-start gap-3">
-                                <i class="fas fa-triangle-exclamation text-yellow-600"></i>
-                                <div>
-                                    <h4 class="font-medium mb-1">API Access Requirements</h4>
-                                    <p class="text-sm text-carbon-text-secondary">API access requires institutional affiliation and completed training. Apply through your data steward.</p>
-                                </div>
+                        <p class="text-carbon-text-secondary mb-6">MaskAnyone has a web interface and a command-line interface. Use the command line on your own machine to process folders of videos locally; see the <a href="https://github.com/MaskAnyone/MaskAnyone" class="underline">MaskAnyone repository</a> for instructions.</p>
+                    <div class="bg-yellow-50 border-l-4 border-yellow-400 p-4">
+                        <div class="flex items-start gap-3">
+                            <i class="fas fa-triangle-exclamation text-yellow-600"></i>
+                            <div>
+                                <h4 class="font-medium mb-1">No public API on hosted instances</h4>
+                                <p class="text-sm text-carbon-text-secondary">Hosted instances have no public API. Every processing job is started by a person through the web interface, so that each upload is checked and accountable.</p>
                             </div>
                         </div>
+                    </div>
                     </div>
                 </div>
             </div>
@@ -594,8 +575,8 @@ result.download_pose_data(<span class="text-green-400">"pose_data.json"</span>)<
                         <a href="mailto:babajide.owoyele@ru.nl" class="btn-primary px-8 py-3 font-medium inline-flex items-center">
                             <i class="fas fa-envelope mr-2"></i> Request Access
                         </a>
-                        <a href="https://codeberg.org/SYNAPSIS" class="btn-secondary px-8 py-3 font-medium inline-flex items-center">
-                            <i class="fas fa-code-branch mr-2"></i> View on Codeberg
+                        <a href="https://github.com/MaskAnyone/MaskAnyone" class="btn-secondary px-8 py-3 font-medium inline-flex items-center">
+                            <i class="fab fa-github mr-2"></i> View on GitHub
                         </a>
                     </div>
                     <p class="text-xs text-carbon-text-secondary mt-6">
