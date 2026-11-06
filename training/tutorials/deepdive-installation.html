@@ -132,7 +132,7 @@ docker compose -f docker-compose-local.yml up -d</pre>
                 <p>Once it's done, <code>docker compose -f docker-compose-local.yml ps</code> should show the containers up: proxy, frontend, postgres, backend and the workers (plus SAM2 and OpenPose in the GPU version). If any say "restarting" or "exited", you have a problem — see the <a href="deepdive-troubleshooting.html">troubleshooting deep-dive</a>.</p>
 
                 <h3>Open the interface</h3>
-                <p>Open <code>https://localhost</code> in your browser. You should see the MaskAnyone dashboard. Upload area in the middle, project list below. <strong>You're done.</strong></p>
+                <p>Open <code>https://localhost</code> in your browser. You should see the MaskAnyone dashboard, with the upload area and the list of your videos. Your browser may warn about the certificate on first visit; that is expected for a local install. <strong>You're done.</strong></p>
 
                 <h3>Recap</h3>
                 <p>Three things to remember. <strong>One</strong>: Docker is the foundation — install it first, run hello-world, prove it works. <strong>Two</strong>: <code>docker compose -f docker-compose-local.yml up -d</code> from the MaskAnyone infrastructure repo brings the whole stack up. <strong>Three</strong>: first run is slow, every run after is fast.</p>

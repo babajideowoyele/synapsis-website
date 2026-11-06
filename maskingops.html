@@ -283,7 +283,7 @@
         <div class="container mx-auto px-6">
             <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
                 <div class="text-center">
-                    <div class="stat-number text-3xl font-semibold">~86%</div>
+                    <div class="stat-number text-3xl font-semibold">~93%</div>
                     <div class="text-sm text-carbon-text-secondary mt-1">Pose preserved (blur)</div>
                 </div>
                 <div class="text-center">
@@ -503,15 +503,15 @@
             <!-- Metric highlights -->
             <div class="grid md:grid-cols-3 gap-6 mb-12">
                 <div class="metric-card" style="border-left-color: #198038;">
-                    <div class="metric-value metric-green" style="color: #198038;">~86%</div>
+                    <div class="metric-value metric-green" style="color: #198038;">~93%</div>
                     <p class="text-sm text-carbon-text-secondary mt-2">Pose information preserved with <strong class="text-carbon-text">Gaussian blur</strong></p>
                 </div>
                 <div class="metric-card" style="border-left-color: #f1c21b;">
-                    <div class="metric-value" style="color: #b28600;">~52%</div>
+                    <div class="metric-value" style="color: #b28600;">~41%</div>
                     <p class="text-sm text-carbon-text-secondary mt-2">Pose information preserved with <strong class="text-carbon-text">pixelation</strong></p>
                 </div>
                 <div class="metric-card" style="border-left-color: #da1e28;">
-                    <div class="metric-value" style="color: #da1e28;">~31%</div>
+                    <div class="metric-value" style="color: #da1e28;">~19%</div>
                     <p class="text-sm text-carbon-text-secondary mt-2">Pose information preserved with <strong class="text-carbon-text">solid fill</strong></p>
                 </div>
             </div>
@@ -535,8 +535,8 @@
                             </td>
                             <td>
                                 <div class="flex items-center gap-3">
-                                    <div class="quality-bar w-24"><div class="quality-fill" style="width: 86%;"></div></div>
-                                    <span class="text-xs font-mono">86%</span>
+                                    <div class="quality-bar w-24"><div class="quality-fill" style="width: 93%;"></div></div>
+                                    <span class="text-xs font-mono">93%</span>
                                 </div>
                             </td>
                             <td class="text-sm text-carbon-text-secondary">Gesture &amp; movement research</td>
@@ -548,8 +548,8 @@
                             </td>
                             <td>
                                 <div class="flex items-center gap-3">
-                                    <div class="quality-bar w-24"><div class="quality-fill" style="width: 70%;"></div></div>
-                                    <span class="text-xs font-mono">~70%</span>
+                                    <div class="quality-bar w-24"><div class="quality-fill" style="width: 53%;"></div></div>
+                                    <span class="text-xs font-mono">53%</span>
                                 </div>
                             </td>
                             <td class="text-sm text-carbon-text-secondary">Spatial interaction studies</td>
@@ -561,8 +561,8 @@
                             </td>
                             <td>
                                 <div class="flex items-center gap-3">
-                                    <div class="quality-bar w-24"><div class="quality-fill" style="width: 52%;"></div></div>
-                                    <span class="text-xs font-mono">~52%</span>
+                                    <div class="quality-bar w-24"><div class="quality-fill" style="width: 41%;"></div></div>
+                                    <span class="text-xs font-mono">41%</span>
                                 </div>
                             </td>
                             <td class="text-sm text-carbon-text-secondary">Moderate privacy needs</td>
@@ -574,8 +574,8 @@
                             </td>
                             <td>
                                 <div class="flex items-center gap-3">
-                                    <div class="quality-bar w-24"><div class="quality-fill" style="width: 45%;"></div></div>
-                                    <span class="text-xs font-mono">~45%</span>
+                                    <div class="quality-bar w-24" aria-hidden="true"></div>
+                                    <span class="text-xs font-mono">not measured</span>
                                 </div>
                             </td>
                             <td class="text-sm text-carbon-text-secondary">Maximum privacy with motion</td>
@@ -587,8 +587,8 @@
                             </td>
                             <td>
                                 <div class="flex items-center gap-3">
-                                    <div class="quality-bar w-24"><div class="quality-fill" style="width: 31%;"></div></div>
-                                    <span class="text-xs font-mono">~31%</span>
+                                    <div class="quality-bar w-24"><div class="quality-fill" style="width: 19%;"></div></div>
+                                    <span class="text-xs font-mono">19%</span>
                                 </div>
                             </td>
                             <td class="text-sm text-carbon-text-secondary">Clinical / highly sensitive</td>
@@ -596,6 +596,7 @@
                     </tbody>
                 </table>
             </div>
+                <p class="text-xs text-carbon-text-secondary mt-3">Pose keypoints still found correctly after masking (PCK@0.2), averaged over four pose estimators and three test videos; skeleton overlays were not part of this test. Source: the <a href="https://doi.org/10.5281/zenodo.20624439" class="underline">MaskingOPS tutorial</a> (preprint), Table on pose estimation quality.</p>
         </div>
     </section>
 
@@ -877,10 +878,10 @@
                     </div>
                     <h3 class="font-semibold mb-2">Tutorial Paper</h3>
                     <p class="text-sm text-carbon-text-secondary leading-relaxed mb-4">
-                        Step-by-step guide submitted to Behavior Research Methods,
+                        Step-by-step guide in revision for Behavior Research Methods,
                         covering the full MaskingOPS pipeline with worked examples.
                     </p>
-                    <span class="text-xs font-mono text-carbon-text-secondary">Under review — Behavior Research Methods</span>
+                    <span class="text-xs font-mono text-carbon-text-secondary">In revision — Behavior Research Methods</span>
                 </div>
                 <div class="card p-6 bg-white">
                     <div class="w-10 h-10 bg-carbon-bg-hover flex items-center justify-center mb-4">
