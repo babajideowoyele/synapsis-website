@@ -167,3 +167,21 @@ html.dark .text-purple-600 { color: #be95ff !important; }
 
 /* Anchor jumps land below the sticky header (height set by theme.js) */
 html { scroll-padding-top: calc(var(--header-h, 72px) + 8px); }
+
+/* Tool thumbnails (schematic previews, MediaPrep card on resources.html) */
+:root { --thumb-acc: #0f62fe; }
+html.dark { --thumb-acc: #78a9ff; }
+.tool-thumb { margin: 0; border: 1px solid var(--color-border); background: var(--color-bg); }
+.tool-thumb svg { display: block; width: 100%; height: auto; background: var(--color-bg-hover); border-bottom: 1px solid var(--color-border); }
+.tool-thumb figcaption { padding: 10px 12px 12px; font-size: 0.8125rem; line-height: 1.4; color: var(--color-text-secondary); }
+.tool-thumb .tt-name { font-weight: 500; color: var(--color-text); }
+.tool-thumb .ink { stroke: var(--color-text); stroke-width: 1.5; fill: none; }
+.tool-thumb .ink-f { fill: var(--color-text); }
+.tool-thumb .soft-f { fill: var(--color-text-secondary); opacity: .45; }
+.tool-thumb .acc { stroke: var(--thumb-acc); stroke-width: 2; fill: none; }
+.tool-thumb .acc-f { fill: var(--thumb-acc); }
+.tool-thumb .inv { stroke: var(--color-bg); stroke-width: 2; fill: none; }
+.tool-thumb .dash { stroke-dasharray: 3 3; stroke-width: 1.5; }
+.tool-thumb .lbl { font: 500 9px "IBM Plex Mono", ui-monospace, monospace; fill: var(--color-text-secondary); }
+.tool-thumb .lbl.acc-t { fill: var(--thumb-acc); }
+.tool-thumb .tool-proto { margin-left: 6px; padding: 1px 6px; font: 500 10px "IBM Plex Mono", ui-monospace, monospace; text-transform: uppercase; letter-spacing: .04em; border: 1px solid var(--thumb-acc); color: var(--thumb-acc); }
