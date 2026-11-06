@@ -164,3 +164,6 @@ html.dark .bg-green-50   { background-color: #0d3321 !important; color: #a7f0ba 
 html.dark .text-blue-600   { color: #78a9ff !important; }
 html.dark .text-green-600  { color: #42be65 !important; }
 html.dark .text-purple-600 { color: #be95ff !important; }
+
+/* Anchor jumps land below the sticky header (height set by theme.js) */
+html { scroll-padding-top: calc(var(--header-h, 72px) + 8px); }

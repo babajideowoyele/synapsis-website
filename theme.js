@@ -113,3 +113,51 @@ document.addEventListener('DOMContentLoaded', function() {
             });
         });
 });
+
+// Navigation fixes (6 Nov 2026):
+// 1. anchor jumps land below the sticky header, 2. the mobile menu closes after a tap,
+// 3. on the home page "Start here" is underlined while its section is on screen.
+document.addEventListener('DOMContentLoaded', function() {
+    var header = document.querySelector('header');
+    function setHeaderHeight() {
+        if (!header) return;
+        var menu = document.getElementById('mobile-menu');
+        var open = menu && !menu.classList.contains('hidden');
+        var h = header.offsetHeight - (open ? menu.offsetHeight : 0);
+        document.documentElement.style.setProperty('--header-h', h + 'px');
+    }
+    setHeaderHeight();
+    window.addEventListener('resize', setHeaderHeight);
+
+    var menu = document.getElementById('mobile-menu');
+    if (menu) {
+        menu.querySelectorAll('a').forEach(function(a) {
+            a.addEventListener('click', function() { menu.classList.add('hidden'); setHeaderHeight(); });
+        });
+    }
+
+    var routes = document.getElementById('routes');
+    var links = [].filter.call(document.querySelectorAll('header a[href="#routes"], header a[href="index.html"]'),
+        function(a) { var t = a.textContent.trim(); return t === 'Home' || t === 'Start here'; });
+    if (!routes || !links.length) return;
+    var ACTIVE_D = ['border-b-2', 'border-carbon-text', 'pb-1'];
+    var IDLE_D = ['nav-link', 'text-carbon-text-secondary', 'hover:text-carbon-text'];
+    var ACTIVE_M = ['bg-carbon-bg-hover', 'border-l-2', 'border-carbon-text'];
+    var IDLE_M = ['text-carbon-text-secondary', 'hover:text-carbon-text', 'hover:bg-carbon-bg-hover'];
+    function mark(a, on) {
+        var mobile = a.classList.contains('block');
+        var act = mobile ? ACTIVE_M : ACTIVE_D, idle = mobile ? IDLE_M : IDLE_D;
+        act.forEach(function(c) { a.classList.toggle(c, on); });
+        idle.forEach(function(c) { a.classList.toggle(c, !on); });
+        if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    }
+    function update() {
+        var h = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--header-h')) || 80;
+        var r = routes.getBoundingClientRect();
+        var inRoutes = r.top <= h + 40 && r.bottom > h + 40;
+        links.forEach(function(a) { mark(a, a.getAttribute('href') === '#routes' ? inRoutes : !inRoutes); });
+    }
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('hashchange', update);
+    update();
+});
