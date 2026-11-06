@@ -70,15 +70,19 @@
 </head>
 <body>
     <header class="border-b border-carbon-border sticky top-0 z-50" style="background: var(--color-bg);">
-        <div class="container mx-auto max-w-5xl px-6 py-4 flex items-center justify-between">
-            <a href="../../index.html" class="flex items-center gap-2 text-xl font-semibold tracking-tight"><span>SYNAPSIS</span></a>
-            <nav class="hidden md:flex gap-6">
+        <div class="container mx-auto max-w-5xl px-6 py-4 flex flex-wrap items-center justify-between gap-3">
+            <a href="../../index.html" class="flex items-center gap-2 text-xl font-semibold tracking-tight">
+                <img src="../../logo-mark.svg" alt="" class="h-7 w-auto"><span>SYNAPSIS</span>
+            </a>
+            <nav class="flex flex-wrap gap-x-5 gap-y-1" aria-label="Main">
                 <a href="../../index.html" class="nav-link text-sm font-medium text-carbon-text-secondary hover:text-carbon-text">Home</a>
+                <a href="../../index.html#routes" class="nav-link text-sm font-medium text-carbon-text-secondary hover:text-carbon-text">Start here</a>
                 <a href="../../tools.html" class="nav-link text-sm font-medium text-carbon-text-secondary hover:text-carbon-text">Tools</a>
-                <a href="../../training.html" class="text-sm font-medium border-b-2 border-carbon-text pb-1">Training</a>
+                <a href="../../training.html" class="text-sm font-medium border-b-2 border-carbon-text pb-1" aria-current="page">Training</a>
                 <a href="../../resources.html" class="nav-link text-sm font-medium text-carbon-text-secondary hover:text-carbon-text">Resources</a>
-                <a href="../../press.html" class="nav-link text-sm font-medium text-carbon-text-secondary hover:text-carbon-text">Press</a>
+                <a href="../../press.html" class="nav-link text-sm font-medium text-carbon-text-secondary hover:text-carbon-text">News</a>
             </nav>
+            <button onclick="toggleTheme()" class="theme-toggle" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="fas fa-moon"></i><i class="fas fa-sun"></i></button>
         </div>
     </header>
 
