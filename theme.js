@@ -159,5 +159,26 @@ document.addEventListener('DOMContentLoaded', function() {
     }
     window.addEventListener('scroll', update, { passive: true });
     window.addEventListener('hashchange', update);
+
+    // Keep the address bar clean: jump to Start here without leaving '#routes' in the URL.
+    function cleanUrl() {
+        if (location.hash === '#routes' && history.replaceState) {
+            history.replaceState(null, '', location.pathname + location.search);
+        }
+    }
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.querySelectorAll('a[href="#routes"]').forEach(function(a) {
+        a.addEventListener('click', function(e) {
+            e.preventDefault();
+            routes.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+            var h2 = routes.querySelector('h2');
+            if (h2) { h2.setAttribute('tabindex', '-1'); h2.focus({ preventScroll: true }); }
+            cleanUrl();
+            setTimeout(update, reduce ? 0 : 600);
+        });
+    });
+    if (location.hash === '#routes') {
+        window.addEventListener('load', function() { setTimeout(cleanUrl, 50); });
+    }
     update();
 });
