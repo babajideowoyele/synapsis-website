@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon-180x180.png">
+    <title>SYNAPSIS — Tools</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <link rel="stylesheet" href="theme.css">
+    <script src="theme.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'sans': ['IBM Plex Sans', 'sans-serif'],
+                        'mono': ['IBM Plex Mono', 'monospace'],
+                    },
+                    colors: {
+                        'carbon': {
+                            'bg': 'var(--color-bg)',
+                            'bg-hover': 'var(--color-bg-hover)',
+                            'border': 'var(--color-border)',
+                            'text': 'var(--color-text)',
+                            'text-secondary': 'var(--color-text-secondary)',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'IBM Plex Sans', sans-serif;
+            background-color: var(--color-bg);
+            color: var(--color-text);
+        }
+        .accent-bar {
+            height: 3px;
+            background: var(--color-accent);
+        }
+        .nav-link {
+            position: relative;
+            padding-bottom: 4px;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--color-accent);
+            transition: width 0.2s ease;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        .btn-primary {
+            background: var(--color-accent);
+            color: var(--color-inverse);
+            transition: all 0.15s ease;
+        }
+        .btn-primary:hover {
+            background: var(--color-accent-hover);
+        }
+        .btn-secondary {
+            background: var(--color-bg);
+            color: var(--color-text);
+            border: 1px solid var(--color-accent);
+            transition: all 0.15s ease;
+        }
+        .btn-secondary:hover {
+            background: var(--color-bg-hover);
+        }
+        .video-container {
+            position: relative;
+            background: #000;
+            border: 1px solid var(--color-border);
+            aspect-ratio: 16 / 9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .video-container video {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: cover;
+        }
+        .video-label {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: rgba(0,0,0,0.7);
+            color: white;
+            padding: 4px 12px;
+            font-size: 12px;
+            font-family: 'IBM Plex Mono', monospace;
+            text-transform: uppercase;
+        }
+        .video-coming-soon {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            padding: 2.5rem 1rem;
+            text-align: center;
+        }
+        .video-coming-soon i { font-size: 48px; line-height: 1; color: #6f6f6f; }
+        .video-coming-soon span { font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.12em; color: #a8a8a8; }
+        .comparison-slider {
+            position: relative;
+            overflow: hidden;
+        }
+        .feature-icon {
+            width: 48px;
+            height: 48px;
+            border: 1px solid var(--color-border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .demo-card {
+            border: 1px solid var(--color-border);
+            transition: all 0.15s ease;
+        }
+        .demo-card:hover {
+            border-color: var(--color-text);
+            box-shadow: 0 4px 14px rgba(0,0,0,0.1);
+        }
+        .workflow-step {
+            position: relative;
+            padding-left: 60px;
+        }
+        .workflow-step::before {
+            content: attr(data-step);
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 40px;
+            height: 40px;
+            background: var(--color-accent);
+            color: var(--color-inverse);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-family: 'IBM Plex Mono', monospace;
+        }
+        .workflow-step::after {
+            content: '';
+            position: absolute;
+            left: 19px;
+            top: 50px;
+            width: 2px;
+            height: calc(100% - 40px);
+            background: var(--color-border);
+        }
+        .workflow-step:last-child::after {
+            display: none;
+        }
+    </style>
+    <meta name="description" content="Open tools for masking research video and audio: Masking Lite in the browser, MaskAnyone for precision masking, Masked-Piper in Python, and MaskBench as the evidence. See them in action, then choose where to run them.">
+    <link rel="canonical" href="https://synapsismasking.org/tools.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="SYNAPSIS">
+    <meta property="og:title" content="SYNAPSIS — Tools">
+    <meta property="og:description" content="MaskAnyone in action: watch faces, bodies and voices being masked in research video while movement and interaction stay analyzable.">
+    <meta property="og:url" content="https://synapsismasking.org/tools.html">
+    <meta property="og:image" content="https://synapsismasking.org/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="tdm-reservation" content="1">
+</head>
+<body class="min-h-screen">
+    <!-- Header -->
+    <header class="border-b border-carbon-border sticky top-0 z-50 bg-white">
+        <div class="accent-bar"></div>
+        <nav class="container mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <a href="index.html" class="flex items-center gap-2 text-xl font-semibold tracking-tight">
+                    <img src="logo-mark.svg" alt="" class="h-20 w-auto">
+                    SYNAPSIS
+                </a>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="index.html" class="nav-link text-sm font-medium text-carbon-text-secondary hover:text-carbon-text">Home</a>
+                    <a href="index.html#routes" class="nav-link text-sm font-medium text-carbon-text-secondary hover:text-carbon-text">Start here</a>
+                    <a href="tools.html" class="text-sm font-medium border-b-2 border-carbon-text pb-1">Tools</a>
+                    <a href="training.html" class="nav-link text-sm font-medium text-carbon-text-secondary hover:text-carbon-text">Training</a>
+                    <a href="resources.html" class="nav-link text-sm font-medium text-carbon-text-secondary hover:text-carbon-text">Resources</a>
+                    <a href="press.html" class="nav-link text-sm font-medium text-carbon-text-secondary hover:text-carbon-text">News</a>
+                </div>
+                <button class="md:hidden p-2 -mr-2" onclick="toggleMobileMenu()" aria-label="Toggle navigation menu">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+                <button onclick="toggleTheme()" class="theme-toggle" title="Toggle dark mode">
+                    <i class="fas fa-moon"></i><i class="fas fa-sun"></i>
+                </button>
+            </div>
+        </nav>
+        <!-- Mobile menu -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-carbon-border">
+            <a href="index.html" class="block px-6 py-3 text-sm font-medium text-carbon-text-secondary hover:text-carbon-text hover:bg-carbon-bg-hover">Home</a>
+            <a href="index.html#routes" class="block px-6 py-3 text-sm font-medium text-carbon-text-secondary hover:text-carbon-text hover:bg-carbon-bg-hover">Start here</a>
+            <a href="tools.html" class="block px-6 py-3 text-sm font-medium bg-carbon-bg-hover border-l-2 border-carbon-text">Tools</a>
+            <a href="training.html" class="block px-6 py-3 text-sm font-medium text-carbon-text-secondary hover:text-carbon-text hover:bg-carbon-bg-hover">Training</a>
+            <a href="resources.html" class="block px-6 py-3 text-sm font-medium text-carbon-text-secondary hover:text-carbon-text hover:bg-carbon-bg-hover">Resources</a>
+            <a href="press.html" class="block px-6 py-3 text-sm font-medium text-carbon-text-secondary hover:text-carbon-text hover:bg-carbon-bg-hover">News</a>
+        </div>
+    </header>
+
+    <main>
+        <section class="pt-16 pb-6 px-6">
+            <div class="container mx-auto max-w-5xl">
+                <span class="text-xs font-mono uppercase tracking-widest text-carbon-text-secondary">Tools</span>
+                <h1 class="text-4xl md:text-5xl font-semibold mt-4 mb-4 leading-tight">Open tools for masking research video</h1>
+                <p class="text-lg text-carbon-text-secondary max-w-3xl leading-relaxed">See what masking does to real footage, pick the tool that fits your data, and run it where your data is allowed to be: in your browser, on your own machine, or on a university server.</p>
+                <p class="mt-6 text-sm flex flex-wrap gap-x-6 gap-y-2">
+                    <a href="#see" class="underline">See it</a>
+                    <a href="#tools" class="underline">The tools</a>
+                    <a href="#survives" class="underline">What survives masking</a>
+                    <a href="#workflow" class="underline">From recording to archive</a>
+                    <a href="#access" class="underline">Where it runs</a>
+                </p>
+            </div>
+        </section>
+
+        <section class="pt-4 pb-16 px-6">
+            <div class="container mx-auto max-w-5xl">
+                <!-- Try it now: Masking Lite + Maskot -->
+                <div class="border border-carbon-border bg-carbon-bg-hover p-6 md:p-8 grid grid-cols-1 md:grid-cols-[1fr_auto] gap-6 items-center">
+                    <div>
+                        <span class="text-xs font-mono uppercase tracking-widest text-carbon-text-secondary"><i class="fas fa-bolt mr-1"></i>Try it now — no install</span>
+                        <h2 class="text-2xl font-semibold mt-2 mb-2">Masking Lite + Maskot</h2>
+                        <p class="text-sm text-carbon-text-secondary leading-relaxed max-w-xl">
+                            <strong class="text-carbon-text">Masking Lite</strong> masks a video entirely in your browser — nothing is uploaded, your footage never leaves your machine. <strong class="text-carbon-text">Maskot</strong>, the built-in assistant, guides you through each step, from choosing a masking strategy to checking the result.
+                        </p>
+                    </div>
+                    <a href="masking-lite/" class="btn-primary px-6 py-3 font-medium text-sm inline-flex items-center justify-center whitespace-nowrap" data-goatcounter-click="masking-lite:demo.html">
+                        <i class="fas fa-masks-theater mr-2"></i> Open Masking Lite
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section id="see" class="py-12 px-6 bg-carbon-bg-hover border-y border-carbon-border">
+            <div class="container mx-auto max-w-6xl">
+                <div class="mb-6">
+                    <span class="text-xs font-mono uppercase tracking-widest text-carbon-text-secondary">MaskAnyone</span>
+                    <h2 class="text-3xl font-semibold mt-4">Several people, one room, each masked</h2>
+                    <p class="text-carbon-text-secondary mt-2 max-w-3xl leading-relaxed">
+                        A clinical training simulation. MaskAnyone follows each person separately with SAM2 and masks them
+                        while keeping their pose and hand tracking, even when people cross and overlap. (The patient is a
+                        training manikin.)
+                    </p>
+                </div>
+                <figure class="demo-card bg-white p-4 mb-14">
+                    <div class="video-container">
+                        <div class="video-label" style="background: rgba(22,101,52,0.9);"><i class="fas fa-mask mr-2"></i>Masked</div>
+                        <video class="w-full" autoplay muted loop playsinline preload="metadata">
+                            <source src="demos/maskanyone-multiperson.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                    <figcaption class="text-sm text-carbon-text-secondary mt-3">
+                        Demo from the <a href="https://github.com/MaskAnyone/MaskAnyone" target="_blank" rel="noopener" class="underline">MaskAnyone repository</a>.
+                    </figcaption>
+                </figure>
+                <div class="mb-10">
+                    <span class="text-xs font-mono uppercase tracking-widest text-carbon-text-secondary">Same clip, four strategies</span>
+                    <h2 class="text-3xl font-semibold mt-4">What masking looks like</h2>
+                    <p class="text-carbon-text-secondary mt-2 max-w-3xl leading-relaxed">
+                        One public TED talk, masked four ways. The coloured skeleton is pose tracking run on the masked
+                        video: it shows how much movement data survives each strategy. Clips from the
+                        <a href="https://maskbench.github.io/maskbench/" target="_blank" rel="noopener" class="underline">MaskBench</a> benchmark.
+                    </p>
+                </div>
+                <div class="grid sm:grid-cols-2 gap-6">
+                    <figure class="demo-card bg-white p-4">
+                        <div class="video-container">
+                            <div class="video-label">Blur</div>
+                            <video class="w-full" controls muted loop playsinline preload="metadata">
+                                <source src="https://maskbench.github.io/maskbench/videos/raw-masked/Blurring-TED-curiosity-chunk_YoloPose.mp4#t=1" type="video/mp4">
+                            </video>
+                        </div>
+                        <figcaption class="text-sm text-carbon-text-secondary mt-3 leading-relaxed">Gaussian blur over the whole person. Posture and gesture stay readable.</figcaption>
+                    </figure>
+                    <figure class="demo-card bg-white p-4">
+                        <div class="video-container">
+                            <div class="video-label">Pixelation</div>
+                            <video class="w-full" controls muted loop playsinline preload="metadata">
+                                <source src="https://maskbench.github.io/maskbench/videos/raw-masked/Pixelation-TED-curiosity-chunk_MaskAnyoneUI-MediaPipe.mp4#t=1" type="video/mp4">
+                            </video>
+                        </div>
+                        <figcaption class="text-sm text-carbon-text-secondary mt-3 leading-relaxed">Block-based obscuring. Familiar and fast; how much it hides depends on the block size.</figcaption>
+                    </figure>
+                    <figure class="demo-card bg-white p-4">
+                        <div class="video-container">
+                            <div class="video-label">Contours</div>
+                            <video class="w-full" controls muted loop playsinline preload="metadata">
+                                <source src="https://maskbench.github.io/maskbench/videos/raw-masked/Contours-TED-curiosity-chunk_YoloPose.mp4#t=1" type="video/mp4">
+                            </video>
+                        </div>
+                        <figcaption class="text-sm text-carbon-text-secondary mt-3 leading-relaxed">Only the outline is kept. Appearance goes; the body shape and movement remain.</figcaption>
+                    </figure>
+                    <figure class="demo-card bg-white p-4">
+                        <div class="video-container">
+                            <div class="video-label">Solid fill</div>
+                            <video class="w-full" controls muted loop playsinline preload="metadata">
+                                <source src="https://maskbench.github.io/maskbench/videos/raw-masked/SolidFill-TED-curiosity-chunk_YoloPose.mp4#t=1" type="video/mp4">
+                            </video>
+                        </div>
+                        <figcaption class="text-sm text-carbon-text-secondary mt-3 leading-relaxed">A flat silhouette removes appearance entirely, yet pose is still recoverable.</figcaption>
+                    </figure>
+                </div>
+
+                <div class="mt-14 mb-6">
+                    <span class="text-xs font-mono uppercase tracking-widest text-carbon-text-secondary">Masking lite</span>
+                    <h2 class="text-2xl font-semibold mt-3">Masked-Piper: hide the person, keep the signal</h2>
+                    <p class="text-carbon-text-secondary mt-2 max-w-3xl leading-relaxed">
+                        Masked-Piper masks face and body but keeps the face mesh, hand and body tracking drawn over the
+                        mask, so gesture, gaze direction and facial movement stay analysable. It runs on an ordinary laptop.
+                    </p>
+                </div>
+                <figure class="demo-card bg-white p-4 mb-6">
+                    <div class="video-container">
+                        <div class="video-label">One run, twelve outputs</div>
+                        <video class="w-full" autoplay muted loop playsinline preload="metadata">
+                            <source src="demos/masked-piper-options.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                    <figcaption class="text-sm text-carbon-text-secondary mt-3 leading-relaxed">
+                        The same clip rendered in every output mode: skeleton only, face or body masked, face or body blurred,
+                        finger traces, and more. From the
+                        <a href="https://envisionbox.org/embedded_Mediapiping.html" target="_blank" rel="noopener" class="underline">EnvisionBox Masked-Piper module</a> (MIT licence).
+                    </figcaption>
+                </figure>
+                <div class="grid md:grid-cols-3 gap-6">
+                    <figure class="demo-card bg-white p-4">
+                        <div class="video-container">
+                            <div class="video-label">Gesture</div>
+                            <video class="w-full" controls muted loop playsinline preload="metadata">
+                                <source src="demos/masked-piper-gesture.mp4#t=1" type="video/mp4">
+                            </video>
+                        </div>
+                        <figcaption class="text-sm text-carbon-text-secondary mt-3 leading-relaxed">Hands tracked finger by finger while the person is fully masked.</figcaption>
+                    </figure>
+                    <figure class="demo-card bg-white p-4">
+                        <div class="video-container">
+                            <div class="video-label">Face mesh</div>
+                            <video class="w-full" controls muted loop playsinline preload="metadata">
+                                <source src="demos/masked-piper-talk.mp4#t=1" type="video/mp4">
+                            </video>
+                        </div>
+                        <figcaption class="text-sm text-carbon-text-secondary mt-3 leading-relaxed">The face mesh keeps expression and mouth movement without showing the face.</figcaption>
+                    </figure>
+                    <figure class="demo-card bg-white p-4">
+                        <div class="video-container">
+                            <div class="video-label">Full body</div>
+                            <video class="w-full" controls muted loop playsinline preload="metadata">
+                                <source src="demos/masked-piper-ted.mp4#t=1" type="video/mp4">
+                            </video>
+                        </div>
+                        <figcaption class="text-sm text-carbon-text-secondary mt-3 leading-relaxed">Whole-body masking with the pose skeleton kept, on a public TED talk.</figcaption>
+                    </figure>
+                </div>
+                <p class="text-xs text-carbon-text-secondary mt-4">
+                    Clips from Wim Pouw&rsquo;s
+                    <a href="https://github.com/WimPouw/TowardsMultimodalOpenScience/tree/main/Output_MaskedVideos" target="_blank" rel="noopener" class="underline">TowardsMultimodalOpenScience</a>
+                    examples, accompanying <a href="https://doi.org/10.1016/j.softx.2022.101236" target="_blank" rel="noopener" class="underline">Owoyele et al. (2022), <em>SoftwareX</em></a>.
+                </p>
+
+                <div id="tools" class="mt-16 mb-6 scroll-mt-24">
+                    <span class="text-xs font-mono uppercase tracking-widest text-carbon-text-secondary">The tools</span>
+                    <h2 class="text-3xl font-semibold mt-3">Pick the tool that fits your data</h2>
+                    <p class="text-carbon-text-secondary mt-2 max-w-3xl leading-relaxed">All open source and free to use. None of them sends your recordings anywhere.</p>
+                </div>
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <a href="masking-lite/" class="demo-card bg-white p-6 block">
+                        <i class="fas fa-window-maximize text-xl text-carbon-text-secondary"></i>
+                        <h3 class="font-semibold mt-3 mb-2">Masking Lite</h3>
+                        <p class="text-sm text-carbon-text-secondary leading-relaxed mb-3">Browser only, nothing to install. Masks people and voices on your own computer; also works on locked-down machines.</p>
+                        <span class="text-xs font-mono uppercase tracking-wider">Open in your browser <i class="fas fa-arrow-right ml-1"></i></span>
+                    </a>
+                    <a href="https://github.com/MaskAnyone/MaskAnyone" target="_blank" rel="noopener" class="demo-card bg-white p-6 block">
+                        <i class="fas fa-mask text-xl text-carbon-text-secondary"></i>
+                        <h3 class="font-semibold mt-3 mb-2">MaskAnyone</h3>
+                        <p class="text-sm text-carbon-text-secondary leading-relaxed mb-3">Precision masking of several people, with a web interface. Runs in Docker on your machine or on a university server.</p>
+                        <span class="text-xs font-mono uppercase tracking-wider">Code &amp; install guide <i class="fas fa-arrow-up-right-from-square ml-1"></i></span>
+                    </a>
+                    <a href="https://envisionbox.org/embedded_Mediapiping.html" target="_blank" rel="noopener" class="demo-card bg-white p-6 block">
+                        <i class="fas fa-feather text-xl text-carbon-text-secondary"></i>
+                        <h3 class="font-semibold mt-3 mb-2">Masked-Piper</h3>
+                        <p class="text-sm text-carbon-text-secondary leading-relaxed mb-3">Python, runs on any laptop without a GPU. Masks one person and exports body, hand and face movement as CSV.</p>
+                        <span class="text-xs font-mono uppercase tracking-wider">EnvisionBox module <i class="fas fa-arrow-up-right-from-square ml-1"></i></span>
+                    </a>
+                    <a href="https://maskbench.github.io/maskbench/" target="_blank" rel="noopener" class="demo-card bg-white p-6 block">
+                        <i class="fas fa-chart-line text-xl text-carbon-text-secondary"></i>
+                        <h3 class="font-semibold mt-3 mb-2">MaskBench</h3>
+                        <p class="text-sm text-carbon-text-secondary leading-relaxed mb-3">The evidence: how well pose estimation holds up under each masking strategy, with all videos and results.</p>
+                        <span class="text-xs font-mono uppercase tracking-wider">Benchmark &amp; results <i class="fas fa-arrow-up-right-from-square ml-1"></i></span>
+                    </a>
+                </div>
+                <p class="text-sm text-carbon-text-secondary mt-6 max-w-3xl leading-relaxed">
+                    <span class="font-medium text-carbon-text">Under the hood:</span> MaskAnyone combines pre-trained models for detection (YOLO), segmentation and tracking (SAM2) and pose (MediaPipe, OpenPose). They are used for inference only: your videos never train or change a model, and the masking itself is ordinary image processing. Details in the
+                    <a href="https://doi.org/10.5281/zenodo.20624439" target="_blank" rel="noopener" class="underline">MaskingOPS tutorial</a> (preprint).
+                </p>
+            </div>
+        </section>
+
+        <section id="survives" class="py-20 px-6 bg-carbon-bg-hover border-y border-carbon-border">
+            <div class="container mx-auto max-w-5xl">
+                <div class="grid md:grid-cols-2 gap-16 items-center">
+                    <div>
+                        <span class="text-xs font-mono uppercase tracking-widest text-carbon-text-secondary">Data Extraction</span>
+                        <h2 class="text-3xl font-semibold mt-4 mb-6">Pose & Kinematic Data</h2>
+                        <p class="text-carbon-text-secondary mb-6">
+                            MaskAnyone and Masked-Piper also export the movement itself as pose data, so gesture, movement and behaviour can be analysed without the identifying video.
+                        </p>
+                        <ul class="space-y-3">
+                            <li class="flex items-start gap-3">
+                                <i class="fas fa-check text-green-600 mt-1"></i>
+                                <span class="text-sm">33 body keypoints (MediaPipe) or 25 (OpenPose)</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fas fa-check text-green-600 mt-1"></i>
+                                <span class="text-sm">Hand landmarks (21 points per hand)</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fas fa-check text-green-600 mt-1"></i>
+                                <span class="text-sm">Export to JSON, CSV for analysis in R/Python</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fas fa-check text-green-600 mt-1"></i>
+                                <span class="text-sm">Face mesh landmarks (Masked-Piper) for facial movement</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="border border-carbon-border bg-white p-4">
+                        <div class="bg-carbon-text text-white p-4 font-mono text-xs overflow-x-auto">
+<pre>{
+  "frame": 42,
+  "timestamp": 1.4,
+  "pose": {
+    "nose": [0.52, 0.31, 0.98],
+    "left_shoulder": [0.61, 0.48, 0.95],
+    "right_shoulder": [0.43, 0.47, 0.96],
+    "left_wrist": [0.71, 0.62, 0.89],
+    "right_wrist": [0.33, 0.58, 0.91]
+    // ... 33 keypoints total
+  },
+  "hands": {
+    "left": [...],
+    "right": [...]
+  }
+}</pre>
+                        </div>
+                        <div class="mt-2 text-xs text-carbon-text-secondary text-center">Sample pose data output (JSON)</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="workflow" class="py-20 px-6">
+            <div class="container mx-auto max-w-5xl">
+                <div class="mb-12">
+                    <span class="text-xs font-mono uppercase tracking-widest text-carbon-text-secondary">Process</span>
+                    <h2 class="text-3xl font-semibold mt-4">From recording to archive</h2>
+                </div>
+                <div class="grid md:grid-cols-2 gap-12">
+                    <div class="space-y-8">
+                        <div class="workflow-step" data-step="1">
+                            <h3 class="font-semibold mb-2">Upload Data</h3>
+                            <p class="text-sm text-carbon-text-secondary">Upload audiovisual recordings over a secure (HTTPS) connection, or work on your own machine. Supports common video formats.</p>
+                        </div>
+                        <div class="workflow-step" data-step="2">
+                            <h3 class="font-semibold mb-2">Configure Masking</h3>
+                            <p class="text-sm text-carbon-text-secondary">Choose from predefined presets or create custom configurations. Preview masking effects before processing.</p>
+                        </div>
+                        <div class="workflow-step" data-step="3">
+                            <h3 class="font-semibold mb-2">Process & Extract</h3>
+                            <p class="text-sm text-carbon-text-secondary">Automated detection and masking. Simultaneous extraction of pose data, gestures, and behavioral features.</p>
+                        </div>
+                        <div class="workflow-step" data-step="4">
+                            <h3 class="font-semibold mb-2">Quality Check</h3>
+                            <p class="text-sm text-carbon-text-secondary">Review processed videos and extracted data. Verify privacy protection while ensuring research utility.</p>
+                        </div>
+                        <div class="workflow-step" data-step="5">
+                            <h3 class="font-semibold mb-2">Archive & Share</h3>
+                            <p class="text-sm text-carbon-text-secondary">Download the masked videos and pose data and archive them, for example with DANS. Our templates help you document the masking for the archive.</p>
+                        </div>
+                    </div>
+                    <div class="border border-carbon-border p-8 bg-white">
+                        <h3 class="font-semibold mb-6">Key Benefits</h3>
+                        <div class="space-y-6">
+                            <div class="flex gap-4">
+                                <div class="w-10 h-10 border border-carbon-border flex items-center justify-center flex-shrink-0">
+                                    <i class="fas fa-lock"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-medium mb-1">Privacy Protection</h4>
+                                    <p class="text-sm text-carbon-text-secondary">GDPR-compliant de-identification enabling open science practices.</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-4">
+                                <div class="w-10 h-10 border border-carbon-border flex items-center justify-center flex-shrink-0">
+                                    <i class="fas fa-recycle"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-medium mb-1">Data Reusability</h4>
+                                    <p class="text-sm text-carbon-text-secondary">Enriched data with behavioral annotations increases value for secondary analysis.</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-4">
+                                <div class="w-10 h-10 border border-carbon-border flex items-center justify-center flex-shrink-0">
+                                    <i class="fas fa-users"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-medium mb-1">Accessible to All</h4>
+                                    <p class="text-sm text-carbon-text-secondary">No programming skills required. Point-and-click interface.</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-4">
+                                <div class="w-10 h-10 border border-carbon-border flex items-center justify-center flex-shrink-0">
+                                    <i class="fas fa-check-double"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-medium mb-1">Reproducible Research</h4>
+                                    <p class="text-sm text-carbon-text-secondary">Documented workflows and version control ensure transparency.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="access" class="py-20 px-6 bg-carbon-bg-hover border-y border-carbon-border">
+            <div class="container mx-auto max-w-5xl">
+                <div class="mb-10">
+                    <span class="text-xs font-mono uppercase tracking-widest text-carbon-text-secondary">Where it runs</span>
+                    <h2 class="text-3xl font-semibold mt-4">Run it where your data is allowed to be</h2>
+                    <p class="text-carbon-text-secondary mt-3 max-w-3xl leading-relaxed">Pick by what your data and your ethics approval allow. On your own machine you need no account; on a shared server an account is the privacy control, because the server has to know whose footage it holds.</p>
+                </div>
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div class="border border-carbon-border bg-white p-8">
+                        <div class="text-xs font-mono uppercase tracking-widest text-carbon-text-secondary mb-3"><i class="fas fa-laptop mr-2"></i>On your own machine</div>
+                        <h3 class="font-semibold mb-3">No account, no upload</h3>
+                        <p class="text-sm text-carbon-text-secondary mb-4">Masking Lite in a recent browser; Masked-Piper with Python; MaskAnyone with Docker (16&nbsp;GB RAM and 50&nbsp;GB free disk; an NVIDIA GPU for SAM2 and OpenPose).</p>
+                        <a href="masking-lite/" class="underline text-sm">Open Masking Lite</a>
+                    </div>
+                    <div class="border border-carbon-border bg-white p-8">
+                        <div class="text-xs font-mono uppercase tracking-widest text-carbon-text-secondary mb-3"><i class="fas fa-server mr-2"></i>On a university server</div>
+                        <h3 class="font-semibold mb-3">Hosted MaskAnyone</h3>
+                        <p class="text-sm text-carbon-text-secondary mb-4">Runs at Radboud University (Ponyland) for project partners and pilot participants. Access is currently on request.</p>
+                        <p class="text-sm flex flex-col gap-2">
+                            <a href="mailto:babajide.owoyele@ru.nl?subject=MaskAnyone%20access" class="underline">Request access</a>
+                            <a href="downloads/terms/maskanyone-terms-of-use-plain-english-draft.pdf" class="underline">Rules for shared instances (draft, PDF)</a>
+                        </p>
+                    </div>
+                    <div class="border border-carbon-border bg-white p-8">
+                        <div class="text-xs font-mono uppercase tracking-widest text-carbon-text-secondary mb-3"><i class="fas fa-graduation-cap mr-2"></i>Either way</div>
+                        <h3 class="font-semibold mb-3">Get trained</h3>
+                        <p class="text-sm text-carbon-text-secondary mb-4">Tutorials and workshops on the decisions a tool will not make for you: which strategy, how to check the result, how to archive it.</p>
+                        <a href="training.html" class="underline text-sm">Training</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-carbon-border py-12 px-6">
+        <div class="container mx-auto max-w-5xl">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-8">
+                <div>
+                    <div class="font-semibold text-lg mb-2">SYNAPSIS</div>
+                    <div class="text-sm text-carbon-text-secondary">
+                        Funded by NWO TDCC-SSH
+                    </div>
+                </div>
+                <div class="flex gap-8">
+                    <a href="index.html" class="text-sm text-carbon-text-secondary hover:text-carbon-text">Home</a>
+                    <a href="tools.html" class="text-sm text-carbon-text-secondary hover:text-carbon-text">Tools</a>
+                    <a href="training.html" class="text-sm text-carbon-text-secondary hover:text-carbon-text">Training</a>
+                    <a href="https://github.com/MaskAnyone/MaskAnyone" class="text-sm text-carbon-text-secondary hover:text-carbon-text">GitHub</a>
+                </div>
+            </div>
+            <div class="mt-8 pt-8 border-t border-carbon-border flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                <div class="text-sm text-carbon-text-secondary">
+                    © 2026 SYNAPSIS Project. Radboud University. Use of this site's content for AI/ML training is not permitted (text-and-data-mining rights reserved, EU Directive 2019/790 Art. 4(3)).
+                </div>
+                <div class="flex gap-4 text-xs text-carbon-text-secondary">
+                    <a href="https://www.nwo.nl/en/projects/zazlb40252" class="hover:text-carbon-text">NWO</a>
+                    <a href="https://tdcc.nl/tdcc-ssh-challenge-projects/synapsis/" class="hover:text-carbon-text">TDCC-SSH</a>
+                    <a href="https://zenodo.org/records/16996002" class="hover:text-carbon-text">Zenodo</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+<script data-goatcounter="https://synapsis-masking.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
