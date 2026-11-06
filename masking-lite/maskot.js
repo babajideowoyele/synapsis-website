@@ -1,6 +1,6 @@
 // Maskot — the Masking Lite helper: a spinning globe built from the SYNAPSIS logo network,
 // with contextual tips and a readiness report the user can choose to share.
-const REPORT_TO = 'babajide.owoyele@ru.nl';
+const REPORT_TO = 'contact@synapsismasking.org';
 const PALETTE = ['#ef4444', '#f59e0b', '#10b981', '#8b5cf6', '#ec4899', '#06b6d4', '#f97316'];
 const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 

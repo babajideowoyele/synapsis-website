@@ -325,7 +325,7 @@ Comments: _________________________________
 | **Template version** | 1.0 |
 | **Last updated** | January 2026 |
 | **Provided by** | SYNAPSIS Project (NWO TDCC-SSH) |
-| **Contact** | babajide.owoyele@ru.nl |
+| **Contact** | contact@synapsismasking.org |
 
 ---
 

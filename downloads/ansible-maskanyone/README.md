@@ -62,4 +62,4 @@ Points to check against the working Radboud playbooks:
 - [ ] Keycloak `maskanyone-fe` client: Root URL and redirect URI steps are complete
 - [ ] Anything the Radboud playbooks do that this one misses
 
-Feedback: babajide.owoyele@ru.nl
+Feedback: maskanyone@synapsismasking.org
