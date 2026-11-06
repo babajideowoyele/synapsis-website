@@ -43,7 +43,7 @@ This decision tree helps researchers and data stewards determine the appropriate
 
 | Derivative type | Preserves | Removes |
 |----------------|-----------|---------|
-| Masked video (face swap) | Gestures, context, interaction | Facial identity |
+| Masked video (skeleton or contours) | Gestures, movement, interaction | Appearance, facial identity |
 | Pose skeleton data (CSV/JSON) | Body movement, kinematics | All visual identity |
 | Blendshapes only | Facial expressions (numeric) | Visual appearance |
 | Aggregated statistics | Patterns, distributions | Individual data |
@@ -149,7 +149,7 @@ Data cannot be shared, but its existence should be documented.
 
 | Data type | Typical path | Repository | License |
 |-----------|-------------|------------|---------|
-| Masked video (all faces swapped) | A or B (open) | DANS / DataverseNL | CC-BY 4.0 |
+| Masked video (skeleton only, audio removed) | A or B (open) | DANS / DataverseNL | CC-BY 4.0 |
 | Masked video (partial, context identifiable) | B or C (tiered/controlled) | DANS restricted | DUA |
 | Pose/kinematics data (CSV) | A (open) | DANS / Zenodo | CC-BY 4.0 |
 | Blendshapes (JSON) | A (open) | DANS / Zenodo | CC-BY 4.0 |
@@ -172,7 +172,7 @@ When collecting data, plan for sharing from the start:
 - [ ] Mention of controlled access mechanisms
 - [ ] Contact information for questions or withdrawal
 
-> **Tip**: Use the [SYNAPSIS Informed Consent Template](downloads/templates/informed-consent-EN.md) which includes audiovisual-specific consent language. See also [Utrecht University guidance on consent forms](https://www.uu.nl/en/research/research-data-management/guides/legal-considerations/how-to-write-an-informed-consent-form).
+> **Tip**: Use the [SYNAPSIS Informed Consent Template](informed-consent-EN.md) which includes audiovisual-specific consent language. See also [Utrecht University guidance on consent forms](https://www.uu.nl/en/research/research-data-management/guides/legal-considerations/how-to-write-an-informed-consent-form).
 
 ---
 
@@ -182,6 +182,6 @@ When collecting data, plan for sharing from the start:
 - [CESSDA Data Management Expert Guide](https://dmeg.cessda.eu/) — lifecycle guidance
 - [DANS Data Station SSH](https://dans.knaw.nl/en/social-sciences-and-humanities/) — Dutch SSH repository
 - [ODISSEI](https://odissei-data.nl/) — Dutch social science data infrastructure
-- [SURF SANE](https://www.surf.nl/en/services/secure-analysis-environment-sane) — secure analysis environment
+- [SURF SANE](https://www.surf.nl/en/services/compute/sane) — secure analysis environment
 - [NWO Research Data Management](https://www.nwo.nl/en/research-data-management) — funder requirements
 - [NWO DMP Template](https://zenodo.org/records/10143150) — official template

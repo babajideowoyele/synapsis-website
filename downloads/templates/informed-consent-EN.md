@@ -76,7 +76,7 @@ De-identified data may be:
 - [ ] Used in publications (in anonymized/aggregated form)
 - [ ] Made available as open data under [specify license, e.g., CC-BY]
 
-**Note**: Only de-identified data will be shared. Your identity will not be disclosed.
+**Note**: Only de-identified data will be shared. We will not share your name or contact details, and we make the recordings as hard to recognise as we can.
 
 ---
 

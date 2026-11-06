@@ -177,7 +177,7 @@
 | 1 | 30 min | Introduction and overview |
 | 2 | 45 min | Face masking hands-on |
 | | 15 min | Break |
-| 3 | 45 min | Voice masking hands-on |
+| 3 | 45 min | Voice masking hands-on (Masking Lite) |
 | 4 | 30 min | Batch processing |
 | | 15 min | Break |
 | 5 | 30 min | GDPR and ethics discussion |

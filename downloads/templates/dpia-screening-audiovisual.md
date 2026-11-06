@@ -94,8 +94,8 @@ A DPIA is **mandatory** if two or more of the following criteria apply (per EDPB
 
 | Question | Answer |
 |----------|--------|
-| Which masking method(s) will be used? | Blur / Pixelation / Face swap / Neural / Other |
-| Which tool(s)? | MaskAnyone / DeepPrivacy2 / Manual / Other |
+| Which masking method(s) will be used? | Blur / Pixelation / Solid fill / Contours / Skeleton / Other |
+| Which tool(s)? | MaskAnyone / Masking Lite / Masked-Piper / Manual / Other |
 | Will voice be anonymized? | Yes / No / N/A |
 | Will pose/gesture data be preserved? | Yes / No |
 | Who performs the masking? | Researcher / Platform / Third party |
@@ -151,7 +151,7 @@ A DPIA is **mandatory** if two or more of the following criteria apply (per EDPB
 - [ ] Encryption at rest and in transit
 - [ ] Access control (authentication, authorization)
 - [ ] Audit logging of data access
-- [ ] Automated data retention and deletion
+- [ ] Data retention and deletion (check whether your tool deletes automatically; MaskAnyone does not yet)
 - [ ] Secure processing environment (on-premise or SURF SANE)
 - [ ] Quality check on masking output before release
 - [ ] Backup and recovery procedures
@@ -194,4 +194,4 @@ A DPIA is **mandatory** if two or more of the following criteria apply (per EDPB
 - [ICT Institute — Free DPIA Template](https://ictinstitute.nl/gdpr-dpia-free-template/)
 - [GDPR.eu — DPIA Template (PDF)](https://gdpr.eu/data-protection-impact-assessment-template/)
 - [SYNAPSIS Informed Consent Templates](downloads/templates/informed-consent-EN.md)
-- [SYNAPSIS Data Retention Policy](https://github.com/babajideowoyele/MaskAnyone_synapsis/blob/security/phase-0-aspi/docs/DATA-RETENTION-POLICY.md)
+- Data retention: set your own retention periods in your DMP; MaskAnyone does not yet delete data automatically

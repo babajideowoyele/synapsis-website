@@ -91,17 +91,15 @@
 
         <div class="grid md:grid-cols-3 gap-12 mt-12">
             <article class="md:col-span-2 transcript">
-                <h2 class="text-2xl font-semibold mb-2">Learning goal</h2>
+                <h2 class="text-2xl font-semibold mb-2">Goal</h2>
+                <p class="lede">After this tutorial, you can install Docker, start the MaskAnyone stack, and reach the web interface on your own machine. You know how to recognise a successful install and where to look when things break.</p>
 
                 <h2 class="text-2xl font-semibold mt-12 mb-2">Transcript</h2>
-
-                <h3>Goal</h3>
-                <p class="lede">After this tutorial, you can install Docker, start the MaskAnyone stack, and reach the web interface on your own machine. You know how to recognise a successful install and where to look when things break.</p>
-                <p>By the end of this tutorial, you'll have MaskAnyone running on your own machine. Let's go.</p>
+                <p>Let's get MaskAnyone running on your own machine.</p>
 
                 <h3>Check your hardware</h3>
                 <p>Two checkpoints before you start. <strong>Minimum</strong>: 16 GB RAM, modern multi-core CPU, 50 GB free disk. <strong>Recommended for serious work</strong>: 32 GB RAM, an NVIDIA GPU with 8 GB or more of VRAM, an SSD. CPU-only works — it's just slow.</p>
-                <p>No GPU at home? You have options. Cloud compute by the hour. Your university's HPC. Or just team up with someone who has the hardware. Later tutorial.</p>
+                <p>No GPU? MaskAnyone still runs with <code>docker-compose-local.yml</code>, just more slowly and without SAM2 and OpenPose. For sensitive recordings, use hardware your ethics approval covers, such as your university's GPU server, or try Masking Lite in the browser.</p>
 
                 <h3>Install Docker</h3>
                 <p>Step one — install Docker Desktop. Go to <code>docker.com/products/docker-desktop</code>, download for your operating system, run the installer.</p>

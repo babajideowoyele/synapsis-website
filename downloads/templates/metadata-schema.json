@@ -76,8 +76,8 @@
   "synapsis:maskingProcess": {
     "@type": "synapsis:DeIdentificationProcess",
     "synapsis:processedDate": "YYYY-MM-DD",
-    "synapsis:platform": "SYNAPSIS",
-    "synapsis:platformVersion": "1.0.0",
+    "synapsis:tool": "[MaskAnyone | Masking Lite | Masked-Piper | other]",
+    "synapsis:toolVersion": "[version]",
 
     "synapsis:faceMasking": {
       "@type": "synapsis:FaceMaskingConfiguration",
@@ -92,8 +92,8 @@
 
     "synapsis:voiceMasking": {
       "@type": "synapsis:VoiceMaskingConfiguration",
-      "synapsis:method": "[pitch_shift | formant | vocoder | remove | none]",
-      "synapsis:pitchShiftSemitones": 0,
+      "synapsis:method": "[remove | mcadams | other | none]",
+      "synapsis:mcadamsCoefficient": null,
       "synapsis:preservesProsody": true,
       "synapsis:preservesContent": true
     },

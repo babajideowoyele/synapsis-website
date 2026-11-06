@@ -37,7 +37,7 @@ Use this checklist to assess how Findable, Accessible, Interoperable, and Reusab
 - [ ] **Minimal**: Title and brief description only
 - [ ] **None**: Not described
 
-> **Tip for audiovisual data**: Always document the masking method (blur, pixelation, face swap), software version, and which body regions were masked. Use the SYNAPSIS Metadata Schema template.
+> **Tip for audiovisual data**: Always document the masking method (for example blur, pixelation or skeleton), software version, and which body regions were masked. Use the SYNAPSIS Metadata Schema template.
 
 ### F4. Where is the metadata record searchable?
 
@@ -157,5 +157,5 @@ Count your "Best" and "Good" answers:
 - [ARDC FAIR Self-Assessment Tool](https://ardc.edu.au/resource/fair-data-self-assessment-tool/) — original tool
 - [CESSDA Data Management Expert Guide](https://dmeg.cessda.eu/) — SSH-specific guidance
 - [DANS Data Station SSH](https://dans.knaw.nl/en/social-sciences-and-humanities/) — Dutch SSH data repository
-- [SYNAPSIS Metadata Schema](downloads/templates/metadata-schema.json) — audiovisual masking metadata
-- [SYNAPSIS Masking Report Template](downloads/templates/masking-report.md) — processing provenance
+- [SYNAPSIS Metadata Schema](metadata-schema.json) — audiovisual masking metadata
+- [SYNAPSIS Masking Report Template](masking-report.md) — processing provenance

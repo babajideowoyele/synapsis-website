@@ -54,7 +54,7 @@ This project will collect/generate the following audiovisual data:
 |----------|---------|-------------------|
 | Personal data (GDPR) | Yes/No | De-identification with a masking tool (e.g. MaskAnyone) |
 | Special category data | Yes/No | [Specify measures] |
-| Identifiable faces | Yes/No | Face masking/swapping |
+| Identifiable faces | Yes/No | Face or body masking |
 | Identifiable voices | Yes/No | Voice anonymization |
 | Location data | Yes/No | [Specify measures] |
 | Minors' data | Yes/No | [Additional consent procedures] |
@@ -89,9 +89,9 @@ This project will collect/generate the following audiovisual data:
 
 | Parameter | Selected Option | Rationale |
 |-----------|-----------------|-----------|
-| Face method | [ ] Blur / [ ] Pixelate / [ ] Face swap / [ ] DeepPrivacy2 | [Explain choice] |
+| Face/body method | [ ] Blur / [ ] Pixelate / [ ] Solid fill / [ ] Contours / [ ] Skeleton / [ ] Other (name the tool) | [Explain choice] |
 | Blur intensity | [ ] Low / [ ] Medium / [ ] High | |
-| Voice method | [ ] Pitch shift / [ ] Formant / [ ] None / [ ] Remove | |
+| Voice method | [ ] Remove audio / [ ] McAdams voice masking / [ ] Other (name the tool) / [ ] None | |
 | Pose extraction | [ ] Yes / [ ] No | |
 | Pose model | [ ] MediaPipe / [ ] OpenPose / [ ] YOLO | |
 
@@ -297,6 +297,6 @@ This DMP will be reviewed:
 **Version**: 1.0 | **Last Updated**: January 2026
 
 **References**:
-- NWO Data Management Protocol: https://www.nwo.nl/en/data-management
+- NWO Data Management Protocol: https://www.nwo.nl/en/research-data-management
 - DANS: https://dans.knaw.nl
 - SYNAPSIS: https://synapsismasking.org

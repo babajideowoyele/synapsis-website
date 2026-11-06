@@ -72,12 +72,12 @@ This report documents the de-identification procedures applied to audiovisual re
 
 | Parameter | Setting | Notes |
 |-----------|---------|-------|
-| **Method** | [Blur / Pixelate / Face Swap / DeepPrivacy2] | |
+| **Method** | [Blur / Pixelate / Solid fill / Contours / Skeleton / Other] | |
 | **Intensity** | [Low / Medium / High] | |
 | **Detection model** | [RetinaFace / MTCNN / MediaPipe] | |
 | **Confidence threshold** | [0.X] | Faces below threshold may be missed |
 | **Temporal smoothing** | [Enabled / Disabled] | Reduces flickering |
-| **Expression preservation** | [Yes / No] | For face swap methods |
+| **Expression preservation** | [Yes / No] | For example with face-mesh overlays |
 
 **Rationale for method selection:**
 [Explain why this method was chosen - e.g., "Skeleton replacement selected to preserve body movement for gesture analysis while removing appearance."]
@@ -86,8 +86,8 @@ This report documents the de-identification procedures applied to audiovisual re
 
 | Parameter | Setting | Notes |
 |-----------|---------|-------|
-| **Method** | [Pitch Shift / Formant / Vocoder / None / Removed] | |
-| **Pitch shift** | [+/- X semitones] | |
+| **Method** | [Removed / McAdams voice masking / Other / None] | |
+| **McAdams coefficient** | [e.g. 0.8] | |
 | **Prosody preservation** | [Yes / No] | |
 | **Content intelligibility** | [Preserved / Partially preserved / Not preserved] | |
 

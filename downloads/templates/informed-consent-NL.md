@@ -76,7 +76,7 @@ Gede-identificeerde gegevens kunnen:
 - [ ] Worden gebruikt in publicaties (in geanonimiseerde/geaggregeerde vorm)
 - [ ] Beschikbaar worden gesteld als open data onder [specificeer licentie, bijv. CC-BY]
 
-**Let op**: Alleen gede-identificeerde gegevens worden gedeeld. Uw identiteit wordt niet onthuld.
+**Let op**: Alleen gede-identificeerde gegevens worden gedeeld. We delen uw naam en contactgegevens niet, en we maken de opnames zo moeilijk mogelijk herkenbaar.
 
 ---
 

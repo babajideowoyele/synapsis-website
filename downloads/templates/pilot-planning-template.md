@@ -81,7 +81,7 @@
 
 ### Data Processing
 
-- [ ] Data processing agreement with SYNAPSIS/host institution
+- [ ] Data processing agreement with the host institution (if the tool runs on another institution's server)
 - [ ] Data retention period agreed: ___ days
 - [ ] Data deletion procedure documented
 - [ ] Audit logging requirements confirmed
@@ -92,7 +92,7 @@
 
 ### Deployment Option
 
-- [ ] **Hosted**: Use SYNAPSIS central deployment (recommended for pilots)
+- [ ] **Hosted**: Use a university-hosted MaskAnyone instance (for example Radboud's, for project partners and pilot participants)
 - [ ] **On-premise**: Deploy on institutional infrastructure
 - [ ] **Hybrid**: Central processing with local data storage
 

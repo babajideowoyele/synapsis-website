@@ -93,12 +93,13 @@
         <span class="accent-bar"></span>
         <h1 class="text-4xl font-semibold mb-4 leading-tight">When something goes wrong</h1>
         <p class="text-lg text-carbon-text-secondary max-w-3xl">
-            Six common MaskAnyone failure modes — install errors, container crashes, memory limits, detection failures, tracking loss, missing GPU — diagnosed and fixed.
+            Seven common MaskAnyone problems — Docker not running, port conflicts, container restarts, running out of memory, detection or tracking failures, segmentation glitches, an unused GPU — diagnosed and fixed.
         </p>
 
         <div class="grid md:grid-cols-3 gap-12 mt-12">
             <article class="md:col-span-2 transcript">
-                <h2 class="text-2xl font-semibold mb-2">Learning goal</h2>
+                <h2 class="text-2xl font-semibold mb-2">Goal</h2>
+                <p class="lede">After this tutorial, you can diagnose the seven most common MaskAnyone problems — Docker not running, port conflicts, container restarts, running out of memory, detection or tracking failures, segmentation glitches, an unused GPU — and apply the right fix without needing developer help.</p>
 
                 <div class="toc">
                     <h4>Jump to a symptom</h4>
@@ -114,10 +115,7 @@
                 </div>
 
                 <h2 class="text-2xl font-semibold mt-12 mb-2">Transcript</h2>
-
-                <h3>Goal</h3>
-                <p class="lede">After this tutorial, you can diagnose the six most common MaskAnyone failure modes — install errors, container crashes, memory limits, detection failures, tracking loss, segmentation glitches — and apply the right fix without needing developer help.</p>
-                <p>Something broke. Container won't start, mask jumps off the body, GPU isn't being used. <strong>Six fixes, five minutes.</strong> Find your symptom, jump to the timecode, you're back in business.</p>
+                <p>Something broke. Container won't start, mask jumps off the body, GPU isn't being used. <strong>Seven problems, seven fixes.</strong> Find your symptom below and you're back in business.</p>
 
                 <h3 id="daemon">1. "Cannot connect to Docker daemon"</h3>
                 <p>If you see this error, Docker isn't running.</p>
@@ -126,8 +124,8 @@
                 <p>If it still won't connect on Linux, check <code>systemctl status docker</code> to see what the service is complaining about.</p>
 
                 <h3 id="port">2. "Port already in use"</h3>
-                <p>If you see "address already in use" on port 8080 or 443, something else is using that port.</p>
-                <p>Two fixes. Either stop whatever's already on that port — <code>lsof -i :8080</code> will tell you what — or edit <code>docker-compose.yml</code> and map MaskAnyone to a different port like 8081.</p>
+                <p>If you see "address already in use" or "driver failed programming external connectivity" for port 443, something else is using that port.</p>
+                <p>Stop whatever is already on port 443 (<code>lsof -i :443</code> on Mac or Linux, <code>netstat -ano | findstr :443</code> on Windows tells you what), then start MaskAnyone again. Moving MaskAnyone to another port is possible but needs changes in more than one place; ask your IT team or open an issue first.</p>
 
                 <h3 id="restart">3. Containers keep restarting</h3>
                 <p>If a container keeps cycling — restarting, exiting, restarting again — look at its logs. That's where the real error is.</p>
@@ -136,7 +134,7 @@
 
                 <h3 id="oom">4. "Out of memory" during processing</h3>
                 <p>Different from the install-time OOM. This one hits mid-job, usually on a long high-resolution video.</p>
-                <p>Three fixes. <strong>One</strong>: split the video into shorter segments and process them separately. <strong>Two</strong>: re-encode to a lower resolution if your analysis tolerates it. <strong>Three</strong>: move that specific video to a beefier machine — cloud GPU by the hour is roughly the cost of a coffee.</p>
+                <p>Three fixes. <strong>One</strong>: split the video into shorter segments and process them separately. <strong>Two</strong>: re-encode to a lower resolution if your analysis tolerates it. <strong>Three</strong>: run it on a bigger machine your ethics approval allows, such as your university's GPU server. Do not move sensitive recordings to rented cloud hardware without that approval.</p>
 
                 <h3 id="detection">5. Detection / tracking failures</h3>
                 <p><strong>Detection failure</strong>: the model didn't notice someone in the frame. Common with small distant figures, dim lighting, weird camera angles. Add them by hand. Click on the person in their first visible frame — the manual prompt becomes the seed for tracking the rest of the video.</p>
@@ -152,8 +150,8 @@
                 <p>If this command fails, your container can't see the GPU. Go back to the <a href="deepdive-installation.html">installation deep dive</a>, section on the NVIDIA Container Toolkit.</p>
 
                 <h3>Recap</h3>
-                <p>Six symptoms. Docker daemon — start Docker. Port collision — stop the conflict or remap. Container restart loop — read the logs, probably memory. Mid-job OOM — segment, downsize, or move to bigger hardware. Detection or tracking failure — click to fix in the editor. GPU missing — verify with nvidia-smi inside Docker.</p>
-                <blockquote>If your problem isn't one of these six, open an issue on the MaskAnyone GitHub repo. Paste the relevant chunk of <code>docker-compose logs</code> — that's the fastest way to get help.</blockquote>
+                <p>Seven symptoms. Docker daemon — start Docker. Port collision — stop the conflict or remap. Container restart loop — read the logs, probably memory. Mid-job OOM — segment, downsize, or move to bigger hardware. Detection or tracking failure — click to fix in the editor. GPU missing — verify with nvidia-smi inside Docker.</p>
+                <blockquote>If your problem isn't one of these seven, open an issue on the MaskAnyone GitHub repo. Paste the relevant chunk of <code>docker compose -f docker-compose-local.yml logs</code> — that's the fastest way to get help.</blockquote>
             </article>
 
             <aside>
