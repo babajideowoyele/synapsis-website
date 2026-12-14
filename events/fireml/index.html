@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="tdm-reservation" content="1">
+    <link rel="icon" href="../../favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32x32.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="../../apple-touch-icon-180x180.png">
+    <title>fireML: machine learning for fire and emergency services · SYNAPSIS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <link rel="stylesheet" href="../../theme.css">
+    <script src="../../theme.js"></script>
+    <script>
+        tailwind.config = {
+            theme: { extend: {
+                fontFamily: { 'sans': ['IBM Plex Sans','sans-serif'], 'mono': ['IBM Plex Mono','monospace'] },
+                colors: { 'carbon': {
+                    'bg': 'var(--color-bg)', 'bg-hover': 'var(--color-bg-hover)',
+                    'border': 'var(--color-border)', 'text': 'var(--color-text)',
+                    'text-secondary': 'var(--color-text-secondary)',
+                }}
+            }}
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'IBM Plex Sans', sans-serif;
+            background-color: var(--color-bg);
+            color: var(--color-text);
+        }
+        .accent-bar { height: 3px; background: var(--color-accent); }
+        .card { border: 1px solid var(--color-border); background: var(--color-bg); }
+        .label-mono {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 11px; text-transform: uppercase; letter-spacing: 0.12em;
+            color: var(--color-text-secondary);
+        }
+        .pictogram {
+            width: 40px; height: 40px;
+            border: 1px solid var(--color-border);
+            display: flex; align-items: center; justify-content: center;
+            flex-shrink: 0;
+        }
+        .stage-rule { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.25rem; }
+        .stage-rule .num {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 11px; letter-spacing: 0.12em;
+            color: var(--color-text-secondary); white-space: nowrap;
+        }
+        .stage-rule .line { flex: 1; height: 1px; background: var(--color-border); }
+        table.spec { width: 100%; border-collapse: collapse; font-size: 13px; }
+        table.spec th, table.spec td {
+            border: 1px solid var(--color-border);
+            padding: 8px 10px; text-align: left; vertical-align: top;
+        }
+        table.spec th {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+            color: var(--color-text-secondary); font-weight: 500;
+            background: var(--color-bg-hover);
+        }
+        table.spec td:first-child { white-space: nowrap; font-weight: 500; }
+        .scroll-x { overflow-x: auto; }
+        .stealth-banner {
+            background: var(--color-bg-hover);
+            border-bottom: 1px solid var(--color-border);
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 11px; color: var(--color-text-secondary);
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+
+    <div class="stealth-banner">
+        <div class="container mx-auto px-6 py-2 flex justify-between items-center">
+            <span><i class="fas fa-eye-slash mr-2"></i> Private preview: please do not share publicly yet</span>
+            <button onclick="toggleTheme()" class="theme-toggle" title="Toggle dark mode" style="width:24px;height:24px;">
+                <i class="fas fa-moon" style="font-size:11px;"></i><i class="fas fa-sun" style="font-size:11px;"></i>
+            </button>
+        </div>
+    </div>
+
+    <header class="border-b border-carbon-border bg-white">
+        <div class="accent-bar"></div>
+        <div class="container mx-auto px-6 py-5">
+            <div class="flex justify-between items-center gap-4">
+                <a href="../../index.html" class="flex items-center gap-2 text-lg font-semibold tracking-tight">
+                    <img src="../../logo-mark.svg" alt="" class="h-6 w-auto">
+                    SYNAPSIS
+                </a>
+                <span class="label-mono">fireML · Tilburg 2027</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="container mx-auto px-6 py-16 md:py-20 max-w-4xl">
+        <div class="label-mono mb-4"><i class="fas fa-fire-flame-curved mr-2"></i>Event · Tilburg University · 2027, date to be confirmed</div>
+        <h1 class="text-3xl md:text-5xl font-semibold tracking-tight leading-tight mb-6">fireML: machine learning for fire and emergency services</h1>
+        <p class="text-lg text-carbon-text-secondary leading-relaxed mb-4">
+            fireML is a one-day event at Tilburg University on machine learning and computer vision for fire and emergency services. It brings together ML researchers, people from Dutch safety regions who collect and use video, and research software engineers who build tools that can run inside public organisations.
+        </p>
+        <p class="text-lg text-carbon-text-secondary leading-relaxed mb-4">
+            The event looks at both directions: how ML and computer vision can help fire and emergency services, and how fire and emergency services can help ML and computer vision.
+        </p>
+        <p class="text-lg text-carbon-text-secondary leading-relaxed">
+            Privacy is part of every session. Emergency footage shows bystanders, victims and responders. Most of it cannot be shared or used for research. Masking the people in it is one way to make it usable.
+        </p>
+        <div class="flex flex-wrap gap-6 mt-8 text-sm">
+            <span><i class="fas fa-user-group mr-2 text-carbon-text-secondary"></i>Organised by Babajide Owoyele, Wim Pouw and the Netherlands eScience Center</span>
+            <span><i class="fas fa-location-dot mr-2 text-carbon-text-secondary"></i>Tilburg University</span>
+        </div>
+    </section>
+
+    <!-- Direction 1 -->
+    <section class="container mx-auto px-6 pb-14 max-w-4xl">
+        <div class="stage-rule"><span class="num">01 · ML AND CV FOR EMERGENCY SERVICES</span><span class="line"></span></div>
+        <h2 class="text-2xl font-semibold mb-6"><i class="fas fa-truck-medical mr-2"></i>How ML and computer vision can help fire and emergency services</h2>
+        <div class="scroll-x">
+        <table class="spec">
+            <thead><tr><th>Area</th><th>Examples</th></tr></thead>
+            <tbody>
+                <tr><td><i class="fas fa-person-falling-burst mr-2"></i>Finding people</td><td>Detecting people in smoke, darkness or rubble with thermal and drone cameras; indoor drones searching collapsed or burning buildings</td></tr>
+                <tr><td><i class="fas fa-fire mr-2"></i>Reading the fire</td><td>Detecting smoke and flames early, finding hotspots in thermal images, estimating how a fire spreads</td></tr>
+                <tr><td><i class="fas fa-cube mr-2"></i>Understanding the scene</td><td>3D models of buildings and incident sites from drone footage; maps for command-and-control rooms</td></tr>
+                <tr><td><i class="fas fa-shield-heart mr-2"></i>Protecting operators</td><td>Masking disturbing content for drone pilots and remote operators who cannot look away, while still showing that a person is there</td></tr>
+                <tr><td><i class="fas fa-share-nodes mr-2"></i>Sharing footage safely</td><td>Masking people, number plates and other identifying details automatically before footage goes to insurers, partner regions or training</td></tr>
+                <tr><td><i class="fas fa-box-archive mr-2"></i>Keeping footage longer</td><td>Keeping a masked version (poses, 3D scene, de-identified video) for training and incident reviews, instead of deleting everything after a few weeks</td></tr>
+                <tr><td><i class="fas fa-chalkboard-user mr-2"></i>Training and debriefing</td><td>Reconstructing incidents for review; producing synthetic scenarios for exercises</td></tr>
+            </tbody>
+        </table>
+        </div>
+    </section>
+
+    <!-- Direction 2 -->
+    <section class="container mx-auto px-6 pb-14 max-w-4xl">
+        <div class="stage-rule"><span class="num">02 · EMERGENCY SERVICES FOR ML AND CV</span><span class="line"></span></div>
+        <h2 class="text-2xl font-semibold mb-6"><i class="fas fa-microchip mr-2"></i>How fire and emergency services can help ML and computer vision</h2>
+        <div class="scroll-x">
+        <table class="spec">
+            <thead><tr><th>Area</th><th>Examples</th></tr></thead>
+            <tbody>
+                <tr><td><i class="fas fa-smog mr-2"></i>Hard test conditions</td><td>Smoke, darkness, heat haze, thermal and sonar images, drone and body-camera viewpoints. Most models are trained on clear daylight images and fail in these conditions</td></tr>
+                <tr><td><i class="fas fa-person-walking-with-cane mr-2"></i>People that models miss</td><td>People lying down, injured, partly covered, or with bodies that differ from those in common training sets. Exercise actors who play victims can give consented, realistic data</td></tr>
+                <tr><td><i class="fas fa-scale-balanced mr-2"></i>Real costs of errors</td><td>A false alarm sends a crew; a missed person can cost a life. Drone person detection in practice is set at a high confidence threshold because lower settings mistake objects such as gas bottles for people</td></tr>
+                <tr><td><i class="fas fa-laptop mr-2"></i>Real limits on deployment</td><td>Models must run offline, on a laptop or on the drone, with short delays and without sending data to cloud services</td></tr>
+                <tr><td><i class="fas fa-user-check mr-2"></i>Expert judgement</td><td>Firefighters and drone pilots can say which errors matter and which do not, which gives better evaluation criteria than accuracy alone</td></tr>
+                <tr><td><i class="fas fa-gavel mr-2"></i>Rules for sensitive data</td><td>Emergency footage falls under the GDPR, the Archives Act and freedom-of-information requests at the same time. This makes it a strong test case for how ML research should handle sensitive data, and for masking as a route to open datasets</td></tr>
+            </tbody>
+        </table>
+        </div>
+    </section>
+
+    <!-- Aims -->
+    <section class="container mx-auto px-6 pb-14 max-w-4xl">
+        <div class="stage-rule"><span class="num">03 · AIMS</span><span class="line"></span></div>
+        <h2 class="text-2xl font-semibold mb-6"><i class="fas fa-bullseye mr-2"></i>Aims</h2>
+        <ol class="space-y-3 text-carbon-text-secondary leading-relaxed list-decimal pl-5">
+            <li>Map the ML problems that safety regions actually have, in their own words.</li>
+            <li>Collect the conditions and cases from emergency work where current ML and computer vision models fail.</li>
+            <li>Show what open, locally run tools can already do, using synthetic and masked footage.</li>
+            <li>Agree on what a shared masked or synthetic benchmark dataset for emergency video would need: content, annotation, consent, licence and legal basis.</li>
+            <li>Start collaborations between researchers, safety regions and research software engineers.</li>
+        </ol>
+    </section>
+
+    <!-- Who -->
+    <section class="container mx-auto px-6 pb-14 max-w-4xl">
+        <div class="stage-rule"><span class="num">04 · WHO SHOULD COME</span><span class="line"></span></div>
+        <h2 class="text-2xl font-semibold mb-6"><i class="fas fa-users mr-2"></i>Who should come</h2>
+        <div class="grid md:grid-cols-2 gap-4">
+            <div class="card p-5 flex gap-4"><div class="pictogram"><i class="fas fa-eye"></i></div><div><div class="font-semibold mb-1">ML and computer vision researchers</div><div class="text-sm text-carbon-text-secondary">Detection, segmentation, thermal imaging, pose, fire and smoke</div></div></div>
+            <div class="card p-5 flex gap-4"><div class="pictogram"><i class="fas fa-fire-extinguisher"></i></div><div><div class="font-semibold mb-1">Safety regions and emergency services</div><div class="text-sm text-carbon-text-secondary">Fire services, drone teams, control rooms and their partners</div></div></div>
+            <div class="card p-5 flex gap-4"><div class="pictogram"><i class="fas fa-code"></i></div><div><div class="font-semibold mb-1">Research software engineers</div><div class="text-sm text-carbon-text-secondary">eScience Center, SURF, university research IT</div></div></div>
+            <div class="card p-5 flex gap-4"><div class="pictogram"><i class="fas fa-scale-balanced"></i></div><div><div class="font-semibold mb-1">Legal and ethics researchers</div><div class="text-sm text-carbon-text-secondary">Data protection, archiving, privacy officers</div></div></div>
+        </div>
+    </section>
+
+    <!-- Programme -->
+    <section class="container mx-auto px-6 pb-20 max-w-4xl">
+        <div class="stage-rule"><span class="num">05 · DRAFT PROGRAMME</span><span class="line"></span></div>
+        <h2 class="text-2xl font-semibold mb-6"><i class="fas fa-clock mr-2"></i>Draft programme (one day)</h2>
+        <div class="scroll-x">
+        <table class="spec">
+            <thead><tr><th>Time</th><th>Session</th></tr></thead>
+            <tbody>
+                <tr><td>09:30</td><td>Welcome and aims</td></tr>
+                <tr><td>09:45</td><td>Talks from safety regions: what they record, what they need, what stops them</td></tr>
+                <tr><td>10:45</td><td>Talks from research: masking, synthetic footage, open models for detection and segmentation</td></tr>
+                <tr><td>12:00</td><td>Lunch with posters and live demos</td></tr>
+                <tr><td>13:00</td><td>Hands-on: run masking and detection on synthetic and masked footage</td></tr>
+                <tr><td>14:30</td><td>Group work: requirements for a shared benchmark dataset</td></tr>
+                <tr><td>15:45</td><td>Report back and agree next steps</td></tr>
+                <tr><td>16:30</td><td>Close and drinks</td></tr>
+            </tbody>
+        </table>
+        </div>
+        <p class="text-sm text-carbon-text-secondary mt-4"><i class="fas fa-circle-info mr-2"></i>Date, room and registration will follow.</p>
+    </section>
+
+    <footer class="border-t border-carbon-border bg-carbon-bg-hover">
+        <div class="container mx-auto px-6 py-10">
+            <div class="flex flex-col md:flex-row justify-between gap-6 text-xs text-carbon-text-secondary">
+                <div class="flex items-center gap-2 text-carbon-text">
+                    <img src="../../logo-mark.svg" alt="" class="h-5 w-auto">
+                    <span class="font-semibold">SYNAPSIS</span>
+                </div>
+                <div class="flex flex-col md:items-end gap-2">
+                    <a href="../../index.html" class="hover:text-carbon-text inline-flex items-center gap-1"><i class="fas fa-arrow-left text-[10px]"></i> Back to SYNAPSIS</a>
+                    <span class="label-mono">fireML · Owoyele · Pouw · eScience Center</span>
+                </div>
+            </div>
+            <div class="mt-8 pt-6 border-t border-carbon-border text-xs text-carbon-text-secondary">© 2026 SYNAPSIS. Use of this site's content for AI/ML training is not permitted (text-and-data-mining rights reserved, EU Directive 2019/790 Art. 4(3)).</div>
+        </div>
+    </footer>
+
+<script data-goatcounter="https://synapsis-masking.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
