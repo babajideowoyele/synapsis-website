@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//SYNAPSIS//(un)Masking Audio-Visual Data 2027//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:unmasking-tilburg-2027@synapsismasking.org
+DTSTAMP:20261218T000000Z
+DTSTART:20270111T093000Z
+DTEND:20270111T133000Z
+SUMMARY:(un)Masking Audio-Visual Data (Tilburg University)
+DESCRIPTION:Informal sandbox event on privacy and analytic value in video
+  and audio research data. MaskAnyone demo\, data walk-throughs\, lunch\, 
+ sandbox and co-creation.\n\nAgenda and registration: https://synapsismask
+ ing.org/events/unmasking/
+LOCATION:Blackbox Theatre\, Tilburg University\, Warandelaan 2\, 5037 AB Ti
+ lburg
+URL:https://synapsismasking.org/events/unmasking/
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+END:VEVENT
+END:VCALENDAR

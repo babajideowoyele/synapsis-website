@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="tdm-reservation" content="1">
+    <meta name="description" content="(un)Masking Audio-Visual Data: an informal sandbox event at Tilburg University on privacy and analytic value in video and audio research data. Monday 11 January 2027, Blackbox Theatre.">
+    <link rel="icon" href="../../favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32x32.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="../../apple-touch-icon-180x180.png">
+    <title>(un)Masking Audio-Visual Data · Tilburg University · SYNAPSIS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <link rel="stylesheet" href="../../theme.css">
+    <script src="../../theme.js"></script>
+    <script>
+        tailwind.config = {
+            theme: { extend: {
+                fontFamily: { 'sans': ['IBM Plex Sans','sans-serif'], 'mono': ['IBM Plex Mono','monospace'] },
+                colors: { 'carbon': {
+                    'bg': 'var(--color-bg)', 'bg-hover': 'var(--color-bg-hover)',
+                    'border': 'var(--color-border)', 'text': 'var(--color-text)',
+                    'text-secondary': 'var(--color-text-secondary)',
+                }}
+            }}
+        }
+    </script>
+    <style>
+        body { font-family: 'IBM Plex Sans', sans-serif; background-color: var(--color-bg); color: var(--color-text); }
+        .accent-bar { height: 3px; background: var(--color-accent); }
+        .card { border: 1px solid var(--color-border); background: var(--color-bg); }
+        .label-mono { font-family: 'IBM Plex Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--color-text-secondary); }
+        .pictogram { width: 40px; height: 40px; border: 1px solid var(--color-border); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+        .stage-rule { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.25rem; }
+        .stage-rule .num { font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: var(--color-text-secondary); white-space: nowrap; }
+        .stage-rule .line { flex: 1; height: 1px; background: var(--color-border); }
+        table.spec { width: 100%; border-collapse: collapse; font-size: 14px; }
+        table.spec th, table.spec td { border: 1px solid var(--color-border); padding: 10px 12px; text-align: left; vertical-align: top; }
+        table.spec th { font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-text-secondary); font-weight: 500; background: var(--color-bg-hover); }
+        table.spec td:first-child { white-space: nowrap; font-family: 'IBM Plex Mono', monospace; font-size: 13px; }
+        table.spec tr.soft td { color: var(--color-text-secondary); }
+        .scroll-x { overflow-x: auto; }
+        .btn-primary { display: inline-flex; align-items: center; gap: .5rem; padding: .75rem 1.25rem; background: var(--color-text); color: var(--color-bg); font-weight: 500; }
+        .btn-primary:hover { opacity: .85; }
+        .btn-ghost { display: inline-flex; align-items: center; gap: .5rem; padding: .75rem 1.25rem; border: 1px solid var(--color-border); }
+        .btn-ghost:hover { background: var(--color-bg-hover); }
+        figure img { width: 100%; height: auto; display: block; border: 1px solid var(--color-border); }
+    </style>
+</head>
+<body class="min-h-screen">
+
+    <header class="border-b border-carbon-border bg-white">
+        <div class="accent-bar"></div>
+        <div class="container mx-auto px-6 py-5">
+            <div class="flex justify-between items-center gap-4">
+                <a href="../../index.html" class="flex items-center gap-2 text-lg font-semibold tracking-tight">
+                    <img src="../../logo-mark.svg" alt="" class="h-6 w-auto">
+                    SYNAPSIS
+                </a>
+                <div class="flex items-center gap-4">
+                    <span class="label-mono hidden sm:inline">Tilburg University · 11 Jan 2027</span>
+                    <button onclick="toggleTheme()" class="theme-toggle" title="Toggle dark mode" style="width:28px;height:28px;">
+                        <i class="fas fa-moon" style="font-size:12px;"></i><i class="fas fa-sun" style="font-size:12px;"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="container mx-auto px-6 py-14 md:py-20 max-w-4xl">
+        <div class="label-mono mb-4"><i class="fas fa-people-group mr-2"></i>Sandbox event · Tilburg University</div>
+        <h1 class="text-3xl md:text-5xl font-semibold tracking-tight leading-tight mb-6">(un)Masking Audio-Visual Data</h1>
+        <p class="text-lg text-carbon-text-secondary leading-relaxed mb-4">
+            Video and audio recordings are some of the richest data researchers collect, and some of the hardest to share. Faces, voices, bodies and backgrounds identify people, but they are often exactly what the analysis needs.
+        </p>
+        <p class="text-lg text-carbon-text-secondary leading-relaxed">
+            This informal get-together brings together researchers, data stewards and IT staff to look at how far privacy risks can be reduced while keeping the data useful for analysis: the opportunities, the tensions and the paradoxes.
+        </p>
+
+        <div class="grid sm:grid-cols-3 gap-4 mt-10">
+            <div class="card p-5"><div class="label-mono mb-2">Date</div><div class="font-semibold">Monday 11 January 2027</div><div class="text-sm text-carbon-text-secondary mt-1">10:30 – 14:30, lunch included</div></div>
+            <div class="card p-5"><div class="label-mono mb-2">Venue</div><div class="font-semibold">Blackbox Theatre</div><div class="text-sm text-carbon-text-secondary mt-1">Tilburg University campus</div></div>
+            <div class="card p-5"><div class="label-mono mb-2">Cost</div><div class="font-semibold">Free</div><div class="text-sm text-carbon-text-secondary mt-1">Please register by 6 January</div></div>
+        </div>
+
+        <div class="flex flex-wrap gap-3 mt-8">
+            <a id="register-btn" href="#register" class="btn-primary"><i class="fas fa-pen-to-square"></i> Register</a>
+            <a href="unmasking-2027.ics" class="btn-ghost"><i class="fas fa-calendar-plus"></i> Add to calendar</a>
+            <a href="#agenda" class="btn-ghost"><i class="fas fa-clock"></i> Agenda</a>
+        </div>
+
+        <div class="flex flex-wrap gap-6 mt-8 text-sm text-carbon-text-secondary">
+            <span><i class="fas fa-user-group mr-2"></i>Hosted by Eleonora Sciubba, Sofia Ulnyrova and Sumbul Syed, co-organised with Babajide Owoyele and Wim Pouw</span>
+            <span><i class="fas fa-hand-holding-dollar mr-2"></i>Funded by the REDES Seed Money Grant, Tilburg University</span>
+        </div>
+    </section>
+
+    <!-- Image -->
+    <section class="container mx-auto px-6 pb-14 max-w-4xl">
+        <figure>
+            <img src="masked-still.jpg" alt="A resuscitation training room in which every clinician is masked as a silhouette with a pose skeleton drawn over the body" loading="lazy">
+            <figcaption class="text-sm text-carbon-text-secondary mt-3">A resuscitation training room after masking: faces and bodies hidden, movement kept as a pose skeleton. What is still useful for analysis, and what is lost?</figcaption>
+        </figure>
+    </section>
+
+    <!-- Agenda -->
+    <section id="agenda" class="container mx-auto px-6 pb-14 max-w-4xl">
+        <div class="stage-rule"><span class="num">01 · TENTATIVE AGENDA</span><span class="line"></span></div>
+        <h2 class="text-2xl font-semibold mb-6"><i class="fas fa-clock mr-2"></i>Agenda (tentative)</h2>
+        <p class="text-carbon-text-secondary leading-relaxed mb-5">This agenda is tentative and may still change. We will add the names of the speakers once they are confirmed.</p>
+        <div class="scroll-x">
+        <table class="spec">
+            <thead><tr><th>Time</th><th>Session</th><th>Who</th></tr></thead>
+            <tbody>
+                <tr class="soft"><td>10:15</td><td>Walk-in with coffee</td><td></td></tr>
+                <tr><td>10:30</td><td><strong>Welcome</strong><br><span class="text-carbon-text-secondary">Why we are here, and the idea of a sandbox for sensitive audio-visual data</span></td><td>Eleonora Sciubba, Sofia Ulnyrova</td></tr>
+                <tr><td>10:45</td><td><strong>MaskAnyone: introduction and live demo</strong><br><span class="text-carbon-text-secondary">An open-source tool that masks faces, bodies and voices in video and audio, and keeps movement data for analysis. What it can and cannot do</span></td><td>Babajide Owoyele</td></tr>
+                <tr><td>11:15</td><td><strong>Data walk-throughs: show and tell</strong><br><span class="text-carbon-text-secondary">Short presentations (about 10 minutes) by researchers on their own recordings: what they have, what stops them sharing it, and what must survive masking. Questions and discussion after each</span></td><td>Invited speakers and participants</td></tr>
+                <tr><td>12:30</td><td><strong>Lunch</strong></td><td>Everyone</td></tr>
+                <tr><td>13:30</td><td><strong>Sandbox and co-creation</strong><br><span class="text-carbon-text-secondary">An open conversation: what would you need to mask, share or archive your data, what should the tools do better, and what should we work on together</span></td><td>Sofia Ulnyrova, with everyone</td></tr>
+                <tr class="soft"><td>14:30</td><td>Close</td><td></td></tr>
+            </tbody>
+        </table>
+        </div>
+    </section>
+
+    <!-- Pitch -->
+    <section class="container mx-auto px-6 pb-14 max-w-4xl">
+        <div class="stage-rule"><span class="num">02 · PRESENT YOUR DATA</span><span class="line"></span></div>
+        <h2 class="text-2xl font-semibold mb-6"><i class="fas fa-microphone-lines mr-2"></i>Present your data</h2>
+        <p class="text-carbon-text-secondary leading-relaxed mb-5">
+            Do you work with video or audio recordings of people? We invite you to present your data in a short walk-through of about 10 minutes. Slides are optional, and early questions are just as welcome as finished projects. Tell us when you register.
+        </p>
+        <div class="grid md:grid-cols-2 gap-4">
+            <div class="card p-5 flex gap-4"><div class="pictogram"><i class="fas fa-film"></i></div><div><div class="font-semibold mb-1">1. What data do you have?</div><div class="text-sm text-carbon-text-secondary">Video, audio, eye-tracking scene video, interviews, lab or field recordings</div></div></div>
+            <div class="card p-5 flex gap-4"><div class="pictogram"><i class="fas fa-share-nodes"></i></div><div><div class="font-semibold mb-1">2. What would you like to do with it?</div><div class="text-sm text-carbon-text-secondary">Share, archive, reuse, publish or teach with it</div></div></div>
+            <div class="card p-5 flex gap-4"><div class="pictogram"><i class="fas fa-lock"></i></div><div><div class="font-semibold mb-1">3. What stops you?</div><div class="text-sm text-carbon-text-secondary">Consent, ethics review, the GDPR, storage, time or tools</div></div></div>
+            <div class="card p-5 flex gap-4"><div class="pictogram"><i class="fas fa-person-rays"></i></div><div><div class="font-semibold mb-1">4. What must survive masking?</div><div class="text-sm text-carbon-text-secondary">Facial expression, gaze, gesture, voice, the scene, or only movement</div></div></div>
+        </div>
+        <p class="text-sm text-carbon-text-secondary mt-5"><i class="fas fa-mask mr-2"></i>You can show your data. If you would like to show a masked version as well, you can mask a clip yourself with <a href="../../masking-lite/" class="underline">Masking Lite</a>, which runs in your browser and does not upload your video.</p>
+        <p class="text-sm font-semibold mt-3"><i class="fas fa-mobile-screen mr-2"></i>Recording or photographing the data shown, including with phones, is strictly not allowed.</p>
+    </section>
+
+    <!-- Who -->
+    <section class="container mx-auto px-6 pb-14 max-w-4xl">
+        <div class="stage-rule"><span class="num">03 · WHO SHOULD COME</span><span class="line"></span></div>
+        <h2 class="text-2xl font-semibold mb-6"><i class="fas fa-users mr-2"></i>Who should come</h2>
+        <div class="grid md:grid-cols-2 gap-4">
+            <div class="card p-5 flex gap-4"><div class="pictogram"><i class="fas fa-video"></i></div><div><div class="font-semibold mb-1">Researchers who record people</div><div class="text-sm text-carbon-text-secondary">Interaction, gesture, faces, clinical consultations, classrooms, games, interviews</div></div></div>
+            <div class="card p-5 flex gap-4"><div class="pictogram"><i class="fas fa-graduation-cap"></i></div><div><div class="font-semibold mb-1">PhD candidates and research master students</div><div class="text-sm text-carbon-text-secondary">Especially if you are planning a study with recordings</div></div></div>
+            <div class="card p-5 flex gap-4"><div class="pictogram"><i class="fas fa-folder-tree"></i></div><div><div class="font-semibold mb-1">Data stewards, ethics and privacy staff</div><div class="text-sm text-carbon-text-secondary">Data representatives, ethics committee secretaries, information managers, the Research Data Office</div></div></div>
+            <div class="card p-5 flex gap-4"><div class="pictogram"><i class="fas fa-server"></i></div><div><div class="font-semibold mb-1">IT and lab support</div><div class="text-sm text-carbon-text-secondary">Research software engineers, lab managers and technicians, research IT</div></div></div>
+        </div>
+        <p class="text-carbon-text-secondary leading-relaxed mt-5">
+            The event is for the Tilburg University community. Colleagues from partner organisations who work with Tilburg departments are welcome too.
+        </p>
+    </section>
+
+    <!-- Practical -->
+    <section class="container mx-auto px-6 pb-14 max-w-4xl">
+        <div class="stage-rule"><span class="num">04 · PRACTICAL</span><span class="line"></span></div>
+        <h2 class="text-2xl font-semibold mb-6"><i class="fas fa-circle-info mr-2"></i>Practical information</h2>
+        <ul class="space-y-3 text-carbon-text-secondary leading-relaxed">
+            <li><i class="fas fa-language mr-2 w-4"></i>The event is in English.</li>
+            <li><i class="fas fa-utensils mr-2 w-4"></i>Lunch is included. Tell us about dietary requirements when you register.</li>
+            <li><i class="fas fa-camera-retro mr-2 w-4"></i>Recording or photographing the data shown, including with phones, is strictly not allowed.</li>
+            <li><i class="fas fa-laptop mr-2 w-4"></i>No preparation is needed. If you want to try masking yourself, bring a laptop and open <a href="../../masking-lite/" class="underline">Masking Lite</a> in your browser.</li>
+            <li><i class="fas fa-universal-access mr-2 w-4"></i>Let us know if you need anything to take part fully.</li>
+        </ul>
+    </section>
+
+    <!-- Register -->
+    <section id="register" class="container mx-auto px-6 pb-20 max-w-4xl">
+        <div class="stage-rule"><span class="num">05 · REGISTER</span><span class="line"></span></div>
+        <h2 class="text-2xl font-semibold mb-6"><i class="fas fa-pen-to-square mr-2"></i>Register</h2>
+        <p class="text-carbon-text-secondary leading-relaxed mb-6">
+            Registration is free and open until Wednesday 6 January 2027. Places are limited, so please register even if you are not sure yet.
+        </p>
+        <div class="card mb-6" style="padding:0;">
+            <iframe src="https://forms.cloud.microsoft/e/nnSUF2PnUn?embed=true" title="Registration form: (un)Masking Audio-Visual Data" style="width:100%; height:900px; border:none; display:block;" loading="lazy" allowfullscreen></iframe>
+        </div>
+        <p class="text-sm text-carbon-text-secondary mb-4">If the form does not show above, or asks you to sign in, open it in a new tab:</p>
+        <div class="flex flex-wrap gap-3">
+            <a id="register-form" href="https://forms.cloud.microsoft/e/nnSUF2PnUn" class="btn-primary" target="_blank" rel="noopener"><i class="fas fa-arrow-up-right-from-square"></i> Open the registration form</a>
+            <a href="mailto:contact@synapsismasking.org?subject=(un)Masking%20Audio-Visual%20Data%2C%2011%20January" class="btn-ghost"><i class="fas fa-envelope"></i> Questions</a>
+        </div>
+        <p class="text-xs text-carbon-text-secondary mt-6">
+            This event is funded by the REDES Seed Money Grant (Academic Collaborative Center Resilient Democratic Society, Tilburg University) as part of the REDES Sandbox, and organised with SYNAPSIS, a project on privacy-preserving audio-visual research data.
+        </p>
+    </section>
+
+    <footer class="border-t border-carbon-border bg-carbon-bg-hover">
+        <div class="container mx-auto px-6 py-10">
+            <div class="flex flex-col md:flex-row justify-between gap-6 text-xs text-carbon-text-secondary">
+                <div class="flex items-center gap-2 text-carbon-text">
+                    <img src="../../logo-mark.svg" alt="" class="h-5 w-auto">
+                    <span class="font-semibold">SYNAPSIS</span>
+                </div>
+                <div class="flex flex-col md:items-end gap-2">
+                    <a href="../../index.html" class="hover:text-carbon-text inline-flex items-center gap-1"><i class="fas fa-arrow-left text-[10px]"></i> Back to SYNAPSIS</a>
+                    <span class="label-mono">(un)Masking Audio-Visual Data · Tilburg University · 2027</span>
+                </div>
+            </div>
+            <div class="mt-8 pt-6 border-t border-carbon-border text-xs text-carbon-text-secondary">© 2026 SYNAPSIS. Use of this site's content for AI/ML training is not permitted (text-and-data-mining rights reserved, EU Directive 2019/790 Art. 4(3)).</div>
+        </div>
+    </footer>
+
+<script>
+    // Until the form link is filled in, both register buttons scroll to the register section.
+    (function () {
+        var f = document.getElementById('register-form');
+        if (f && f.getAttribute('href') === 'FORM_URL') {
+            f.removeAttribute('href'); f.removeAttribute('target');
+            f.style.opacity = '.5'; f.style.cursor = 'default';
+            f.innerHTML = '<i class="fas fa-hourglass-half"></i> Registration form opens soon';
+        } else if (f) {
+            // the hero button scrolls to the embedded form in #register
+        }
+    })();
+</script>
+<script data-goatcounter="https://synapsis-masking.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
