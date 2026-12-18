@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- The browser itself blocks this page from sending data anywhere except the anonymous visit counter. -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://gc.zgo.at; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://synapsis-masking.goatcounter.com; connect-src 'self' https://synapsis-masking.goatcounter.com; form-action 'none'; base-uri 'none'">
+    <title>DPIA for video and audio research | SYNAPSIS</title>
+    <meta name="description" content="Answer a few questions about your video or audio study, see the privacy risks change as you choose, and download a draft DPIA in Word for your university.">
+    <meta name="robots" content="noindex">
+    <meta name="tdm-reservation" content="1">
+    <link rel="icon" href="../favicon.ico" sizes="any">
+    <link rel="stylesheet" href="../theme.css">
+    <link rel="stylesheet" href="dpia.css">
+    <script src="../theme.js"></script>
+</head>
+<body>
+    <header>
+        <a href="../index.html"><img src="../logo-mark.svg" alt="" width="32" height="32"><span>SYNAPSIS</span></a>
+        <button id="theme" type="button">Light or dark</button>
+    </header>
+    <p class="draft"><strong>Draft.</strong> This tool is being tested and has not been reviewed by a privacy officer yet. Do not rely on it alone.</p>
+
+    <div class="layout">
+        <main id="main"></main>
+        <aside aria-label="Your recording">
+            <div id="scene"></div>
+            <p id="caption" aria-live="polite"></p>
+            <div class="maskot"><canvas id="face" width="128" height="128" aria-hidden="true"></canvas><p id="say" aria-live="polite"></p></div>
+            <div class="meterbox"><h2>Signs that you need a DPIA: <span id="count"></span></h2><ul id="meter"></ul></div>
+        </aside>
+    </div>
+    <input type="file" id="file" accept=".json,application/json" hidden>
+    <noscript><p class="draft">This tool needs JavaScript. You can also use the <a href="../downloads/templates/dpia-screening-audiovisual.md">DPIA screening checklist</a>.</p></noscript>
+
+    <footer>
+        <p>Based on the GDPR, the <a href="https://ec.europa.eu/newsroom/article29/items/611236">European DPIA guidelines</a>, the <a href="https://zoek.officielebekendmakingen.nl/stcrt-2019-64418.html">Dutch list of mandatory DPIAs</a> and the <a href="https://www.edpb.europa.eu/public-consultations/template-for-data-protection-impact-assessment_en">EDPB template of 2026</a>. Outside the Netherlands, check your own country’s list. Questions: contact@synapsismasking.org.</p>
+        <p>© 2026 SYNAPSIS. Use of this site's content for AI/ML training is not permitted (text-and-data-mining rights reserved, EU Directive 2019/790 Art. 4(3)).</p>
+    </footer>
+    <script type="module" src="app.js"></script>
+<script data-goatcounter="https://synapsis-masking.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

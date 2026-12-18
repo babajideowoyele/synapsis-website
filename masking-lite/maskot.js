@@ -12,7 +12,7 @@ let halfwaySaid = false;
 // ---------------------------------------------------------------------------
 // Globe
 // ---------------------------------------------------------------------------
-function startGlobe(cv) {
+export function startGlobe(cv) {
     const ctx = cv.getContext('2d');
     const S = cv.width, C = S / 2, R = S * 0.36;
     // Nodes spread over the sphere (Fibonacci lattice), coloured with the logo palette.
