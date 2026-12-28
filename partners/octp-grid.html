@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Partnership grid (prototype)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    /* SYNAPSIS theme (website/theme.css) on IBM Carbon Gray 100 */
+    --color-bg: #ffffff; --color-bg-hover: #f4f4f4; --color-layer: #f4f4f4; --color-border: #e0e0e0;
+    --color-text: #161616; --color-text-secondary: #525252; --color-accent: #161616; --color-link: #0f62fe;
+    /* partner categories (Carbon Blue 60, Orange 50, Purple 60) */
+    --core: #0f62fe; --pilot: #eb6200; --potential: #8a3ffc; --hub: #161616;
+    --ink: var(--color-text); --muted: var(--color-text-secondary); --line: var(--color-border); --bg: var(--color-layer);
+    font-family: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+    /* sticky notes: Carbon Yellow 20, Red 10, Blue 10, Purple 10 with darker top borders */
+    --opp: #fddc69; --opp-b: #b28600; --cha: #ffd7d9; --cha-b: #da1e28; --ten: #d0e2ff; --ten-b: #0f62fe; --par: #e8daff; --par-b: #8a3ffc;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; color: var(--ink); background: var(--bg); }
+  #app { display: grid; grid-template-columns: 272px 1fr; height: 100vh; }
+  aside { border-right: 1px solid var(--line); background: var(--color-bg); padding: 20px 16px; overflow-y: auto; }
+  .brand { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+  .brand img { width: 36px; height: 36px; }
+  .eyebrow { font-family: "IBM Plex Mono", monospace; font-size: 11px; text-transform: uppercase; letter-spacing: .12em; color: var(--muted); }
+  h1 { font-size: 19px; font-weight: 600; margin: 2px 0 0; }
+  .sub { font-size: 13px; color: var(--muted); margin: 0 0 14px; line-height: 1.5; font-weight: 300; }
+  h2 { font-family: "IBM Plex Mono", monospace; font-size: 11px; font-weight: 400; text-transform: uppercase; letter-spacing: .12em;
+       color: var(--muted); margin: 18px 0 6px; }
+  .boards button { display: flex; align-items: center; gap: 8px; width: 100%; border: 0; background: none;
+                   font: inherit; font-size: 13.5px; padding: 6px 8px; cursor: pointer; text-align: left; color: var(--ink); }
+  .boards button:hover { background: var(--color-bg-hover); }
+  .boards button.on { background: var(--color-accent); color: #fff; }
+  .boards .dot { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+  .boards .n { margin-left: auto; font-size: 11.5px; color: var(--muted); font-family: "IBM Plex Mono", monospace; }
+  .boards button.on .n { color: #c6c6c6; }
+  .tools { display: grid; gap: 4px; }
+  .tools button, .tools label { border: 1px solid var(--line); background: var(--color-bg); padding: 8px 12px;
+                  font: inherit; font-size: 13px; cursor: pointer; text-align: left; color: var(--ink); }
+  .tools button:hover, .tools label:hover { background: var(--color-bg-hover); border-color: var(--color-accent); }
+  .note-help { font-size: 12px; color: var(--muted); line-height: 1.5; margin-top: 18px; padding-top: 12px; border-top: 1px solid var(--line); }
+  main { display: flex; flex-direction: column; min-width: 0; }
+  header { display: flex; align-items: baseline; gap: 12px; padding: 16px 24px 10px; flex-wrap: wrap; }
+  header h2 { all: unset; font-size: 22px; font-weight: 600; }
+  header .meta { font-size: 13px; color: var(--muted); }
+  header .back { margin-left: auto; font-size: 13px; color: var(--color-link); text-decoration: none; }
+  header .back:hover { text-decoration: underline; }
+  #board { position: relative; flex: 1; margin: 0 24px 24px; background: var(--color-bg); border: 1px solid var(--line);
+           overflow: hidden; user-select: none; }
+  .quad { position: absolute; width: 50%; height: 50%; padding: 14px 18px; background: var(--color-bg); color: var(--ink); }
+  .quad h3 { margin: 0; font-size: 15px; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+  .quad h3::before { content: ""; width: 10px; height: 10px; flex: none; }
+  .quad h3 .count { font-family: "IBM Plex Mono", monospace; font-size: 11.5px; font-weight: 400; color: var(--muted); }
+  .quad p { margin: 4px 0 0; font-size: 12.5px; color: var(--muted); max-width: 48ch; line-height: 1.45; font-weight: 300; }
+  .quad .add { position: absolute; right: 14px; top: 12px; border: 1px solid var(--line); background: var(--color-bg);
+               font: inherit; font-size: 12.5px; padding: 4px 10px; cursor: pointer; color: var(--ink); }
+  .quad .add:hover { background: var(--color-bg-hover); border-color: var(--color-accent); }
+  .q-opp { left: 0; top: 0; } .q-opp h3::before { background: var(--opp-b); }
+  .q-cha { left: 50%; top: 0; } .q-cha h3::before { background: var(--cha-b); }
+  .q-ten { left: 0; top: 50%; } .q-ten h3::before { background: var(--ten-b); }
+  .q-par { left: 50%; top: 50%; } .q-par h3::before { background: var(--par-b); }
+  .quad h3, .quad p { pointer-events: none; }
+  .axis { position: absolute; background: var(--color-text); opacity: .2; pointer-events: none; }
+  .axis.v { left: 50%; top: 0; bottom: 0; width: 1px; } .axis.h { top: 50%; left: 0; right: 0; height: 1px; }
+  .sticky { position: absolute; width: 172px; min-height: 96px; padding: 10px 12px 20px;
+            box-shadow: 0 1px 2px rgba(0,0,0,.12), 0 6px 14px rgba(0,0,0,.10); font-size: 13.5px; line-height: 1.4;
+            cursor: grab; transform: translate(-50%, -50%) rotate(var(--rot, 0deg)); transition: box-shadow .15s;
+            border-top: 4px solid; color: var(--ink); }
+  .sticky.dragging { cursor: grabbing; box-shadow: 0 6px 12px rgba(0,0,0,.14), 0 18px 32px rgba(0,0,0,.16); z-index: 999;
+                     transform: translate(-50%, -50%) rotate(0deg) scale(1.03); }
+  .sticky.opp { background: var(--opp); border-color: var(--opp-b); }
+  .sticky.cha { background: var(--cha); border-color: var(--cha-b); }
+  .sticky.ten { background: var(--ten); border-color: var(--ten-b); }
+  .sticky.par { background: var(--par); border-color: var(--par-b); }
+  .sticky .text { outline: none; white-space: pre-wrap; word-break: break-word; min-height: 1.4em; cursor: text; }
+  .sticky .text:empty::before { content: "Type here"; color: #6f6f6f; }
+  .sticky .del { position: absolute; right: 3px; top: 1px; border: 0; background: none; font-size: 16px; color: #525252;
+                 cursor: pointer; opacity: 0; padding: 0 4px; }
+  .sticky:hover .del { opacity: 1; }
+  .sticky .stamp { position: absolute; left: 12px; bottom: 4px; font-family: "IBM Plex Mono", monospace; font-size: 10px; color: #525252; }
+  .empty-hint { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); background: var(--color-bg);
+                border: 1px solid var(--line); padding: 8px 14px; font-size: 13px; color: var(--muted); pointer-events: none; }
+  @media print {
+    #app { display: block; } aside, header .back, .quad .add, .sticky .del { display: none; }
+    #board { height: 180mm; margin: 0; } .sticky { box-shadow: none; border: 1px solid #c6c6c6; }
+    @page { size: A4 landscape; margin: 10mm; }
+  }
+</style>
+</head>
+<body>
+<div id="app">
+  <aside>
+    <div class="brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiB2aWV3Qm94PSIwIDAgNTEyIDUxMiI+CgogIDwhLS0gUGF0aHM6IGZsb3dpbmcgZGFzaCBhbmltYXRpb24gcGVyIGNvbm5lY3Rpb24gLS0+CiAgPHBhdGggZD0iTTI1Ni4wLDI1Ni4wIFEyMjguMjY2NjY2NjY2NjY2NjUsMjIxLjg2NjY2NjY2NjY2NjY1IDExNS4xOTk5OTk5OTk5OTk5OSwxMzYuNTMzMzMzMzMzMzMzMzMiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2VmNDQ0NCIgc3Ryb2tlLXdpZHRoPSI0LjY5MzMzMzMzMzMzMzMzMyIgb3BhY2l0eT0iMC40NSIgc3Ryb2tlLWRhc2hhcnJheT0iMTIgMjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+CiAgICA8YW5pbWF0ZSBhdHRyaWJ1dGVOYW1lPSJzdHJva2UtZGFzaG9mZnNldCIgdmFsdWVzPSI0MDswIiBkdXI9IjEuOXMiIHJlcGVhdENvdW50PSJpbmRlZmluaXRlIi8+CiAgPC9wYXRoPgogIDxwYXRoIGQ9Ik0yNTYuMCwyNTYuMCBRMjk2LjUzMzMzMzMzMzMzMzM2LDIyNC44NTMzMzMzMzMzMzMzMiA0MDUuMzMzMzMzMzMzMzMzMzcsMTY2LjQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2Y1OWUwYiIgc3Ryb2tlLXdpZHRoPSI0LjY5MzMzMzMzMzMzMzMzMyIgb3BhY2l0eT0iMC40NSIgc3Ryb2tlLWRhc2hhcnJheT0iMTIgMjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+CiAgICA8YW5pbWF0ZSBhdHRyaWJ1dGVOYW1lPSJzdHJva2UtZGFzaG9mZnNldCIgdmFsdWVzPSI0MDswIiBkdXI9IjIuM3MiIHJlcGVhdENvdW50PSJpbmRlZmluaXRlIi8+CiAgPC9wYXRoPgogIDxwYXRoIGQ9Ik0yNTYuMCwyNTYuMCBRMzU0LjEzMzMzMzMzMzMzMzQsMzAyLjkzMzMzMzMzMzMzMzM0IDM2Ni45MzMzMzMzMzMzMzMzNCwzODQuMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTBiOTgxIiBzdHJva2Utd2lkdGg9IjQuNjkzMzMzMzMzMzMzMzMzIiBvcGFjaXR5PSIwLjQ1IiBzdHJva2UtZGFzaGFycmF5PSIxMiAyOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj4KICAgIDxhbmltYXRlIGF0dHJpYnV0ZU5hbWU9InN0cm9rZS1kYXNob2Zmc2V0IiB2YWx1ZXM9IjQwOzAiIGR1cj0iMi4xcyIgcmVwZWF0Q291bnQ9ImluZGVmaW5pdGUiLz4KICA8L3BhdGg+CiAgPHBhdGggZD0iTTI1Ni4wLDI1Ni4wIFExNDkuMzMzMzMzMzMzMzMzMzQsMjg1Ljg2NjY2NjY2NjY2NjcgMTI4LjAsMzY2LjkzMzMzMzMzMzMzMzM0IiBmaWxsPSJub25lIiBzdHJva2U9IiM4YjVjZjYiIHN0cm9rZS13aWR0aD0iNC42OTMzMzMzMzMzMzMzMzMiIG9wYWNpdHk9IjAuNDUiIHN0cm9rZS1kYXNoYXJyYXk9IjEyIDI4IiBzdHJva2UtbGluZWNhcD0icm91bmQiPgogICAgPGFuaW1hdGUgYXR0cmlidXRlTmFtZT0ic3Ryb2tlLWRhc2hvZmZzZXQiIHZhbHVlcz0iNDA7MCIgZHVyPSIyLjVzIiByZXBlYXRDb3VudD0iaW5kZWZpbml0ZSIvPgogIDwvcGF0aD4KICA8cGF0aCBkPSJNMTE1LjE5OTk5OTk5OTk5OTk5LDEzNi41MzMzMzMzMzMzMzMzMyBRMTQ1LjA2NjY2NjY2NjY2NjY2LDEyMS4xNzMzMzMzMzMzMzMzNSAyMjYuMTMzMzMzMzMzMzMzMzMsODUuMzMzMzMzMzMzMzMzMzQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2VmNDQ0NCIgc3Ryb2tlLXdpZHRoPSI0LjY5MzMzMzMzMzMzMzMzMyIgb3BhY2l0eT0iMC40NSIgc3Ryb2tlLWRhc2hhcnJheT0iMTIgMjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+CiAgICA8YW5pbWF0ZSBhdHRyaWJ1dGVOYW1lPSJzdHJva2UtZGFzaG9mZnNldCIgdmFsdWVzPSI0MDswIiBkdXI9IjIuOHMiIGJlZ2luPSIwLjRzIiByZXBlYXRDb3VudD0iaW5kZWZpbml0ZSIvPgogIDwvcGF0aD4KICA8cGF0aCBkPSJNNDA1LjMzMzMzMzMzMzMzMzM3LDE2Ni40IFE0NTAuMTMzMzMzMzMzMzMzMywyMDguMjEzMzMzMzMzMzMzMzQgNDI2LjY2NjY2NjY2NjY2NjYzLDI3Ny4zMzMzMzMzMzMzMzMzIiBmaWxsPSJub25lIiBzdHJva2U9IiNmNTllMGIiIHN0cm9rZS13aWR0aD0iNC42OTMzMzMzMzMzMzMzMzMiIG9wYWNpdHk9IjAuNDUiIHN0cm9rZS1kYXNoYXJyYXk9IjEyIDI4IiBzdHJva2UtbGluZWNhcD0icm91bmQiPgogICAgPGFuaW1hdGUgYXR0cmlidXRlTmFtZT0ic3Ryb2tlLWRhc2hvZmZzZXQiIHZhbHVlcz0iNDA7MCIgZHVyPSIyLjZzIiBiZWdpbj0iMC43cyIgcmVwZWF0Q291bnQ9ImluZGVmaW5pdGUiLz4KICA8L3BhdGg+CiAgPHBhdGggZD0iTTEyOC4wLDM2Ni45MzMzMzMzMzMzMzMzNCBRMTMyLjI2NjY2NjY2NjY2NjY4LDMzMy4yMjY2NjY2NjY2NjY3IDg1LjMzMzMzMzMzMzMzMzM0LDI2OC44IiBmaWxsPSJub25lIiBzdHJva2U9IiM4YjVjZjYiIHN0cm9rZS13aWR0aD0iNC42OTMzMzMzMzMzMzMzMzMiIG9wYWNpdHk9IjAuNDUiIHN0cm9rZS1kYXNoYXJyYXk9IjEyIDI4IiBzdHJva2UtbGluZWNhcD0icm91bmQiPgogICAgPGFuaW1hdGUgYXR0cmlidXRlTmFtZT0ic3Ryb2tlLWRhc2hvZmZzZXQiIHZhbHVlcz0iNDA7MCIgZHVyPSIzLjBzIiBiZWdpbj0iMS4xcyIgcmVwZWF0Q291bnQ9ImluZGVmaW5pdGUiLz4KICA8L3BhdGg+CiAgPHBhdGggZD0iTTM2Ni45MzMzMzMzMzMzMzMzNCwzODQuMCBRMzAyLjkzMzMzMzMzMzMzMzMsNDE5Ljg0MDAwMDAwMDAwMDAzIDI5MC4xMzMzMzMzMzMzMzMzLDQzNS4yIiBmaWxsPSJub25lIiBzdHJva2U9IiMxMGI5ODEiIHN0cm9rZS13aWR0aD0iNC42OTMzMzMzMzMzMzMzMzMiIG9wYWNpdHk9IjAuNDUiIHN0cm9rZS1kYXNoYXJyYXk9IjEyIDI4IiBzdHJva2UtbGluZWNhcD0icm91bmQiPgogICAgPGFuaW1hdGUgYXR0cmlidXRlTmFtZT0ic3Ryb2tlLWRhc2hvZmZzZXQiIHZhbHVlcz0iNDA7MCIgZHVyPSIyLjRzIiBiZWdpbj0iMC45cyIgcmVwZWF0Q291bnQ9ImluZGVmaW5pdGUiLz4KICA8L3BhdGg+CiAgPHBhdGggZD0iTTIyNi4xMzMzMzMzMzMzMzMzMyw4NS4zMzMzMzMzMzMzMzMzNCBRMzEzLjYsNzUuOTQ2NjY2NjY2NjY2NjcgMzMyLjgsOTMuODY2NjY2NjY2NjY2NjciIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2VjNDg5OSIgc3Ryb2tlLXdpZHRoPSI0LjY5MzMzMzMzMzMzMzMzMyIgb3BhY2l0eT0iMC40NSIgc3Ryb2tlLWRhc2hhcnJheT0iMTIgMjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+CiAgICA8YW5pbWF0ZSBhdHRyaWJ1dGVOYW1lPSJzdHJva2UtZGFzaG9mZnNldCIgdmFsdWVzPSI0MDswIiBkdXI9IjMuMnMiIGJlZ2luPSIwLjNzIiByZXBlYXRDb3VudD0iaW5kZWZpbml0ZSIvPgogIDwvcGF0aD4KICA8cGF0aCBkPSJNMTE1LjE5OTk5OTk5OTk5OTk5LDEzNi41MzMzMzMzMzMzMzMzMyBRNzAuMzk5OTk5OTk5OTk5OTksMjIxLjAxMzMzMzMzMzMzMzM1IDEyOC4wLDM2Ni45MzMzMzMzMzMzMzMzNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZWY0NDQ0IiBzdHJva2Utd2lkdGg9IjQuNjkzMzMzMzMzMzMzMzMzIiBvcGFjaXR5PSIwLjQ1IiBzdHJva2UtZGFzaGFycmF5PSIxMiAyOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj4KICAgIDxhbmltYXRlIGF0dHJpYnV0ZU5hbWU9InN0cm9rZS1kYXNob2Zmc2V0IiB2YWx1ZXM9IjQwOzAiIGR1cj0iMy44cyIgYmVnaW49IjAuNnMiIHJlcGVhdENvdW50PSJpbmRlZmluaXRlIi8+CiAgPC9wYXRoPgogIDxwYXRoIGQ9Ik00MDUuMzMzMzMzMzMzMzMzMzcsMTY2LjQgUTQyOC44LDI1OC4xMzMzMzMzMzMzMzMzIDM2Ni45MzMzMzMzMzMzMzMzNCwzODQuMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZjU5ZTBiIiBzdHJva2Utd2lkdGg9IjQuNjkzMzMzMzMzMzMzMzMzIiBvcGFjaXR5PSIwLjQ1IiBzdHJva2UtZGFzaGFycmF5PSIxMiAyOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj4KICAgIDxhbmltYXRlIGF0dHJpYnV0ZU5hbWU9InN0cm9rZS1kYXNob2Zmc2V0IiB2YWx1ZXM9IjQwOzAiIGR1cj0iMy41cyIgYmVnaW49IjEuM3MiIHJlcGVhdENvdW50PSJpbmRlZmluaXRlIi8+CiAgPC9wYXRoPgogIDxwYXRoIGQ9Ik0yMjYuMTMzMzMzMzMzMzMzMzMsODUuMzMzMzMzMzMzMzMzMzQgUTI5NC40MDAwMDAwMDAwMDAwMywxMzQuNCA0MDUuMzMzMzMzMzMzMzMzMzcsMTY2LjQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2VjNDg5OSIgc3Ryb2tlLXdpZHRoPSI0LjY5MzMzMzMzMzMzMzMzMyIgb3BhY2l0eT0iMC40NSIgc3Ryb2tlLWRhc2hhcnJheT0iMTIgMjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+CiAgICA8YW5pbWF0ZSBhdHRyaWJ1dGVOYW1lPSJzdHJva2UtZGFzaG9mZnNldCIgdmFsdWVzPSI0MDswIiBkdXI9IjIuOXMiIGJlZ2luPSIxLjZzIiByZXBlYXRDb3VudD0iaW5kZWZpbml0ZSIvPgogIDwvcGF0aD4KICA8cGF0aCBkPSJNMzMyLjgsOTMuODY2NjY2NjY2NjY2NjcgUTM4Ni4xMzMzMzMzMzMzMzM0LDE0MC4zNzMzMzMzMzMzMzMzMyA0MDUuMzMzMzMzMzMzMzMzMzcsMTY2LjQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2Y1OWUwYiIgc3Ryb2tlLXdpZHRoPSI0LjY5MzMzMzMzMzMzMzMzMyIgb3BhY2l0eT0iMC40NSIgc3Ryb2tlLWRhc2hhcnJheT0iMTIgMjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+CiAgICA8YW5pbWF0ZSBhdHRyaWJ1dGVOYW1lPSJzdHJva2UtZGFzaG9mZnNldCIgdmFsdWVzPSI0MDswIiBkdXI9IjIuN3MiIGJlZ2luPSIwLjVzIiByZXBlYXRDb3VudD0iaW5kZWZpbml0ZSIvPgogIDwvcGF0aD4KICA8cGF0aCBkPSJNODUuMzMzMzMzMzMzMzMzMzQsMjY4LjggUTc4LjkzMzMzMzMzMzMzMzM0LDIxMS4yMDAwMDAwMDAwMDAwMiAxMTUuMTk5OTk5OTk5OTk5OTksMTM2LjUzMzMzMzMzMzMzMzMzIiBmaWxsPSJub25lIiBzdHJva2U9IiNmOTczMTYiIHN0cm9rZS13aWR0aD0iNC42OTMzMzMzMzMzMzMzMzMiIG9wYWNpdHk9IjAuNDUiIHN0cm9rZS1kYXNoYXJyYXk9IjEyIDI4IiBzdHJva2UtbGluZWNhcD0icm91bmQiPgogICAgPGFuaW1hdGUgYXR0cmlidXRlTmFtZT0ic3Ryb2tlLWRhc2hvZmZzZXQiIHZhbHVlcz0iNDA7MCIgZHVyPSIzLjFzIiBiZWdpbj0iMS44cyIgcmVwZWF0Q291bnQ9ImluZGVmaW5pdGUiLz4KICA8L3BhdGg+CgogIDwhLS0gTm9kZXM6IGJyZWF0aGluZyBvcGFjaXR5LCBzdGFnZ2VyZWQgLS0+CiAgPHBvbHlnb24gcG9pbnRzPSIyODEuNDk1Nzg3ODg3NDEzOSwyNDEuMjggMjgxLjQ5NTc4Nzg4NzQxMzksMjcwLjcxOTk5OTk5OTk5OTk3IDI1Ni4wLDI4NS40NCAyMzAuNTA0MjEyMTEyNTg2MTIsMjcwLjcxOTk5OTk5OTk5OTk3IDIzMC41MDQyMTIxMTI1ODYxMiwyNDEuMjggMjU1Ljk5OTk5OTk5OTk5OTk3LDIyNi41NiIgZmlsbD0iI2ZmZmZmZiI+CiAgICA8YW5pbWF0ZSBhdHRyaWJ1dGVOYW1lPSJvcGFjaXR5IiB2YWx1ZXM9IjAuNzsxOzAuNyIgZHVyPSIyLjRzIiByZXBlYXRDb3VudD0iaW5kZWZpbml0ZSIvPgogIDwvcG9seWdvbj4KICA8cG9seWdvbiBwb2ludHM9IjExNS4xOTk5OTk5OTk5OTk5OSwxMTMuMjM3MzMzMzMzMzMzMzIgMTM0LjkxMTk5OTk5OTk5OTk4LDEzNi41MzMzMzMzMzMzMzMzMyAxMTUuMTk5OTk5OTk5OTk5OTksMTU5LjgyOTMzMzMzMzMzMzMyIDk1LjQ4Nzk5OTk5OTk5OTk5LDEzNi41MzMzMzMzMzMzMzMzMyIgZmlsbD0iI2VmNDQ0NCI+CiAgICA8YW5pbWF0ZSBhdHRyaWJ1dGVOYW1lPSJvcGFjaXR5IiB2YWx1ZXM9IjAuNjsxOzAuNiIgZHVyPSIyLjhzIiBiZWdpbj0iMC4zcyIgcmVwZWF0Q291bnQ9ImluZGVmaW5pdGUiLz4KICA8L3BvbHlnb24+CiAgPHJlY3QgeD0iMzg5LjIwNTMzMzMzMzMzMzQiIHk9IjE1MC4yNzIiIHdpZHRoPSIzMi4yNTYwMDAwMDAwMDAwMSIgaGVpZ2h0PSIzMi4yNTYwMDAwMDAwMDAwMSIgcng9IjIuNjg4IiBmaWxsPSIjZjU5ZTBiIj4KICAgIDxhbmltYXRlIGF0dHJpYnV0ZU5hbWU9Im9wYWNpdHkiIHZhbHVlcz0iMC42OzE7MC42IiBkdXI9IjMuMXMiIGJlZ2luPSIwLjdzIiByZXBlYXRDb3VudD0iaW5kZWZpbml0ZSIvPgogIDwvcmVjdD4KICA8cG9seWdvbiBwb2ludHM9IjM2Ni45MzMzMzMzMzMzMzMzNCwzNTkuODA4IDM4OC40MzczMzMzMzMzMzMzNiwzOTguMzM2IDM0NS40MjkzMzMzMzMzMzMzLDM5OC4zMzYiIGZpbGw9IiMxMGI5ODEiPgogICAgPGFuaW1hdGUgYXR0cmlidXRlTmFtZT0ib3BhY2l0eSIgdmFsdWVzPSIwLjY7MTswLjYiIGR1cj0iMi42cyIgYmVnaW49IjEuMXMiIHJlcGVhdENvdW50PSJpbmRlZmluaXRlIi8+CiAgPC9wb2x5Z29uPgogIDxjaXJjbGUgY3g9IjEyOC4wIiBjeT0iMzY2LjkzMzMzMzMzMzMzMzM0IiByPSIxNy45MiIgZmlsbD0iIzhiNWNmNiI+CiAgICA8YW5pbWF0ZSBhdHRyaWJ1dGVOYW1lPSJvcGFjaXR5IiB2YWx1ZXM9IjAuNjsxOzAuNiIgZHVyPSIzLjNzIiBiZWdpbj0iMC41cyIgcmVwZWF0Q291bnQ9ImluZGVmaW5pdGUiLz4KICA8L2NpcmNsZT4KICA8Y2lyY2xlIGN4PSIyMjYuMTMzMzMzMzMzMzMzMzMiIGN5PSI4NS4zMzMzMzMzMzMzMzMzNCIgcj0iMTIuOCIgZmlsbD0iI2VjNDg5OSI+CiAgICA8YW5pbWF0ZSBhdHRyaWJ1dGVOYW1lPSJvcGFjaXR5IiB2YWx1ZXM9IjAuNjsxOzAuNiIgZHVyPSIyLjlzIiBiZWdpbj0iMS40cyIgcmVwZWF0Q291bnQ9ImluZGVmaW5pdGUiLz4KICA8L2NpcmNsZT4KICA8cG9seWdvbiBwb2ludHM9IjQyNi42NjY2NjY2NjY2NjY2MywyNjAuNjkzMzMzMzMzMzMzMyA0NDAuNzQ2NjY2NjY2NjY2NiwyNzcuMzMzMzMzMzMzMzMzMyA0MjYuNjY2NjY2NjY2NjY2NjMsMjkzLjk3MzMzMzMzMzMzMzMgNDEyLjU4NjY2NjY2NjY2NjY0LDI3Ny4zMzMzMzMzMzMzMzMzIiBmaWxsPSIjMDZiNmQ0Ij4KICAgIDxhbmltYXRlIGF0dHJpYnV0ZU5hbWU9Im9wYWNpdHkiIHZhbHVlcz0iMC42OzE7MC42IiBkdXI9IjIuN3MiIGJlZ2luPSIwLjlzIiByZXBlYXRDb3VudD0iaW5kZWZpbml0ZSIvPgogIDwvcG9seWdvbj4KICA8cmVjdCB4PSI3My44MTMzMzMzMzMzMzMzNSIgeT0iMjU3LjI4MDAwMDAwMDAwMDAzIiB3aWR0aD0iMjMuMDQwMDAwMDAwMDAwMDAzIiBoZWlnaHQ9IjIzLjA0MDAwMDAwMDAwMDAwMyIgcng9IjEuOTIiIGZpbGw9IiNmOTczMTYiPgogICAgPGFuaW1hdGUgYXR0cmlidXRlTmFtZT0ib3BhY2l0eSIgdmFsdWVzPSIwLjY7MTswLjYiIGR1cj0iMy40cyIgYmVnaW49IjEuN3MiIHJlcGVhdENvdW50PSJpbmRlZmluaXRlIi8+CiAgPC9yZWN0PgogIDxwb2x5Z29uIHBvaW50cz0iMjkwLjEzMzMzMzMzMzMzMzMsNDIwLjggMzAyLjkzMzMzMzMzMzMzMzM0LDQ0My43MzMzMzMzMzMzMzMzNSAyNzcuMzMzMzMzMzMzMzMzMyw0NDMuNzMzMzMzMzMzMzMzMzUiIGZpbGw9IiMwNmI2ZDQiPgogICAgPGFuaW1hdGUgYXR0cmlidXRlTmFtZT0ib3BhY2l0eSIgdmFsdWVzPSIwLjY7MTswLjYiIGR1cj0iMi41cyIgYmVnaW49IjIuMXMiIHJlcGVhdENvdW50PSJpbmRlZmluaXRlIi8+CiAgPC9wb2x5Z29uPgogIDxwb2x5Z29uIHBvaW50cz0iMzQzLjQyMzI0NDk1MzA4OTEsODcuNzMzMzMzMzMzMzMzMzUgMzQzLjQyMzI0NDk1MzA4OTEsMTAwLjAgMzMyLjgsMTA2LjEzMzMzMzMzMzMzMzM0IDMyMi4xNzY3NTUwNDY5MTA5LDEwMC4wIDMyMi4xNzY3NTUwNDY5MTA5LDg3LjczMzMzMzMzMzMzMzM1IDMzMi44LDgxLjYwMDAwMDAwMDAwMDAxIiBmaWxsPSIjZjU5ZTBiIj4KICAgIDxhbmltYXRlIGF0dHJpYnV0ZU5hbWU9Im9wYWNpdHkiIHZhbHVlcz0iMC42OzE7MC42IiBkdXI9IjMuMHMiIGJlZ2luPSIwLjJzIiByZXBlYXRDb3VudD0iaW5kZWZpbml0ZSIvPgogIDwvcG9seWdvbj4KCjwvc3ZnPgo=" alt="SYNAPSIS"><div><div class="eyebrow">SYNAPSIS · Prototype</div><h1>Partnership grid</h1></div></div>
+    <p class="sub">One board per partner. Notes are saved in this browser only.</p>
+    <h2>Boards</h2>
+    <div class="boards" id="boards"></div>
+    <h2>Board</h2>
+    <div class="tools">
+      <button id="csv">Download this board (CSV)</button>
+      <button id="print">Print this board</button>
+      <button id="clear">Clear this board</button>
+    </div>
+    <h2>All boards</h2>
+    <div class="tools">
+      <button id="export">Save all boards (JSON)</button>
+      <label>Load boards (JSON)<input type="file" id="import" accept=".json,application/json" hidden></label>
+    </div>
+    <p class="note-help">Double-click anywhere on the board to add a note, or use "+ Add" in a quadrant. Drag a note to move it; its colour follows the quadrant. Click the text to edit. Do not write names of people on the notes.</p>
+  </aside>
+  <main>
+    <header>
+      <h2 id="title"></h2><span class="meta" id="meta"></span>
+      <a class="back" href="index.html">Back to network</a>
+    </header>
+    <div id="board">
+      <div class="quad q-opp" data-q="opp"><h3>Opportunities <span class="count"></span></h3>
+        <p>Where could masking or SYNAPSIS help their research? Which labs, events or funding could we build on?</p><button class="add">+ Add</button></div>
+      <div class="quad q-cha" data-q="cha"><h3>Challenges <span class="count"></span></h3>
+        <p>What stands in the way? For example capacity, ethics review, computing, or no local contact.</p><button class="add">+ Add</button></div>
+      <div class="quad q-ten" data-q="ten"><h3>Tensions <span class="count"></span></h3>
+        <p>Where do goals pull against each other? For example privacy and reuse, speed and care, local and national services.</p><button class="add">+ Add</button></div>
+      <div class="quad q-par" data-q="par"><h3>Paradoxes <span class="count"></span></h3>
+        <p>What is true and contradictory at the same time? For example, masking protects people but can remove what researchers want to study.</p><button class="add">+ Add</button></div>
+      <div class="axis v"></div><div class="axis h"></div>
+    </div>
+  </main>
+</div>
+
+<script>
+const INSTITUTIONS = [{"id": "dans", "label": "DANS", "category": "core", "tie": "Long-term FAIR deposit of masked datasets"}, {"id": "hpi", "label": "Hasso Plattner Institute", "category": "core", "tie": "Co-development of MaskAnyone, MaskBench and MaskingOPS"}, {"id": "nwo", "label": "NWO", "category": "core", "tie": "Funder of SYNAPSIS (Thematic DCC programme)"}, {"id": "escience", "label": "Netherlands eScience Center", "category": "core", "tie": "Research Software Support Fellowship for the Maskathon"}, {"id": "odissei", "label": "ODISSEI", "category": "core", "tie": "National infrastructure for social science (SANE, data donation)"}, {"id": "radboud", "label": "Radboud University", "category": "core", "tie": "Lead institution: project lead, hosted MaskAnyone, privacy assessment"}, {"id": "surf", "label": "SURF", "category": "core", "tie": "MaskAnyone runs in the SANE secure analysis environment; SURFconext login"}, {"id": "tdcc-ssh", "label": "TDCC SSH", "category": "core", "tie": "Thematic Digital Competence Centre for SSH; SYNAPSIS is one of its Challenge projects (2024 call)"}, {"id": "uva", "label": "University of Amsterdam", "category": "core", "tie": "Masking Lab co-organiser"}, {"id": "vu", "label": "VU Amsterdam", "category": "core", "tie": "Masking Lab host and co-organiser"}, {"id": "leiden", "label": "Leiden University", "category": "pilot", "tie": "Workshop on 19 January 2027"}, {"id": "maastricht", "label": "Maastricht University", "category": "pilot", "tie": "Workshop planned (March 2027)"}, {"id": "tudelft", "label": "TU Delft", "category": "pilot", "tie": "Pilot demonstration planned (May 2027)"}, {"id": "tue", "label": "TU Eindhoven", "category": "pilot", "tie": "Pilot demonstration planned (March 2027)"}, {"id": "tilburg", "label": "Tilburg University", "category": "pilot", "tie": "Pilot and Masking School host"}, {"id": "rug", "label": "University of Groningen", "category": "pilot", "tie": "Pilot: MaskAnyone on the university research environment"}, {"id": "hva", "label": "Amsterdam University of Applied Sciences (HvA)", "category": "potential", "tie": ""}, {"id": "ahk", "label": "Amsterdam University of the Arts", "category": "potential", "tie": ""}, {"id": "artez", "label": "ArtEZ", "category": "potential", "tie": ""}, {"id": "avans", "label": "Avans", "category": "potential", "tie": ""}, {"id": "buas", "label": "Breda University of Applied Sciences", "category": "potential", "tie": ""}, {"id": "che", "label": "Christelijke Hogeschool Ede", "category": "potential", "tie": ""}, {"id": "eur", "label": "Erasmus University Rotterdam", "category": "potential", "tie": ""}, {"id": "fontys", "label": "Fontys", "category": "potential", "tie": ""}, {"id": "han", "label": "HAN University of Applied Sciences", "category": "potential", "tie": ""}, {"id": "hz", "label": "HZ University of Applied Sciences", "category": "potential", "tie": ""}, {"id": "hanze", "label": "Hanze", "category": "potential", "tie": ""}, {"id": "hsl", "label": "Hogeschool Leiden", "category": "potential", "tie": ""}, {"id": "hr", "label": "Hogeschool Rotterdam", "category": "potential", "tie": ""}, {"id": "hu", "label": "Hogeschool Utrecht", "category": "potential", "tie": ""}, {"id": "inholland", "label": "Inholland", "category": "potential", "tie": ""}, {"id": "knaw", "label": "KNAW", "category": "potential", "tie": ""}, {"id": "mpi", "label": "MPI for Psycholinguistics", "category": "potential", "tie": ""}, {"id": "meertens", "label": "Meertens Institute", "category": "potential", "tie": ""}, {"id": "nhlstenden", "label": "NHL Stenden", "category": "potential", "tie": ""}, {"id": "niod", "label": "NIOD", "category": "potential", "tie": ""}, {"id": "nscr", "label": "NSCR", "category": "potential", "tie": ""}, {"id": "ou", "label": "Open Universiteit", "category": "potential", "tie": ""}, {"id": "saxion", "label": "Saxion", "category": "potential", "tie": ""}, {"id": "thuas", "label": "The Hague University of Applied Sciences", "category": "potential", "tie": ""}, {"id": "utwente", "label": "University of Twente", "category": "potential", "tie": ""}, {"id": "uu", "label": "Utrecht University", "category": "potential", "tie": ""}, {"id": "wur", "label": "Wageningen University & Research", "category": "potential", "tie": ""}, {"id": "windesheim", "label": "Windesheim", "category": "potential", "tie": ""}, {"id": "zuyd", "label": "Zuyd", "category": "potential", "tie": ""}, {"id": "country-at", "label": "Austria", "category": "europe", "tie": "4 potential partner institutions"}, {"id": "country-be", "label": "Belgium", "category": "europe", "tie": "5 potential partner institutions"}, {"id": "country-bg", "label": "Bulgaria", "category": "europe", "tie": "4 potential partner institutions"}, {"id": "country-hr", "label": "Croatia", "category": "europe", "tie": "3 potential partner institutions"}, {"id": "country-cy", "label": "Cyprus", "category": "europe", "tie": "3 potential partner institutions"}, {"id": "country-cz", "label": "Czechia", "category": "europe", "tie": "8 potential partner institutions"}, {"id": "country-dk", "label": "Denmark", "category": "europe", "tie": "7 potential partner institutions"}, {"id": "country-ee", "label": "Estonia", "category": "europe", "tie": "3 potential partner institutions"}, {"id": "country-fi", "label": "Finland", "category": "europe", "tie": "8 potential partner institutions"}, {"id": "country-fr", "label": "France", "category": "europe", "tie": "13 potential partner institutions"}, {"id": "country-de", "label": "Germany", "category": "europe", "tie": "15 potential partner institutions"}, {"id": "country-gr", "label": "Greece", "category": "europe", "tie": "6 potential partner institutions"}, {"id": "country-hu", "label": "Hungary", "category": "europe", "tie": "4 potential partner institutions"}, {"id": "country-is", "label": "Iceland", "category": "europe", "tie": "5 potential partner institutions"}, {"id": "country-ie", "label": "Ireland", "category": "europe", "tie": "6 potential partner institutions"}, {"id": "country-it", "label": "Italy", "category": "europe", "tie": "9 potential partner institutions"}, {"id": "country-lv", "label": "Latvia", "category": "europe", "tie": "3 potential partner institutions"}, {"id": "country-lt", "label": "Lithuania", "category": "europe", "tie": "3 potential partner institutions"}, {"id": "country-lu", "label": "Luxembourg", "category": "europe", "tie": "3 potential partner institutions"}, {"id": "country-mt", "label": "Malta", "category": "europe", "tie": "1 potential partner institutions"}, {"id": "country-no", "label": "Norway", "category": "europe", "tie": "4 potential partner institutions"}, {"id": "country-pl", "label": "Poland", "category": "europe", "tie": "7 potential partner institutions"}, {"id": "country-pt", "label": "Portugal", "category": "europe", "tie": "8 potential partner institutions"}, {"id": "country-ro", "label": "Romania", "category": "europe", "tie": "4 potential partner institutions"}, {"id": "country-sk", "label": "Slovakia", "category": "europe", "tie": "4 potential partner institutions"}, {"id": "country-si", "label": "Slovenia", "category": "europe", "tie": "3 potential partner institutions"}, {"id": "country-es", "label": "Spain", "category": "europe", "tie": "7 potential partner institutions"}, {"id": "country-se", "label": "Sweden", "category": "europe", "tie": "7 potential partner institutions"}, {"id": "country-ch", "label": "Switzerland", "category": "europe", "tie": "6 potential partner institutions"}, {"id": "country-gb", "label": "United Kingdom", "category": "europe", "tie": "10 potential partner institutions"}];
+const KEY = "synapsis-octp-grid-v1";
+const QUAD = { opp: "Opportunities", cha: "Challenges", ten: "Tensions", par: "Paradoxes" };
+const COLOR = { core: "#0f62fe", pilot: "#eb6200", potential: "#8a3ffc", europe: "#6f6f6f", general: "#161616" };
+const boardsMeta = [{ id: "general", label: "General (SYNAPSIS)", category: "general" }, ...INSTITUTIONS];
+
+let store = load();
+let current = (new URLSearchParams(location.hash.slice(1))).get("inst") || "general";
+if (!boardsMeta.some(b => b.id === current)) current = "general";
+
+function load() {
+  try { return JSON.parse(localStorage.getItem(KEY)) || { boards: {} }; } catch { return { boards: {} }; }
+}
+function save() { localStorage.setItem(KEY, JSON.stringify(store)); renderBoardList(); updateCounts(); }
+const notes = () => (store.boards[current] ||= []);
+const quadOf = n => (n.y < .5 ? (n.x < .5 ? "opp" : "cha") : (n.x < .5 ? "ten" : "par"));
+const uid = () => Math.random().toString(36).slice(2, 10);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+// ------------------------------------------------------------------ sidebar
+const boardsBox = document.getElementById("boards");
+function renderBoardList() {
+  let html = "", lastCat = null;
+  for (const b of boardsMeta) {
+    if (b.category !== lastCat && b.category !== "general") {
+      html += `<h2 style="margin-top:10px">${{ core: "Core partners", pilot: "Pilot partners", potential: "Potential partners (NL)", europe: "Europe (by country)" }[b.category]}</h2>`;
+    }
+    lastCat = b.category;
+    const n = (store.boards[b.id] || []).length;
+    html += `<button data-id="${b.id}" class="${b.id === current ? "on" : ""}"><span class="dot" style="background:${COLOR[b.category]}"></span>${esc(b.label)}<span class="n">${n || ""}</span></button>`;
+  }
+  boardsBox.innerHTML = html;
+}
+boardsBox.addEventListener("click", e => {
+  const b = e.target.closest("button[data-id]");
+  if (!b) return;
+  current = b.dataset.id;
+  history.replaceState(null, "", "#inst=" + current);
+  renderBoard();
+});
+
+// ------------------------------------------------------------------ board
+const board = document.getElementById("board");
+function renderBoard() {
+  const meta = boardsMeta.find(b => b.id === current);
+  document.getElementById("title").textContent = meta.label;
+  document.getElementById("meta").textContent = meta.category === "general" ? "Across all partners"
+    : `${{ core: "Core partner", pilot: "Pilot partner", potential: "Potential partner", europe: "Country board" }[meta.category]}${meta.tie ? " · " + meta.tie : ""}`;
+  board.querySelectorAll(".sticky, .empty-hint").forEach(el => el.remove());
+  for (const n of notes()) board.appendChild(stickyEl(n));
+  if (!notes().length) board.insertAdjacentHTML("beforeend", `<div class="empty-hint">Double-click to add a note</div>`);
+  renderBoardList(); updateCounts();
+}
+function updateCounts() {
+  const c = { opp: 0, cha: 0, ten: 0, par: 0 };
+  notes().forEach(n => c[quadOf(n)]++);
+  board.querySelectorAll(".quad").forEach(q => q.querySelector(".count").textContent = c[q.dataset.q] ? `(${c[q.dataset.q]})` : "");
+}
+function stickyEl(n) {
+  const el = document.createElement("div");
+  el.className = "sticky " + quadOf(n);
+  el.dataset.id = n.id;
+  el.style.left = n.x * 100 + "%"; el.style.top = n.y * 100 + "%";
+  el.style.setProperty("--rot", n.rot + "deg");
+  el.innerHTML = `<button class="del" title="Delete note">&times;</button><div class="text" contenteditable="true" spellcheck="true">${esc(n.text)}</div><span class="stamp">${n.date || ""}</span>`;
+  const text = el.querySelector(".text");
+  text.addEventListener("input", () => { n.text = text.innerText; save(); });
+  text.addEventListener("pointerdown", e => e.stopPropagation());
+  el.querySelector(".del").addEventListener("click", e => {
+    e.stopPropagation();
+    if (n.text.trim() && !confirm("Delete this note?")) return;
+    store.boards[current] = notes().filter(m => m.id !== n.id); el.remove(); save();
+  });
+  el.addEventListener("pointerdown", e => startDrag(e, el, n));
+  return el;
+}
+function addNote(x, y, focus = true) {
+  const n = { id: uid(), text: "", x, y, rot: +(Math.random() * 4 - 2).toFixed(1), date: new Date().toISOString().slice(0, 10) };
+  notes().push(n); save();
+  board.querySelector(".empty-hint")?.remove();
+  const el = stickyEl(n); board.appendChild(el);
+  if (focus) el.querySelector(".text").focus();
+}
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+function boardPos(e) {
+  const r = board.getBoundingClientRect();
+  return { x: clamp((e.clientX - r.left) / r.width, .06, .94), y: clamp((e.clientY - r.top) / r.height, .08, .92) };
+}
+board.addEventListener("dblclick", e => {
+  if (e.target.closest(".sticky")) return;
+  const p = boardPos(e); addNote(p.x, p.y);
+});
+board.querySelectorAll(".quad .add").forEach(btn => btn.addEventListener("click", e => {
+  e.stopPropagation();
+  const q = btn.parentElement.dataset.q;
+  const k = notes().filter(n => quadOf(n) === q).length;
+  const x0 = q === "opp" || q === "ten" ? .12 : .62, y0 = q === "opp" || q === "cha" ? .3 : .78;
+  addNote(x0 + (k % 3) * .12, Math.min(y0 + Math.floor(k / 3) * .14, q === "opp" || q === "cha" ? .44 : .92));
+}));
+function startDrag(e, el, n) {
+  if (e.button !== 0) return;
+  e.preventDefault();
+  const r = board.getBoundingClientRect();
+  const off = { x: e.clientX - (r.left + n.x * r.width), y: e.clientY - (r.top + n.y * r.height) };
+  el.classList.add("dragging"); el.setPointerCapture(e.pointerId);
+  board.appendChild(el); // bring to front
+  const move = ev => {
+    const p = boardPos({ clientX: ev.clientX - off.x, clientY: ev.clientY - off.y });
+    n.x = p.x; n.y = p.y;
+    el.style.left = n.x * 100 + "%"; el.style.top = n.y * 100 + "%";
+    el.className = "sticky dragging " + quadOf(n);
+  };
+  const up = () => {
+    el.classList.remove("dragging");
+    el.removeEventListener("pointermove", move); el.removeEventListener("pointerup", up);
+    // keep z-order in storage
+    store.boards[current] = [...notes().filter(m => m.id !== n.id), n];
+    save();
+  };
+  el.addEventListener("pointermove", move); el.addEventListener("pointerup", up);
+}
+
+// ------------------------------------------------------------------ tools
+function download(name, text, type) {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+const today = () => new Date().toISOString().slice(0, 10);
+document.getElementById("csv").onclick = () => {
+  const q = s => `"${String(s).replace(/"/g, '""')}"`;
+  const rows = [["board", "quadrant", "note", "date", "x", "y"]].concat(
+    notes().map(n => [current, QUAD[quadOf(n)], n.text, n.date, n.x.toFixed(3), n.y.toFixed(3)]));
+  download(`octp-${current}-${today()}.csv`, "\ufeff" + rows.map(r => r.map(q).join(",")).join("\r\n"), "text/csv");
+};
+document.getElementById("print").onclick = () => window.print();
+document.getElementById("clear").onclick = () => {
+  if (!notes().length || !confirm(`Delete all ${notes().length} notes on this board?`)) return;
+  store.boards[current] = []; save(); renderBoard();
+};
+document.getElementById("export").onclick = () =>
+  download(`octp-all-boards-${today()}.json`, JSON.stringify({ format: KEY, saved: new Date().toISOString(), ...store }, null, 1), "application/json");
+document.getElementById("import").onchange = async e => {
+  const f = e.target.files[0]; if (!f) return;
+  try {
+    const data = JSON.parse(await f.text());
+    if (!data.boards) throw new Error("No boards in this file");
+    const merge = confirm("Add these notes to the boards you have? Click Cancel to replace your boards instead.");
+    if (merge) {
+      for (const [b, list] of Object.entries(data.boards)) {
+        const have = new Set((store.boards[b] ||= []).map(n => n.id));
+        store.boards[b].push(...list.filter(n => !have.has(n.id)));
+      }
+    } else store = { boards: data.boards };
+    save(); renderBoard();
+  } catch (err) { alert("Could not load this file: " + err.message); }
+  e.target.value = "";
+};
+
+renderBoard();
+</script>
+</body>
+</html>
