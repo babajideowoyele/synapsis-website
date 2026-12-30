@@ -9,6 +9,7 @@
     --font-heading: 'Nunito', 'Source Sans 3', system-ui, sans-serif;
     --radius: 12px;
     --radius-sm: 8px;
+    --radius-xs: 6px;
 }
 
 /* Zero specificity: a page's own heading rules (e.g. Plex Mono h4 labels) and Tailwind
@@ -25,6 +26,8 @@
 .tool-thumb,
 .sidebar-section, .nav-pager a, .video-placeholder, .toc, .meta-grid, .table-wrap,
 .callout, .note, .panel, .box, .spec, .verdict,
+.demo-card, .video-container, .tutorial-card, .contrib-card, .pipeline-step,
+.tier-row, .three-col, .scenario, .scenario-card,
 [class~="border"]:not([class*="rounded"]),
 input:not([type="checkbox"]):not([type="radio"]):not([class*="rounded"]),
 select:not([class*="rounded"]),
@@ -39,4 +42,19 @@ button:not([class*="rounded"]) {
     border-radius: var(--radius-sm) !important;
 }
 
-.tool-thumb { overflow: hidden; }
+/* Icon tiles and code blocks */
+.pictogram, .schedule-icon, pre {
+    border-radius: var(--radius-sm) !important;
+}
+
+/* Small labels: badges, chips, pills, tags */
+.badge, .badge-draft, .badge-deepdive, .hero-badge, .chip, .pill, .tag,
+.resource-badge, .tool-badge, .tool-proto, .legend-item, code {
+    border-radius: var(--radius-xs) !important;
+}
+
+/* Cards with images or video inside: clip the media to the rounded corners */
+.tool-thumb, .demo-card, .video-container { overflow: hidden; }
+
+/* Tables keep square cells: rounding a border-collapse table only works by
+   redrawing every cell border. */
