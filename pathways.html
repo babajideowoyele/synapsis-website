@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <title>Tiers and Pathways - SYNAPSIS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400..800&family=Source+Sans+3:ital,wght@0,300..700;1,300..700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <link rel="stylesheet" href="theme.css">
+    <script src="theme.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'sans': ['Source Sans 3', 'sans-serif'],
+                        'mono': ['IBM Plex Mono', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        :root {
+            --ok: #24a148;
+            --warn: #b28600;
+            --bad: #da1e28;
+            /* tier identity hues (IBM ramp, fixed order; distinct from status colors) */
+            --t-pony: #0f62fe;
+            --t-src: #8a3ffc;
+            --t-snellius: #eb6200;
+            --t-ossc: #007d79;
+            --t-tinker: #d02670;
+            --t-blind: #4589ff;
+            --tile-alpha: 0.12;
+        }
+        html.dark {
+            --ok: #42be65;
+            --warn: #f1c21b;
+            --bad: #fa4d56;
+            --t-pony: #78a9ff;
+            --t-src: #be95ff;
+            --t-snellius: #ff832b;
+            --t-ossc: #08bdba;
+            --t-tinker: #ff7eb6;
+            --t-blind: #a6c8ff;
+            --tile-alpha: 0.18;
+        }
+        body {
+            font-family: 'Source Sans 3', sans-serif;
+            background-color: var(--color-bg);
+            color: var(--color-text);
+        }
+        .scenario-btn {
+            border: 1px solid var(--color-border);
+            color: var(--color-text-secondary);
+            transition: all 0.15s ease;
+            cursor: pointer;
+        }
+        .scenario-btn:hover { border-color: var(--color-text); color: var(--color-text); }
+        .scenario-btn.active {
+            background: var(--color-accent);
+            color: var(--color-inverse);
+            border-color: var(--color-accent);
+        }
+        .tier-row {
+            border: 1px solid var(--color-border);
+            border-left: 3px solid var(--tier-color, var(--color-border));
+            transition: opacity 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+        }
+        .tier-row.admissible {
+            border-color: var(--tier-color);
+            box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+        }
+        .tier-row.blocked { opacity: 0.7; }
+        .tier-row.blocked .tier-tile { filter: grayscale(1); opacity: 0.6; }
+        .tier-tile {
+            width: 40px; height: 40px;
+            display: flex; align-items: center; justify-content: center;
+            color: var(--tier-color);
+            background: color-mix(in srgb, var(--tier-color) calc(var(--tile-alpha) * 100%), transparent);
+            font-size: 1.1rem;
+            flex-shrink: 0;
+            transition: filter 0.35s ease, opacity 0.35s ease;
+        }
+        .scenario-icon { color: var(--scenario-color, var(--color-text)); }
+        .scenario-btn.active .scenario-icon { color: var(--color-inverse); }
+        .chip {
+            border: 1px solid var(--color-border);
+            transition: border-color 0.35s ease;
+            white-space: nowrap;
+        }
+        .chip .chip-icon { transition: color 0.35s ease; }
+        .chip.ok   .chip-icon { color: var(--ok); }
+        .chip.warn .chip-icon { color: var(--warn); }
+        .chip.bad  .chip-icon { color: var(--bad); }
+        .chip.ok   { border-color: var(--ok); }
+        .chip.warn { border-color: var(--warn); }
+        .chip.bad  { border-color: var(--bad); }
+        .badge-admissible {
+            background: var(--tier-color, var(--color-accent));
+            color: var(--color-bg);
+        }
+        /* animated pathway on admissible rows */
+        .path-line {
+            stroke: var(--tier-color, var(--color-text));
+            stroke-width: 2;
+            stroke-dasharray: 6 6;
+            animation: flow 1.2s linear infinite;
+        }
+        @keyframes flow { to { stroke-dashoffset: -12; } }
+        .reason { color: var(--color-text-secondary); }
+        .verdict { border-left: 3px solid var(--color-accent); background: var(--color-bg-hover); }
+    </style>
+    <meta name="tdm-reservation" content="1">
+    <link rel="stylesheet" href="brand.css">
+</head>
+<body class="min-h-screen">
+
+    <!-- Prototype banner -->
+    <div class="w-full text-center text-xs py-1 font-mono" style="background: var(--color-bg-hover); color: var(--color-text-secondary);">
+        <i class="fa-solid fa-flask mr-1"></i>PROTOTYPE &mdash; not yet linked in navigation
+    </div>
+
+    <header class="border-b px-4 py-4" style="border-color: var(--color-border);">
+        <div class="max-w-5xl mx-auto flex items-center justify-between">
+            <a href="tools.html" class="text-sm" style="color: var(--color-text-secondary);">
+                <i class="fa-solid fa-arrow-left mr-2"></i>SYNAPSIS
+            </a>
+            <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">
+                <i class="fa-solid fa-moon"></i><i class="fa-solid fa-sun"></i>
+            </button>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-4 py-8">
+
+        <h1 class="text-3xl font-semibold mb-2">Where can a masking job run?</h1>
+        <p class="mb-1" style="color: var(--color-text-secondary);">
+            Six Dutch compute tiers, one placement rule. A tier is <strong style="color: var(--color-text);">admissible</strong>
+            only if all three conditions hold:
+        </p>
+        <div class="flex flex-wrap gap-3 mt-3 mb-8 text-sm">
+            <span class="chip px-3 py-1"><i class="fa-solid fa-file-import chip-icon mr-1"></i><strong>C1</strong> input admissible</span>
+            <span class="chip px-3 py-1"><i class="fa-solid fa-file-export chip-icon mr-1"></i><strong>C2</strong> output releasable</span>
+            <span class="chip px-3 py-1"><i class="fa-solid fa-microchip chip-icon mr-1"></i><strong>C3</strong> resources sufficient</span>
+        </div>
+
+        <!-- Scenario picker -->
+        <h2 class="text-sm font-semibold uppercase tracking-wide mb-3" style="color: var(--color-text-secondary);">
+            <i class="fa-solid fa-hand-pointer mr-1"></i>Pick your data
+        </h2>
+        <div id="scenarios" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-8"></div>
+
+        <!-- Verdict -->
+        <div id="verdict" class="verdict px-4 py-3 mb-8 text-sm hidden"></div>
+
+        <!-- Tier map -->
+        <h2 class="text-sm font-semibold uppercase tracking-wide mb-3" style="color: var(--color-text-secondary);">
+            <i class="fa-solid fa-layer-group mr-1"></i>The tiers
+        </h2>
+        <div id="tiers" class="space-y-3"></div>
+
+        <p class="text-xs mt-8" style="color: var(--color-text-secondary);">
+            <i class="fa-solid fa-circle-info mr-1"></i>
+            States derived from provider documentation (October 2026). Scenario judgments are
+            illustrative; your data-protection agreement decides C1.
+        </p>
+    </main>
+
+<script>
+const TIERS = [
+    { id: 'pony',     name: 'University cluster', sub: 'e.g. Ponyland (Radboud)', icon: 'fa-server', color: '--t-pony',
+      sees: 'Researcher; admins can read files unless encrypted',
+      egress: { icon: 'fa-person-walking-arrow-right', label: 'researcher copies outputs out' } },
+    { id: 'src',      name: 'SURF Research Cloud', sub: 'interactive workspace VM', icon: 'fa-cloud', color: '--t-src',
+      sees: 'Researcher (workspace owner)',
+      egress: { icon: 'fa-person-walking-arrow-right', label: 'researcher copies outputs out' } },
+    { id: 'snellius', name: 'Snellius', sub: 'national supercomputer', icon: 'fa-bolt', color: '--t-snellius',
+      sees: 'Researcher; not recommended for sensitive data',
+      egress: { icon: 'fa-person-walking-arrow-right', label: 'researcher copies outputs out' } },
+    { id: 'ossc',     name: 'OSSC', sub: 'Snellius enclave via CBS', icon: 'fa-building-columns', color: '--t-ossc',
+      sees: 'Researcher inside sandboxed cluster',
+      egress: { icon: 'fa-user-check', label: 'CBS microdata output control' } },
+    { id: 'tinker',   name: 'SANE Tinker', sub: 'no-internet workspace', icon: 'fa-flask', color: '--t-tinker',
+      sees: 'Researcher, inside the environment only',
+      egress: { icon: 'fa-user-check', label: 'data provider reviews and releases' } },
+    { id: 'blind',    name: 'SANE Blind', sub: 'code-to-data, researcher sees nothing', icon: 'fa-eye-slash', color: '--t-blind',
+      sees: 'Nobody but the data provider',
+      egress: { icon: 'fa-user-check', label: 'provider approves algorithm and output' } },
+];
+
+// status: ok | warn | bad ; reason shown when not ok
+const SCENARIOS = [
+    { id: 'public', icon: 'fa-tv', color: '--t-ossc', name: 'Public archive footage',
+      desc: 'rights cleared, corpus scale',
+      verdict: 'Every tier admits the input &mdash; this is a pure <strong>C3 resource</strong> choice. Snellius offers the most GPU; the gated tiers add review overhead with nothing to protect.',
+      states: {
+        pony:     { c1:['ok'], c2:['ok'], c3:['warn','8 GB per-job memory limit; no formal GPU allocation'] },
+        src:      { c1:['ok'], c2:['ok'], c3:['warn','single workspace VM; fine for batches, slow for archives'] },
+        snellius: { c1:['ok'], c2:['ok'], c3:['ok'] },
+        ossc:     { c1:['ok'], c2:['bad','output control built for register statistics, not video'], c3:['ok'] },
+        tinker:   { c1:['ok'], c2:['warn','manual provider review adds overhead with nothing to protect'], c3:['warn','flavour wallet'] },
+        blind:    { c1:['ok'], c2:['warn','manual provider review adds overhead with nothing to protect'], c3:['warn','one GPU VM per pilot wallet'] },
+      } },
+    { id: 'classroom', icon: 'fa-chalkboard-user', color: '--t-src', name: 'Consented classroom study',
+      desc: 'moderate sensitivity, institutional DPA',
+      verdict: '<strong>SURF Research Cloud</strong> is the natural home: researcher-owned workspace, GPU flavour, DPA permitting. The university cluster works if the DPA tolerates admin visibility; SANE works if the provider wants control.',
+      states: {
+        pony:     { c1:['warn','admins can read files unless encrypted — DPA-dependent'], c2:['ok'], c3:['warn','8 GB per-job limit'] },
+        src:      { c1:['ok'], c2:['ok'], c3:['ok'] },
+        snellius: { c1:['bad','SURF does not recommend Snellius for sensitive data'], c2:['ok'], c3:['ok'] },
+        ossc:     { c1:['ok'], c2:['bad','output control built for register statistics, not video'], c3:['ok'] },
+        tinker:   { c1:['ok'], c2:['ok'], c3:['warn','GPU flavour availability to confirm'] },
+        blind:    { c1:['ok'], c2:['ok'], c3:['warn','one GPU VM per pilot wallet'] },
+      } },
+    { id: 'clinical', icon: 'fa-user-shield', color: '--t-tinker', name: 'Clinical interviews',
+      desc: 'high sensitivity, provider keeps control',
+      verdict: 'Only <strong>SANE</strong> admits the input. The open question is <strong>C2</strong>: a release path exists, but the data provider has no basis for judging a masked video releasable &mdash; the gap our machine-generated disclosure report proposes to fill.',
+      states: {
+        pony:     { c1:['bad','provider will not place identifiable input where admins can read it'], c2:['ok'], c3:['warn','8 GB per-job limit'] },
+        src:      { c1:['bad','researcher-owned VM; provider retains no control'], c2:['ok'], c3:['ok'] },
+        snellius: { c1:['bad','not recommended for sensitive data'], c2:['ok'], c3:['ok'] },
+        ossc:     { c1:['ok'], c2:['bad','egress runs through CBS microdata output control — built for tables'], c3:['ok'] },
+        tinker:   { c1:['ok'], c2:['warn','provider must judge the masked video by eye — no guidance on what counts as identifying'], c3:['warn','GPU to confirm'] },
+        blind:    { c1:['ok'], c2:['warn','provider approves algorithm and output — same judgment gap'], c3:['warn','one GPU VM ≈ 1.5 weeks continuous per pilot wallet'] },
+      } },
+    { id: 'deadlock', icon: 'fa-triangle-exclamation', color: '--t-snellius', name: 'Sensitive, at archive scale',
+      desc: 'the hard case',
+      verdict: '<strong>No tier passes all three conditions.</strong> Capacity and protection are inversely available: the tiers with GPUs refuse the input, the tiers that admit it cannot afford the compute or judge the output. This gap motivates the disclosure report and the Masking@Home work.',
+      states: {
+        pony:     { c1:['bad','identifiable input not permitted'], c2:['ok'], c3:['bad','8 GB per-job limit at corpus scale'] },
+        src:      { c1:['bad','identifiable input not permitted'], c2:['ok'], c3:['warn','single VM at corpus scale'] },
+        snellius: { c1:['bad','not recommended for sensitive data'], c2:['ok'], c3:['ok'] },
+        ossc:     { c1:['ok'], c2:['bad','video egress fails CBS output control'], c3:['ok'] },
+        tinker:   { c1:['ok'], c2:['warn','judgment gap, multiplied by hours of footage'], c3:['bad','≈21 GPU-hours per footage-hour exceeds a pilot wallet'] },
+        blind:    { c1:['ok'], c2:['warn','judgment gap, multiplied by hours of footage'], c3:['bad','one GPU VM cannot carry an archive'] },
+      } },
+];
+
+const COND = { c1: 'C1 input', c2: 'C2 output', c3: 'C3 resources' };
+const STATUS_ICON = { ok: 'fa-circle-check', warn: 'fa-circle-exclamation', bad: 'fa-circle-xmark' };
+const STATUS_WORD = { ok: 'ok', warn: 'caveat', bad: 'blocked' };
+
+function render() {
+    const sdiv = document.getElementById('scenarios');
+    sdiv.innerHTML = SCENARIOS.map(s => `
+        <button class="scenario-btn px-4 py-3 text-left" data-s="${s.id}" onclick="pick('${s.id}')"
+                style="--scenario-color: var(${s.color})">
+            <div class="font-semibold text-sm"><i class="fa-solid ${s.icon} scenario-icon mr-2"></i>${s.name}</div>
+            <div class="text-xs mt-1 opacity-80">${s.desc}</div>
+        </button>`).join('');
+
+    const tdiv = document.getElementById('tiers');
+    tdiv.innerHTML = TIERS.map(t => `
+        <div class="tier-row p-4" id="tier-${t.id}" style="--tier-color: var(${t.color})">
+            <div class="flex flex-wrap items-start gap-x-6 gap-y-2">
+                <div class="w-full sm:w-64 shrink-0 flex gap-3">
+                    <div class="tier-tile"><i class="fa-solid ${t.icon}"></i></div>
+                    <div>
+                        <div class="font-semibold">${t.name}
+                            <span class="badge-admissible text-xs px-2 py-0.5 ml-1 hidden" id="badge-${t.id}">admissible</span>
+                        </div>
+                        <div class="text-xs mt-0.5" style="color: var(--color-text-secondary);">${t.sub}</div>
+                        <div class="text-xs mt-1" style="color: var(--color-text-secondary);"><i class="fa-solid fa-eye mr-1"></i>${t.sees}</div>
+                    </div>
+                </div>
+                <div class="flex flex-wrap gap-2 items-center" id="chips-${t.id}">
+                    ${Object.keys(COND).map(c => `
+                        <span class="chip px-2.5 py-1 text-xs" id="chip-${t.id}-${c}">
+                            <i class="fa-solid fa-minus chip-icon mr-1"></i>${COND[c]}
+                        </span>`).join('')}
+                </div>
+                <div class="text-xs sm:ml-auto" style="color: var(--color-text-secondary);">
+                    <i class="fa-solid ${t.egress.icon} mr-1"></i>${t.egress.label}
+                </div>
+            </div>
+            <div class="reason text-xs mt-2 hidden" id="reasons-${t.id}"></div>
+            <svg class="w-full mt-3 hidden" height="6" id="path-${t.id}">
+                <line class="path-line" x1="0" y1="3" x2="100%" y2="3"/>
+            </svg>
+        </div>`).join('');
+}
+
+function pick(id) {
+    const s = SCENARIOS.find(x => x.id === id);
+    document.querySelectorAll('.scenario-btn').forEach(b =>
+        b.classList.toggle('active', b.dataset.s === id));
+
+    const v = document.getElementById('verdict');
+    v.innerHTML = `<i class="fa-solid ${s.icon} mr-2"></i>${s.verdict}`;
+    v.classList.remove('hidden');
+
+    TIERS.forEach(t => {
+        const st = s.states[t.id];
+        const row = document.getElementById('tier-' + t.id);
+        const reasons = [];
+        let admissible = true;
+        Object.keys(COND).forEach(c => {
+            const [status, reason] = st[c];
+            const chip = document.getElementById(`chip-${t.id}-${c}`);
+            chip.className = `chip px-2.5 py-1 text-xs ${status}`;
+            chip.innerHTML = `<i class="fa-solid ${STATUS_ICON[status]} chip-icon mr-1"></i>${COND[c]}: ${STATUS_WORD[status]}`;
+            if (status === 'bad') admissible = false;
+            if (reason) reasons.push(`<i class="fa-solid ${STATUS_ICON[status]} chip-icon mr-1"></i><span class="chip-reason-${status}">${COND[c]} &mdash; ${reason}</span>`);
+        });
+        row.classList.toggle('admissible', admissible);
+        row.classList.toggle('blocked', !admissible);
+        document.getElementById('badge-' + t.id).classList.toggle('hidden', !admissible);
+        document.getElementById('path-' + t.id).classList.toggle('hidden', !admissible);
+        const rdiv = document.getElementById('reasons-' + t.id);
+        rdiv.innerHTML = reasons.join('<br>');
+        rdiv.classList.toggle('hidden', reasons.length === 0);
+    });
+}
+
+render();
+pick('classroom');
+</script>
+<script data-goatcounter="https://synapsis-masking.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

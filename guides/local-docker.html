@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="../favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png">
+    <title>Getting Started: MaskAnyone on Your Own Machine (Local Docker) &mdash; SYNAPSIS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400..800&family=Source+Sans+3:ital,wght@0,300..700;1,300..700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <link rel="stylesheet" href="../theme.css">
+    <script src="../theme.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { 'sans': ['Source Sans 3', 'sans-serif'], 'mono': ['IBM Plex Mono', 'monospace'] },
+                    colors: {
+                        'carbon': {
+                            'bg': 'var(--color-bg)', 'bg-hover': 'var(--color-bg-hover)',
+                            'border': 'var(--color-border)', 'text': 'var(--color-text)',
+                            'text-secondary': 'var(--color-text-secondary)',
+                            'interactive': '#0f62fe',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Source Sans 3', sans-serif; background-color: var(--color-bg); color: var(--color-text); line-height: 1.65; }
+        .accent-bar { height: 3px; background: var(--color-accent); width: 48px; margin: 14px 0; }
+        .badge { display: inline-block; padding: 3px 10px; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: .04em; text-transform: uppercase; background: var(--color-text); color: var(--color-inverse); }
+        .meta-row { font-size: 13px; color: var(--color-text-secondary); font-family: 'IBM Plex Mono', monospace; }
+        .meta-row a { color: var(--color-text); text-decoration: underline; text-underline-offset: 3px; }
+        .meta-grid { display: grid; gap: 0; border: 1px solid var(--color-border); margin-top: 2rem; }
+        @media (min-width: 768px) { .meta-grid { grid-template-columns: repeat(2, 1fr); } }
+        .meta-grid div { padding: 14px 18px; border-bottom: 1px solid var(--color-border); }
+        .meta-grid .k { font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--color-text-secondary); display: block; margin-bottom: 3px; }
+        .prose h2 { font-size: 1.6rem; font-weight: 600; margin-top: 3rem; margin-bottom: .75rem; padding-top: 1.5rem; border-top: 1px solid var(--color-border); }
+        .prose h3 { font-size: 1.2rem; font-weight: 600; margin-top: 2rem; margin-bottom: .5rem; }
+        .prose p { margin-bottom: 1.1rem; }
+        .prose ul, .prose ol { margin: 0 0 1.25rem 1.4rem; }
+        .prose ul { list-style: disc; }
+        .prose ol { list-style: decimal; }
+        .prose li { margin-bottom: .4rem; }
+        .prose a { color: var(--color-text); text-decoration: underline; text-underline-offset: 3px; }
+        .prose hr { display: none; }
+        .prose code { font-family: 'IBM Plex Mono', monospace; font-size: .875em; background: var(--color-bg-hover); border: 1px solid var(--color-border); padding: 1px 5px; }
+        .prose pre { background: var(--color-bg-hover); border: 1px solid var(--color-border); padding: 16px 18px; overflow-x: auto; margin-bottom: 1.5rem; }
+        .prose pre code { background: none; border: none; padding: 0; font-size: 13px; line-height: 1.55; }
+        .prose blockquote { border-left: 3px solid var(--color-accent); padding: 2px 0 2px 1rem; margin: 1.5rem 0; color: var(--color-text-secondary); }
+        .prose blockquote p:last-child { margin-bottom: 0; }
+        .table-wrap { overflow-x: auto; margin-bottom: 1.75rem; }
+        .prose table { border-collapse: collapse; width: 100%; font-size: 14px; }
+        .prose th, .prose td { border: 1px solid var(--color-border); padding: 9px 12px; text-align: left; vertical-align: top; }
+        .prose th { background: var(--color-bg-hover); font-weight: 600; }
+        .toc { border: 1px solid var(--color-border); padding: 18px 20px; }
+        .toc h4 { font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--color-text-secondary); margin-bottom: 10px; }
+        .toc ul { list-style: none; padding: 0; margin: 0; font-size: 14px; }
+        .toc li { padding: 5px 0; border-bottom: 1px solid var(--color-border); }
+        .toc li:last-child { border-bottom: none; }
+        .toc a { color: var(--color-text); text-decoration: none; }
+        .toc a:hover { text-decoration: underline; }
+        @media (min-width: 768px) { .sticky-side { position: sticky; top: 90px; } }
+    </style>
+    <meta name="tdm-reservation" content="1">
+    <link rel="stylesheet" href="../brand.css">
+</head>
+<body>
+    <header class="border-b border-carbon-border sticky top-0 z-50" style="background: var(--color-bg);">
+        <div class="container mx-auto max-w-5xl px-6 py-4 flex items-center justify-between">
+            <a href="../index.html" class="flex items-center gap-2 text-xl font-semibold tracking-tight">SYNAPSIS</a>
+            <nav class="hidden md:flex gap-6 items-center">
+                <a href="../index.html" class="text-sm font-medium text-carbon-text-secondary hover:text-carbon-text">Home</a>
+                <a href="../start.html" class="text-sm font-medium border-b-2 border-carbon-text pb-1">Start here</a>
+                <a href="../tools.html" class="text-sm font-medium text-carbon-text-secondary hover:text-carbon-text">Tools</a>
+                <a href="../training.html" class="text-sm font-medium text-carbon-text-secondary hover:text-carbon-text">Training</a>
+                <a href="../resources.html" class="text-sm font-medium text-carbon-text-secondary hover:text-carbon-text">Resources</a>
+                <button onclick="toggleTheme()" class="theme-toggle" title="Toggle dark mode">
+                    <i class="fas fa-moon"></i><i class="fas fa-sun"></i>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container mx-auto max-w-5xl px-6 py-12">
+        <div class="meta-row mb-6">
+            <a href="../start.html">Start here</a> &nbsp;/&nbsp; <a href="index.html">Guides</a> &nbsp;/&nbsp; <span>MaskAnyone on Your Own Machine (Local Docker)</span>
+        </div>
+
+        <span class="badge">Route 4 &middot; Heavy-weight, local, precision</span>
+        <span class="accent-bar"></span>
+        <h1 class="text-4xl font-semibold mb-2 leading-tight">Getting Started: MaskAnyone on Your Own Machine (Local Docker)</h1>
+        <div class="meta-grid">
+            <div><span class="k">For</span>Researchers with a GPU laptop or desktop, or IT staff setting up a departmental instance</div>
+            <div><span class="k">What you need</span>Docker Desktop, ~50 GB free disk space, NVIDIA GPU (6 GB VRAM minimum)</div>
+            <div><span class="k">GPU</span>Required for SAM2 masking (CPU fallback available but slow)</div>
+            <div><span class="k">Time to first masked video</span>~30–60 minutes (mostly download time)</div>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-12 mt-12">
+            <article class="md:col-span-2 prose">
+                <hr />
+                <h2 id="when-to-use-this-option">When to use this option</h2>
+                <p>Use local Docker if:</p>
+                <ul>
+                <li>Your data cannot leave your machine (ethics/DPIA requirement)</li>
+                <li>You want to run masking offline</li>
+                <li>You are setting up a departmental or university-wide instance</li>
+                </ul>
+                <p>If you don't have a GPU, see <a href="masked-piper.html">Getting Started: Masked-Piper (CPU)</a> instead.</p>
+                <hr />
+                <h2 id="system-requirements">System Requirements</h2>
+                <div class="table-wrap"><table>
+                <thead>
+                <tr>
+                <th>Component</th>
+                <th>Minimum</th>
+                <th>Recommended</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                <td>OS</td>
+                <td>Windows 10/11, macOS 12+, Ubuntu 20.04+</td>
+                <td>Windows 11 or Ubuntu 22.04</td>
+                </tr>
+                <tr>
+                <td>RAM</td>
+                <td>16 GB</td>
+                <td>32 GB</td>
+                </tr>
+                <tr>
+                <td>Disk space</td>
+                <td>50 GB free</td>
+                <td>100 GB free</td>
+                </tr>
+                <tr>
+                <td>GPU</td>
+                <td>NVIDIA 6 GB VRAM (CUDA 11.8+)</td>
+                <td>NVIDIA 8–12 GB VRAM</td>
+                </tr>
+                <tr>
+                <td>Docker</td>
+                <td>Docker Desktop 4.20+</td>
+                <td>Latest</td>
+                </tr>
+                <tr>
+                <td>Internet</td>
+                <td>Required for initial setup</td>
+                <td>Not needed after</td>
+                </tr>
+                </tbody>
+                </table></div>
+                <blockquote>
+                <p><strong>No NVIDIA GPU?</strong> Use the Ponyland server instead — see <a href="ponyland.html">Getting Started: Ponyland</a>.</p>
+                </blockquote>
+                <hr />
+                <h2 id="step-1-install-docker-desktop">Step 1: Install Docker Desktop</h2>
+                <p>Download from <a href="https://www.docker.com/products/docker-desktop">docker.com/products/docker-desktop</a>.</p>
+                <p><strong>Windows only — enable GPU support:</strong></p>
+                <ol>
+                <li>Install <a href="https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/install-guide.html">NVIDIA Container Toolkit</a></li>
+                <li>In Docker Desktop → Settings → Resources → WSL Integration: enable your distro</li>
+                <li>Restart Docker Desktop</li>
+                </ol>
+                <p>Verify GPU is visible to Docker:</p>
+                <pre><code class="language-bash">docker run --rm --gpus all nvidia/cuda:11.8-base-ubuntu22.04 nvidia-smi
+                </code></pre>
+                <p>You should see your GPU listed.</p>
+                <hr />
+                <h2 id="step-2-download-the-tutorial-compose-file">Step 2: Download the Tutorial Compose File</h2>
+                <pre><code class="language-bash">curl -O https://raw.githubusercontent.com/MaskAnyone/MaskAnyoneProdInfrastructure/main/docker-compose-tutorial.yml
+                </code></pre>
+                <p>Or download manually from the <a href="https://github.com/MaskAnyone/MaskAnyoneProdInfrastructure">MaskAnyone infrastructure repo</a>.</p>
+                <hr />
+                <h2 id="step-3-start-maskanyone">Step 3: Start MaskAnyone</h2>
+                <pre><code class="language-bash">docker compose -f docker-compose-tutorial.yml up -d
+                </code></pre>
+                <p>The first run will download ~44 GB of Docker images (MaskAnyone ~18 GB, SAM2 ~18 GB, OpenPose ~8 GB). This takes 20–60 minutes depending on your connection. Subsequent starts take under 2 minutes.</p>
+                <p>Check that all services are running:</p>
+                <pre><code class="language-bash">docker compose -f docker-compose-tutorial.yml ps
+                </code></pre>
+                <p>You should see 7 services: <code>postgres</code>, <code>backend</code>, <code>frontend</code>, <code>proxy</code>, <code>worker</code>, <code>sam2</code>, <code>openpose</code> — all <code>Up</code>.</p>
+                <hr />
+                <h2 id="step-4-open-maskanyone">Step 4: Open MaskAnyone</h2>
+                <p>Open your browser and go to:</p>
+                <pre><code>https://localhost
+                </code></pre>
+                <blockquote>
+                <p>Your browser will show a security warning (self-signed certificate). Click <strong>Advanced → Proceed</strong> — this is safe for local use.</p>
+                </blockquote>
+                <p>No login required — the tutorial compose file runs in local mode without authentication.</p>
+                <hr />
+                <h2 id="step-5-use-maskanyone">Step 5: Use MaskAnyone</h2>
+                <p>Follow Steps 3–6 from the <a href="ponyland.html">Ponyland guide</a> — the interface is identical.</p>
+                <hr />
+                <h2 id="stopping-and-starting">Stopping and Starting</h2>
+                <pre><code class="language-bash"># Stop (keeps your data)
+                docker compose -f docker-compose-tutorial.yml stop
+                
+                # Start again
+                docker compose -f docker-compose-tutorial.yml start
+                
+                # Remove everything (deletes all videos and results)
+                docker compose -f docker-compose-tutorial.yml down -v
+                </code></pre>
+                <hr />
+                <h2 id="common-issues">Common Issues</h2>
+                <div class="table-wrap"><table>
+                <thead>
+                <tr>
+                <th>Problem</th>
+                <th>Solution</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                <td><code>docker: 'compose' is not a docker command</code></td>
+                <td>Update Docker Desktop to 4.20+</td>
+                </tr>
+                <tr>
+                <td>GPU not found in container</td>
+                <td>Re-run Step 1 GPU check; ensure NVIDIA Container Toolkit is installed</td>
+                </tr>
+                <tr>
+                <td><code>network already exists</code> error</td>
+                <td>Run <code>docker compose down</code> first, then <code>up</code> again</td>
+                </tr>
+                <tr>
+                <td><code>BACKEND_AUTH_PUBLIC_KEY</code> error in logs</td>
+                <td>The tutorial compose already handles this — check you are using the right file</td>
+                </tr>
+                <tr>
+                <td>Browser says site can't be reached</td>
+                <td>Wait 60 seconds after <code>up</code> — proxy takes a moment to resolve</td>
+                </tr>
+                <tr>
+                <td>Upload fails with 500 error</td>
+                <td>Check backend logs: <code>docker compose logs backend</code></td>
+                </tr>
+                </tbody>
+                </table></div>
+                <hr />
+                <h2 id="setting-up-for-a-whole-department">Setting Up for a Whole Department</h2>
+                <p>If you want to make your local instance accessible to colleagues on the same network:</p>
+                <ol>
+                <li>Replace <code>https://localhost</code> references in the compose file with your machine's IP or hostname</li>
+                <li>Set up a proper SSL certificate (Let's Encrypt or institutional cert)</li>
+                <li>Contact Babajide (babajide.owoyele@ru.nl) for the production hardening guide</li>
+                </ol>
+                <hr />
+                <h2 id="disk-space-management">Disk Space Management</h2>
+                <p>Docker images and video files can accumulate quickly:</p>
+                <pre><code class="language-bash"># See how much space Docker is using
+                docker system df
+                
+                # Remove unused images (careful — re-download needed)
+                docker image prune -a
+                
+                # Remove processed videos you no longer need
+                # (via the MaskAnyone UI: Projects → Delete)
+                </code></pre>
+                <hr />
+                <h2 id="questions">Questions?</h2>
+                <div class="table-wrap"><table>
+                <thead>
+                <tr>
+                <th>Contact</th>
+                <th>For</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                <td>babajide.owoyele@ru.nl</td>
+                <td>Setup help, research questions</td>
+                </tr>
+                <tr>
+                <td>GitHub Issues</td>
+                <td><a href="https://github.com/MaskAnyone/MaskAnyone">MaskAnyone repo</a></td>
+                </tr>
+                </tbody>
+                </table></div>
+            </article>
+            <aside>
+                <div class="sticky-side">
+                    <div class="toc">
+                        <h4>On this page</h4>
+                        <ul>
+                            <li><a href="#when-to-use-this-option">When to use this option</a></li>
+                            <li><a href="#system-requirements">System Requirements</a></li>
+                            <li><a href="#step-1-install-docker-desktop">Step 1: Install Docker Desktop</a></li>
+                            <li><a href="#step-2-download-the-tutorial-compose-file">Step 2: Download the Tutorial Compose File</a></li>
+                            <li><a href="#step-3-start-maskanyone">Step 3: Start MaskAnyone</a></li>
+                            <li><a href="#step-4-open-maskanyone">Step 4: Open MaskAnyone</a></li>
+                            <li><a href="#step-5-use-maskanyone">Step 5: Use MaskAnyone</a></li>
+                            <li><a href="#stopping-and-starting">Stopping and Starting</a></li>
+                            <li><a href="#common-issues">Common Issues</a></li>
+                            <li><a href="#setting-up-for-a-whole-department">Setting Up for a Whole Department</a></li>
+                            <li><a href="#disk-space-management">Disk Space Management</a></li>
+                            <li><a href="#questions">Questions?</a></li>
+                        </ul>
+                    </div>
+                    <div class="toc mt-4">
+                        <h4>Other routes</h4>
+                        <ul>
+                            <li><a href="masked-piper.html">Route 3 &middot; Light-weight, local, bulk</a></li>
+                            <li><a href="ponyland.html">Route 5/6 &middot; Server deploy &amp; hosted service</a></li>
+                            <li><a href="../start.html">All routes &rarr;</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <footer class="border-t border-carbon-border py-12 px-6 mt-16">
+        <div class="container mx-auto max-w-5xl flex flex-col md:flex-row justify-between gap-6 text-sm text-carbon-text-secondary">
+            <div>&copy; 2026 SYNAPSIS Project &middot; Radboud University</div>
+            <div class="flex gap-6">
+                <a href="../start.html" class="hover:text-carbon-text">Start here</a>
+                <a href="../resources.html" class="hover:text-carbon-text">Resources</a>
+                <a href="https://github.com/MaskAnyone/MaskAnyone" class="hover:text-carbon-text">GitHub</a>
+            </div>
+        </div>
+            <div class="mt-8 pt-6 border-t border-carbon-border text-xs text-carbon-text-secondary">© 2026 SYNAPSIS. Use of this site's content for AI/ML training is not permitted (text-and-data-mining rights reserved, EU Directive 2019/790 Art. 4(3)).</div>
+    </footer>
+<script data-goatcounter="https://synapsis-masking.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
