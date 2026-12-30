@@ -9,7 +9,7 @@
     <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon-180x180.png">
     <title>SYNAPSIS - Privacy-Aware Audiovisual Research Data</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400..800&family=Source+Sans+3:ital,wght@0,300..700;1,300..700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
     <link rel="stylesheet" href="theme.css">
     <style>
@@ -37,7 +37,7 @@
             theme: {
                 extend: {
                     fontFamily: {
-                        'sans': ['IBM Plex Sans', 'sans-serif'],
+                        'sans': ['Source Sans 3', 'sans-serif'],
                         'mono': ['IBM Plex Mono', 'monospace'],
                     },
                     colors: {
@@ -62,7 +62,7 @@
            background would paint straight over it. */
         html { background-color: var(--color-bg); }
         body {
-            font-family: 'IBM Plex Sans', sans-serif;
+            font-family: 'Source Sans 3', sans-serif;
             background-color: transparent;
             color: var(--color-text);
         }
@@ -144,6 +144,7 @@
     <meta property="og:image" content="https://synapsismasking.org/og-image.png">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="tdm-reservation" content="1">
+    <link rel="stylesheet" href="brand.css">
 </head>
 <body class="min-h-screen has-hero">
     <!-- Reactive point-cloud figure: a fixed layer behind the whole page.

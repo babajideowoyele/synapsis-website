@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>SYNAPSIS network (prototype)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400..800&family=Source+Sans+3:ital,wght@0,300..700;1,300..700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root {
     /* SYNAPSIS theme (website/theme.css) on IBM Carbon Gray 100 */
@@ -15,7 +15,7 @@
     /* partner categories (Carbon Blue 60, Orange 50, Purple 60) */
     --core: #0f62fe; --pilot: #eb6200; --potential: #8a3ffc; --hub: #161616;
     --ink: var(--color-text); --muted: var(--color-text-secondary); --line: var(--color-border); --bg: var(--color-layer);
-    font-family: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+    font-family: 'Source Sans 3', "Helvetica Neue", Arial, sans-serif;
   }
   * { box-sizing: border-box; }
   html, body { margin: 0; height: 100%; color: var(--ink); background: var(--bg); }
@@ -92,6 +92,7 @@
   .note { font-size: 12px; color: var(--muted); line-height: 1.5; margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--line); }
   #err { position: absolute; left: 16px; bottom: 16px; color: #da1e28; font-size: 12px; white-space: pre-wrap; }
 </style>
+    <link rel="stylesheet" href="../brand.css">
 </head>
 <body>
 <div id="app">
@@ -147,7 +148,7 @@ const errBox = document.getElementById("err");
 window.addEventListener("error", e => { errBox.textContent += "Error: " + e.message + "\n"; });
 window.addEventListener("unhandledrejection", e => { errBox.textContent += "Error: " + (e.reason && e.reason.message || e.reason) + "\n"; });
 
-await Promise.all(["400 13px \"IBM Plex Sans\"", "600 15px \"IBM Plex Sans\""].map(f => document.fonts.load(f).catch(() => null)));
+await Promise.all(["400 13px \"Source Sans 3\"", "600 15px \"Source Sans 3\""].map(f => document.fonts.load(f).catch(() => null)));
 const V = "4.1.1";
 const [{ default: Graph }, { Sigma, DEFAULT_STYLES }, R, { layerImage }] = await Promise.all([
   import("https://cdn.jsdelivr.net/npm/graphology@0.26.0/+esm"),
@@ -213,7 +214,7 @@ const renderer = new Sigma(graph, document.getElementById("graph"), {
   styles: {
     nodes: [
       DEFAULT_STYLES.nodes,
-      { labelFont: "IBM Plex Sans", labelColor: "#161616", image: { attribute: "image", defaultValue: "" } },
+      { labelFont: 'Source Sans 3', labelColor: "#161616", image: { attribute: "image", defaultValue: "" } },
       { matchData: "level", cases: {
           hub: { labelSize: 15, labelVisibility: "visible", zIndex: 3 },
           institution: { labelSize: 13, labelVisibility: "visible", zIndex: 2 },

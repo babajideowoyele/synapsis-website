@@ -47,7 +47,7 @@ function person(p, i, a) {
         else o += '<circle cx="-8" cy="-74" r="2.6" fill="#1b1b1b"/><circle cx="8" cy="-74" r="2.6" fill="#1b1b1b"/><path d="M-8-62q8 7 16 0" stroke="#1b1b1b" stroke-width="2.4" fill="none" stroke-linecap="round"/>';
     }
     if (has(a, 'purpose', 'pose')) o += `<g opacity=".95">${stick(k, covered ? '#7fe0c3' : '#0b7285')}</g>`;
-    if (showTag) o += '<rect x="-2" y="-30" width="34" height="15" fill="#fff" stroke="#222"/><text x="15" y="-18.5" font-size="11" text-anchor="middle" fill="#222" font-family="IBM Plex Sans, sans-serif">Noor</text>';
+    if (showTag) o += '<rect x="-2" y="-30" width="34" height="15" fill="#fff" stroke="#222"/><text x="15" y="-18.5" font-size="11" text-anchor="middle" fill="#222" font-family="Source Sans 3, sans-serif">Noor</text>';
     // Rings
     if (!mask || mask === 'none') { if (has(a, 'identifiers', 'face')) o += ring(0, -74, 33); }
     if (has(a, 'identifiers', 'body') && !covered) o += `<rect x="-43" y="-47" width="86" height="101" rx="10" fill="none" stroke="${RING}" stroke-width="3" stroke-dasharray="7 5" class="ring"/>`;
@@ -69,7 +69,7 @@ export function scene(a, caption) {
     const replace = a.mask === 'replace';
     let o = replace ? '<rect width="480" height="270" fill="#fbfbf9"/>' : room(a);
     if (has(a, 'identifiers', 'place') && !replace) {
-        o += '<g><rect x="396" y="24" width="66" height="26" fill="#1c4e80"/><text x="429" y="42" font-size="13" text-anchor="middle" fill="#fff" font-family="IBM Plex Sans, sans-serif">Room 12</text>'
+        o += '<g><rect x="396" y="24" width="66" height="26" fill="#1c4e80"/><text x="429" y="42" font-size="13" text-anchor="middle" fill="#fff" font-family="Source Sans 3, sans-serif">Room 12</text>'
             + `<rect x="388" y="16" width="82" height="42" rx="8" fill="none" stroke="${RING}" stroke-width="3" stroke-dasharray="7 5" class="ring"/></g>`;
     }
     o += PEOPLE.map((p, i) => person(p, i, a)).join('');
@@ -77,7 +77,7 @@ export function scene(a, caption) {
         const name = has(a, 'identifiers', 'names');
         const wave = a.sound === 'disguise'
             ? '<path d="M26 47l8-12 8 12 8-12 8 12 8-12 8 12 8-12 8 12" stroke="#555" stroke-width="3" fill="none"/>'
-            : `<text x="62" y="46" font-size="14" text-anchor="middle" fill="#1b1b1b" font-family="IBM Plex Sans, sans-serif">${name ? 'Hi, Noor!' : 'Look here'}</text>`;
+            : `<text x="62" y="46" font-size="14" text-anchor="middle" fill="#1b1b1b" font-family="Source Sans 3, sans-serif">${name ? 'Hi, Noor!' : 'Look here'}</text>`;
         o += `<path d="M18 22h88a8 8 0 0 1 8 8v22a8 8 0 0 1-8 8H82l-4 12-12-12H18a8 8 0 0 1-8-8V30a8 8 0 0 1 8-8z" fill="#fff" stroke="${a.sound === 'disguise' ? '#555' : RING}" stroke-width="3" ${a.sound === 'disguise' ? '' : 'stroke-dasharray="7 5" class="ring"'}/>${wave}`;
     }
     // Camera frame

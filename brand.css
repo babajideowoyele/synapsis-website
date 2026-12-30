@@ -1,0 +1,42 @@
+/* SYNAPSIS type and shape, aligned with SURF (Dec 2026).
+   Text: Source Sans 3 (the current name of Source Sans Pro), headings: Nunito, both SIL OFL.
+   Labels and code keep IBM Plex Mono.
+   Corners: 12px on boxes, 8px on buttons. Elements with a Tailwind rounded-* class keep their own.
+   Linked last in <head> by scripts/apply_brand_style.py; the !important flags win over the
+   inline page styles and the Tailwind utilities that the CDN script injects later. */
+:root {
+    --font-text: 'Source Sans 3', system-ui, sans-serif;
+    --font-heading: 'Nunito', 'Source Sans 3', system-ui, sans-serif;
+    --radius: 12px;
+    --radius-sm: 8px;
+}
+
+/* Zero specificity: a page's own heading rules (e.g. Plex Mono h4 labels) and Tailwind
+   classes such as font-mono still win. */
+:where(h1, h2, h3, h4, h5, h6) {
+    font-family: var(--font-heading);
+    letter-spacing: -0.01em;
+}
+/* Nunito at 600 reads thinner than Plex; SURF sets headings at 700. */
+:is(h1, h2, h3, h4, h5, h6).font-semibold { font-weight: 700; }
+
+.card:not([class*="rounded"]),
+.route-card:not([class*="rounded"]),
+.tool-thumb,
+.sidebar-section, .nav-pager a, .video-placeholder, .toc, .meta-grid, .table-wrap,
+.callout, .note, .panel, .box, .spec, .verdict,
+[class~="border"]:not([class*="rounded"]),
+input:not([type="checkbox"]):not([type="radio"]):not([class*="rounded"]),
+select:not([class*="rounded"]),
+textarea:not([class*="rounded"]) {
+    border-radius: var(--radius) !important;
+}
+
+.btn-primary:not([class*="rounded"]),
+.btn-secondary:not([class*="rounded"]),
+.btn-ghost, .cds-btn-secondary,
+button:not([class*="rounded"]) {
+    border-radius: var(--radius-sm) !important;
+}
+
+.tool-thumb { overflow: hidden; }

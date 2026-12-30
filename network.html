@@ -10,7 +10,7 @@
     <title>SYNAPSIS Network and Colabograph</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://d3js.org/d3.v7.min.js"></script>
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400..800&family=Source+Sans+3:ital,wght@0,300..700;1,300..700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
     <link rel="stylesheet" href="theme.css">
     <script src="theme.js"></script>
@@ -19,7 +19,7 @@
             theme: {
                 extend: {
                     fontFamily: {
-                        'sans': ['IBM Plex Sans', 'sans-serif'],
+                        'sans': ['Source Sans 3', 'sans-serif'],
                         'mono': ['IBM Plex Mono', 'monospace'],
                     },
                     colors: {
@@ -37,7 +37,7 @@
     </script>
     <style>
         body {
-            font-family: 'IBM Plex Sans', sans-serif;
+            font-family: 'Source Sans 3', sans-serif;
             background-color: var(--color-bg);
             color: var(--color-text);
         }
@@ -108,7 +108,7 @@
             text-anchor: middle;
             pointer-events: none;
             user-select: none;
-            font-family: 'IBM Plex Sans', sans-serif;
+            font-family: 'Source Sans 3', sans-serif;
         }
         .legend-item {
             display: flex;
@@ -154,7 +154,7 @@
         .cg-node circle { stroke: var(--color-bg); stroke-width: 3px; cursor: pointer; }
         .cg-node.dim { opacity: .18; }
         .cg-node.sel circle { stroke: var(--color-text); stroke-width: 3px; }
-        .cg-node text { font-family: 'IBM Plex Sans', sans-serif; font-size: 12px; font-weight: 500;
+        .cg-node text { font-family: 'Source Sans 3', sans-serif; font-size: 12px; font-weight: 500;
             fill: var(--color-text); text-anchor: middle; pointer-events: none; paint-order: stroke;
             stroke: var(--color-bg-hover); stroke-width: 4px; }
         .cg-link { stroke: #8d8d8d; stroke-opacity: .55; fill: none; }
@@ -185,6 +185,7 @@
     <meta property="og:image" content="https://synapsismasking.org/og-image.png">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="tdm-reservation" content="1">
+    <link rel="stylesheet" href="brand.css">
 </head>
 <body class="min-h-screen">
     <!-- Header -->

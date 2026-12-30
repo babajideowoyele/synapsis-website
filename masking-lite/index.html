@@ -7,14 +7,14 @@
     <title>SYNAPSIS Masking Lite</title>
     <meta name="description" content="Mask people in research videos directly in your browser. Your video stays local — no third-party cloud.">
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400..800&family=Source+Sans+3:ital,wght@0,300..700;1,300..700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
     <link rel="stylesheet" href="../theme.css">
     <script src="../theme.js"></script>
     <script>
         tailwind.config = {
             theme: { extend: {
-                fontFamily: { sans: ['IBM Plex Sans', 'sans-serif'], mono: ['IBM Plex Mono', 'monospace'] },
+                fontFamily: { sans: ['Source Sans 3', 'sans-serif'], mono: ['IBM Plex Mono', 'monospace'] },
                 colors: { carbon: {
                     bg: 'var(--color-bg)', 'bg-hover': 'var(--color-bg-hover)', border: 'var(--color-border)',
                     text: 'var(--color-text)', 'text-secondary': 'var(--color-text-secondary)'
@@ -23,7 +23,7 @@
         }
     </script>
     <style>
-        body { font-family: 'IBM Plex Sans', sans-serif; background: var(--color-bg); color: var(--color-text); }
+        body { font-family: 'Source Sans 3', sans-serif; background: var(--color-bg); color: var(--color-text); }
         .label-mono { font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--color-text-secondary); }
         .panel { border: 1px solid var(--color-border); background: var(--color-bg); }
         .btn-primary { background: var(--color-text); color: var(--color-bg); }
@@ -59,6 +59,7 @@
     </style>
     <meta name="robots" content="noindex">
     <meta name="tdm-reservation" content="1">
+    <link rel="stylesheet" href="../brand.css">
 </head>
 <body>
     <div style="height:3px;background:var(--color-accent)"></div>
