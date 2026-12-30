@@ -32,26 +32,7 @@
         }
     </script>
     <style>
-        body {
-            font-family: 'Source Sans 3', sans-serif;
-            background-color: var(--color-bg);
-            color: var(--color-text);
-        }
         .accent-bar { height: 3px; background: var(--color-accent); }
-        .card {
-            border: 1px solid var(--color-border);
-            transition: all 0.15s ease;
-        }
-        .card:hover {
-            border-color: var(--color-text);
-            box-shadow: 0 4px 14px rgba(0,0,0,0.06);
-        }
-        .btn-primary {
-            background: var(--color-accent);
-            color: var(--color-inverse);
-            transition: all 0.15s ease;
-        }
-        .btn-primary:hover { background: var(--color-accent-hover); }
         .nav-link {
             position: relative;
             padding-bottom: 4px;
@@ -66,79 +47,29 @@
         }
         .nav-link:hover::after { width: 100%; }
 
-        .label-mono {
-            font-family: 'IBM Plex Mono', monospace;
-            font-size: 11px;
-            text-transform: uppercase;
-            letter-spacing: 0.12em;
-            color: var(--color-text-secondary);
-        }
+        /* DS-CANDIDATE: tag colours for news types that ds-tag has no modifier for */
+        .ds-tag.tag-press { color: var(--ds-inverse); background: var(--ds-text); border-color: var(--ds-text); }
+        .ds-tag.tag-paper { color: #007d79; border-color: currentColor; background: transparent; }
+        html.dark .ds-tag.tag-paper { color: #08bdba; }
 
-        /* News feed row */
-        .news-row {
-            display: grid;
-            grid-template-columns: 120px 1fr;
-            gap: 1.5rem;
-            padding: 1.25rem 0;
-            border-bottom: 1px solid var(--color-border);
-            align-items: start;
-        }
-        .news-row:last-child { border-bottom: 0; }
-        .news-date {
-            font-family: 'IBM Plex Mono', monospace;
-            font-size: 11px;
-            color: var(--color-text-secondary);
-            padding-top: 4px;
-            white-space: nowrap;
-        }
-
-        /* Tag chip */
-        .tag {
-            display: inline-flex;
-            align-items: center;
-            gap: 4px;
-            font-family: 'IBM Plex Mono', monospace;
-            font-size: 10px;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            padding: 2px 6px;
-            border: 1px solid var(--color-border);
-            color: var(--color-text-secondary);
-            margin-right: 4px;
-        }
-        .tag.event { border-color: #0f62fe; color: #0f62fe; }
-        html.dark .tag.event { border-color: #78a9ff; color: #78a9ff; }
-        .tag.press { border-color: var(--color-text); color: var(--color-text); background: var(--color-text); color: var(--color-bg); }
-        .tag.coverage { border-color: #198038; color: #198038; }
-        html.dark .tag.coverage { border-color: #42be65; color: #42be65; }
-        .tag.grant { border-color: #8a3ffc; color: #8a3ffc; }
-        html.dark .tag.grant { border-color: #be95ff; color: #be95ff; }
-        .tag.paper { border-color: #007d79; color: #007d79; }
-        html.dark .tag.paper { border-color: #08bdba; color: #08bdba; }
-
-        /* Prose for press release */
+        /* DS-CANDIDATE: prose (long-form text with headings and blockquotes, press release) */
         .prose h3 {
-            font-size: 1.1rem;
-            font-weight: 600;
+            font-size: var(--ds-text-lg);
             margin-top: 1.75rem;
             margin-bottom: 0.6rem;
         }
         .prose p {
             margin-bottom: 1rem;
             line-height: 1.75;
-            color: var(--color-text-secondary);
+            color: var(--ds-text-2);
         }
         .prose blockquote {
-            border-left: 3px solid var(--color-accent);
+            border-left: 3px solid var(--ds-border-strong);
             padding-left: 1.25rem;
             margin: 1.25rem 0;
             font-style: italic;
         }
-        .prose blockquote p { color: var(--color-text); }
-
-        @media (max-width: 640px) {
-            .news-row { grid-template-columns: 1fr; gap: 0.5rem; }
-        }
+        .prose blockquote p { color: var(--ds-text); }
     </style>
     <meta name="description" content="News and events from SYNAPSIS: releases, workshops, talks and press material on privacy-aware audiovisual research infrastructure.">
     <link rel="canonical" href="https://synapsismasking.org/press.html">
@@ -151,63 +82,54 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="tdm-reservation" content="1">
     <link rel="stylesheet" href="brand.css">
+    <link rel="stylesheet" href="ds/ds.css">
 </head>
-<body class="min-h-screen">
+<body class="min-h-screen ds-page">
 
     <!-- Header -->
-    <header class="border-b border-carbon-border sticky top-0 z-50 bg-white">
-        <div class="accent-bar"></div>
-        <nav class="container mx-auto px-6 py-4">
-            <div class="flex justify-between items-center">
-                <a href="index.html" class="flex items-center gap-2 text-xl font-semibold tracking-tight">
-                    <img src="logo-mark.svg" alt="" class="h-7 w-auto">
-                    SYNAPSIS
-                </a>
-                <div class="hidden md:flex items-center space-x-8">
-                    <a href="index.html" class="nav-link text-sm font-medium text-carbon-text-secondary hover:text-carbon-text">Home</a>
-                    <a href="start.html" class="nav-link text-sm font-medium text-carbon-text-secondary hover:text-carbon-text">Start here</a>
-                    <a href="tools.html" class="nav-link text-sm font-medium text-carbon-text-secondary hover:text-carbon-text">Tools</a>
-                    <a href="training.html" class="nav-link text-sm font-medium text-carbon-text-secondary hover:text-carbon-text">Training</a>
-                    <a href="resources.html" class="nav-link text-sm font-medium text-carbon-text-secondary hover:text-carbon-text">Resources</a>
-                    <a href="press.html" class="text-sm font-medium border-b-2 border-carbon-text pb-1">Roadmap</a>
-                </div>
-                <div class="flex items-center gap-3">
-                    <button class="md:hidden p-2 -mr-2" onclick="toggleMobileMenu()" aria-label="Toggle menu">
-                        <i class="fas fa-bars text-xl"></i>
-                    </button>
-                    <button onclick="toggleTheme()" class="theme-toggle" title="Toggle dark mode">
-                        <i class="fas fa-moon"></i><i class="fas fa-sun"></i>
-                    </button>
-                </div>
+    <header class="ds-header">
+        <div class="ds-container ds-header__inner">
+            <a href="index.html" class="ds-brand"><img src="logo-mark.svg" alt="" class="ds-brand__logo">SYNAPSIS</a>
+            <nav class="ds-nav" aria-label="Main">
+                <a href="index.html" class="ds-nav__link">Home</a>
+                <a href="start.html" class="ds-nav__link">Start here</a>
+                <a href="tools.html" class="ds-nav__link">Tools</a>
+                <a href="training.html" class="ds-nav__link">Training</a>
+                <a href="resources.html" class="ds-nav__link">Resources</a>
+                <a href="press.html" class="ds-nav__link" aria-current="page">Roadmap</a>
+            </nav>
+            <div class="ds-header__actions">
+                <button type="button" onclick="toggleTheme()" class="ds-icon-btn theme-toggle" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="fas fa-moon"></i><i class="fas fa-sun"></i></button>
+                <button type="button" onclick="toggleMobileMenu()" class="ds-icon-btn ds-menu-btn" aria-label="Open menu" aria-controls="mobile-menu"><i class="fas fa-bars"></i></button>
             </div>
-        </nav>
-        <div id="mobile-menu" class="hidden md:hidden border-t border-carbon-border">
-            <a href="index.html" class="block px-6 py-3 text-sm font-medium text-carbon-text-secondary hover:bg-carbon-bg-hover">Home</a>
-            <a href="start.html" class="block px-6 py-3 text-sm font-medium text-carbon-text-secondary hover:bg-carbon-bg-hover">Start here</a>
-            <a href="tools.html" class="block px-6 py-3 text-sm font-medium text-carbon-text-secondary hover:bg-carbon-bg-hover">Tools</a>
-            <a href="training.html" class="block px-6 py-3 text-sm font-medium text-carbon-text-secondary hover:bg-carbon-bg-hover">Training</a>
-            <a href="resources.html" class="block px-6 py-3 text-sm font-medium text-carbon-text-secondary hover:bg-carbon-bg-hover">Resources</a>
-            <a href="press.html" class="block px-6 py-3 text-sm font-medium bg-carbon-bg-hover border-l-2 border-carbon-text">Roadmap</a>
         </div>
+        <nav id="mobile-menu" class="ds-mobile-menu hidden" aria-label="Main (mobile)">
+            <a href="index.html">Home</a>
+            <a href="start.html">Start here</a>
+            <a href="tools.html">Tools</a>
+            <a href="training.html">Training</a>
+            <a href="resources.html">Resources</a>
+            <a href="press.html" aria-current="page">Roadmap</a>
+        </nav>
     </header>
 
     <main>
 
         <!-- Hero -->
-        <section class="py-16 md:py-24 px-6">
-            <div class="container mx-auto max-w-4xl">
-                <span class="label-mono"><i class="fas fa-route mr-1.5"></i>SYNAPSIS · Roadmap</span>
-                <h1 class="text-4xl md:text-5xl font-semibold tracking-tight leading-tight mt-4 mb-4">
+        <section class="ds-section px-6">
+            <div class="container mx-auto max-w-5xl">
+                <span class="ds-label"><i class="fas fa-route"></i>SYNAPSIS · Roadmap</span>
+                <h1 class="ds-h1 mt-4 mb-4">
                     Roadmap
                 </h1>
-                <p class="text-lg text-carbon-text-secondary max-w-2xl leading-relaxed">
+                <p class="ds-lead">
                     What is planned for 2027, followed by past events, milestones and press coverage.
                 </p>
 
                 <!-- Network visualizer box -->
                 <div class="border border-carbon-border bg-white mt-10">
                     <div class="flex items-center justify-between px-4 py-2 border-b border-carbon-border">
-                        <span class="label-mono text-xs"><i class="fas fa-circle-nodes mr-1.5"></i>The SYNAPSIS network</span>
+                        <span class="ds-label"><i class="fas fa-circle-nodes"></i>The SYNAPSIS network</span>
                         <a href="network.html" class="text-xs underline text-carbon-text-secondary hover:text-carbon-text" data-goatcounter-click="network-embed:press.html">Explore <i class="fas fa-arrow-right text-[10px]"></i></a>
                     </div>
                     <iframe src="network.html?embed" title="SYNAPSIS stakeholder network" loading="lazy" class="w-full block" style="height: 300px; border: 0;"></iframe>
@@ -216,32 +138,30 @@
         </section>
 
         <!-- Roadmap -->
-        <section class="py-16 px-6 bg-white">
-            <div class="container mx-auto max-w-4xl">
-                <div class="flex items-center gap-3 mb-8">
-                    <span class="label-mono"><i class="fas fa-route mr-1.5"></i>Planned for 2027</span>
+        <section class="ds-section px-6">
+            <div class="container mx-auto max-w-5xl">
+                <div class="ds-section__head">
+                    <span class="ds-label"><i class="fas fa-route"></i>Planned for 2027</span>
                 </div>
 
                 <!-- Maskathon -->
-                <div class="card bg-white p-8 md:p-10 mb-10">
-                    <div class="flex flex-col md:flex-row md:items-start gap-8">
-                        <div class="flex-shrink-0">
-                            <div class="border border-carbon-border p-4 text-center w-24">
-                                <div class="label-mono text-xs">MID</div>
-                                <div class="text-4xl font-semibold leading-none mt-1"><i class="fas fa-laptop-code text-3xl"></i></div>
-                                <div class="label-mono text-xs mt-1">2027</div>
-                            </div>
+                <div class="ds-card ds-card--feature ds-mb-6">
+                    <div class="flex flex-col md:flex-row md:items-start gap-6">
+                        <div class="ds-date">
+                            <div class="ds-label">MID</div>
+                            <div class="ds-date__day"><i class="fas fa-laptop-code" style="font-size:28px"></i></div>
+                            <div class="ds-label">2027</div>
                         </div>
-                        <div class="flex-1">
-                            <div class="flex flex-wrap items-center gap-2 mb-2">
-                                <span class="tag event"><i class="fas fa-calendar-day"></i> Event</span>
-                                <span class="tag">RSSF fellowship</span>
+                        <div class="flex-1 flex flex-col gap-2">
+                            <div class="ds-row" style="gap:var(--ds-space-2)">
+                                <span class="ds-tag ds-tag--accent"><i class="fas fa-calendar-day"></i> Event</span>
+                                <span class="ds-tag">RSSF fellowship</span>
                             </div>
-                            <h2 class="text-2xl md:text-3xl font-semibold tracking-tight mb-2">The Maskathon</h2>
-                            <p class="text-carbon-text-secondary mb-3 leading-relaxed max-w-2xl text-sm">
+                            <h2 class="ds-card__title">The Maskathon</h2>
+                            <p class="ds-card__text">
                                 A one-day hackathon on masking technology. Teams build or improve masking methods and test them with MaskBench. Funded by the RSSF 2026 fellowship of the Netherlands eScience Center.
                             </p>
-                            <div class="flex flex-wrap gap-x-6 gap-y-2 text-sm text-carbon-text-secondary">
+                            <div class="ds-card__meta">
                                 <span><i class="fas fa-calendar mr-1.5"></i>Date and venue to be announced</span>
                                 <span><i class="fas fa-bullhorn mr-1.5"></i>Call for participants in early 2027</span>
                             </div>
@@ -249,33 +169,33 @@
                     </div>
                 </div>
 
-                <div>
-                    <div class="news-row">
-                        <div class="news-date">Jan 2027</div>
+                <div class="ds-list">
+                    <div class="ds-list-row">
+                        <div class="ds-list-row__key">Jan 2027</div>
                         <div>
-                            <h3 class="font-semibold text-base mb-1"><i class="fas fa-code-branch mr-2"></i>RSSF fellowship starts</h3>
-                            <p class="text-sm text-carbon-text-secondary leading-relaxed">Research software engineering support for MaskAnyone, MaskBench and the Maskathon.</p>
+                            <h3 class="ds-card__title ds-mb-2"><i class="fas fa-code-branch"></i>RSSF fellowship starts</h3>
+                            <p class="ds-card__text">Research software engineering support for MaskAnyone, MaskBench and the Maskathon.</p>
                         </div>
                     </div>
-                    <div class="news-row">
-                        <div class="news-date">2027</div>
+                    <div class="ds-list-row">
+                        <div class="ds-list-row__key">2027</div>
                         <div>
-                            <h3 class="font-semibold text-base mb-1"><i class="fas fa-server mr-2"></i>Pilots at Radboud, Groningen and Tilburg</h3>
-                            <p class="text-sm text-carbon-text-secondary leading-relaxed">Hosted MaskAnyone instances tested with researchers at each site, followed by pilot demonstrations.</p>
+                            <h3 class="ds-card__title ds-mb-2"><i class="fas fa-server"></i>Pilots at Radboud, Groningen and Tilburg</h3>
+                            <p class="ds-card__text">Hosted MaskAnyone instances tested with researchers at each site, followed by pilot demonstrations.</p>
                         </div>
                     </div>
-                    <div class="news-row">
-                        <div class="news-date">Mid 2027</div>
+                    <div class="ds-list-row">
+                        <div class="ds-list-row__key">Mid 2027</div>
                         <div>
-                            <h3 class="font-semibold text-base mb-1"><i class="fas fa-laptop-code mr-2"></i>Maskathon</h3>
-                            <p class="text-sm text-carbon-text-secondary leading-relaxed">See above.</p>
+                            <h3 class="ds-card__title ds-mb-2"><i class="fas fa-laptop-code"></i>Maskathon</h3>
+                            <p class="ds-card__text">See above.</p>
                         </div>
                     </div>
-                    <div class="news-row">
-                        <div class="news-date">Dec 2027</div>
+                    <div class="ds-list-row">
+                        <div class="ds-list-row__key">Dec 2027</div>
                         <div>
-                            <h3 class="font-semibold text-base mb-1"><i class="fas fa-flag-checkered mr-2"></i>Project ends</h3>
-                            <p class="text-sm text-carbon-text-secondary leading-relaxed">Tools, documentation and training materials are handed over for continued use.</p>
+                            <h3 class="ds-card__title ds-mb-2"><i class="fas fa-flag-checkered"></i>Project ends</h3>
+                            <p class="ds-card__text">Tools, documentation and training materials are handed over for continued use.</p>
                         </div>
                     </div>
                 </div>
@@ -283,64 +203,62 @@
         </section>
 
         <!-- Upcoming events -->
-        <section class="border-y border-carbon-border bg-carbon-bg-hover py-16 px-6">
-            <div class="container mx-auto max-w-4xl">
-                <div class="flex items-center gap-3 mb-8">
-                    <span class="label-mono"><i class="fas fa-calendar-check mr-1.5"></i>Recent events</span>
+        <section class="ds-section ds-section--tint px-6">
+            <div class="container mx-auto max-w-5xl">
+                <div class="ds-section__head">
+                    <span class="ds-label"><i class="fas fa-calendar-check"></i>Recent events</span>
                 </div>
 
                 <div class="space-y-4">
 
                     <!-- Masking Lab — next up -->
-                    <a href="events/masking-lab/index.html" class="block card bg-white p-8 md:p-10 group">
-                        <div class="flex flex-col md:flex-row md:items-start gap-8">
-                            <div class="flex-shrink-0">
-                                <div class="border border-carbon-border p-4 text-center w-24">
-                                    <div class="label-mono text-xs">OCT</div>
-                                    <div class="text-4xl font-semibold leading-none mt-1">19</div>
-                                    <div class="label-mono text-xs mt-1">2026</div>
-                                </div>
+                    <a href="events/masking-lab/index.html" class="ds-card ds-card--feature ds-card--link group">
+                        <div class="flex flex-col md:flex-row md:items-start gap-6">
+                            <div class="ds-date">
+                                <div class="ds-label">OCT</div>
+                                <div class="ds-date__day">19</div>
+                                <div class="ds-label">2026</div>
                             </div>
-                            <div class="flex-1">
-                                <div class="flex flex-wrap items-center gap-2 mb-2">
-                                    <span class="tag event"><i class="fas fa-calendar-day"></i> Event</span>
-                                    <span class="tag">WP2 · Co-creation</span>
+                            <div class="flex-1 flex flex-col gap-2">
+                                <div class="ds-row" style="gap:var(--ds-space-2)">
+                                    <span class="ds-tag ds-tag--accent"><i class="fas fa-calendar-day"></i> Event</span>
+                                    <span class="ds-tag">WP2 · Co-creation</span>
                                 </div>
-                                <h2 class="text-2xl md:text-3xl font-semibold tracking-tight mb-2 group-hover:underline underline-offset-4">
+                                <h2 class="ds-card__title group-hover:underline underline-offset-4">
                                     The Masking Lab
                                 </h2>
-                                <p class="text-carbon-text-secondary mb-3 leading-relaxed max-w-2xl text-sm">
+                                <p class="ds-card__text">
                                     A working day for researchers, data stewards and infrastructure providers to design privacy-aware audiovisual workflows together. Four parallel rooms and two keynotes.
                                 </p>
-                                <div class="flex flex-wrap gap-x-6 gap-y-2 text-sm text-carbon-text-secondary mb-4">
+                                <div class="ds-card__meta">
                                     <span><i class="fas fa-location-dot mr-1.5"></i>VU Amsterdam</span>
                                     <span><i class="fas fa-clock mr-1.5"></i>09:00 – 17:30</span>
                                     <span><i class="fas fa-users mr-1.5"></i>~50 participants · held 19 October 2026</span>
                                 </div>
-                                <div class="border-t border-carbon-border pt-3">
-                                    <p class="text-xs text-carbon-text-secondary mb-2 label-mono"><i class="fas fa-microphone mr-1.5"></i>Keynotes</p>
-                                    <div class="flex flex-wrap gap-4 text-sm">
+                                <div class="mt-2 pt-3" style="border-top:1px solid var(--ds-border)">
+                                    <p class="ds-label ds-mb-2"><i class="fas fa-microphone"></i>Keynotes</p>
+                                    <div class="flex flex-wrap gap-4 ds-small">
                                         <div class="flex items-center gap-2">
                                             <img src="assets/team/lindegaard.jpg" alt="" class="w-7 h-7 rounded-full object-cover">
-                                            <span>Marie Rosenkrantz Lindegaard <span class="text-carbon-text-secondary">· VU Amsterdam</span></span>
+                                            <span>Marie Rosenkrantz Lindegaard <span class="ds-muted">· VU Amsterdam</span></span>
                                         </div>
                                         <div class="flex items-center gap-2">
                                             <img src="assets/team/ordelman.jpg" alt="" class="w-7 h-7 rounded-full object-cover">
-                                            <span>Roeland Ordelman <span class="text-carbon-text-secondary">· Sound &amp; Vision / Univ. Twente</span></span>
+                                            <span>Roeland Ordelman <span class="ds-muted">· Sound &amp; Vision / Univ. Twente</span></span>
                                         </div>
                                     </div>
                                 </div>
                             </div>
-                            <div class="hidden md:flex items-center self-center text-carbon-text-secondary group-hover:text-carbon-text transition-colors">
+                            <div class="hidden md:flex items-center self-center ds-muted">
                                 <i class="fas fa-arrow-right text-lg"></i>
                             </div>
                         </div>
                     </a>
                     <div class="flex flex-col sm:flex-row sm:items-center gap-3">
-                        <a href="https://doi.org/10.5281/zenodo.23503500" target="_blank" rel="noopener" class="btn-primary px-5 py-2.5 font-medium text-sm inline-flex items-center justify-center" data-goatcounter-click="zenodo-maskinglab:press.html">
-                            <i class="fas fa-box-archive mr-2"></i> Outputs on Zenodo
+                        <a href="https://doi.org/10.5281/zenodo.23503500" target="_blank" rel="noopener" class="ds-btn ds-btn--primary" data-goatcounter-click="zenodo-maskinglab:press.html">
+                            <i class="fas fa-box-archive"></i> Outputs on Zenodo
                         </a>
-                        <span class="text-sm text-carbon-text-secondary">Synthesis notes and slides · doi:10.5281/zenodo.23503500</span>
+                        <span class="ds-small ds-muted">Synthesis notes and slides · doi:10.5281/zenodo.23503500</span>
                     </div>
 
                 </div>
@@ -348,189 +266,189 @@
         </section>
 
         <!-- News timeline -->
-        <section class="py-16 px-6 bg-white">
-            <div class="container mx-auto max-w-4xl">
-                <div class="flex items-center gap-3 mb-10">
-                    <span class="label-mono"><i class="fas fa-newspaper mr-1.5"></i>News</span>
+        <section class="ds-section px-6">
+            <div class="container mx-auto max-w-5xl">
+                <div class="ds-section__head">
+                    <span class="ds-label"><i class="fas fa-newspaper"></i>News</span>
                 </div>
 
-                <div>
+                <div class="ds-list">
 
                     <!-- RSSF kick-off -->
-                    <div class="news-row">
-                        <div class="news-date">7 Dec 2026</div>
+                    <div class="ds-list-row">
+                        <div class="ds-list-row__key">7 Dec 2026</div>
                         <div>
-                            <div class="mb-2">
-                                <span class="tag event"><i class="fas fa-calendar-day"></i> Event</span>
+                            <div class="ds-mb-2">
+                                <span class="ds-tag ds-tag--accent"><i class="fas fa-calendar-day"></i> Event</span>
                             </div>
-                            <h3 class="font-semibold text-base mb-1">RSSF fellowship kick-off at the Netherlands eScience Center</h3>
-                            <p class="text-sm text-carbon-text-secondary leading-relaxed">
+                            <h3 class="ds-card__title ds-mb-2">RSSF fellowship kick-off at the Netherlands eScience Center</h3>
+                            <p class="ds-card__text">
                                 Kick-off of the Research Software Sustainability Fellows (RSSF) 2026 fellowship, which starts on 1 January 2027. It funds research software engineering support for SYNAPSIS masking tools and the <strong class="text-carbon-text">Maskathon</strong>, a one-day hackathon planned for mid-2027.
                             </p>
                         </div>
                     </div>
 
                     <!-- Groningen pilot visit -->
-                    <div class="news-row">
-                        <div class="news-date">23&ndash;24 Nov 2026</div>
+                    <div class="ds-list-row">
+                        <div class="ds-list-row__key">23&ndash;24 Nov 2026</div>
                         <div>
-                            <div class="mb-2">
-                                <span class="tag event"><i class="fas fa-calendar-day"></i> Event</span>
+                            <div class="ds-mb-2">
+                                <span class="ds-tag ds-tag--accent"><i class="fas fa-calendar-day"></i> Event</span>
                             </div>
-                            <h3 class="font-semibold text-base mb-1">Groningen pilot visit: colloquium, hands-on workshop and working day</h3>
-                            <p class="text-sm text-carbon-text-secondary leading-relaxed">
+                            <h3 class="ds-card__title ds-mb-2">Groningen pilot visit: colloquium, hands-on workshop and working day</h3>
+                            <p class="ds-card__text">
                                 Two days at the University of Groningen with the RUG pilot team. Day one, for researchers: a SYNAPSIS talk in the Heymans colloquium and a workshop installing MaskAnyone on participants&rsquo; laptops, with Masking Lite in the browser as the no-install option. Day two, for IT and data stewards: MaskAnyone deployment at RUG (lab-PC install and the Virtual Research Environment), lessons from the Radboud pilot, and masking in RUG&rsquo;s data-management workflow. Thanks to Lisette de Jonge-Hoekstra and Marlon de Jong for hosting.
                             </p>
                         </div>
                     </div>
 
                     <!-- American Psychologist pipeline paper -->
-                    <div class="news-row">
-                        <div class="news-date">Nov 2026</div>
+                    <div class="ds-list-row">
+                        <div class="ds-list-row__key">Nov 2026</div>
                         <div>
-                            <div class="mb-2">
-                                <span class="tag paper"><i class="fas fa-file-lines"></i> Paper</span>
+                            <div class="ds-mb-2">
+                                <span class="ds-tag tag-paper"><i class="fas fa-file-lines"></i> Paper</span>
                             </div>
-                            <h3 class="font-semibold text-base mb-1">Masking workflow published in American Psychologist</h3>
-                            <p class="text-sm text-carbon-text-secondary leading-relaxed mb-2">
+                            <h3 class="ds-card__title ds-mb-2">Masking workflow published in American Psychologist</h3>
+                            <p class="ds-card__text ds-mb-2">
                                 <em>American Psychologist</em> has published an open-source pipeline for equitable observations of interactive behavioral dynamics: pose tracking, time-series analysis, and a masking-and-archiving step built on MaskAnyone and the MaskingOPS workflow (Bia&#322;ek, Pouw, et al., 2026, 81(8)). Several SYNAPSIS members are co-authors; the paper refers readers to SYNAPSIS for the masking components.
                             </p>
-                            <a href="https://doi.org/10.1037/amp0001718" target="_blank" rel="noopener" class="text-xs underline text-carbon-text-secondary hover:text-carbon-text inline-flex items-center gap-1" data-goatcounter-click="amp-pipeline-paper:press.html">
+                            <a href="https://doi.org/10.1037/amp0001718" target="_blank" rel="noopener" class="ds-link ds-small inline-flex items-center gap-1" data-goatcounter-click="amp-pipeline-paper:press.html">
                                 Paper — doi:10.1037/amp0001718 <i class="fas fa-arrow-up-right-from-square text-[10px]"></i>
                             </a>
                         </div>
                     </div>
 
                     <!-- Masking Lab 2026 held + Zenodo record -->
-                    <div class="news-row">
-                        <div class="news-date">Oct 2026</div>
+                    <div class="ds-list-row">
+                        <div class="ds-list-row__key">Oct 2026</div>
                         <div>
-                            <div class="mb-2">
-                                <span class="tag event"><i class="fas fa-calendar-day"></i> Event</span>
+                            <div class="ds-mb-2">
+                                <span class="ds-tag ds-tag--accent"><i class="fas fa-calendar-day"></i> Event</span>
                             </div>
-                            <h3 class="font-semibold text-base mb-1">The Masking Lab 2026 — held at VU Amsterdam, archived on Zenodo</h3>
-                            <p class="text-sm text-carbon-text-secondary leading-relaxed mb-2">
+                            <h3 class="ds-card__title ds-mb-2">The Masking Lab 2026 — held at VU Amsterdam, archived on Zenodo</h3>
+                            <p class="ds-card__text ds-mb-2">
                                 Researchers, data stewards, archivists and infrastructure providers met at VU Amsterdam on 19 October to work on sharing sensitive audiovisual research data: masking, FAIR and metadata, GDPR, and keeping masked data useful for analysis. Synthesis notes and welcome slides are in the TDCC-SSH Zenodo community (CC BY 4.0).
                             </p>
-                            <a href="https://doi.org/10.5281/zenodo.23503500" target="_blank" rel="noopener" class="text-xs underline text-carbon-text-secondary hover:text-carbon-text inline-flex items-center gap-1" data-goatcounter-click="zenodo-maskinglab:press.html">
+                            <a href="https://doi.org/10.5281/zenodo.23503500" target="_blank" rel="noopener" class="ds-link ds-small inline-flex items-center gap-1" data-goatcounter-click="zenodo-maskinglab:press.html">
                                 Event record — doi:10.5281/zenodo.23503500 <i class="fas fa-arrow-up-right-from-square text-[10px]"></i>
                             </a>
                         </div>
                     </div>
 
                     <!-- RSSF 2026 awarded -->
-                    <div class="news-row">
-                        <div class="news-date">Oct 2026</div>
+                    <div class="ds-list-row">
+                        <div class="ds-list-row__key">Oct 2026</div>
                         <div>
-                            <div class="mb-2">
-                                <span class="tag grant"><i class="fas fa-award"></i> Grant</span>
+                            <div class="ds-mb-2">
+                                <span class="ds-tag ds-tag--warning"><i class="fas fa-award"></i> Grant</span>
                             </div>
-                            <h3 class="font-semibold text-base mb-1">RSSF 2026 fellowship awarded — Maskathon in mid-2027</h3>
-                            <p class="text-sm text-carbon-text-secondary leading-relaxed">
+                            <h3 class="ds-card__title ds-mb-2">RSSF 2026 fellowship awarded — Maskathon in mid-2027</h3>
+                            <p class="ds-card__text">
                                 The eScience Center awarded its RSSF 2026 fellowship to Babajide Owoyele, following the MaskBench application submitted in June. The 12-month fellowship starts on 1 January 2027 (kick-off 7 December 2026) and includes research software engineering support. Its main community event is the <strong class="text-carbon-text">Maskathon</strong>, a one-day hackathon on masking technology, planned for <strong class="text-carbon-text">mid-2027</strong>.
                             </p>
                         </div>
                     </div>
 
                     <!-- MDIG2026 masking day -->
-                    <div class="news-row">
-                        <div class="news-date">Jul 2026</div>
+                    <div class="ds-list-row">
+                        <div class="ds-list-row__key">Jul 2026</div>
                         <div>
-                            <div class="mb-2">
-                                <span class="tag event"><i class="fas fa-calendar-day"></i> Event</span>
+                            <div class="ds-mb-2">
+                                <span class="ds-tag ds-tag--accent"><i class="fas fa-calendar-day"></i> Event</span>
                             </div>
-                            <h3 class="font-semibold text-base mb-1">Masking School @ Tilburg — MDIG2026</h3>
-                            <p class="text-sm text-carbon-text-secondary leading-relaxed mb-2">
+                            <h3 class="ds-card__title ds-mb-2">Masking School @ Tilburg — MDIG2026</h3>
+                            <p class="ds-card__text ds-mb-2">
                                 Babajide Owoyele led the Masking School, the SYNAPSIS masking day in the week-long Multiscale Social Dynamics in Individuals and Groups summer school at MindLabs, Tilburg University. Twenty-nine researchers took part. The day introduced the MaskingOPS framework and ran the first session with the SYNAPSIS card decks. Participants placed the value of audiovisual data in <em>interaction</em> more than in individual identity, and named <em>emotion</em> as what they most fear losing to masking; most described masking as a transformation of the data. The findings feed into the next print run of the decks and the Masking Lab in October.
                             </p>
-                            <a href="https://envisionbox.org/summerschool2026.html" target="_blank" rel="noopener" class="text-xs underline text-carbon-text-secondary hover:text-carbon-text inline-flex items-center gap-1">
+                            <a href="https://envisionbox.org/summerschool2026.html" target="_blank" rel="noopener" class="ds-link ds-small inline-flex items-center gap-1">
                                 Summer school programme <i class="fas fa-arrow-up-right-from-square text-[10px]"></i>
                             </a>
                         </div>
                     </div>
 
                     <!-- TU Delft HoMI talk -->
-                    <div class="news-row">
-                        <div class="news-date">Jun 2026</div>
+                    <div class="ds-list-row">
+                        <div class="ds-list-row__key">Jun 2026</div>
                         <div>
-                            <div class="mb-2">
-                                <span class="tag event"><i class="fas fa-microphone"></i> Talk</span>
+                            <div class="ds-mb-2">
+                                <span class="ds-tag ds-tag--accent"><i class="fas fa-microphone"></i> Talk</span>
                             </div>
-                            <h3 class="font-semibold text-base mb-1">MaskingOPS at TU Delft HoMI</h3>
-                            <p class="text-sm text-carbon-text-secondary leading-relaxed">
+                            <h3 class="ds-card__title ds-mb-2">MaskingOPS at TU Delft HoMI</h3>
+                            <p class="ds-card__text">
                                 Babajide Owoyele presented MaskingOPS to the Human-Machine Interaction (HoMI) group at TU Delft: the de-identification workflow, the privacy–utility trade-off, and early results from the gesture detection challenge. The talk used the three applied vignettes from the MaskingOPS tutorial paper and ended with a discussion on participatory masked data collection.
                             </p>
                         </div>
                     </div>
 
                     <!-- VU Amsterdam coverage -->
-                    <div class="news-row">
-                        <div class="news-date">June 2026</div>
+                    <div class="ds-list-row">
+                        <div class="ds-list-row__key">June 2026</div>
                         <div>
-                            <div class="mb-2">
-                                <span class="tag coverage"><i class="fas fa-newspaper"></i> Coverage</span>
+                            <div class="ds-mb-2">
+                                <span class="ds-tag ds-tag--success"><i class="fas fa-newspaper"></i> Coverage</span>
                             </div>
-                            <h3 class="font-semibold text-base mb-1">New SYNAPSIS platform enables secure sharing of video and audio data</h3>
-                            <p class="text-sm text-carbon-text-secondary leading-relaxed mb-2">
+                            <h3 class="ds-card__title ds-mb-2">New SYNAPSIS platform enables secure sharing of video and audio data</h3>
+                            <p class="ds-card__text ds-mb-2">
                                 VU Amsterdam and Radboud University on the launch of SYNAPSIS and what it means for open science in the social sciences and humanities.
                             </p>
-                            <a href="https://vu.nl/en/news/2026/new-synapsis-platform-enables-secure-sharing-of-video-and-audio-data" target="_blank" rel="noopener" class="text-xs underline text-carbon-text-secondary hover:text-carbon-text inline-flex items-center gap-1">
+                            <a href="https://vu.nl/en/news/2026/new-synapsis-platform-enables-secure-sharing-of-video-and-audio-data" target="_blank" rel="noopener" class="ds-link ds-small inline-flex items-center gap-1">
                                 Read at VU Amsterdam <i class="fas fa-arrow-up-right-from-square text-[10px]"></i>
                             </a>
                         </div>
                     </div>
 
                     <!-- RSSF Fellowship -->
-                    <div class="news-row">
-                        <div class="news-date">June 2026</div>
+                    <div class="ds-list-row">
+                        <div class="ds-list-row__key">June 2026</div>
                         <div>
-                            <div class="mb-2">
-                                <span class="tag grant"><i class="fas fa-file-pen"></i> Grant</span>
+                            <div class="ds-mb-2">
+                                <span class="ds-tag ds-tag--warning"><i class="fas fa-file-pen"></i> Grant</span>
                             </div>
-                            <h3 class="font-semibold text-base mb-1">RSSF 2026 Fellowship application — MaskBench</h3>
-                            <p class="text-sm text-carbon-text-secondary leading-relaxed">
+                            <h3 class="ds-card__title ds-mb-2">RSSF 2026 Fellowship application — MaskBench</h3>
+                            <p class="ds-card__text">
                                 SYNAPSIS applied to the Research Software Sustainability Fellows (RSSF) 2026 programme with MaskBench, a benchmark for privacy-utility trade-offs in audiovisual masking.
                             </p>
                         </div>
                     </div>
 
                     <!-- Radboud coverage -->
-                    <div class="news-row">
-                        <div class="news-date">Feb 2026</div>
+                    <div class="ds-list-row">
+                        <div class="ds-list-row__key">Feb 2026</div>
                         <div>
-                            <div class="mb-2">
-                                <span class="tag coverage"><i class="fas fa-newspaper"></i> Coverage</span>
+                            <div class="ds-mb-2">
+                                <span class="ds-tag ds-tag--success"><i class="fas fa-newspaper"></i> Coverage</span>
                             </div>
-                            <h3 class="font-semibold text-base mb-1">Radboud researchers launch SYNAPSIS</h3>
-                            <p class="text-sm text-carbon-text-secondary leading-relaxed mb-2">
+                            <h3 class="ds-card__title ds-mb-2">Radboud researchers launch SYNAPSIS</h3>
+                            <p class="ds-card__text ds-mb-2">
                                 Radboud University news on the launch of SYNAPSIS and its training programme for privacy-aware research with audiovisual data.
                             </p>
-                            <a href="https://www.ru.nl/en/about-us/news/radboud-researchers-launch-synapsis-a-platform-for-privacy-aware-sharing-of-video-and-audio-data" target="_blank" rel="noopener" class="text-xs underline text-carbon-text-secondary hover:text-carbon-text inline-flex items-center gap-1">
+                            <a href="https://www.ru.nl/en/about-us/news/radboud-researchers-launch-synapsis-a-platform-for-privacy-aware-sharing-of-video-and-audio-data" target="_blank" rel="noopener" class="ds-link ds-small inline-flex items-center gap-1">
                                 Read at Radboud University <i class="fas fa-arrow-up-right-from-square text-[10px]"></i>
                             </a>
                         </div>
                     </div>
 
                     <!-- Press release -->
-                    <div class="news-row">
-                        <div class="news-date">Feb 2026</div>
+                    <div class="ds-list-row">
+                        <div class="ds-list-row__key">Feb 2026</div>
                         <div>
-                            <div class="mb-2">
-                                <span class="tag press"><i class="fas fa-bullhorn"></i> Press release</span>
+                            <div class="ds-mb-2">
+                                <span class="ds-tag tag-press"><i class="fas fa-bullhorn"></i> Press release</span>
                             </div>
-                            <h3 class="font-semibold text-base mb-1">Radboud University launches SYNAPSIS: a platform and training programme for privacy-aware research with video and audio data</h3>
-                            <p class="text-sm text-carbon-text-secondary leading-relaxed mb-3">
+                            <h3 class="ds-card__title ds-mb-2">Radboud University launches SYNAPSIS: a platform and training programme for privacy-aware research with video and audio data</h3>
+                            <p class="ds-card__text ds-mb-4">
                                 SYNAPSIS, funded by NWO TDCC-SSH, brings together researchers from Radboud University, VU Amsterdam, University of Amsterdam, Erasmus University Rotterdam, and Hasso Plattner Institute to work on sharing sensitive audiovisual research data responsibly.
                             </p>
-                            <button onclick="document.getElementById('press-release').classList.toggle('hidden')" class="text-xs underline text-carbon-text-secondary hover:text-carbon-text">
-                                Read full press release <i class="fas fa-chevron-down text-[10px] ml-1"></i>
+                            <button onclick="document.getElementById('press-release').classList.toggle('hidden')" class="ds-btn ds-btn--secondary ds-btn--sm">
+                                Read full press release <i class="fas fa-chevron-down text-[10px]"></i>
                             </button>
 
                             <!-- Collapsible press release -->
-                            <div id="press-release" class="hidden mt-6 border border-carbon-border">
-                                <div class="p-6">
+                            <div id="press-release" class="hidden mt-6">
+                                <div class="ds-card ds-card--feature">
                                     <div class="prose text-sm">
-                                        <p class="text-xs" style="border-left:3px solid currentColor;padding-left:10px"><em>Press release from February 2026, kept as published. Some plans have changed since: hosting is at the universities themselves (SURF SANE being tested), and voice masking is offered in Masking Lite. See <a href="tools.html" class="underline">Tools</a> for what the tools do today.</em></p>
+                                        <p class="ds-callout"><em>Press release from February 2026, kept as published. Some plans have changed since: hosting is at the universities themselves (SURF SANE being tested), and voice masking is offered in Masking Lite. See <a href="tools.html" class="underline">Tools</a> for what the tools do today.</em></p>
                                         <p><strong>Nijmegen</strong> — Radboud University has launched SYNAPSIS, a collaborative project to help researchers in the social sciences and humanities share video and audio data while protecting the privacy of the people in those recordings. The project is funded by the Dutch Research Council (NWO) through its Thematic Digital Competence Centres programme.</p>
 
                                         <p>Researchers across the social sciences and humanities increasingly rely on video and audio recordings to study human behaviour and social interaction — from classroom observations to clinical interviews and conversational data. Yet privacy concerns often prevent this valuable data from being shared or reused, limiting transparency and reproducibility in research.</p>
@@ -539,7 +457,7 @@
 
                                         <blockquote>
                                             <p>"The goal is to make audiovisual research data as open as possible and as closed as necessary. Many researchers want to share their data but don't know how to do so responsibly. SYNAPSIS gives them the tools and the training."</p>
-                                            <footer class="text-xs text-carbon-text-secondary not-italic mt-1">— Mark Dingemanse, Professor of AI: Language diversity and communication technologies, Radboud University</footer>
+                                            <footer class="text-xs ds-muted not-italic mt-1">— Mark Dingemanse, Professor of AI: Language diversity and communication technologies, Radboud University</footer>
                                         </blockquote>
 
                                         <h3>Platform and training</h3>
@@ -548,14 +466,14 @@
 
                                         <blockquote>
                                             <p>"Minimising privacy risks, maximising analytic utility in SSH — that is the core challenge SYNAPSIS is designed to address."</p>
-                                            <footer class="text-xs text-carbon-text-secondary not-italic mt-1">— Wim Pouw, Tilburg University &amp; Donders Institute</footer>
+                                            <footer class="text-xs ds-muted not-italic mt-1">— Wim Pouw, Tilburg University &amp; Donders Institute</footer>
                                         </blockquote>
 
                                         <p>The second pillar is a comprehensive training programme — the Masking School — designed for researchers, data stewards, and support staff at Dutch universities. Workshops, hands-on sessions, and a summer school will build the digital skills needed to incorporate privacy-aware practices into everyday research workflows.</p>
 
                                         <blockquote>
                                             <p>"Researchers and support staff tell us they find current masking tools too technical or hard to fit into their workflows. We are building something that is accessible to everyone, regardless of their technical background."</p>
-                                            <footer class="text-xs text-carbon-text-secondary not-italic mt-1">— Babajide Owoyele, Postdoctoral Researcher, Radboud University</footer>
+                                            <footer class="text-xs ds-muted not-italic mt-1">— Babajide Owoyele, Postdoctoral Researcher, Radboud University</footer>
                                         </blockquote>
 
                                         <h3>A collaborative effort</h3>
@@ -566,12 +484,12 @@
 
                                         <blockquote>
                                             <p>"Masking opens up new possibilities for open science, but it also raises important ethical questions. SYNAPSIS ensures these questions are part of the conversation from the start."</p>
-                                            <footer class="text-xs text-carbon-text-secondary not-italic mt-1">— Bogdana Huma, VU Amsterdam</footer>
+                                            <footer class="text-xs ds-muted not-italic mt-1">— Bogdana Huma, VU Amsterdam</footer>
                                         </blockquote>
 
                                         <blockquote>
                                             <p>"Building sustainable research infrastructure means connecting the right tools with the right standards. SYNAPSIS bridges masking technology and established data archiving workflows."</p>
-                                            <footer class="text-xs text-carbon-text-secondary not-italic mt-1">— Henk van den Heuvel, Radboud University, CLST</footer>
+                                            <footer class="text-xs ds-muted not-italic mt-1">— Henk van den Heuvel, Radboud University, CLST</footer>
                                         </blockquote>
 
                                         <h3>Background</h3>
@@ -581,9 +499,9 @@
                                         <p>The SYNAPSIS platform builds on MaskAnyone, an open-source toolkit developed by members of the project team that enables face masking, voice anonymisation, and body kinematics extraction through a point-and-click interface.</p>
                                     </div>
                                 </div>
-                                <div class="border-t border-carbon-border p-6 bg-carbon-bg-hover">
-                                    <p class="text-xs font-semibold uppercase tracking-wide mb-3"><i class="fas fa-circle-info mr-1.5"></i>Notes for editors</p>
-                                    <div class="grid md:grid-cols-2 gap-4 text-xs text-carbon-text-secondary">
+                                <div class="ds-card ds-card--tint ds-mt-4">
+                                    <p class="ds-label ds-mb-2"><i class="fas fa-circle-info"></i>Notes for editors</p>
+                                    <div class="grid md:grid-cols-2 gap-4 ds-small ds-muted">
                                         <div class="space-y-2">
                                             <div><span class="font-medium text-carbon-text">Project</span><br>SYNAPSIS — Synergy Network and Platform for Integrating Audiovisual Data Archiving and Stewardship in Social Sciences and Humanities</div>
                                             <div><span class="font-medium text-carbon-text">Funding</span><br>NWO Thematic Digital Competence Centres (TDCC-SSH) · Grant: ICT.001.TDCC.013</div>
@@ -604,19 +522,19 @@
         </section>
 
         <!-- Media resources -->
-        <section class="py-16 px-6 border-t border-carbon-border bg-carbon-bg-hover">
-            <div class="container mx-auto max-w-4xl">
-                <div class="flex items-center gap-3 mb-8">
-                    <span class="label-mono"><i class="fas fa-photo-film mr-1.5"></i>Media resources</span>
+        <section class="ds-section ds-section--tint px-6">
+            <div class="container mx-auto max-w-5xl">
+                <div class="ds-section__head">
+                    <span class="ds-label"><i class="fas fa-photo-film"></i>Media resources</span>
                 </div>
-                <div class="grid md:grid-cols-3 gap-6">
-                    <div class="card bg-white p-6">
-                        <div class="w-10 h-10 border border-carbon-border flex items-center justify-center mb-4">
+                <div class="ds-grid ds-grid--3 ds-grid--top">
+                    <div class="ds-card">
+                        <div class="ds-icon-box ds-mb-2">
                             <i class="fas fa-envelope text-sm"></i>
                         </div>
-                        <h3 class="font-semibold text-sm mb-2">Press enquiries</h3>
-                        <p class="text-xs text-carbon-text-secondary mb-3">Interviews and information.</p>
-                        <a href="mailto:contact@synapsismasking.org?subject=SYNAPSIS%20press%20enquiry" class="label-mono text-[10px] underline hover:text-carbon-text">contact@synapsismasking.org</a>
+                        <h3 class="ds-card__title">Press enquiries</h3>
+                        <p class="ds-card__text">Interviews and information.</p>
+                        <a href="mailto:contact@synapsismasking.org?subject=SYNAPSIS%20press%20enquiry" class="ds-card__go underline">contact@synapsismasking.org</a>
                     </div>
                 </div>
             </div>
@@ -625,24 +543,44 @@
     </main>
 
     <!-- Footer -->
-    <footer class="border-t border-carbon-border py-12 px-6">
-        <div class="container mx-auto max-w-4xl px-6">
-            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-8">
+    <footer class="ds-footer">
+        <div class="ds-container">
+            <div class="ds-footer__inner">
+                <div class="ds-footer__brand">
+                    <div class="ds-brand"><img src="logo-mark.svg" alt="" class="ds-brand__logo">SYNAPSIS</div>
+                    <p>Masking tools, training and infrastructure for audiovisual research data. Funded by <a href="https://www.nwo.nl/en/projects/zazlb40252">NWO</a> through <a href="https://tdcc.nl/tdcc-ssh-challenge-projects/synapsis/">TDCC-SSH</a>.</p>
+                </div>
                 <div>
-                    <div class="font-semibold text-lg mb-1">SYNAPSIS</div>
-                    <div class="text-sm text-carbon-text-secondary">Funded by NWO TDCC-SSH</div>
+                    <p class="ds-footer__title">Site</p>
+                    <ul class="ds-footer__links">
+                        <li><a href="start.html">Start here</a></li>
+                        <li><a href="tools.html">Tools</a></li>
+                        <li><a href="training.html">Training</a></li>
+                        <li><a href="resources.html">Resources</a></li>
+                        <li><a href="press.html">Roadmap</a></li>
+                    </ul>
                 </div>
-                <div class="flex gap-8">
-                    <a href="index.html" class="text-sm text-carbon-text-secondary hover:text-carbon-text">Home</a>
-                    <a href="tools.html" class="text-sm text-carbon-text-secondary hover:text-carbon-text">Tools</a>
-                    <a href="resources.html" class="text-sm text-carbon-text-secondary hover:text-carbon-text">Resources</a>
-                    <a href="https://github.com/MaskAnyone/MaskAnyone" class="text-sm text-carbon-text-secondary hover:text-carbon-text">GitHub</a>
+                <div>
+                    <p class="ds-footer__title">Project</p>
+                    <ul class="ds-footer__links">
+                        <li><a href="network.html">Network</a></li>
+                        <li><a href="guides/index.html">Setup guides</a></li>
+                        <li><a href="terms.html">Terms of use</a></li>
+                        <li><a href="https://zenodo.org/records/16996002">Zenodo</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <p class="ds-footer__title">Code and contact</p>
+                    <ul class="ds-footer__links">
+                        <li><a href="https://github.com/MaskAnyone/MaskAnyone"><i class="fab fa-github" aria-hidden="true"></i>MaskAnyone</a></li>
+                        <li><a href="https://github.com/maskbench/maskbench"><i class="fab fa-github" aria-hidden="true"></i>MaskBench</a></li>
+                        <li><a href="mailto:contact@synapsismasking.org"><i class="fas fa-envelope" aria-hidden="true"></i>contact@synapsismasking.org</a></li>
+                    </ul>
                 </div>
             </div>
-            <div class="mt-8 pt-8 border-t border-carbon-border text-xs text-carbon-text-secondary">
-                &copy; 2026 SYNAPSIS Project · Radboud University
+            <div class="ds-footer__bottom">
+                &copy; 2026 SYNAPSIS Project &middot; Radboud University. Use of this site's content for AI/ML training is not permitted (text-and-data-mining rights reserved, EU Directive 2019/790 Art. 4(3)).
             </div>
-            <div class="mt-8 pt-6 border-t border-carbon-border text-xs text-carbon-text-secondary">© 2026 SYNAPSIS. Use of this site's content for AI/ML training is not permitted (text-and-data-mining rights reserved, EU Directive 2019/790 Art. 4(3)).</div>
         </div>
     </footer>
 

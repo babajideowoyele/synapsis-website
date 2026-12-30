@@ -18,9 +18,9 @@ function toggleMobileMenu() {
     if (menu) menu.classList.toggle('hidden');
 }
 
-// Auto-close mobile menu when window resizes to desktop (Tailwind md = 768px)
+// Auto-close mobile menu when window resizes to desktop (design system breakpoint 900px)
 window.addEventListener('resize', function() {
-    if (window.innerWidth >= 768) {
+    if (window.innerWidth >= 900) {
         var menu = document.getElementById('mobile-menu');
         if (menu && !menu.classList.contains('hidden')) {
             menu.classList.add('hidden');

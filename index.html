@@ -66,34 +66,12 @@
             background-color: transparent;
             color: var(--color-text);
         }
+        /* ds.css paints .ds-page with --ds-bg; keep the body clear so the
+           point-cloud layer (z-index -1) still shows through. */
+        body.ds-page { background: transparent; }
         .accent-bar {
             height: 3px;
             background: var(--color-accent);
-        }
-        .card {
-            border: 1px solid var(--color-border);
-            transition: all 0.15s ease;
-        }
-        .card:hover {
-            border-color: var(--color-text);
-            box-shadow: 0 4px 14px rgba(0,0,0,0.1);
-        }
-        .btn-primary {
-            background: var(--color-accent);
-            color: var(--color-inverse);
-            transition: all 0.15s ease;
-        }
-        .btn-primary:hover {
-            background: var(--color-accent-hover);
-        }
-        .btn-secondary {
-            background: var(--color-bg);
-            color: var(--color-text);
-            border: 1px solid var(--color-accent);
-            transition: all 0.15s ease;
-        }
-        .btn-secondary:hover {
-            background: var(--color-bg-hover);
         }
         .nav-link {
             position: relative;
@@ -112,26 +90,6 @@
         .nav-link:hover::after {
             width: 100%;
         }
-        .stat-number {
-            font-family: 'IBM Plex Mono', monospace;
-        }
-        .route-card {
-            border: 1px solid var(--color-border);
-            padding: 22px 22px 20px;
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-            text-decoration: none;
-            color: var(--color-text);
-            background: var(--color-bg);
-            transition: border-color .15s ease, transform .15s ease, box-shadow .15s ease;
-        }
-        .route-card:hover { border-color: var(--color-text); transform: translateY(-2px); box-shadow: 0 6px 18px rgba(0,0,0,.08); }
-        .route-num { font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: .1em; color: var(--color-text-secondary); }
-        .route-card h3 { font-weight: 600; font-size: 1.05rem; line-height: 1.35; }
-        .route-card p { font-size: 13px; color: var(--color-text-secondary); line-height: 1.55; }
-        .route-card .go { margin-top: auto; padding-top: 10px; font-size: 12px; font-family: 'IBM Plex Mono', monospace; text-transform: uppercase; letter-spacing: .06em; }
-        .sample video { aspect-ratio: 16 / 9; object-fit: cover; display: block; }
         [hidden] { display: none !important; }
     </style>
     <meta name="description" content="SYNAPSIS builds privacy-aware infrastructure for audiovisual research data: people, policies and open tools to mask faces, bodies and voices while preserving analytic value, from consent to FAIR archiving.">
@@ -145,8 +103,9 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="tdm-reservation" content="1">
     <link rel="stylesheet" href="brand.css">
+    <link rel="stylesheet" href="ds/ds.css">
 </head>
-<body class="min-h-screen has-hero">
+<body class="min-h-screen has-hero ds-page">
     <!-- Reactive point-cloud figure: a fixed layer behind the whole page.
          Masks as you scroll down, restores on the way up. Sections with their own
          background (bg-white, bg-carbon-bg-hover) deliberately cover it, so it shows
@@ -154,39 +113,30 @@
     <div class="hero-pointcloud" data-hero-pointcloud aria-hidden="true"></div>
 
     <!-- Header -->
-    <header class="border-b border-carbon-border sticky top-0 z-50 bg-white">
-        <div class="accent-bar"></div>
-        <nav class="container mx-auto px-6 py-4">
-            <div class="flex justify-between items-center">
-                <a href="index.html" class="flex items-center gap-2 text-xl font-semibold tracking-tight">
-                    <img src="logo-mark.svg" alt="" class="h-20 w-auto">
-                    SYNAPSIS
-                </a>
-                <div class="hidden md:flex items-center space-x-8">
-                    <a href="index.html" class="text-sm font-medium border-b-2 border-carbon-text pb-1">Home</a>
-                    <a href="start.html" class="nav-link text-sm font-medium text-carbon-text-secondary hover:text-carbon-text">Start here</a>
-                    <a href="tools.html" class="nav-link text-sm font-medium text-carbon-text-secondary hover:text-carbon-text">Tools</a>
-                    <a href="training.html" class="nav-link text-sm font-medium text-carbon-text-secondary hover:text-carbon-text">Training</a>
-                    <a href="resources.html" class="nav-link text-sm font-medium text-carbon-text-secondary hover:text-carbon-text">Resources</a>
-                    <a href="press.html" class="nav-link text-sm font-medium text-carbon-text-secondary hover:text-carbon-text">Roadmap</a>
-                </div>
-                <button class="md:hidden p-2 -mr-2" onclick="toggleMobileMenu()" aria-label="Toggle navigation menu">
-                    <i class="fas fa-bars text-xl"></i>
-                </button>
-                <button onclick="toggleTheme()" class="theme-toggle" title="Toggle dark mode">
-                    <i class="fas fa-moon"></i><i class="fas fa-sun"></i>
-                </button>
+    <header class="ds-header">
+        <div class="ds-container ds-header__inner">
+            <a href="index.html" class="ds-brand"><img src="logo-mark.svg" alt="" class="ds-brand__logo">SYNAPSIS</a>
+            <nav class="ds-nav" aria-label="Main">
+                <a href="index.html" class="ds-nav__link" aria-current="page">Home</a>
+                <a href="start.html" class="ds-nav__link">Start here</a>
+                <a href="tools.html" class="ds-nav__link">Tools</a>
+                <a href="training.html" class="ds-nav__link">Training</a>
+                <a href="resources.html" class="ds-nav__link">Resources</a>
+                <a href="press.html" class="ds-nav__link">Roadmap</a>
+            </nav>
+            <div class="ds-header__actions">
+                <button type="button" onclick="toggleTheme()" class="ds-icon-btn theme-toggle" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="fas fa-moon"></i><i class="fas fa-sun"></i></button>
+                <button type="button" onclick="toggleMobileMenu()" class="ds-icon-btn ds-menu-btn" aria-label="Open menu" aria-controls="mobile-menu"><i class="fas fa-bars"></i></button>
             </div>
-        </nav>
-        <!-- Mobile menu (visible only when toggled, hidden on md+) -->
-        <div id="mobile-menu" class="hidden md:hidden border-t border-carbon-border">
-            <a href="index.html" class="block px-6 py-3 text-sm font-medium bg-carbon-bg-hover border-l-2 border-carbon-text">Home</a>
-            <a href="start.html" class="block px-6 py-3 text-sm font-medium text-carbon-text-secondary hover:text-carbon-text hover:bg-carbon-bg-hover">Start here</a>
-            <a href="tools.html" class="block px-6 py-3 text-sm font-medium text-carbon-text-secondary hover:text-carbon-text hover:bg-carbon-bg-hover">Tools</a>
-            <a href="training.html" class="block px-6 py-3 text-sm font-medium text-carbon-text-secondary hover:text-carbon-text hover:bg-carbon-bg-hover">Training</a>
-            <a href="resources.html" class="block px-6 py-3 text-sm font-medium text-carbon-text-secondary hover:text-carbon-text hover:bg-carbon-bg-hover">Resources</a>
-            <a href="press.html" class="block px-6 py-3 text-sm font-medium text-carbon-text-secondary hover:text-carbon-text hover:bg-carbon-bg-hover">Roadmap</a>
         </div>
+        <nav id="mobile-menu" class="ds-mobile-menu hidden" aria-label="Main (mobile)">
+            <a href="index.html" aria-current="page">Home</a>
+            <a href="start.html">Start here</a>
+            <a href="tools.html">Tools</a>
+            <a href="training.html">Training</a>
+            <a href="resources.html">Resources</a>
+            <a href="press.html">Roadmap</a>
+        </nav>
     </header>
 
     <!-- Hero Section -->
@@ -198,69 +148,69 @@
         </div>
         <div class="container mx-auto max-w-5xl relative z-10">
             <!-- Next event -->
-            <div class="border border-carbon-border bg-carbon-bg-hover p-4 mb-3 max-w-3xl flex flex-col sm:flex-row sm:items-center gap-4">
+            <div class="ds-card ds-card--compact ds-card--tint mb-3 max-w-3xl sm:flex-row sm:items-center gap-4">
                 <div class="flex items-center gap-4 flex-1">
-                    <div class="border border-carbon-border px-3 py-2 text-center flex-shrink-0">
-                        <div class="text-xs font-mono uppercase">Jan</div>
-                        <div class="text-2xl font-semibold leading-none">11</div>
+                    <div class="ds-date">
+                        <div class="ds-label">Jan</div>
+                        <div class="ds-date__day">11</div>
                     </div>
                     <div>
-                        <div class="text-xs font-mono uppercase tracking-widest text-carbon-text-secondary">
+                        <div class="ds-label">
                             Next event · 11 January 2027 · Tilburg University
                         </div>
-                        <a href="events/unmasking/" class="font-semibold hover:underline underline-offset-4">(un)Masking Audio-Visual Data</a>
-                        <div class="text-sm text-carbon-text-secondary">Sandbox event for researchers, data stewards and IT staff · 10:30–14:30 · register by 6 January</div>
+                        <a href="events/unmasking/" class="ds-card__title hover:underline underline-offset-4">(un)Masking Audio-Visual Data</a>
+                        <div class="ds-card__text">Sandbox event for researchers, data stewards and IT staff · 10:30–14:30 · register by 6 January</div>
                     </div>
                 </div>
                 <div class="flex gap-2 flex-shrink-0">
-                    <a href="events/unmasking/#register" class="btn-primary px-4 py-2 text-sm font-medium inline-flex items-center" data-goatcounter-click="register-unmasking:index.html">
-                        <i class="fas fa-pen-to-square mr-2"></i> Register
+                    <a href="events/unmasking/#register" class="ds-btn ds-btn--primary" data-goatcounter-click="register-unmasking:index.html">
+                        <i class="fas fa-pen-to-square"></i> Register
                     </a>
-                    <a href="events/unmasking/" class="btn-secondary px-4 py-2 text-sm font-medium inline-flex items-center">
+                    <a href="events/unmasking/" class="ds-btn ds-btn--secondary">
                         Details
                     </a>
                 </div>
             </div>
             <!-- /Next event -->
             <!-- Masking Lab outcome -->
-            <div class="border border-carbon-border bg-carbon-bg-hover p-4 mb-10 max-w-3xl flex flex-col sm:flex-row sm:items-center gap-4">
+            <div class="ds-card ds-card--compact ds-card--tint mb-10 max-w-3xl sm:flex-row sm:items-center gap-4">
                 <div class="flex items-center gap-4 flex-1">
-                    <div class="border border-carbon-border px-3 py-2 text-center flex-shrink-0">
-                        <div class="text-xs font-mono uppercase">Oct</div>
-                        <div class="text-2xl font-semibold leading-none">19</div>
+                    <div class="ds-date">
+                        <div class="ds-label">Oct</div>
+                        <div class="ds-date__day">19</div>
                     </div>
                     <div>
-                        <div class="text-xs font-mono uppercase tracking-widest text-carbon-text-secondary">
+                        <div class="ds-label">
                             Held 19 October 2026 · VU Amsterdam
                         </div>
-                        <a href="events/masking-lab/index.html" class="font-semibold hover:underline underline-offset-4">The Masking Lab 2026</a>
-                        <div class="text-sm text-carbon-text-secondary">Synthesis notes and slides on Zenodo · <span class="font-mono">doi:10.5281/zenodo.23503500</span></div>
+                        <a href="events/masking-lab/index.html" class="ds-card__title hover:underline underline-offset-4">The Masking Lab 2026</a>
+                        <div class="ds-card__text">Synthesis notes and slides on Zenodo · <span class="font-mono">doi:10.5281/zenodo.23503500</span></div>
                     </div>
                 </div>
                 <div class="flex gap-2 flex-shrink-0">
-                    <a href="https://doi.org/10.5281/zenodo.23503500" target="_blank" rel="noopener" class="btn-primary px-4 py-2 text-sm font-medium inline-flex items-center" data-goatcounter-click="zenodo-maskinglab:index.html">
-                        <i class="fas fa-box-archive mr-2"></i> On Zenodo
+                    <a href="https://doi.org/10.5281/zenodo.23503500" target="_blank" rel="noopener" class="ds-btn ds-btn--primary" data-goatcounter-click="zenodo-maskinglab:index.html">
+                        <i class="fas fa-box-archive"></i> On Zenodo
                     </a>
-                    <a href="events/masking-lab/index.html" class="btn-secondary px-4 py-2 text-sm font-medium inline-flex items-center">
+                    <a href="events/masking-lab/index.html" class="ds-btn ds-btn--secondary">
                         Details
                     </a>
                 </div>
             </div>
             <!-- /Masking Lab outcome -->
             <div class="mb-4">
-                <span class="text-xs font-mono uppercase tracking-widest text-carbon-text-secondary">NWO TDCC-SSH Project</span>
+                <span class="ds-label">NWO TDCC-SSH Project</span>
             </div>
-            <h1 class="text-5xl md:text-6xl font-semibold leading-tight mb-6">
+            <h1 class="ds-h1 mb-6">
                 Privacy-aware audiovisual<br>data for research
             </h1>
-            <p class="text-xl text-carbon-text-secondary max-w-2xl mb-10 leading-relaxed">
+            <p class="ds-lead mb-10">
                 SYNAPSIS provides open tools, training and agreements for masking video and audio in the social sciences and humanities, so the data can be shared and reused.
             </p>
             <div class="flex flex-wrap gap-4">
-                <a href="#routes" class="btn-primary px-6 py-3 font-medium">
-                    Find your starting point <i class="fas fa-arrow-down ml-2"></i>
+                <a href="#routes" class="ds-btn ds-btn--primary">
+                    Find your starting point <i class="fas fa-arrow-down"></i>
                 </a>
-                <a href="tools.html#see" class="btn-secondary px-6 py-3 font-medium">
+                <a href="tools.html#see" class="ds-btn ds-btn--secondary">
                     See masking in action
                 </a>
             </div>
@@ -300,40 +250,40 @@
     <!-- Starting points -->
     <section id="routes" class="py-20 px-6 reveal">
         <div class="container mx-auto max-w-5xl lg:pr-32 xl:pr-44">
-            <div class="mb-10">
-                <span class="text-xs font-mono uppercase tracking-widest text-carbon-text-secondary">Start here</span>
-                <h2 class="text-3xl font-semibold mt-4"><i class="fas fa-signs-post mr-2"></i>Find your starting point</h2>
-                <p class="text-carbon-text-secondary mt-3 max-w-2xl leading-relaxed">
+            <div class="ds-section__head">
+                <span class="ds-label">Start here</span>
+                <h2 class="ds-h2"><i class="fas fa-signs-post mr-2"></i>Find your starting point</h2>
+                <p class="ds-muted max-w-2xl">
                     Tools, papers and terms of use for masking research video.
                 </p>
             </div>
-            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 reveal-stagger">
-                <a href="masking-lite/" class="route-card">
-                    <span class="route-num">01</span>
-                    <h3><i class="fas fa-globe mr-2"></i>Masking Lite in your browser</h3>
-                    <p>Masked-Piper in the browser. Masks people and voices with no installation; the video stays on your computer.</p>
-                    <span class="go">Open Masking Lite <i class="fas fa-arrow-right ml-1"></i></span>
+            <div class="ds-grid ds-grid--4 reveal-stagger">
+                <a href="masking-lite/" class="ds-card ds-card--link">
+                    <span class="ds-label">01</span>
+                    <h3 class="ds-card__title"><i class="fas fa-globe"></i>Masking Lite in your browser</h3>
+                    <p class="ds-card__text">Masked-Piper in the browser. Masks people and voices with no installation; the video stays on your computer.</p>
+                    <span class="ds-card__go">Open Masking Lite <i class="fas fa-arrow-right"></i></span>
                 </a>
-                <a href="https://github.com/MaskAnyone/MaskAnyone" target="_blank" rel="noopener" class="route-card">
-                    <span class="route-num">02</span>
-                    <h3><i class="fas fa-crosshairs mr-2"></i>MaskAnyone</h3>
-                    <p>Precision masking with SAM2 in a browser interface, on your own machine or a department server.</p>
-                    <span class="go">Code &amp; docs <i class="fas fa-arrow-up-right-from-square ml-1"></i></span>
+                <a href="https://github.com/MaskAnyone/MaskAnyone" target="_blank" rel="noopener" class="ds-card ds-card--link">
+                    <span class="ds-label">02</span>
+                    <h3 class="ds-card__title"><i class="fas fa-crosshairs"></i>MaskAnyone</h3>
+                    <p class="ds-card__text">Precision masking with SAM2 in a browser interface, on your own machine or a department server.</p>
+                    <span class="ds-card__go">Code &amp; docs <i class="fas fa-arrow-up-right-from-square"></i></span>
                 </a>
-                <a href="https://aisel.aisnet.org/icis2024/adv_theory/adv_theory/1" target="_blank" rel="noopener" class="route-card">
-                    <span class="route-num">03</span>
-                    <h3><i class="fas fa-file-lines mr-2"></i>Paper: MaskAnyone Toolkit</h3>
-                    <p>Owoyele et al. (2024), ICIS 2024. On choosing a masking strategy and weighing privacy against what your analysis needs.</p>
-                    <span class="go">Read the paper <i class="fas fa-arrow-up-right-from-square ml-1"></i></span>
+                <a href="https://aisel.aisnet.org/icis2024/adv_theory/adv_theory/1" target="_blank" rel="noopener" class="ds-card ds-card--link">
+                    <span class="ds-label">03</span>
+                    <h3 class="ds-card__title"><i class="fas fa-file-lines"></i>Paper: MaskAnyone Toolkit</h3>
+                    <p class="ds-card__text">Owoyele et al. (2024), ICIS 2024. On choosing a masking strategy and weighing privacy against what your analysis needs.</p>
+                    <span class="ds-card__go">Read the paper <i class="fas fa-arrow-up-right-from-square"></i></span>
                 </a>
-                <a href="downloads/terms/maskanyone-terms-of-use-plain-english-draft.pdf" class="route-card">
-                    <span class="route-num">04</span>
-                    <h3><i class="fas fa-list-check mr-2"></i>Terms of use for shared instances</h3>
-                    <p>Draft Terms of Use for hosted MaskAnyone in plain English: who can use it and what you may upload. Slides, PDF.</p>
-                    <span class="go">Read the slides <i class="fas fa-file-pdf ml-1"></i></span>
+                <a href="downloads/terms/maskanyone-terms-of-use-plain-english-draft.pdf" class="ds-card ds-card--link">
+                    <span class="ds-label">04</span>
+                    <h3 class="ds-card__title"><i class="fas fa-list-check"></i>Terms of use for shared instances</h3>
+                    <p class="ds-card__text">Draft Terms of Use for hosted MaskAnyone in plain English: who can use it and what you may upload. Slides, PDF.</p>
+                    <span class="ds-card__go">Read the slides <i class="fas fa-file-pdf"></i></span>
                 </a>
             </div>
-            <p class="text-sm text-carbon-text-secondary mt-8 leading-relaxed">
+            <p class="ds-small ds-muted mt-8">
                     <span class="font-medium text-carbon-text">Also:</span>
                     <a href="resources.html#publications" class="underline">more papers</a> (Masked-Piper, the MaskingOPS tutorial) &middot;
                     <a href="https://maskbench.github.io/maskbench/" target="_blank" rel="noopener" class="underline">MaskBench</a> &middot;
@@ -349,22 +299,22 @@
         <div class="container mx-auto max-w-5xl lg:pr-44 xl:pr-64">
             <div class="grid md:grid-cols-2 gap-16">
                 <div>
-                    <span class="text-xs font-mono uppercase tracking-widest text-carbon-text-secondary">The Challenge</span>
-                    <h2 class="text-3xl font-semibold mt-4 mb-6"><i class="fas fa-lock mr-2"></i>Privacy concerns limit data sharing</h2>
-                    <p class="text-carbon-text-secondary leading-relaxed mb-4">
+                    <span class="ds-label">The Challenge</span>
+                    <h2 class="ds-h2 mt-3 mb-6"><i class="fas fa-lock mr-2"></i>Privacy concerns limit data sharing</h2>
+                    <p class="ds-muted mb-4">
                         SSH researchers increasingly use audiovisual data, but privacy concerns prevent sharing and reuse.
                     </p>
-                    <p class="text-carbon-text-secondary leading-relaxed">
+                    <p class="ds-muted">
                         Many researchers find current masking tools too technical.
                     </p>
                 </div>
                 <div>
-                    <span class="text-xs font-mono uppercase tracking-widest text-carbon-text-secondary">Our Approach</span>
-                    <h2 class="text-3xl font-semibold mt-4 mb-6"><i class="fas fa-toolbox mr-2"></i>What SYNAPSIS does</h2>
-                    <p class="text-carbon-text-secondary leading-relaxed mb-4">
+                    <span class="ds-label">Our Approach</span>
+                    <h2 class="ds-h2 mt-3 mb-6"><i class="fas fa-toolbox mr-2"></i>What SYNAPSIS does</h2>
+                    <p class="ds-muted mb-4">
                         SYNAPSIS maintains open masking tools (MaskAnyone, Masking Lite) and helps universities run them on their own infrastructure, with the agreements and governance that privacy officers need.
                     </p>
-                    <p class="text-carbon-text-secondary leading-relaxed">
+                    <p class="ds-muted">
                         Masking School workshops train researchers and data stewards at Dutch universities.
                     </p>
                 </div>
@@ -373,70 +323,70 @@
     </section>
 
     <!-- Features Grid -->
-    <section class="py-20 px-6 bg-carbon-bg-hover border-y border-carbon-border">
+    <section class="ds-section--tint py-20 px-6">
         <div class="container mx-auto max-w-5xl">
-            <div class="mb-12 reveal">
-                <span class="text-xs font-mono uppercase tracking-widest text-carbon-text-secondary">Capabilities</span>
-                <h2 class="text-3xl font-semibold mt-4"><i class="fas fa-layer-group mr-2"></i>What SYNAPSIS offers</h2>
+            <div class="ds-section__head reveal">
+                <span class="ds-label">Capabilities</span>
+                <h2 class="ds-h2"><i class="fas fa-layer-group mr-2"></i>What SYNAPSIS offers</h2>
             </div>
-            <div class="grid md:grid-cols-3 gap-6 reveal-stagger">
-                <a href="tools.html#see" class="card bg-white p-6 flex flex-col group">
-                    <div class="w-12 h-12 border border-carbon-border flex items-center justify-center mb-4">
-                        <i class="fas fa-user-shield text-xl"></i>
+            <div class="ds-grid ds-grid--3 reveal-stagger">
+                <a href="tools.html#see" class="ds-card ds-card--link group">
+                    <div class="ds-icon-box mb-2">
+                        <i class="fas fa-user-shield"></i>
                     </div>
-                    <h3 class="font-semibold mb-2">Face Masking</h3>
-                    <p class="text-sm text-carbon-text-secondary">Blur, pixelate or cover faces, or replace people with a stick figure.</p>
-                    <span class="mt-auto pt-5 text-sm font-medium inline-flex items-center gap-2">
+                    <h3 class="ds-card__title">Face Masking</h3>
+                    <p class="ds-card__text">Blur, pixelate or cover faces, or replace people with a stick figure.</p>
+                    <span class="ds-card__go">
                         See it on real footage <i class="fas fa-arrow-right text-xs transition-transform group-hover:translate-x-1"></i>
                     </span>
                 </a>
-                <a href="masking-lite/" class="card bg-white p-6 flex flex-col group">
-                    <div class="w-12 h-12 border border-carbon-border flex items-center justify-center mb-4">
-                        <i class="fas fa-microphone-slash text-xl"></i>
+                <a href="masking-lite/" class="ds-card ds-card--link group">
+                    <div class="ds-icon-box mb-2">
+                        <i class="fas fa-microphone-slash"></i>
                     </div>
-                    <h3 class="font-semibold mb-2">Voice Masking</h3>
-                    <p class="text-sm text-carbon-text-secondary">Remove the audio track, or alter voices in the browser with Masking Lite.</p>
-                    <span class="mt-auto pt-5 text-sm font-medium inline-flex items-center gap-2">
+                    <h3 class="ds-card__title">Voice Masking</h3>
+                    <p class="ds-card__text">Remove the audio track, or alter voices in the browser with Masking Lite.</p>
+                    <span class="ds-card__go">
                         Try it in Masking Lite <i class="fas fa-arrow-right text-xs transition-transform group-hover:translate-x-1"></i>
                     </span>
                 </a>
-                <a href="tools.html#survives" class="card bg-white p-6 flex flex-col group">
-                    <div class="w-12 h-12 border border-carbon-border flex items-center justify-center mb-4">
-                        <i class="fas fa-person-running text-xl"></i>
+                <a href="tools.html#survives" class="ds-card ds-card--link group">
+                    <div class="ds-icon-box mb-2">
+                        <i class="fas fa-person-running"></i>
                     </div>
-                    <h3 class="font-semibold mb-2">Body Kinematics</h3>
-                    <p class="text-sm text-carbon-text-secondary">Export pose data to analyse movement without the identifying video.</p>
-                    <span class="mt-auto pt-5 text-sm font-medium inline-flex items-center gap-2">
+                    <h3 class="ds-card__title">Body Kinematics</h3>
+                    <p class="ds-card__text">Export pose data to analyse movement without the identifying video.</p>
+                    <span class="ds-card__go">
                         How much signal survives <i class="fas fa-arrow-right text-xs transition-transform group-hover:translate-x-1"></i>
                     </span>
                 </a>
-                <a href="tools.html#access" class="card bg-white p-6 flex flex-col group">
-                    <div class="w-12 h-12 border border-carbon-border flex items-center justify-center mb-4">
-                        <i class="fas fa-cloud text-xl"></i>
+                <a href="tools.html#access" class="ds-card ds-card--link group">
+                    <div class="ds-icon-box mb-2">
+                        <i class="fas fa-cloud"></i>
                     </div>
-                    <h3 class="font-semibold mb-2">Hosted Instances</h3>
-<p class="text-sm text-carbon-text-secondary">MaskAnyone on university servers, with SURF SANE being tested.</p>
-                    <span class="mt-auto pt-5 text-sm font-medium inline-flex items-center gap-2">
+                    <h3 class="ds-card__title">Hosted Instances</h3>
+<p class="ds-card__text">MaskAnyone on university servers, with SURF SANE being tested.</p>
+                    <span class="ds-card__go">
                         See the infrastructure <i class="fas fa-arrow-right text-xs transition-transform group-hover:translate-x-1"></i>
                     </span>
                 </a>
-                <a href="training.html#start" class="card bg-white p-6 flex flex-col group">
-                    <div class="w-12 h-12 border border-carbon-border flex items-center justify-center mb-4">
-                        <i class="fas fa-graduation-cap text-xl"></i>
+                <a href="training.html#start" class="ds-card ds-card--link group">
+                    <div class="ds-icon-box mb-2">
+                        <i class="fas fa-graduation-cap"></i>
                     </div>
-                    <h3 class="font-semibold mb-2">Training</h3>
-                    <p class="text-sm text-carbon-text-secondary">Tutorials, workshops and the Masking Lab, for researchers, data stewards and developers.</p>
-                    <span class="mt-auto pt-5 text-sm font-medium inline-flex items-center gap-2">
+                    <h3 class="ds-card__title">Training</h3>
+                    <p class="ds-card__text">Tutorials, workshops and the Masking Lab, for researchers, data stewards and developers.</p>
+                    <span class="ds-card__go">
                         Where to start <i class="fas fa-arrow-right text-xs transition-transform group-hover:translate-x-1"></i>
                     </span>
                 </a>
-                <a href="resources.html#templates" class="card bg-white p-6 flex flex-col group">
-                    <div class="w-12 h-12 border border-carbon-border flex items-center justify-center mb-4">
-                        <i class="fas fa-scale-balanced text-xl"></i>
+                <a href="resources.html#templates" class="ds-card ds-card--link group">
+                    <div class="ds-icon-box mb-2">
+                        <i class="fas fa-scale-balanced"></i>
                     </div>
-                    <h3 class="font-semibold mb-2">Templates</h3>
-                    <p class="text-sm text-carbon-text-secondary">Consent, data management plan, DPIA screening and masking-report templates.</p>
-                    <span class="mt-auto pt-5 text-sm font-medium inline-flex items-center gap-2">
+                    <h3 class="ds-card__title">Templates</h3>
+                    <p class="ds-card__text">Consent, data management plan, DPIA screening and masking-report templates.</p>
+                    <span class="ds-card__go">
                         Get the templates <i class="fas fa-arrow-right text-xs transition-transform group-hover:translate-x-1"></i>
                     </span>
                 </a>
@@ -447,102 +397,102 @@
     <!-- Work Packages -->
     <section class="py-20 px-6 reveal">
         <div class="container mx-auto max-w-5xl">
-            <div class="mb-12">
-                <span class="text-xs font-mono uppercase tracking-widest text-carbon-text-secondary">Project Structure</span>
-                <h2 class="text-3xl font-semibold mt-4"><i class="fas fa-diagram-project mr-2"></i>Work Packages</h2>
+            <div class="ds-section__head">
+                <span class="ds-label">Project Structure</span>
+                <h2 class="ds-h2"><i class="fas fa-diagram-project mr-2"></i>Work Packages</h2>
             </div>
-            <div class="space-y-6">
-                <div class="border-l-4 border-carbon-text pl-6 py-4">
-                    <div class="flex items-baseline gap-4 mb-2">
-                        <span class="font-mono text-sm">WP1</span>
-                        <h3 class="font-semibold"><i class="fas fa-cubes mr-2"></i>Platform Foundation & Community Engagement</h3>
+            <div class="ds-list">
+                <div class="ds-list-row">
+                    <div class="ds-list-row__key">WP1</div>
+                    <div>
+                        <h3 class="ds-card__title"><i class="fas fa-cubes"></i>Platform Foundation & Community Engagement</h3>
+                        <p class="ds-card__text">Months 1-12 | MaskAnyone integration, pilot deployment, Masking School workshops</p>
                     </div>
-                    <p class="text-sm text-carbon-text-secondary">Months 1-12 | MaskAnyone integration, pilot deployment, Masking School workshops</p>
                 </div>
-                <div class="border-l-4 border-carbon-text-secondary pl-6 py-4">
-                    <div class="flex items-baseline gap-4 mb-2">
-                        <span class="font-mono text-sm">WP2</span>
-                        <h3 class="font-semibold"><i class="fas fa-people-group mr-2"></i>Platform Expansion & Co-Creation</h3>
+                <div class="ds-list-row">
+                    <div class="ds-list-row__key">WP2</div>
+                    <div>
+                        <h3 class="ds-card__title"><i class="fas fa-people-group"></i>Platform Expansion & Co-Creation</h3>
+                        <p class="ds-card__text">Months 7-20 | Community input from workshops, Masking Lab, policy paper, metadata standards</p>
                     </div>
-                    <p class="text-sm text-carbon-text-secondary">Months 7-20 | Community input from workshops, Masking Lab, policy paper, metadata standards</p>
                 </div>
-                <div class="border-l-4 border-carbon-border pl-6 py-4">
-                    <div class="flex items-baseline gap-4 mb-2">
-                        <span class="font-mono text-sm">WP3</span>
-                        <h3 class="font-semibold"><i class="fas fa-rocket mr-2"></i>Platform Rollout & Roadmap</h3>
+                <div class="ds-list-row">
+                    <div class="ds-list-row__key">WP3</div>
+                    <div>
+                        <h3 class="ds-card__title"><i class="fas fa-rocket"></i>Platform Rollout & Roadmap</h3>
+                        <p class="ds-card__text">Months 18-24 | SURF deployment, Maskathon (mid-2027, RSSF fellowship), sustainability planning</p>
                     </div>
-                    <p class="text-sm text-carbon-text-secondary">Months 18-24 | SURF deployment, Maskathon (mid-2027, RSSF fellowship), sustainability planning</p>
                 </div>
             </div>
-            <p class="text-sm text-carbon-text-secondary mt-8 pl-0 leading-relaxed">
+            <p class="ds-small ds-muted mt-8">
                 <strong class="text-carbon-text">Related projects:</strong> SMASHFIRE (NWO Impact Explorer, 2026) and REDES Surveillance Sandbox (TSHD, 2026) apply MaskingOPS to safety-critical and surveillance settings.
             </p>
         </div>
     </section>
 
     <!-- Partners -->
-    <section class="py-20 px-6 bg-carbon-bg-hover border-y border-carbon-border reveal">
+    <section class="ds-section--tint py-20 px-6 reveal">
         <div class="container mx-auto max-w-5xl">
-            <div class="mb-12">
-                <span class="text-xs font-mono uppercase tracking-widest text-carbon-text-secondary">Collaboration</span>
-                <h2 class="text-3xl font-semibold mt-4"><i class="fas fa-handshake mr-2"></i>Partners</h2>
+            <div class="ds-section__head">
+                <span class="ds-label">Collaboration</span>
+                <h2 class="ds-h2"><i class="fas fa-handshake mr-2"></i>Partners</h2>
             </div>
-            <div class="grid grid-cols-2 md:grid-cols-3 gap-6">
-                    <div class="text-center py-6 px-3 border border-carbon-border bg-white">
-                        <div class="font-semibold">Radboud University</div>
-                        <div class="text-xs text-carbon-text-secondary">Lead institution</div>
+            <div class="ds-grid ds-grid--3">
+                    <div class="ds-card ds-card--compact text-center">
+                        <div class="ds-card__title justify-center">Radboud University</div>
+                        <div class="ds-card__text">Lead institution</div>
                     </div>
-                    <div class="text-center py-6 px-3 border border-carbon-border bg-white">
-                        <div class="font-semibold">VU Amsterdam</div>
-                        <div class="text-xs text-carbon-text-secondary">Masking Lab</div>
+                    <div class="ds-card ds-card--compact text-center">
+                        <div class="ds-card__title justify-center">VU Amsterdam</div>
+                        <div class="ds-card__text">Masking Lab</div>
                     </div>
-                    <div class="text-center py-6 px-3 border border-carbon-border bg-white">
-                        <div class="font-semibold">University of Amsterdam</div>
-                        <div class="text-xs text-carbon-text-secondary">Masking Lab</div>
+                    <div class="ds-card ds-card--compact text-center">
+                        <div class="ds-card__title justify-center">University of Amsterdam</div>
+                        <div class="ds-card__text">Masking Lab</div>
                     </div>
-                    <div class="text-center py-6 px-3 border border-carbon-border bg-white">
-                        <div class="font-semibold">Hasso Plattner Institute</div>
-                        <div class="text-xs text-carbon-text-secondary">Tool development</div>
+                    <div class="ds-card ds-card--compact text-center">
+                        <div class="ds-card__title justify-center">Hasso Plattner Institute</div>
+                        <div class="ds-card__text">Tool development</div>
                     </div>
-                    <div class="text-center py-6 px-3 border border-carbon-border bg-white">
-                        <div class="font-semibold">Tilburg University</div>
-                        <div class="text-xs text-carbon-text-secondary">Pilot · body kinematics</div>
+                    <div class="ds-card ds-card--compact text-center">
+                        <div class="ds-card__title justify-center">Tilburg University</div>
+                        <div class="ds-card__text">Pilot · body kinematics</div>
                     </div>
-                    <div class="text-center py-6 px-3 border border-carbon-border bg-white">
-                        <div class="font-semibold">SURF</div>
-                        <div class="text-xs text-carbon-text-secondary">Infrastructure</div>
+                    <div class="ds-card ds-card--compact text-center">
+                        <div class="ds-card__title justify-center">SURF</div>
+                        <div class="ds-card__text">Infrastructure</div>
                     </div>
-                    <div class="text-center py-6 px-3 border border-carbon-border bg-white">
-                        <div class="font-semibold">DANS</div>
-                        <div class="text-xs text-carbon-text-secondary">Archiving</div>
+                    <div class="ds-card ds-card--compact text-center">
+                        <div class="ds-card__title justify-center">DANS</div>
+                        <div class="ds-card__text">Archiving</div>
                     </div>
-                    <div class="text-center py-6 px-3 border border-carbon-border bg-white">
-                        <div class="font-semibold">ODISSEI</div>
-                        <div class="text-xs text-carbon-text-secondary">Secure analysis (SANE)</div>
+                    <div class="ds-card ds-card--compact text-center">
+                        <div class="ds-card__title justify-center">ODISSEI</div>
+                        <div class="ds-card__text">Secure analysis (SANE)</div>
                     </div>
-                    <div class="text-center py-6 px-3 border border-carbon-border bg-white">
-                        <div class="font-semibold">eScience Center</div>
-                        <div class="text-xs text-carbon-text-secondary">Fellowship · Maskathon</div>
+                    <div class="ds-card ds-card--compact text-center">
+                        <div class="ds-card__title justify-center">eScience Center</div>
+                        <div class="ds-card__text">Fellowship · Maskathon</div>
                     </div>
                 </div>
-                <p class="text-sm text-carbon-text-secondary mt-6"><span class="font-medium text-carbon-text">Pilots:</span> University of Groningen · Tilburg University · TU Eindhoven · TU Delft · Maastricht University · Leiden University · Erasmus University Rotterdam (potential) · <a href="network.html" class="underline">network</a></p>
+                <p class="ds-small ds-muted mt-6"><span class="font-medium text-carbon-text">Pilots:</span> University of Groningen · Tilburg University · TU Eindhoven · TU Delft · Maastricht University · Leiden University · Erasmus University Rotterdam (potential) · <a href="network.html" class="underline">network</a></p>
             </div>
     </section>
 
     <!-- Team Section -->
     <section class="py-20 px-6 reveal">
         <div class="container mx-auto max-w-5xl">
-            <div class="mb-12">
-                <span class="text-xs font-mono uppercase tracking-widest text-carbon-text-secondary">Who We Are</span>
-                <h2 class="text-3xl font-semibold mt-4"><i class="fas fa-users mr-2"></i>Team</h2>
+            <div class="ds-section__head">
+                <span class="ds-label">Who We Are</span>
+                <h2 class="ds-h2"><i class="fas fa-users mr-2"></i>Team</h2>
             </div>
 
-            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div class="ds-grid ds-grid--3 ds-grid--top">
                 <div class="flex gap-4 items-start">
                     <img src="https://ui-avatars.com/api/?name=Babajide+Owoyele&size=80&background=161616&color=fff" alt="Babajide Owoyele" class="w-14 h-14 rounded-full">
                     <div>
-                        <h4 class="font-semibold">Babajide Owoyele</h4>
-                        <p class="text-sm text-carbon-text-secondary">Radboud University / Tilburg University / HPI Potsdam</p>
+                        <h4 class="ds-card__title">Babajide Owoyele</h4>
+                        <p class="ds-card__text">Radboud University / Tilburg University / HPI Potsdam</p>
                         <div class="flex gap-3 mt-2">
                             <a href="https://babajideowoyele.github.io/" class="text-xs text-carbon-interactive hover:underline">Website</a>
                         </div>
@@ -551,8 +501,8 @@
                 <div class="flex gap-4 items-start">
                     <img src="https://ui-avatars.com/api/?name=Nthabiseng+Shongwe&size=80&background=161616&color=fff" alt="Nthabiseng Shongwe" class="w-14 h-14 rounded-full">
                     <div>
-                        <h4 class="font-semibold">Nthabiseng Shongwe</h4>
-                        <p class="text-sm text-carbon-text-secondary">Radboud University, ILS/DCC</p>
+                        <h4 class="ds-card__title">Nthabiseng Shongwe</h4>
+                        <p class="ds-card__text">Radboud University, ILS/DCC</p>
                         <div class="flex gap-3 mt-2">
                             <a href="https://signopro.co/nthabiseng-shongwe/" class="text-xs text-carbon-interactive hover:underline">Website</a>
                         </div>
@@ -561,8 +511,8 @@
                 <div class="flex gap-4 items-start">
                     <img src="https://ui-avatars.com/api/?name=Bogdana+Huma&size=80&background=525252&color=fff" alt="Bogdana Huma" class="w-14 h-14 rounded-full">
                     <div>
-                        <h4 class="font-semibold">Bogdana Huma</h4>
-                        <p class="text-sm text-carbon-text-secondary">VU Amsterdam</p>
+                        <h4 class="ds-card__title">Bogdana Huma</h4>
+                        <p class="ds-card__text">VU Amsterdam</p>
                         <div class="flex gap-3 mt-2">
                             <a href="https://research.vu.nl/en/persons/bogdana-raluca-huma/" class="text-xs text-carbon-interactive hover:underline">VU Profile</a>
                         </div>
@@ -571,8 +521,8 @@
                 <div class="flex gap-4 items-start">
                     <img src="https://ui-avatars.com/api/?name=Inge+Slouwerhof&size=80&background=525252&color=fff" alt="Inge Slouwerhof" class="w-14 h-14 rounded-full">
                     <div>
-                        <h4 class="font-semibold">Inge Slouwerhof</h4>
-                        <p class="text-sm text-carbon-text-secondary">Radboud University, RDM</p>
+                        <h4 class="ds-card__title">Inge Slouwerhof</h4>
+                        <p class="ds-card__text">Radboud University, RDM</p>
                         <div class="flex gap-3 mt-2">
                             <a href="https://www.ru.nl/en/people/slouwerhof-i" class="text-xs text-carbon-interactive hover:underline">Radboud</a>
                         </div>
@@ -581,8 +531,8 @@
                 <div class="flex gap-4 items-start">
                     <img src="https://ui-avatars.com/api/?name=Wim+Pouw&size=80&background=525252&color=fff" alt="Wim Pouw" class="w-14 h-14 rounded-full">
                     <div>
-                        <h4 class="font-semibold">Wim Pouw</h4>
-                        <p class="text-sm text-carbon-text-secondary">Tilburg University & Donders Institute</p>
+                        <h4 class="ds-card__title">Wim Pouw</h4>
+                        <p class="ds-card__text">Tilburg University & Donders Institute</p>
                         <div class="flex gap-3 mt-2">
                             <a href="https://www.tilburguniversity.edu/staff/w-pouw" class="text-xs text-carbon-interactive hover:underline">Tilburg</a>
                             <a href="https://wimpouw.com" class="text-xs text-carbon-interactive hover:underline">Website</a>
@@ -592,8 +542,8 @@
                 <div class="flex gap-4 items-start">
                     <img src="https://ui-avatars.com/api/?name=Wessel+Stoop&size=80&background=525252&color=fff" alt="Wessel Stoop" class="w-14 h-14 rounded-full">
                     <div>
-                        <h4 class="font-semibold">Wessel Stoop</h4>
-                        <p class="text-sm text-carbon-text-secondary">Radboud University, Humanities Lab</p>
+                        <h4 class="ds-card__title">Wessel Stoop</h4>
+                        <p class="ds-card__text">Radboud University, Humanities Lab</p>
                         <div class="flex gap-3 mt-2">
                             <a href="https://www.ru.nl/en/people/stoop-w" class="text-xs text-carbon-interactive hover:underline">Radboud</a>
                         </div>
@@ -602,8 +552,8 @@
                 <div class="flex gap-4 items-start">
                     <img src="https://ui-avatars.com/api/?name=Henk+van+den+Heuvel&size=80&background=525252&color=fff" alt="Henk van den Heuvel" class="w-14 h-14 rounded-full">
                     <div>
-                        <h4 class="font-semibold">Henk van den Heuvel</h4>
-                        <p class="text-sm text-carbon-text-secondary">Radboud University, CLST</p>
+                        <h4 class="ds-card__title">Henk van den Heuvel</h4>
+                        <p class="ds-card__text">Radboud University, CLST</p>
                         <div class="flex gap-3 mt-2">
                             <a href="https://www.ru.nl/en/people/heuvel-h-van-den" class="text-xs text-carbon-interactive hover:underline">Radboud</a>
                             <a href="https://www.clarin.eu/person/henk-van-den-heuvel" class="text-xs text-carbon-interactive hover:underline">CLARIN</a>
@@ -613,8 +563,8 @@
                 <div class="flex gap-4 items-start">
                     <img src="https://ui-avatars.com/api/?name=James+Trujillo&size=80&background=525252&color=fff" alt="James Trujillo" class="w-14 h-14 rounded-full">
                     <div>
-                        <h4 class="font-semibold">James Trujillo</h4>
-                        <p class="text-sm text-carbon-text-secondary">UvA, ILLC</p>
+                        <h4 class="ds-card__title">James Trujillo</h4>
+                        <p class="ds-card__text">UvA, ILLC</p>
                         <div class="flex gap-3 mt-2">
                             <a href="https://www.uva.nl/en/profile/t/r/j.p.trujillo/j.p.trujillo.html" class="text-xs text-carbon-interactive hover:underline">UvA</a>
                             <a href="https://jptrujillo.github.io/" class="text-xs text-carbon-interactive hover:underline">Website</a>
@@ -624,8 +574,8 @@
                 <div class="flex gap-4 items-start">
                     <img src="https://ui-avatars.com/api/?name=Mark+Dingemanse&size=80&background=525252&color=fff" alt="Mark Dingemanse" class="w-14 h-14 rounded-full">
                     <div>
-                        <h4 class="font-semibold">Mark Dingemanse</h4>
-                        <p class="text-sm text-carbon-text-secondary">Radboud University</p>
+                        <h4 class="ds-card__title">Mark Dingemanse</h4>
+                        <p class="ds-card__text">Radboud University</p>
                         <div class="flex gap-3 mt-2">
                             <a href="https://www.ru.nl/en/people/dingemanse-m" class="text-xs text-carbon-interactive hover:underline">Radboud</a>
                             <a href="https://markdingemanse.net" class="text-xs text-carbon-interactive hover:underline">Website</a>
@@ -641,45 +591,45 @@
         <div class="container mx-auto max-w-5xl">
             <div class="grid md:grid-cols-2 gap-16">
                 <div>
-                    <span class="text-xs font-mono uppercase tracking-widest text-carbon-text-secondary">Get Involved</span>
-                    <h2 class="text-3xl font-semibold mt-4 mb-6"><i class="fas fa-paper-plane mr-2"></i>Contact Us</h2>
-                    <p class="text-carbon-text-secondary leading-relaxed mb-8">
+                    <span class="ds-label">Get Involved</span>
+                    <h2 class="ds-h2 mt-3 mb-6"><i class="fas fa-paper-plane mr-2"></i>Contact Us</h2>
+                    <p class="ds-muted mb-8">
                         Questions about the tools, workshops or collaboration? Email us.
                     </p>
                     <div class="space-y-4">
                         <div class="flex items-center gap-4">
-                            <div class="w-10 h-10 border border-carbon-border flex items-center justify-center">
+                            <div class="ds-icon-box">
                                 <i class="fas fa-envelope"></i>
                             </div>
                             <div>
-                                <div class="text-sm text-carbon-text-secondary">General enquiries</div>
+                                <div class="ds-small ds-muted">General enquiries</div>
                                 <a href="mailto:contact@synapsismasking.org" class="font-medium hover:underline">contact@synapsismasking.org</a>
                             </div>
                         </div>
                         <div class="flex items-center gap-4">
-                            <div class="w-10 h-10 border border-carbon-border flex items-center justify-center">
+                            <div class="ds-icon-box">
                                 <i class="fas fa-envelope"></i>
                             </div>
                             <div>
-                                <div class="text-sm text-carbon-text-secondary">Babajide Owoyele, Radboud University</div>
+                                <div class="ds-small ds-muted">Babajide Owoyele, Radboud University</div>
                                 <a href="mailto:babajide.owoyele@ru.nl" class="font-medium hover:underline">babajide.owoyele@ru.nl</a>
                             </div>
                         </div>
                         <div class="flex items-center gap-4">
-                            <div class="w-10 h-10 border border-carbon-border flex items-center justify-center">
+                            <div class="ds-icon-box">
                                 <i class="fab fa-github"></i>
                             </div>
                             <div>
-                                <div class="text-sm text-carbon-text-secondary">Repository</div>
+                                <div class="ds-small ds-muted">Repository</div>
                                 <a href="https://github.com/MaskAnyone/MaskAnyone" class="font-medium hover:underline">github.com/MaskAnyone</a>
                             </div>
                         </div>
                     </div>
                 </div>
-                <div class="bg-carbon-bg-hover border border-carbon-border p-8">
-                    <h3 class="font-semibold mb-6"><i class="fas fa-bell mr-2"></i>Stay Updated</h3>
+                <div class="ds-card ds-card--feature ds-card--tint">
+                    <h3 class="ds-card__title mb-3"><i class="fas fa-bell"></i>Stay Updated</h3>
                     <form id="subscribe-form" class="space-y-4">
-                        <p class="text-sm text-carbon-text-secondary">
+                        <p class="ds-card__text">
                             The button opens your email app with a short message to the project lead. Send it to join
                             the list; reply "unsubscribe" at any time.
                         </p>
@@ -698,8 +648,8 @@
                             <label for="sub-note" class="block text-sm text-carbon-text-secondary mb-2">Anything you'd like to hear about? <span class="text-xs">(optional)</span></label>
                             <textarea id="sub-note" rows="3" class="w-full border border-carbon-border px-4 py-3 focus:outline-none focus:border-carbon-text bg-white" placeholder="e.g. training dates, pilots at my institution"></textarea>
                         </div>
-                        <button type="submit" class="btn-primary w-full py-3 font-medium">
-                            <i class="fas fa-envelope mr-2"></i>Subscribe to Updates
+                        <button type="submit" class="ds-btn ds-btn--primary w-full">
+                            <i class="fas fa-envelope"></i>Subscribe to Updates
                         </button>
                         <p id="sub-status" class="text-sm text-carbon-text-secondary" hidden>
                             Your email app should open now. If not, email <a href="mailto:contact@synapsismasking.org" class="underline">contact@synapsismasking.org</a>
@@ -746,31 +696,43 @@
     </section>
 
     <!-- Footer -->
-    <footer class="border-t border-carbon-border py-12 px-6">
-        <div class="container mx-auto max-w-5xl">
-            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-8">
-                <div>
-                    <div class="font-semibold text-lg mb-2">SYNAPSIS</div>
-                    <div class="text-sm text-carbon-text-secondary">
-                        Funded by NWO Thematic Digital Competence Centers<br>
-                        ICT.001.TDCC.013
-                    </div>
+    <footer class="ds-footer">
+        <div class="ds-container">
+            <div class="ds-footer__inner">
+                <div class="ds-footer__brand">
+                    <div class="ds-brand"><img src="logo-mark.svg" alt="" class="ds-brand__logo">SYNAPSIS</div>
+                    <p>Masking tools, training and infrastructure for audiovisual research data. Funded by <a href="https://www.nwo.nl/en/projects/zazlb40252">NWO</a> through <a href="https://tdcc.nl/tdcc-ssh-challenge-projects/synapsis/">TDCC-SSH</a>.</p>
                 </div>
-                <div class="flex gap-8">
-                    
-                    <a href="https://github.com/MaskAnyone/MaskAnyone" class="text-sm text-carbon-text-secondary hover:text-carbon-text">GitHub</a>
+                <div>
+                    <p class="ds-footer__title">Site</p>
+                    <ul class="ds-footer__links">
+                        <li><a href="start.html">Start here</a></li>
+                        <li><a href="tools.html">Tools</a></li>
+                        <li><a href="training.html">Training</a></li>
+                        <li><a href="resources.html">Resources</a></li>
+                        <li><a href="press.html">Roadmap</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <p class="ds-footer__title">Project</p>
+                    <ul class="ds-footer__links">
+                        <li><a href="network.html">Network</a></li>
+                        <li><a href="guides/index.html">Setup guides</a></li>
+                        <li><a href="terms.html">Terms of use</a></li>
+                        <li><a href="https://zenodo.org/records/16996002">Zenodo</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <p class="ds-footer__title">Code and contact</p>
+                    <ul class="ds-footer__links">
+                        <li><a href="https://github.com/MaskAnyone/MaskAnyone"><i class="fab fa-github" aria-hidden="true"></i>MaskAnyone</a></li>
+                        <li><a href="https://github.com/maskbench/maskbench"><i class="fab fa-github" aria-hidden="true"></i>MaskBench</a></li>
+                        <li><a href="mailto:contact@synapsismasking.org"><i class="fas fa-envelope" aria-hidden="true"></i>contact@synapsismasking.org</a></li>
+                    </ul>
                 </div>
             </div>
-            <div class="mt-8 pt-8 border-t border-carbon-border flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
-                <div class="text-sm text-carbon-text-secondary">
-                    © 2026 SYNAPSIS Project. Radboud University. Use of this site's content for AI/ML training is not permitted (text-and-data-mining rights reserved, EU Directive 2019/790 Art. 4(3)).<br>
-                    Implementation Partner: Hasso Plattner Institute
-                </div>
-                <div class="flex gap-4 text-xs text-carbon-text-secondary">
-                    <a href="https://www.nwo.nl/en/projects/zazlb40252" class="hover:text-carbon-text">NWO</a>
-                    <a href="https://tdcc.nl/tdcc-ssh-challenge-projects/synapsis/" class="hover:text-carbon-text">TDCC-SSH</a>
-                    <a href="https://zenodo.org/records/16996002" class="hover:text-carbon-text">Zenodo</a>
-                </div>
+            <div class="ds-footer__bottom">
+                &copy; 2026 SYNAPSIS Project &middot; Radboud University. Use of this site's content for AI/ML training is not permitted (text-and-data-mining rights reserved, EU Directive 2019/790 Art. 4(3)).
             </div>
         </div>
     </footer>

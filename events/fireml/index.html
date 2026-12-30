@@ -73,6 +73,7 @@
         }
     </style>
     <link rel="stylesheet" href="../../brand.css">
+    <link rel="stylesheet" href="../../ds/ds.css">
 </head>
 <body class="min-h-screen">
 
@@ -85,17 +86,30 @@
         </div>
     </div>
 
-    <header class="border-b border-carbon-border bg-white">
-        <div class="accent-bar"></div>
-        <div class="container mx-auto px-6 py-5">
-            <div class="flex justify-between items-center gap-4">
-                <a href="../../index.html" class="flex items-center gap-2 text-lg font-semibold tracking-tight">
-                    <img src="../../logo-mark.svg" alt="" class="h-6 w-auto">
-                    SYNAPSIS
-                </a>
-                <span class="label-mono">fireML · Tilburg 2027</span>
+    <header class="ds-header">
+        <div class="ds-container ds-header__inner">
+            <a href="../../index.html" class="ds-brand"><img src="../../logo-mark.svg" alt="" class="ds-brand__logo">SYNAPSIS</a>
+            <nav class="ds-nav" aria-label="Main">
+                <a href="../../index.html" class="ds-nav__link">Home</a>
+                <a href="../../start.html" class="ds-nav__link">Start here</a>
+                <a href="../../tools.html" class="ds-nav__link">Tools</a>
+                <a href="../../training.html" class="ds-nav__link">Training</a>
+                <a href="../../resources.html" class="ds-nav__link">Resources</a>
+                <a href="../../press.html" class="ds-nav__link" aria-current="page">Roadmap</a>
+            </nav>
+            <div class="ds-header__actions">
+                <button type="button" onclick="toggleTheme()" class="ds-icon-btn theme-toggle" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="fas fa-moon"></i><i class="fas fa-sun"></i></button>
+                <button type="button" onclick="toggleMobileMenu()" class="ds-icon-btn ds-menu-btn" aria-label="Open menu" aria-controls="mobile-menu"><i class="fas fa-bars"></i></button>
             </div>
         </div>
+        <nav id="mobile-menu" class="ds-mobile-menu hidden" aria-label="Main (mobile)">
+            <a href="../../index.html">Home</a>
+            <a href="../../start.html">Start here</a>
+            <a href="../../tools.html">Tools</a>
+            <a href="../../training.html">Training</a>
+            <a href="../../resources.html">Resources</a>
+            <a href="../../press.html" aria-current="page">Roadmap</a>
+        </nav>
     </header>
 
     <!-- Hero -->
@@ -258,19 +272,44 @@
         <p class="text-sm text-carbon-text-secondary mt-4"><i class="fas fa-circle-info mr-2"></i>Date, room and registration will follow.</p>
     </section>
 
-    <footer class="border-t border-carbon-border bg-carbon-bg-hover">
-        <div class="container mx-auto px-6 py-10">
-            <div class="flex flex-col md:flex-row justify-between gap-6 text-xs text-carbon-text-secondary">
-                <div class="flex items-center gap-2 text-carbon-text">
-                    <img src="../../logo-mark.svg" alt="" class="h-5 w-auto">
-                    <span class="font-semibold">SYNAPSIS</span>
+    <footer class="ds-footer">
+        <div class="ds-container">
+            <div class="ds-footer__inner">
+                <div class="ds-footer__brand">
+                    <div class="ds-brand"><img src="../../logo-mark.svg" alt="" class="ds-brand__logo">SYNAPSIS</div>
+                    <p>Masking tools, training and infrastructure for audiovisual research data. Funded by <a href="https://www.nwo.nl/en/projects/zazlb40252">NWO</a> through <a href="https://tdcc.nl/tdcc-ssh-challenge-projects/synapsis/">TDCC-SSH</a>.</p>
                 </div>
-                <div class="flex flex-col md:items-end gap-2">
-                    <a href="../../index.html" class="hover:text-carbon-text inline-flex items-center gap-1"><i class="fas fa-arrow-left text-[10px]"></i> Back to SYNAPSIS</a>
-                    <span class="label-mono">fireML · Owoyele · Pouw · eScience Center</span>
+                <div>
+                    <p class="ds-footer__title">Site</p>
+                    <ul class="ds-footer__links">
+                        <li><a href="../../start.html">Start here</a></li>
+                        <li><a href="../../tools.html">Tools</a></li>
+                        <li><a href="../../training.html">Training</a></li>
+                        <li><a href="../../resources.html">Resources</a></li>
+                        <li><a href="../../press.html">Roadmap</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <p class="ds-footer__title">Project</p>
+                    <ul class="ds-footer__links">
+                        <li><a href="../../network.html">Network</a></li>
+                        <li><a href="../../guides/index.html">Setup guides</a></li>
+                        <li><a href="../../terms.html">Terms of use</a></li>
+                        <li><a href="https://zenodo.org/records/16996002">Zenodo</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <p class="ds-footer__title">Code and contact</p>
+                    <ul class="ds-footer__links">
+                        <li><a href="https://github.com/MaskAnyone/MaskAnyone"><i class="fab fa-github" aria-hidden="true"></i>MaskAnyone</a></li>
+                        <li><a href="https://github.com/maskbench/maskbench"><i class="fab fa-github" aria-hidden="true"></i>MaskBench</a></li>
+                        <li><a href="mailto:contact@synapsismasking.org"><i class="fas fa-envelope" aria-hidden="true"></i>contact@synapsismasking.org</a></li>
+                    </ul>
                 </div>
             </div>
-            <div class="mt-8 pt-6 border-t border-carbon-border text-xs text-carbon-text-secondary">© 2026 SYNAPSIS. Use of this site's content for AI/ML training is not permitted (text-and-data-mining rights reserved, EU Directive 2019/790 Art. 4(3)).</div>
+            <div class="ds-footer__bottom">
+                &copy; 2026 SYNAPSIS Project &middot; Radboud University. Use of this site's content for AI/ML training is not permitted (text-and-data-mining rights reserved, EU Directive 2019/790 Art. 4(3)).
+            </div>
         </div>
     </footer>
 

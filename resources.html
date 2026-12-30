@@ -35,39 +35,9 @@
         }
     </script>
     <style>
-        body {
-            font-family: 'Source Sans 3', sans-serif;
-            background-color: var(--color-bg);
-            color: var(--color-text);
-        }
         .accent-bar {
             height: 3px;
             background: var(--color-accent);
-        }
-        .card {
-            border: 1px solid var(--color-border);
-            transition: all 0.15s ease;
-        }
-        .card:hover {
-            border-color: var(--color-text);
-            box-shadow: 0 4px 14px rgba(0,0,0,0.1);
-        }
-        .btn-primary {
-            background: var(--color-accent);
-            color: var(--color-inverse);
-            transition: all 0.15s ease;
-        }
-        .btn-primary:hover {
-            background: var(--color-accent-hover);
-        }
-        .btn-secondary {
-            background: var(--color-bg);
-            color: var(--color-text);
-            border: 1px solid var(--color-accent);
-            transition: all 0.15s ease;
-        }
-        .btn-secondary:hover {
-            background: var(--color-bg-hover);
         }
         .nav-link {
             position: relative;
@@ -86,27 +56,14 @@
         .nav-link:hover::after {
             width: 100%;
         }
-        .resource-badge {
-            display: inline-block;
-            padding: 2px 8px;
-            font-size: 11px;
-            font-family: 'IBM Plex Mono', monospace;
-            text-transform: uppercase;
-            background: var(--color-bg-hover);
-            border: 1px solid var(--color-border);
+        /* DS-CANDIDATE: accordion (FAQ details/summary) */
+        .faq-item {
+            border: 1px solid var(--ds-border);
+            border-radius: var(--ds-radius);
+            background: var(--ds-surface);
         }
-        .resource-badge-doc { background: #dbeafe; border-color: #93c5fd; }
-        .resource-badge-code { background: #d1fae5; border-color: #6ee7b7; }
-        .resource-badge-video { background: #fce7f3; border-color: #f9a8d4; }
-        .resource-badge-template { background: #fef3c7; border-color: #fcd34d; }
-        .resource-badge-tool { background: #ede9fe; border-color: #a78bfa; }
-        .resource-badge-platform { background: #e0f2fe; border-color: #7dd3fc; }
-
-        html.dark .resource-badge-doc      { background: #002b66 !important; border-color: #4589ff !important; color: #a6c8ff !important; }
-        html.dark .resource-badge-code     { background: #0a3a25 !important; border-color: #42be65 !important; color: #a7f0ba !important; }
-        html.dark .resource-badge-template { background: #3a3000 !important; border-color: #f1c21b !important; color: #f1c21b !important; }
-        html.dark .resource-badge-tool     { background: #2d1f72 !important; border-color: #be95ff !important; color: #be95ff !important; }
-        html.dark .resource-badge-platform { background: #00253c !important; border-color: #82cfff !important; color: #82cfff !important; }
+        .faq-item > summary { padding: var(--ds-pad); }
+        .faq-item > div { padding: 0 var(--ds-pad) var(--ds-pad); }
     </style>
     <meta name="description" content="Tools, guides, papers and decks from SYNAPSIS: masking software, benchmarks, tutorials and reusable materials for audiovisual research.">
     <link rel="canonical" href="https://synapsismasking.org/resources.html">
@@ -119,89 +76,81 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="tdm-reservation" content="1">
     <link rel="stylesheet" href="brand.css">
+    <link rel="stylesheet" href="ds/ds.css">
 </head>
-<body class="min-h-screen">
+<body class="min-h-screen ds-page">
     <!-- Header -->
-    <header class="border-b border-carbon-border sticky top-0 z-50 bg-white">
-        <div class="accent-bar"></div>
-        <nav class="container mx-auto px-6 py-4">
-            <div class="flex justify-between items-center">
-                <a href="index.html" class="flex items-center gap-2 text-xl font-semibold tracking-tight">
-                    <img src="logo-mark.svg" alt="" class="h-20 w-auto">
-                    SYNAPSIS
-                </a>
-                <div class="hidden md:flex items-center space-x-8">
-                    <a href="index.html" class="nav-link text-sm font-medium text-carbon-text-secondary hover:text-carbon-text">Home</a>
-                    <a href="start.html" class="nav-link text-sm font-medium text-carbon-text-secondary hover:text-carbon-text">Start here</a>
-                    <a href="tools.html" class="nav-link text-sm font-medium text-carbon-text-secondary hover:text-carbon-text">Tools</a>
-                    <a href="training.html" class="nav-link text-sm font-medium text-carbon-text-secondary hover:text-carbon-text">Training</a>
-                    <a href="resources.html" class="text-sm font-medium border-b-2 border-carbon-text pb-1">Resources</a>
-                    <a href="press.html" class="nav-link text-sm font-medium text-carbon-text-secondary hover:text-carbon-text">Roadmap</a>
-                </div>
-                <button class="md:hidden p-2 -mr-2" onclick="toggleMobileMenu()" aria-label="Toggle navigation menu">
-                    <i class="fas fa-bars text-xl"></i>
-                </button>
-                <button onclick="toggleTheme()" class="theme-toggle" title="Toggle dark mode">
-                    <i class="fas fa-moon"></i><i class="fas fa-sun"></i>
-                </button>
+    <header class="ds-header">
+        <div class="ds-container ds-header__inner">
+            <a href="index.html" class="ds-brand"><img src="logo-mark.svg" alt="" class="ds-brand__logo">SYNAPSIS</a>
+            <nav class="ds-nav" aria-label="Main">
+                <a href="index.html" class="ds-nav__link">Home</a>
+                <a href="start.html" class="ds-nav__link">Start here</a>
+                <a href="tools.html" class="ds-nav__link">Tools</a>
+                <a href="training.html" class="ds-nav__link">Training</a>
+                <a href="resources.html" class="ds-nav__link" aria-current="page">Resources</a>
+                <a href="press.html" class="ds-nav__link">Roadmap</a>
+            </nav>
+            <div class="ds-header__actions">
+                <button type="button" onclick="toggleTheme()" class="ds-icon-btn theme-toggle" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="fas fa-moon"></i><i class="fas fa-sun"></i></button>
+                <button type="button" onclick="toggleMobileMenu()" class="ds-icon-btn ds-menu-btn" aria-label="Open menu" aria-controls="mobile-menu"><i class="fas fa-bars"></i></button>
             </div>
-        </nav>
-        <!-- Mobile menu -->
-        <div id="mobile-menu" class="hidden md:hidden border-t border-carbon-border">
-            <a href="index.html" class="block px-6 py-3 text-sm font-medium text-carbon-text-secondary hover:text-carbon-text hover:bg-carbon-bg-hover">Home</a>
-            <a href="start.html" class="block px-6 py-3 text-sm font-medium text-carbon-text-secondary hover:text-carbon-text hover:bg-carbon-bg-hover">Start here</a>
-            <a href="tools.html" class="block px-6 py-3 text-sm font-medium text-carbon-text-secondary hover:text-carbon-text hover:bg-carbon-bg-hover">Tools</a>
-            <a href="training.html" class="block px-6 py-3 text-sm font-medium text-carbon-text-secondary hover:text-carbon-text hover:bg-carbon-bg-hover">Training</a>
-            <a href="resources.html" class="block px-6 py-3 text-sm font-medium bg-carbon-bg-hover border-l-2 border-carbon-text">Resources</a>
-            <a href="press.html" class="block px-6 py-3 text-sm font-medium text-carbon-text-secondary hover:text-carbon-text hover:bg-carbon-bg-hover">Roadmap</a>
         </div>
+        <nav id="mobile-menu" class="ds-mobile-menu hidden" aria-label="Main (mobile)">
+            <a href="index.html">Home</a>
+            <a href="start.html">Start here</a>
+            <a href="tools.html">Tools</a>
+            <a href="training.html">Training</a>
+            <a href="resources.html" aria-current="page">Resources</a>
+            <a href="press.html">Roadmap</a>
+        </nav>
     </header>
 
     <main>
         <!-- Hero -->
-        <section class="py-20 px-6">
-            <div class="container mx-auto max-w-5xl">
+        <section class="ds-section">
+            <div class="ds-container">
                 <div class="mb-4">
-                    <span class="text-xs font-mono uppercase tracking-widest text-carbon-text-secondary">Resources</span>
+                    <span class="ds-label">Resources</span>
                 </div>
-                <h1 class="text-5xl font-semibold leading-tight mb-6">
+                <h1 class="ds-h1 mb-6">
                     Documentation and resources
                 </h1>
-                <p class="text-xl text-carbon-text-secondary max-w-2xl mb-10 leading-relaxed">
+                <p class="ds-lead mb-10">
                     Guides, templates and tools for masking and sharing audiovisual research data.
                 </p>
                 <div class="flex flex-wrap gap-4">
-                    <a href="#documentation" class="btn-primary px-6 py-3 font-medium">
-                        View Documentation <i class="fas fa-arrow-right ml-2"></i>
+                    <a href="#documentation" class="ds-btn ds-btn--primary">
+                        View Documentation <i class="fas fa-arrow-right"></i>
                     </a>
-                    <a href="https://github.com/MaskAnyone/MaskAnyone" class="btn-secondary px-6 py-3 font-medium">
-                        <i class="fab fa-github mr-2"></i> GitHub
+                    <a href="https://github.com/MaskAnyone/MaskAnyone" class="ds-btn ds-btn--secondary">
+                        <i class="fab fa-github"></i> GitHub
                     </a>
                 </div>
             </div>
         </section>
 
         <!-- Quick Links -->
-        <section class="py-12 px-6 bg-carbon-bg-hover border-y border-carbon-border">
-            <div class="container mx-auto max-w-5xl">
+        <section class="py-12 ds-section--tint">
+            <div class="ds-container">
                 <div class="grid grid-cols-2 md:grid-cols-5 gap-4">
-                    <a href="#documentation" class="border border-carbon-border bg-white p-4 text-center hover:border-carbon-text transition-colors">
+                    <a href="#documentation" class="ds-card ds-card--compact ds-card--link text-center">
                         <i class="fas fa-book text-2xl mb-2"></i>
                         <div class="font-medium text-sm">Documentation</div>
                     </a>
-                    <a href="#templates" class="border border-carbon-border bg-white p-4 text-center hover:border-carbon-text transition-colors">
+                    <a href="#templates" class="ds-card ds-card--compact ds-card--link text-center">
                         <i class="fas fa-file-lines text-2xl mb-2"></i>
                         <div class="font-medium text-sm">Templates</div>
                     </a>
-                    <a href="#ecosystem" class="border border-carbon-border bg-white p-4 text-center hover:border-carbon-text transition-colors">
+                    <a href="#ecosystem" class="ds-card ds-card--compact ds-card--link text-center">
                         <i class="fas fa-puzzle-piece text-2xl mb-2"></i>
                         <div class="font-medium text-sm">Ecosystem</div>
                     </a>
-                    <a href="#publications" class="border border-carbon-border bg-white p-4 text-center hover:border-carbon-text transition-colors">
+                    <a href="#publications" class="ds-card ds-card--compact ds-card--link text-center">
                         <i class="fas fa-newspaper text-2xl mb-2"></i>
                         <div class="font-medium text-sm">Publications</div>
                     </a>
-                    <a href="#faq" class="border border-carbon-border bg-white p-4 text-center hover:border-carbon-text transition-colors">
+                    <a href="#faq" class="ds-card ds-card--compact ds-card--link text-center">
                         <i class="fas fa-circle-question text-2xl mb-2"></i>
                         <div class="font-medium text-sm">FAQ</div>
                     </a>
@@ -210,91 +159,91 @@
         </section>
 
         <!-- Documentation -->
-        <section id="documentation" class="py-20 px-6">
-            <div class="container mx-auto max-w-5xl">
-                <div class="mb-12">
-                    <span class="text-xs font-mono uppercase tracking-widest text-carbon-text-secondary">Guides</span>
-                    <h2 class="text-3xl font-semibold mt-4"><i class="fas fa-book mr-2"></i>Documentation</h2>
+        <section id="documentation" class="ds-section">
+            <div class="ds-container">
+                <div class="ds-section__head">
+                    <span class="ds-label">Guides</span>
+                    <h2 class="ds-h2"><i class="fas fa-book mr-2"></i>Documentation</h2>
                 </div>
-                <p class="text-sm text-carbon-text-secondary mb-8 bg-white border border-carbon-border p-4">
-                    <i class="fas fa-circle-info mr-2"></i>Guides draw on the SYNAPSIS video tutorials, <a href="https://envisionbox.org" target="_blank" rel="noopener" class="underline">EnvisionBox</a> and the <a href="https://wimpouw.github.io/TilburgMultiscaleSummerschool2026/" target="_blank" rel="noopener" class="underline">MDIG2026 Tilburg summer school handbook</a>.
+                <p class="ds-callout ds-callout--info mb-8">
+                    <i class="fas fa-circle-info"></i><span>Guides draw on the SYNAPSIS video tutorials, <a href="https://envisionbox.org" target="_blank" rel="noopener" class="underline">EnvisionBox</a> and the <a href="https://wimpouw.github.io/TilburgMultiscaleSummerschool2026/" target="_blank" rel="noopener" class="underline">MDIG2026 Tilburg summer school handbook</a>.</span>
                 </p>
-                <div class="grid md:grid-cols-3 gap-6">
-                    <div class="card bg-white p-6 flex flex-col">
-                        <span class="resource-badge resource-badge-doc mb-4 inline-block self-start">Guide</span>
-                        <h3 class="font-semibold mb-2"><i class="fas fa-flag-checkered mr-2"></i>Getting started</h3>
-                        <p class="text-sm text-carbon-text-secondary mb-4">What video masking is, when you need it and how it affects data quality. Then install MaskAnyone and run a first job.</p>
-                        <div class="flex items-center gap-4 text-xs text-carbon-text-secondary mb-4 mt-auto">
+                <div class="ds-grid ds-grid--3">
+                    <div class="ds-card">
+                        <span class="ds-tag ds-tag--accent self-start">Guide</span>
+                        <h3 class="ds-card__title"><i class="fas fa-flag-checkered"></i>Getting started</h3>
+                        <p class="ds-card__text">What video masking is, when you need it and how it affects data quality. Then install MaskAnyone and run a first job.</p>
+                        <div class="ds-card__meta mt-auto mb-2">
                             <span><i class="fas fa-book-open mr-1"></i> SYNAPSIS tutorials</span>
                             <span><i class="fas fa-signal mr-1"></i> Beginner</span>
                         </div>
                         <div class="flex flex-wrap gap-2">
-                            <a href="training/tutorials/01-what-is-masking.html" class="btn-secondary px-4 py-2 text-sm inline-block">What is masking?</a>
-                            <a href="training/tutorials/deepdive-installation.html" class="btn-secondary px-4 py-2 text-sm inline-block">Install</a>
-                            <a href="training/tutorials/deepdive-first-masking-job.html" class="btn-secondary px-4 py-2 text-sm inline-block">First job</a>
+                            <a href="training/tutorials/01-what-is-masking.html" class="ds-btn ds-btn--secondary ds-btn--sm">What is masking?</a>
+                            <a href="training/tutorials/deepdive-installation.html" class="ds-btn ds-btn--secondary ds-btn--sm">Install</a>
+                            <a href="training/tutorials/deepdive-first-masking-job.html" class="ds-btn ds-btn--secondary ds-btn--sm">First job</a>
                         </div>
                     </div>
-                    <div class="card bg-white p-6 flex flex-col">
-                        <span class="resource-badge resource-badge-doc mb-4 inline-block self-start">Guide</span>
-                        <h3 class="font-semibold mb-2"><i class="fas fa-masks-theater mr-2"></i>Masking methods compared</h3>
-                        <p class="text-sm text-carbon-text-secondary mb-4">Blur, pixelation, contours, silhouettes and face masking on the same clips, with the tools that produce them.</p>
-                        <div class="flex items-center gap-4 text-xs text-carbon-text-secondary mb-4 mt-auto">
+                    <div class="ds-card">
+                        <span class="ds-tag ds-tag--accent self-start">Guide</span>
+                        <h3 class="ds-card__title"><i class="fas fa-masks-theater"></i>Masking methods compared</h3>
+                        <p class="ds-card__text">Blur, pixelation, contours, silhouettes and face masking on the same clips, with the tools that produce them.</p>
+                        <div class="ds-card__meta mt-auto mb-2">
                             <span><i class="fas fa-book-open mr-1"></i> SYNAPSIS demo + EnvisionBox</span>
                             <span><i class="fas fa-signal mr-1"></i> Beginner</span>
                         </div>
                         <div class="flex flex-wrap gap-2">
-                            <a href="tools.html#see" class="btn-secondary px-4 py-2 text-sm inline-block">Compare methods</a>
-                            <a href="https://envisionbox.org/embedded_Mediapiping.html" target="_blank" rel="noopener" class="btn-secondary px-4 py-2 text-sm inline-block">EnvisionBox module <i class="fas fa-arrow-up-right-from-square ml-1"></i></a>
+                            <a href="tools.html#see" class="ds-btn ds-btn--secondary ds-btn--sm">Compare methods</a>
+                            <a href="https://envisionbox.org/embedded_Mediapiping.html" target="_blank" rel="noopener" class="ds-btn ds-btn--secondary ds-btn--sm">EnvisionBox module <i class="fas fa-arrow-up-right-from-square"></i></a>
                         </div>
                     </div>
-                    <div class="card bg-white p-6 flex flex-col">
-                        <span class="resource-badge resource-badge-doc mb-4 inline-block self-start">Notebook</span>
-                        <h3 class="font-semibold mb-2"><i class="fas fa-microphone mr-2"></i>Voice anonymization</h3>
-                        <p class="text-sm text-carbon-text-secondary mb-4">Audio de-identification, from redaction to voice anonymization, with runnable code. From the MDIG2026 summer school.</p>
-                        <div class="flex items-center gap-4 text-xs text-carbon-text-secondary mb-4 mt-auto">
+                    <div class="ds-card">
+                        <span class="ds-tag ds-tag--accent self-start">Notebook</span>
+                        <h3 class="ds-card__title"><i class="fas fa-microphone"></i>Voice anonymization</h3>
+                        <p class="ds-card__text">Audio de-identification, from redaction to voice anonymization, with runnable code. From the MDIG2026 summer school.</p>
+                        <div class="ds-card__meta mt-auto mb-2">
                             <span><i class="fas fa-book-open mr-1"></i> Tilburg summer school</span>
                             <span><i class="fas fa-signal mr-1"></i> Intermediate</span>
                         </div>
                         <div class="flex flex-wrap gap-2">
-                            <a href="https://wimpouw.github.io/TilburgMultiscaleSummerschool2026/thursday-masking/notebooks/audio_deidentification.html" target="_blank" rel="noopener" class="btn-secondary px-4 py-2 text-sm inline-block">Open notebook <i class="fas fa-arrow-up-right-from-square ml-1"></i></a>
+                            <a href="https://wimpouw.github.io/TilburgMultiscaleSummerschool2026/thursday-masking/notebooks/audio_deidentification.html" target="_blank" rel="noopener" class="ds-btn ds-btn--secondary ds-btn--sm">Open notebook <i class="fas fa-arrow-up-right-from-square"></i></a>
                         </div>
                     </div>
-                    <div class="card bg-white p-6 flex flex-col">
-                        <span class="resource-badge resource-badge-doc mb-4 inline-block self-start">Notebook</span>
-                        <h3 class="font-semibold mb-2"><i class="fas fa-person-running mr-2"></i>Pose data extraction</h3>
-                        <p class="text-sm text-carbon-text-secondary mb-4">Body, hand and face tracking with MediaPipe, optional masking, and time-series export.</p>
-                        <div class="flex items-center gap-4 text-xs text-carbon-text-secondary mb-4 mt-auto">
+                    <div class="ds-card">
+                        <span class="ds-tag ds-tag--accent self-start">Notebook</span>
+                        <h3 class="ds-card__title"><i class="fas fa-person-running"></i>Pose data extraction</h3>
+                        <p class="ds-card__text">Body, hand and face tracking with MediaPipe, optional masking, and time-series export.</p>
+                        <div class="ds-card__meta mt-auto mb-2">
                             <span><i class="fas fa-book-open mr-1"></i> EnvisionBox · Tilburg summer school</span>
                             <span><i class="fas fa-signal mr-1"></i> Intermediate</span>
                         </div>
                         <div class="flex flex-wrap gap-2">
-                            <a href="https://wimpouw.github.io/TilburgMultiscaleSummerschool2026/Datasets/BalanceCorpus/scripts/motiontracking/Masking_Mediapiping.html" target="_blank" rel="noopener" class="btn-secondary px-4 py-2 text-sm inline-block">Open notebook <i class="fas fa-arrow-up-right-from-square ml-1"></i></a>
-                            <a href="training/tutorials/03-maskbench.html" class="btn-secondary px-4 py-2 text-sm inline-block">Check pose quality</a>
+                            <a href="https://wimpouw.github.io/TilburgMultiscaleSummerschool2026/Datasets/BalanceCorpus/scripts/motiontracking/Masking_Mediapiping.html" target="_blank" rel="noopener" class="ds-btn ds-btn--secondary ds-btn--sm">Open notebook <i class="fas fa-arrow-up-right-from-square"></i></a>
+                            <a href="training/tutorials/03-maskbench.html" class="ds-btn ds-btn--secondary ds-btn--sm">Check pose quality</a>
                         </div>
                     </div>
-                    <div class="card bg-white p-6 flex flex-col">
-                        <span class="resource-badge resource-badge-doc mb-4 inline-block self-start">Guide</span>
-                        <h3 class="font-semibold mb-2"><i class="fas fa-box-archive mr-2"></i>FAIR archiving</h3>
-                        <p class="text-sm text-carbon-text-secondary mb-4">What to deposit, which metadata to record, and how to document the masking.</p>
-                        <div class="flex items-center gap-4 text-xs text-carbon-text-secondary mb-4 mt-auto">
+                    <div class="ds-card">
+                        <span class="ds-tag ds-tag--accent self-start">Guide</span>
+                        <h3 class="ds-card__title"><i class="fas fa-box-archive"></i>FAIR archiving</h3>
+                        <p class="ds-card__text">What to deposit, which metadata to record, and how to document the masking.</p>
+                        <div class="ds-card__meta mt-auto mb-2">
                             <span><i class="fas fa-book-open mr-1"></i> SYNAPSIS tutorials</span>
                             <span><i class="fas fa-signal mr-1"></i> Intermediate</span>
                         </div>
                         <div class="flex flex-wrap gap-2">
-                            <a href="training/tutorials/05-archiving.html" class="btn-secondary px-4 py-2 text-sm inline-block">Read tutorial</a>
+                            <a href="training/tutorials/05-archiving.html" class="ds-btn ds-btn--secondary ds-btn--sm">Read tutorial</a>
                         </div>
                     </div>
-                    <div class="card bg-white p-6 flex flex-col">
-                        <span class="resource-badge resource-badge-code mb-4 inline-block self-start">Hands-on</span>
-                        <h3 class="font-semibold mb-2"><i class="fas fa-window-maximize mr-2"></i>Masking Lite without code</h3>
-                        <p class="text-sm text-carbon-text-secondary mb-4">Mask people and voices in your videos in the browser. No installation or programming; nothing is uploaded.</p>
-                        <div class="flex items-center gap-4 text-xs text-carbon-text-secondary mb-4 mt-auto">
+                    <div class="ds-card">
+                        <span class="ds-tag ds-tag--success self-start">Hands-on</span>
+                        <h3 class="ds-card__title"><i class="fas fa-window-maximize"></i>Masking Lite without code</h3>
+                        <p class="ds-card__text">Mask people and voices in your videos in the browser. No installation or programming; nothing is uploaded.</p>
+                        <div class="ds-card__meta mt-auto mb-2">
                             <span><i class="fas fa-book-open mr-1"></i> SYNAPSIS browser tool</span>
                             <span><i class="fas fa-signal mr-1"></i> Beginner</span>
                         </div>
                         <div class="flex flex-wrap gap-2">
-                            <a href="masking-lite/" class="btn-secondary px-4 py-2 text-sm inline-block">Open Masking Lite</a>
-                            <a href="https://wimpouw.github.io/TilburgMultiscaleSummerschool2026/thursday-masking/notebooks/masking-lite.html" target="_blank" rel="noopener" class="btn-secondary px-4 py-2 text-sm inline-block">Notebook version <i class="fas fa-arrow-up-right-from-square ml-1"></i></a>
+                            <a href="masking-lite/" class="ds-btn ds-btn--secondary ds-btn--sm">Open Masking Lite</a>
+                            <a href="https://wimpouw.github.io/TilburgMultiscaleSummerschool2026/thursday-masking/notebooks/masking-lite.html" target="_blank" rel="noopener" class="ds-btn ds-btn--secondary ds-btn--sm">Notebook version <i class="fas fa-arrow-up-right-from-square"></i></a>
                         </div>
                     </div>
                 </div>
@@ -302,269 +251,269 @@
         </section>
 
         <!-- Templates -->
-        <section id="templates" class="py-20 px-6 bg-carbon-bg-hover border-y border-carbon-border">
-            <div class="container mx-auto max-w-5xl">
-                <div class="mb-12">
-                    <span class="text-xs font-mono uppercase tracking-widest text-carbon-text-secondary">Downloads</span>
-                    <h2 class="text-3xl font-semibold mt-4"><i class="fas fa-file-lines mr-2"></i>Templates and forms</h2>
+        <section id="templates" class="ds-section ds-section--tint">
+            <div class="ds-container">
+                <div class="ds-section__head">
+                    <span class="ds-label">Downloads</span>
+                    <h2 class="ds-h2"><i class="fas fa-file-lines mr-2"></i>Templates and forms</h2>
                 </div>
-                <div class="grid md:grid-cols-2 gap-6">
+                <div class="ds-grid ds-grid--2">
                     <!-- Consent Forms -->
-                    <div class="border border-carbon-border bg-white p-6">
+                    <div class="ds-card">
                         <div class="flex items-start gap-4">
-                            <div class="w-12 h-12 border border-carbon-border flex items-center justify-center flex-shrink-0">
+                            <div class="ds-icon-box">
                                 <i class="fas fa-file-signature text-xl"></i>
                             </div>
                             <div class="flex-1">
-                                <span class="resource-badge resource-badge-template mb-2 inline-block">Template</span>
-                                <h3 class="font-semibold mb-2">Informed consent templates</h3>
-                                <p class="text-sm text-carbon-text-secondary mb-4">GDPR-compliant consent forms for recording and de-identifying audiovisual data, in Dutch and English.</p>
+                                <span class="ds-tag ds-tag--warning mb-2">Template</span>
+                                <h3 class="ds-card__title mb-2">Informed consent templates</h3>
+                                <p class="ds-card__text mb-4">GDPR-compliant consent forms for recording and de-identifying audiovisual data, in Dutch and English.</p>
                                 <div class="flex flex-wrap gap-2 mb-4">
-                                    <span class="text-xs px-2 py-1 bg-carbon-bg-hover">Dutch</span>
-                                    <span class="text-xs px-2 py-1 bg-carbon-bg-hover">English</span>
-                                    <span class="text-xs px-2 py-1 bg-carbon-bg-hover">Markdown</span>
+                                    <span class="ds-tag">Dutch</span>
+                                    <span class="ds-tag">English</span>
+                                    <span class="ds-tag">Markdown</span>
                                 </div>
                                 <div class="flex gap-2">
-                                    <a href="downloads/templates/informed-consent-EN.md" class="btn-primary px-3 py-2 text-xs inline-block" download><i class="fas fa-download mr-1"></i>EN</a>
-                                    <a href="downloads/templates/informed-consent-NL.md" class="btn-secondary px-3 py-2 text-xs inline-block" download><i class="fas fa-download mr-1"></i>NL</a>
+                                    <a href="downloads/templates/informed-consent-EN.md" class="ds-btn ds-btn--primary ds-btn--sm" download><i class="fas fa-download"></i>EN</a>
+                                    <a href="downloads/templates/informed-consent-NL.md" class="ds-btn ds-btn--secondary ds-btn--sm" download><i class="fas fa-download"></i>NL</a>
                                 </div>
                             </div>
                         </div>
                     </div>
 
                     <!-- Data Management Plan -->
-                    <div class="border border-carbon-border bg-white p-6">
+                    <div class="ds-card">
                         <div class="flex items-start gap-4">
-                            <div class="w-12 h-12 border border-carbon-border flex items-center justify-center flex-shrink-0">
+                            <div class="ds-icon-box">
                                 <i class="fas fa-clipboard-list text-xl"></i>
                             </div>
                             <div class="flex-1">
-                                <span class="resource-badge resource-badge-template mb-2 inline-block">Template</span>
-                                <h3 class="font-semibold mb-2">Data management plan template</h3>
-                                <p class="text-sm text-carbon-text-secondary mb-4">DMP for audiovisual data, covering masking, storage and archiving.</p>
+                                <span class="ds-tag ds-tag--warning mb-2">Template</span>
+                                <h3 class="ds-card__title mb-2">Data management plan template</h3>
+                                <p class="ds-card__text mb-4">DMP for audiovisual data, covering masking, storage and archiving.</p>
                                 <div class="flex flex-wrap gap-2 mb-4">
-                                    <span class="text-xs px-2 py-1 bg-carbon-bg-hover">FAIR</span>
-                                    <span class="text-xs px-2 py-1 bg-carbon-bg-hover">NWO Format</span>
-                                    <span class="text-xs px-2 py-1 bg-carbon-bg-hover">Markdown</span>
+                                    <span class="ds-tag">FAIR</span>
+                                    <span class="ds-tag">NWO Format</span>
+                                    <span class="ds-tag">Markdown</span>
                                 </div>
-                                <a href="downloads/templates/data-management-plan.md" class="btn-primary px-4 py-2 text-sm inline-block" download><i class="fas fa-download mr-2"></i>Download</a>
+                                <a href="downloads/templates/data-management-plan.md" class="ds-btn ds-btn--primary ds-btn--sm" download><i class="fas fa-download"></i>Download</a>
                             </div>
                         </div>
                     </div>
 
                     <!-- Metadata Schema -->
-                    <div class="border border-carbon-border bg-white p-6">
+                    <div class="ds-card">
                         <div class="flex items-start gap-4">
-                            <div class="w-12 h-12 border border-carbon-border flex items-center justify-center flex-shrink-0">
+                            <div class="ds-icon-box">
                                 <i class="fas fa-tags text-xl"></i>
                             </div>
                             <div class="flex-1">
-                                <span class="resource-badge resource-badge-template mb-2 inline-block">Schema</span>
-                                <h3 class="font-semibold mb-2">Metadata schema</h3>
-                                <p class="text-sm text-carbon-text-secondary mb-4">Metadata for masked audiovisual data, including masking parameters and provenance.</p>
+                                <span class="ds-tag ds-tag--warning mb-2">Schema</span>
+                                <h3 class="ds-card__title mb-2">Metadata schema</h3>
+                                <p class="ds-card__text mb-4">Metadata for masked audiovisual data, including masking parameters and provenance.</p>
                                 <div class="flex flex-wrap gap-2 mb-4">
-                                    <span class="text-xs px-2 py-1 bg-carbon-bg-hover">JSON-LD</span>
-                                    <span class="text-xs px-2 py-1 bg-carbon-bg-hover">Dublin Core</span>
-                                    <span class="text-xs px-2 py-1 bg-carbon-bg-hover">DANS</span>
+                                    <span class="ds-tag">JSON-LD</span>
+                                    <span class="ds-tag">Dublin Core</span>
+                                    <span class="ds-tag">DANS</span>
                                 </div>
-                                <a href="downloads/templates/metadata-schema.json" class="btn-primary px-4 py-2 text-sm inline-block" download><i class="fas fa-download mr-2"></i>Download</a>
+                                <a href="downloads/templates/metadata-schema.json" class="ds-btn ds-btn--primary ds-btn--sm" download><i class="fas fa-download"></i>Download</a>
                             </div>
                         </div>
                     </div>
 
                     <!-- Reporting Template -->
-                    <div class="border border-carbon-border bg-white p-6">
+                    <div class="ds-card">
                         <div class="flex items-start gap-4">
-                            <div class="w-12 h-12 border border-carbon-border flex items-center justify-center flex-shrink-0">
+                            <div class="ds-icon-box">
                                 <i class="fas fa-chart-bar text-xl"></i>
                             </div>
                             <div class="flex-1">
-                                <span class="resource-badge resource-badge-template mb-2 inline-block">Template</span>
-                                <h3 class="font-semibold mb-2">Masking report template</h3>
-                                <p class="text-sm text-carbon-text-secondary mb-4">Records the masking procedure, quality checks and compliance for papers and ethics boards.</p>
+                                <span class="ds-tag ds-tag--warning mb-2">Template</span>
+                                <h3 class="ds-card__title mb-2">Masking report template</h3>
+                                <p class="ds-card__text mb-4">Records the masking procedure, quality checks and compliance for papers and ethics boards.</p>
                                 <div class="flex flex-wrap gap-2 mb-4">
-                                    <span class="text-xs px-2 py-1 bg-carbon-bg-hover">Markdown</span>
+                                    <span class="ds-tag">Markdown</span>
                                 </div>
-                                <a href="downloads/templates/masking-report.md" class="btn-primary px-4 py-2 text-sm inline-block" download><i class="fas fa-download mr-2"></i>Download</a>
+                                <a href="downloads/templates/masking-report.md" class="ds-btn ds-btn--primary ds-btn--sm" download><i class="fas fa-download"></i>Download</a>
                             </div>
                         </div>
                     </div>
                     <!-- FAIR Assessment -->
-                    <div class="border border-carbon-border bg-white p-6">
+                    <div class="ds-card">
                         <div class="flex items-start gap-4">
-                            <div class="w-12 h-12 border border-carbon-border flex items-center justify-center flex-shrink-0">
+                            <div class="ds-icon-box">
                                 <i class="fas fa-check-double text-xl"></i>
                             </div>
                             <div class="flex-1">
-                                <span class="resource-badge resource-badge-template mb-2 inline-block">Assessment</span>
-                                <h3 class="font-semibold mb-2">FAIR self-assessment for audiovisual data</h3>
-                                <p class="text-sm text-carbon-text-secondary mb-4">Check how FAIR your masked dataset is. Adapted from the ARDC tool, with notes for audiovisual data.</p>
+                                <span class="ds-tag ds-tag--warning mb-2">Assessment</span>
+                                <h3 class="ds-card__title mb-2">FAIR self-assessment for audiovisual data</h3>
+                                <p class="ds-card__text mb-4">Check how FAIR your masked dataset is. Adapted from the ARDC tool, with notes for audiovisual data.</p>
                                 <div class="flex flex-wrap gap-2 mb-4">
-                                    <span class="text-xs px-2 py-1 bg-carbon-bg-hover">FAIR</span>
-                                    <span class="text-xs px-2 py-1 bg-carbon-bg-hover">DANS</span>
-                                    <span class="text-xs px-2 py-1 bg-carbon-bg-hover">CESSDA</span>
+                                    <span class="ds-tag">FAIR</span>
+                                    <span class="ds-tag">DANS</span>
+                                    <span class="ds-tag">CESSDA</span>
                                 </div>
-                                <a href="downloads/templates/fair-assessment-audiovisual.md" class="btn-primary px-4 py-2 text-sm inline-block" download><i class="fas fa-download mr-2"></i>Download</a>
+                                <a href="downloads/templates/fair-assessment-audiovisual.md" class="ds-btn ds-btn--primary ds-btn--sm" download><i class="fas fa-download"></i>Download</a>
                             </div>
                         </div>
                     </div>
 
                     <!-- DPIA Screening -->
-                    <div class="border border-carbon-border bg-white p-6">
+                    <div class="ds-card">
                         <div class="flex items-start gap-4">
-                            <div class="w-12 h-12 border border-carbon-border flex items-center justify-center flex-shrink-0">
+                            <div class="ds-icon-box">
                                 <i class="fas fa-shield-halved text-xl"></i>
                             </div>
                             <div class="flex-1">
-                                <span class="resource-badge resource-badge-template mb-2 inline-block">Checklist</span>
-                                <h3 class="font-semibold mb-2">DPIA screening for audiovisual research</h3>
-                                <p class="text-sm text-carbon-text-secondary mb-4">Find out whether you need a full DPIA. Based on Dutch DPA guidance, the Utrecht University handbook and the ICT Institute template.</p>
+                                <span class="ds-tag ds-tag--warning mb-2">Checklist</span>
+                                <h3 class="ds-card__title mb-2">DPIA screening for audiovisual research</h3>
+                                <p class="ds-card__text mb-4">Find out whether you need a full DPIA. Based on Dutch DPA guidance, the Utrecht University handbook and the ICT Institute template.</p>
                                 <div class="flex flex-wrap gap-2 mb-4">
-                                    <span class="text-xs px-2 py-1 bg-carbon-bg-hover">GDPR</span>
-                                    <span class="text-xs px-2 py-1 bg-carbon-bg-hover">Privacy</span>
-                                    <span class="text-xs px-2 py-1 bg-carbon-bg-hover">Ethics</span>
+                                    <span class="ds-tag">GDPR</span>
+                                    <span class="ds-tag">Privacy</span>
+                                    <span class="ds-tag">Ethics</span>
                                 </div>
-                                <a href="downloads/templates/dpia-screening-audiovisual.md" class="btn-primary px-4 py-2 text-sm inline-block" download><i class="fas fa-download mr-2"></i>Download</a>
+                                <a href="downloads/templates/dpia-screening-audiovisual.md" class="ds-btn ds-btn--primary ds-btn--sm" download><i class="fas fa-download"></i>Download</a>
                             </div>
                         </div>
                     </div>
 
                     <!-- Software Management Plan -->
-                    <div class="border border-carbon-border bg-white p-6">
+                    <div class="ds-card">
                         <div class="flex items-start gap-4">
-                            <div class="w-12 h-12 border border-carbon-border flex items-center justify-center flex-shrink-0">
+                            <div class="ds-icon-box">
                                 <i class="fas fa-code-branch text-xl"></i>
                             </div>
                             <div class="flex-1">
-                                <span class="resource-badge resource-badge-template mb-2 inline-block">Template</span>
-                                <h3 class="font-semibold mb-2">Software management plan</h3>
-                                <p class="text-sm text-carbon-text-secondary mb-4">Plan development and maintenance of video processing software. Based on the Netherlands eScience Center SMP guide and NWO requirements.</p>
+                                <span class="ds-tag ds-tag--warning mb-2">Template</span>
+                                <h3 class="ds-card__title mb-2">Software management plan</h3>
+                                <p class="ds-card__text mb-4">Plan development and maintenance of video processing software. Based on the Netherlands eScience Center SMP guide and NWO requirements.</p>
                                 <div class="flex flex-wrap gap-2 mb-4">
-                                    <span class="text-xs px-2 py-1 bg-carbon-bg-hover">eScience</span>
-                                    <span class="text-xs px-2 py-1 bg-carbon-bg-hover">NWO</span>
-                                    <span class="text-xs px-2 py-1 bg-carbon-bg-hover">FAIR Software</span>
+                                    <span class="ds-tag">eScience</span>
+                                    <span class="ds-tag">NWO</span>
+                                    <span class="ds-tag">FAIR Software</span>
                                 </div>
-                                <a href="downloads/templates/software-management-plan.md" class="btn-primary px-4 py-2 text-sm inline-block" download><i class="fas fa-download mr-2"></i>Download</a>
+                                <a href="downloads/templates/software-management-plan.md" class="ds-btn ds-btn--primary ds-btn--sm" download><i class="fas fa-download"></i>Download</a>
                             </div>
                         </div>
                     </div>
 
                     <!-- Data Sharing Decision Tree -->
-                    <div class="border border-carbon-border bg-white p-6">
+                    <div class="ds-card">
                         <div class="flex items-start gap-4">
-                            <div class="w-12 h-12 border border-carbon-border flex items-center justify-center flex-shrink-0">
+                            <div class="ds-icon-box">
                                 <i class="fas fa-sitemap text-xl"></i>
                             </div>
                             <div class="flex-1">
-                                <span class="resource-badge resource-badge-template mb-2 inline-block">Guide</span>
-                                <h3 class="font-semibold mb-2">Data sharing decision tree</h3>
-                                <p class="text-sm text-carbon-text-secondary mb-4">Choose between open, tiered, controlled and metadata-only sharing. Based on RDNL, CESSDA and ODISSEI guidance.</p>
+                                <span class="ds-tag ds-tag--warning mb-2">Guide</span>
+                                <h3 class="ds-card__title mb-2">Data sharing decision tree</h3>
+                                <p class="ds-card__text mb-4">Choose between open, tiered, controlled and metadata-only sharing. Based on RDNL, CESSDA and ODISSEI guidance.</p>
                                 <div class="flex flex-wrap gap-2 mb-4">
-                                    <span class="text-xs px-2 py-1 bg-carbon-bg-hover">RDNL</span>
-                                    <span class="text-xs px-2 py-1 bg-carbon-bg-hover">DANS</span>
-                                    <span class="text-xs px-2 py-1 bg-carbon-bg-hover">NWO</span>
+                                    <span class="ds-tag">RDNL</span>
+                                    <span class="ds-tag">DANS</span>
+                                    <span class="ds-tag">NWO</span>
                                 </div>
-                                <a href="downloads/templates/data-sharing-decision-tree.md" class="btn-primary px-4 py-2 text-sm inline-block" download><i class="fas fa-download mr-2"></i>Download</a>
+                                <a href="downloads/templates/data-sharing-decision-tree.md" class="ds-btn ds-btn--primary ds-btn--sm" download><i class="fas fa-download"></i>Download</a>
                             </div>
                         </div>
                     </div>
 
                     <!-- Deployment Checklist -->
-                    <div class="border border-carbon-border bg-white p-6">
+                    <div class="ds-card">
                         <div class="flex items-start gap-4">
-                            <div class="w-12 h-12 border border-carbon-border flex items-center justify-center flex-shrink-0">
+                            <div class="ds-icon-box">
                                 <i class="fas fa-server text-xl"></i>
                             </div>
                             <div class="flex-1">
-                                <span class="resource-badge resource-badge-template mb-2 inline-block">Checklist</span>
-                                <h3 class="font-semibold mb-2">Deployment checklist</h3>
-                                <p class="text-sm text-carbon-text-secondary mb-4">Deploying MaskAnyone on a university HPC cluster or local server: hardware, security, networking and testing.</p>
+                                <span class="ds-tag ds-tag--warning mb-2">Checklist</span>
+                                <h3 class="ds-card__title mb-2">Deployment checklist</h3>
+                                <p class="ds-card__text mb-4">Deploying MaskAnyone on a university HPC cluster or local server: hardware, security, networking and testing.</p>
                                 <div class="flex flex-wrap gap-2 mb-4">
-                                    <span class="text-xs px-2 py-1 bg-carbon-bg-hover">Docker</span>
-                                    <span class="text-xs px-2 py-1 bg-carbon-bg-hover">GPU</span>
-                                    <span class="text-xs px-2 py-1 bg-carbon-bg-hover">Markdown</span>
+                                    <span class="ds-tag">Docker</span>
+                                    <span class="ds-tag">GPU</span>
+                                    <span class="ds-tag">Markdown</span>
                                 </div>
-                                <a href="downloads/templates/deployment-checklist.md" class="btn-primary px-4 py-2 text-sm inline-block" download><i class="fas fa-download mr-2"></i>Download</a>
+                                <a href="downloads/templates/deployment-checklist.md" class="ds-btn ds-btn--primary ds-btn--sm" download><i class="fas fa-download"></i>Download</a>
                             </div>
                         </div>
                     </div>
 
                     <!-- Pilot Planning Template -->
-                    <div class="border border-carbon-border bg-white p-6">
+                    <div class="ds-card">
                         <div class="flex items-start gap-4">
-                            <div class="w-12 h-12 border border-carbon-border flex items-center justify-center flex-shrink-0">
+                            <div class="ds-icon-box">
                                 <i class="fas fa-flask text-xl"></i>
                             </div>
                             <div class="flex-1">
-                                <span class="resource-badge resource-badge-template mb-2 inline-block">Template</span>
-                                <h3 class="font-semibold mb-2">Pilot planning template</h3>
-                                <p class="text-sm text-carbon-text-secondary mb-4">Plan a MaskAnyone pilot at your institution: use case, stakeholders, compliance, setup and evaluation.</p>
+                                <span class="ds-tag ds-tag--warning mb-2">Template</span>
+                                <h3 class="ds-card__title mb-2">Pilot planning template</h3>
+                                <p class="ds-card__text mb-4">Plan a MaskAnyone pilot at your institution: use case, stakeholders, compliance, setup and evaluation.</p>
                                 <div class="flex flex-wrap gap-2 mb-4">
-                                    <span class="text-xs px-2 py-1 bg-carbon-bg-hover">GDPR</span>
-                                    <span class="text-xs px-2 py-1 bg-carbon-bg-hover">Pilot</span>
-                                    <span class="text-xs px-2 py-1 bg-carbon-bg-hover">Markdown</span>
+                                    <span class="ds-tag">GDPR</span>
+                                    <span class="ds-tag">Pilot</span>
+                                    <span class="ds-tag">Markdown</span>
                                 </div>
-                                <a href="downloads/templates/pilot-planning-template.md" class="btn-primary px-4 py-2 text-sm inline-block" download><i class="fas fa-download mr-2"></i>Download</a>
+                                <a href="downloads/templates/pilot-planning-template.md" class="ds-btn ds-btn--primary ds-btn--sm" download><i class="fas fa-download"></i>Download</a>
                             </div>
                         </div>
                     </div>
 
                     <!-- Workshop Checklist -->
-                    <div class="border border-carbon-border bg-white p-6">
+                    <div class="ds-card">
                         <div class="flex items-start gap-4">
-                            <div class="w-12 h-12 border border-carbon-border flex items-center justify-center flex-shrink-0">
+                            <div class="ds-icon-box">
                                 <i class="fas fa-chalkboard-user text-xl"></i>
                             </div>
                             <div class="flex-1">
-                                <span class="resource-badge resource-badge-template mb-2 inline-block">Checklist</span>
-                                <h3 class="font-semibold mb-2">Workshop planning checklist</h3>
-                                <p class="text-sm text-carbon-text-secondary mb-4">Timeline for organising a masking workshop: 1.5h intro, 4h course or 3-day summer school.</p>
+                                <span class="ds-tag ds-tag--warning mb-2">Checklist</span>
+                                <h3 class="ds-card__title mb-2">Workshop planning checklist</h3>
+                                <p class="ds-card__text mb-4">Timeline for organising a masking workshop: 1.5h intro, 4h course or 3-day summer school.</p>
                                 <div class="flex flex-wrap gap-2 mb-4">
-                                    <span class="text-xs px-2 py-1 bg-carbon-bg-hover">Training</span>
-                                    <span class="text-xs px-2 py-1 bg-carbon-bg-hover">Events</span>
-                                    <span class="text-xs px-2 py-1 bg-carbon-bg-hover">Markdown</span>
+                                    <span class="ds-tag">Training</span>
+                                    <span class="ds-tag">Events</span>
+                                    <span class="ds-tag">Markdown</span>
                                 </div>
-                                <a href="downloads/templates/workshop-checklist.md" class="btn-primary px-4 py-2 text-sm inline-block" download><i class="fas fa-download mr-2"></i>Download</a>
+                                <a href="downloads/templates/workshop-checklist.md" class="ds-btn ds-btn--primary ds-btn--sm" download><i class="fas fa-download"></i>Download</a>
                             </div>
                         </div>
                     </div>
 
                     <!-- The Masking Lab Deck -->
-                    <div class="border border-carbon-border bg-white p-6">
+                    <div class="ds-card">
                         <div class="flex items-start gap-4">
-                            <div class="w-12 h-12 border border-carbon-border flex items-center justify-center flex-shrink-0">
+                            <div class="ds-icon-box">
                                 <i class="fas fa-layer-group text-xl"></i>
                             </div>
                             <div class="flex-1">
-                                <span class="resource-badge resource-badge-template mb-2 inline-block">Card Deck</span>
-                                <h3 class="font-semibold mb-2">The Masking Lab Deck</h3>
-                                <p class="text-sm text-carbon-text-secondary mb-4">Thirty discussion cards in three suits: Past, Present, Future. Draw one per suit to start a session. Tested with 29 researchers at the Masking School @ Tilburg in July 2026; participants said it reduced seniority differences in the discussion.</p>
+                                <span class="ds-tag ds-tag--warning mb-2">Card Deck</span>
+                                <h3 class="ds-card__title mb-2">The Masking Lab Deck</h3>
+                                <p class="ds-card__text mb-4">Thirty discussion cards in three suits: Past, Present, Future. Draw one per suit to start a session. Tested with 29 researchers at the Masking School @ Tilburg in July 2026; participants said it reduced seniority differences in the discussion.</p>
                                 <div class="flex flex-wrap gap-2 mb-4">
-                                    <span class="text-xs px-2 py-1 bg-carbon-bg-hover">Workshop</span>
-                                    <span class="text-xs px-2 py-1 bg-carbon-bg-hover">Deliberation</span>
-                                    <span class="text-xs px-2 py-1 bg-carbon-bg-hover">30 cards</span>
+                                    <span class="ds-tag">Workshop</span>
+                                    <span class="ds-tag">Deliberation</span>
+                                    <span class="ds-tag">30 cards</span>
                                 </div>
-                                <a href="events/masking-lab/deck/index.html" class="btn-secondary px-4 py-2 text-sm inline-block"><i class="fas fa-eye mr-2"></i>Browse the deck</a>
+                                <a href="events/masking-lab/deck/index.html" class="ds-btn ds-btn--secondary ds-btn--sm"><i class="fas fa-eye"></i>Browse the deck</a>
                             </div>
                         </div>
                     </div>
 
                     <!-- The Data Tarot -->
-                    <div class="border border-dashed border-carbon-border bg-white p-6">
+                    <div class="ds-card border-dashed">
                         <div class="flex items-start gap-4">
-                            <div class="w-12 h-12 border border-carbon-border flex items-center justify-center flex-shrink-0">
+                            <div class="ds-icon-box">
                                 <i class="fas fa-wand-magic-sparkles text-xl"></i>
                             </div>
                             <div class="flex-1">
-                                <span class="resource-badge resource-badge-template mb-2 inline-block">Card Deck</span>
-                                <h3 class="font-semibold mb-2">The Data Tarot</h3>
-                                <p class="text-sm text-carbon-text-secondary mb-4">Thirty-five teaching cards, one research-data concept each, such as masking, GDPR, FAIR and k-anonymity. Each card has a discussion prompt and a <em>reversed</em> meaning: how the concept fails in practice. Companion to the Masking Lab Deck.</p>
+                                <span class="ds-tag ds-tag--warning mb-2">Card Deck</span>
+                                <h3 class="ds-card__title mb-2">The Data Tarot</h3>
+                                <p class="ds-card__text mb-4">Thirty-five teaching cards, one research-data concept each, such as masking, GDPR, FAIR and k-anonymity. Each card has a discussion prompt and a <em>reversed</em> meaning: how the concept fails in practice. Companion to the Masking Lab Deck.</p>
                                 <div class="flex flex-wrap gap-2 mb-4">
-                                    <span class="text-xs px-2 py-1 bg-carbon-bg-hover">Teaching</span>
-                                    <span class="text-xs px-2 py-1 bg-carbon-bg-hover">Vocabulary</span>
-                                    <span class="text-xs px-2 py-1 bg-carbon-bg-hover">35 cards</span>
+                                    <span class="ds-tag">Teaching</span>
+                                    <span class="ds-tag">Vocabulary</span>
+                                    <span class="ds-tag">35 cards</span>
                                 </div>
-                                <span class="text-xs font-mono uppercase tracking-widest text-carbon-text-secondary">Launched at the Masking Lab, Oct 2026</span>
+                                <span class="ds-label">Launched at the Masking Lab, Oct 2026</span>
                             </div>
                         </div>
                     </div>
@@ -573,98 +522,98 @@
         </section>
 
         <!-- Code & Tools -->
-        <section class="py-20 px-6">
-            <div class="container mx-auto max-w-5xl">
-                <div class="mb-12">
-                    <span class="text-xs font-mono uppercase tracking-widest text-carbon-text-secondary">Tools</span>
-                    <h2 class="text-3xl font-semibold mt-4"><i class="fas fa-code mr-2"></i>Code and tools</h2>
+        <section class="ds-section">
+            <div class="ds-container">
+                <div class="ds-section__head">
+                    <span class="ds-label">Tools</span>
+                    <h2 class="ds-h2"><i class="fas fa-code mr-2"></i>Code and tools</h2>
                 </div>
-                <div class="grid md:grid-cols-3 gap-6">
-                    <div class="card bg-white p-6">
-                        <span class="resource-badge resource-badge-code mb-4 inline-block">Browser tool</span>
-                        <h3 class="font-semibold mb-2"><i class="fas fa-window-maximize mr-2"></i>Masking Lite</h3>
-                        <p class="text-sm text-carbon-text-secondary mb-4">Masked-Piper in your browser: masks people and voices with no installation. Your video stays on your computer.</p>
-                        <div class="flex items-center gap-2 mb-4">
+                <div class="ds-grid ds-grid--3">
+                    <div class="ds-card">
+                        <span class="ds-tag ds-tag--success self-start">Browser tool</span>
+                        <h3 class="ds-card__title"><i class="fas fa-window-maximize"></i>Masking Lite</h3>
+                        <p class="ds-card__text">Masked-Piper in your browser: masks people and voices with no installation. Your video stays on your computer.</p>
+                        <div class="flex items-center gap-2 mb-2">
                             <i class="fas fa-globe text-blue-600"></i>
-                            <i class="fas fa-volume-high text-carbon-text-secondary"></i>
+                            <i class="fas fa-volume-high ds-muted"></i>
                         </div>
-                        <a href="masking-lite/" class="btn-secondary px-4 py-2 text-sm inline-block">
-                            <i class="fas fa-mask mr-2"></i>Open Masking Lite
+                        <a href="masking-lite/" class="ds-btn ds-btn--secondary ds-btn--sm self-start mt-auto">
+                            <i class="fas fa-mask"></i>Open Masking Lite
                         </a>
                     </div>
-                    <div class="card bg-white p-6">
-                        <span class="resource-badge resource-badge-code mb-4 inline-block">Repository</span>
-                        <h3 class="font-semibold mb-2"><i class="fas fa-mask mr-2"></i>MaskAnyone</h3>
-                        <p class="text-sm text-carbon-text-secondary mb-4">Detects, segments and masks people in video. Web interface and command line.</p>
-                        <div class="flex items-center gap-2 mb-4">
+                    <div class="ds-card">
+                        <span class="ds-tag ds-tag--success self-start">Repository</span>
+                        <h3 class="ds-card__title"><i class="fas fa-mask"></i>MaskAnyone</h3>
+                        <p class="ds-card__text">Detects, segments and masks people in video. Web interface and command line.</p>
+                        <div class="flex items-center gap-2 mb-2">
                             <i class="fab fa-python text-blue-600"></i>
                             <i class="fab fa-react text-blue-400"></i>
                             <i class="fab fa-docker text-blue-500"></i>
                         </div>
-                        <a href="https://github.com/MaskAnyone/MaskAnyone" class="btn-secondary px-4 py-2 text-sm inline-block">
-                            <i class="fab fa-github mr-2"></i>View on GitHub
+                        <a href="https://github.com/MaskAnyone/MaskAnyone" class="ds-btn ds-btn--secondary ds-btn--sm self-start mt-auto">
+                            <i class="fab fa-github"></i>View on GitHub
                         </a>
                     </div>
-                    <div class="card bg-white p-6">
-                        <span class="resource-badge resource-badge-code mb-4 inline-block">Repository</span>
-                        <h3 class="font-semibold mb-2"><i class="fas fa-chart-line mr-2"></i>MaskBench</h3>
-                        <p class="text-sm text-carbon-text-secondary mb-4">Measures pose estimation accuracy on masked video.</p>
-                        <div class="flex items-center gap-2 mb-4">
+                    <div class="ds-card">
+                        <span class="ds-tag ds-tag--success self-start">Repository</span>
+                        <h3 class="ds-card__title"><i class="fas fa-chart-line"></i>MaskBench</h3>
+                        <p class="ds-card__text">Measures pose estimation accuracy on masked video.</p>
+                        <div class="flex items-center gap-2 mb-2">
                             <i class="fab fa-python text-blue-600"></i>
                             <i class="fab fa-docker text-blue-500"></i>
                         </div>
-                        <a href="https://github.com/maskbench/maskbench" class="btn-secondary px-4 py-2 text-sm inline-block">
-                            <i class="fab fa-github mr-2"></i>View on GitHub
+                        <a href="https://github.com/maskbench/maskbench" class="ds-btn ds-btn--secondary ds-btn--sm self-start mt-auto">
+                            <i class="fab fa-github"></i>View on GitHub
                         </a>
                     </div>
-                    <div class="card bg-white p-6">
-                        <span class="resource-badge resource-badge-code mb-4 inline-block">Tool</span>
-                        <h3 class="font-semibold mb-2"><i class="fas fa-cube mr-2"></i>Docker images</h3>
-                        <p class="text-sm text-carbon-text-secondary mb-4">Pre-built containers for local use. See the repository instructions.</p>
-                        <div class="flex items-center gap-2 mb-4">
+                    <div class="ds-card">
+                        <span class="ds-tag ds-tag--success self-start">Tool</span>
+                        <h3 class="ds-card__title"><i class="fas fa-cube"></i>Docker images</h3>
+                        <p class="ds-card__text">Pre-built containers for local use. See the repository instructions.</p>
+                        <div class="flex items-center gap-2 mb-2">
                             <i class="fab fa-docker text-blue-500"></i>
                         </div>
-                        <a href="https://github.com/MaskAnyone/MaskAnyone#docker" class="btn-secondary px-4 py-2 text-sm inline-block">
-                            <i class="fab fa-github mr-2"></i>Setup Guide
+                        <a href="https://github.com/MaskAnyone/MaskAnyone#docker" class="ds-btn ds-btn--secondary ds-btn--sm self-start mt-auto">
+                            <i class="fab fa-github"></i>Setup Guide
                         </a>
                     </div>
-                    <div class="card bg-white p-6">
-                        <span class="resource-badge resource-badge-code mb-4 inline-block">Draft</span>
-                        <h3 class="font-semibold mb-2"><i class="fas fa-server mr-2"></i>Ansible deployment guide</h3>
-                        <p class="text-sm text-carbon-text-secondary mb-4">Ansible playbook for MaskAnyone on institutional servers, based on the Radboud TSG Humlab playbooks that have run end-to-end since June 2026.</p>
-                        <div class="flex items-center gap-2 mb-4">
-                            <i class="fas fa-server text-carbon-text-secondary"></i>
+                    <div class="ds-card">
+                        <span class="ds-tag ds-tag--success self-start">Draft</span>
+                        <h3 class="ds-card__title"><i class="fas fa-server"></i>Ansible deployment guide</h3>
+                        <p class="ds-card__text">Ansible playbook for MaskAnyone on institutional servers, based on the Radboud TSG Humlab playbooks that have run end-to-end since June 2026.</p>
+                        <div class="flex items-center gap-2 mb-2">
+                            <i class="fas fa-server ds-muted"></i>
                         </div>
-                        <div class="flex flex-wrap gap-2">
-                        <a href="downloads/ansible-maskanyone/README.md" class="btn-secondary px-4 py-2 text-sm inline-block"><i class="fas fa-book mr-2"></i>Guide</a>
-                        <a href="downloads/ansible-maskanyone.zip" class="btn-secondary px-4 py-2 text-sm inline-block"><i class="fas fa-download mr-2"></i>Playbook (.zip)</a>
+                        <div class="flex flex-wrap gap-2 mt-auto">
+                        <a href="downloads/ansible-maskanyone/README.md" class="ds-btn ds-btn--secondary ds-btn--sm"><i class="fas fa-book"></i>Guide</a>
+                        <a href="downloads/ansible-maskanyone.zip" class="ds-btn ds-btn--secondary ds-btn--sm"><i class="fas fa-download"></i>Playbook (.zip)</a>
                     </div>
                     </div>
                 </div>
-                <div id="mediaprep" class="card bg-white p-8 mt-6 scroll-mt-24">
+                <div id="mediaprep" class="ds-card ds-card--feature mt-6 scroll-mt-24">
                     <div class="grid md:grid-cols-3 gap-8">
                         <div class="md:col-span-1">
-                            <span class="resource-badge resource-badge-tool mb-4 inline-block">Companion tool</span>
-                            <h3 class="text-xl font-semibold mb-2"><i class="fas fa-photo-film mr-2"></i>MediaPrep, with Chunkle</h3>
-                            <p class="text-sm text-carbon-text-secondary mb-4">Prepares recordings on your own computer before and after masking; nothing is uploaded. <strong>Chunkle</strong> cuts long recordings into fixed-length pieces named by start time, and writes a <span class="font-mono">chunks.csv</span> so ELAN annotations can be moved back onto the full recording.</p>
+                            <span class="ds-tag mb-3">Companion tool</span>
+                            <h3 class="ds-card__title mb-2"><i class="fas fa-photo-film"></i>MediaPrep, with Chunkle</h3>
+                            <p class="ds-card__text mb-4">Prepares recordings on your own computer before and after masking; nothing is uploaded. <strong>Chunkle</strong> cuts long recordings into fixed-length pieces named by start time, and writes a <span class="font-mono">chunks.csv</span> so ELAN annotations can be moved back onto the full recording.</p>
                             <div class="flex flex-wrap gap-2">
-                                <a href="https://github.com/babajideowoyele/mediaprep/archive/refs/heads/main.zip" class="btn-primary px-4 py-2 text-sm inline-block"><i class="fas fa-download mr-2"></i>Download (.zip)</a>
-                                <a href="https://github.com/babajideowoyele/mediaprep" class="btn-secondary px-4 py-2 text-sm inline-block"><i class="fab fa-github mr-2"></i>GitHub</a>
+                                <a href="https://github.com/babajideowoyele/mediaprep/archive/refs/heads/main.zip" class="ds-btn ds-btn--primary ds-btn--sm"><i class="fas fa-download"></i>Download (.zip)</a>
+                                <a href="https://github.com/babajideowoyele/mediaprep" class="ds-btn ds-btn--secondary ds-btn--sm"><i class="fab fa-github"></i>GitHub</a>
                             </div>
                         </div>
                         <div class="md:col-span-2">
                             <h4 class="font-medium mb-3"><i class="fas fa-desktop mr-2"></i>Set up on Windows in three steps</h4>
-                            <ol class="space-y-3 text-sm text-carbon-text-secondary">
+                            <ol class="space-y-3 text-sm ds-muted">
                                 <li class="flex gap-3"><span class="font-mono font-medium text-carbon-text">1</span><span>Download the .zip and unzip it, for example to your Documents folder.</span></li>
                                 <li class="flex gap-3"><span class="font-mono font-medium text-carbon-text">2</span><span>Double-click <span class="font-mono">Start MediaPrep.bat</span>. If Python or ffmpeg is missing, it offers to install it with the Windows installer; then start it again.</span></li>
                                 <li class="flex gap-3"><span class="font-mono font-medium text-carbon-text">3</span><span>MediaPrep opens in your browser. Choose <strong>Chunkle</strong>, paste the path of a recording, pick a length (for example 10 minutes) and click <strong>Cut into pieces</strong>.</span></li>
                             </ol>
-                            <p class="text-xs text-carbon-text-secondary mt-4"><strong>Fast</strong> mode keeps the original quality and cuts at the nearest keyframe; <strong>Exact</strong> cuts on the second and makes smaller MP4 files that fit MaskAnyone&rsquo;s 200&nbsp;MB upload limit more easily. On macOS or Linux: install Python and ffmpeg, then run <span class="font-mono">python3 app.py</span> in the folder.</p>
+                            <p class="text-xs ds-muted mt-4"><strong>Fast</strong> mode keeps the original quality and cuts at the nearest keyframe; <strong>Exact</strong> cuts on the second and makes smaller MP4 files that fit MaskAnyone&rsquo;s 200&nbsp;MB upload limit more easily. On macOS or Linux: install Python and ffmpeg, then run <span class="font-mono">python3 app.py</span> in the folder.</p>
                         </div>
                     </div>
                     <div class="mt-8 pt-6 border-t border-carbon-border">
                         <h4 class="font-medium mb-1"><i class="fas fa-toolbox mr-2"></i>What is inside</h4>
-                        <p class="text-xs text-carbon-text-secondary mb-4">Nine tools in one window, all running on your computer. The last three are early prototypes: check their output.</p>
+                        <p class="ds-muted text-xs mb-4">Nine tools in one window, all running on your computer. The last three are early prototypes: check their output.</p>
                         <div class="grid sm:grid-cols-2 md:grid-cols-3 gap-4">
                             <figure class="tool-thumb"><svg viewBox="0 0 160 90" role="img" aria-label="Transcribe: Speech to text, saved for ELAN or as subtitles."><rect class="ink-f" x="14" y="36.9" width="2.5" height="16.2"/><rect class="ink-f" x="18" y="33.6" width="2.5" height="22.8"/><rect class="ink-f" x="22" y="42.4" width="2.5" height="5.2"/><rect class="ink-f" x="26" y="39.1" width="2.5" height="11.8"/><rect class="ink-f" x="30" y="35.8" width="2.5" height="18.4"/><rect class="ink-f" x="34" y="32.5" width="2.5" height="25.0"/><rect class="ink-f" x="38" y="41.3" width="2.5" height="7.4"/><rect class="ink-f" x="42" y="38.0" width="2.5" height="14.0"/><rect class="ink-f" x="46" y="34.7" width="2.5" height="20.6"/><rect class="ink-f" x="50" y="43.5" width="2.5" height="3.0"/><rect class="ink-f" x="54" y="40.2" width="2.5" height="9.6"/><rect class="ink-f" x="58" y="36.9" width="2.5" height="16.2"/><rect class="ink-f" x="62" y="33.6" width="2.5" height="22.8"/><rect class="ink-f" x="66" y="42.4" width="2.5" height="5.2"/><line class="ink" x1="76" y1="45" x2="92" y2="45"/><path class="ink-f" d="M96 45 l-6 -4 v8z"/><rect class="soft-f" x="104" y="26" width="44" height="4" rx="2"/><rect class="soft-f" x="104" y="36" width="36" height="4" rx="2"/><rect class="soft-f" x="104" y="46" width="46" height="4" rx="2"/><rect class="soft-f" x="104" y="56" width="28" height="4" rx="2"/><text class="lbl" x="98" y="76">.eaf · .srt</text></svg><figcaption><span class="tt-name"><i class="fas fa-closed-captioning" aria-hidden="true"></i> Transcribe</span><br>Speech to text, saved for ELAN or as subtitles.</figcaption></figure>
                             <figure class="tool-thumb"><svg viewBox="0 0 160 90" role="img" aria-label="Archive Check: Checks formats against DANS and converts for archiving."><rect class="ink" x="22" y="20" width="38" height="46" rx="2"/><text class="lbl" x="27" y="47">.MOV</text><line class="ink" x1="68" y1="43" x2="90" y2="43"/><path class="ink-f" d="M94 43 l-6 -4 v8z"/><rect class="ink" x="100" y="20" width="38" height="46" rx="2"/><text class="lbl" x="105" y="47">.MKV</text><circle class="acc-f" cx="138" cy="22" r="9"/><path class="inv" d="M133.5 22 l3 3 l5.5 -6"/><text class="lbl" x="100" y="80">DANS ✓</text></svg><figcaption><span class="tt-name"><i class="fas fa-box-archive" aria-hidden="true"></i> Archive Check</span><br>Checks formats against DANS and converts for archiving.</figcaption></figure>
@@ -682,246 +631,246 @@
         </section>
 
         <!-- Ecosystem -->
-        <section id="ecosystem" class="py-20 px-6 bg-carbon-bg-hover border-y border-carbon-border">
-            <div class="container mx-auto max-w-5xl">
-                <div class="mb-12">
-                    <span class="text-xs font-mono uppercase tracking-widest text-carbon-text-secondary">Community Tools</span>
-                    <h2 class="text-3xl font-semibold mt-4"><i class="fas fa-puzzle-piece mr-2"></i>Ecosystem</h2>
-                    <p class="text-carbon-text-secondary mt-4 max-w-2xl">Other open-source tools and research infrastructures.</p>
+        <section id="ecosystem" class="ds-section ds-section--tint">
+            <div class="ds-container">
+                <div class="ds-section__head">
+                    <span class="ds-label">Community Tools</span>
+                    <h2 class="ds-h2"><i class="fas fa-puzzle-piece mr-2"></i>Ecosystem</h2>
+                    <p class="ds-muted max-w-2xl">Other open-source tools and research infrastructures.</p>
                 </div>
 
                 <!-- Privacy & Anonymization -->
-                <h3 class="text-xl font-semibold mb-6"><i class="fas fa-user-shield mr-2"></i>Privacy and anonymization</h3>
-                <div class="grid md:grid-cols-3 gap-6 mb-12">
-                    <div class="card bg-white p-6">
-                        <span class="resource-badge resource-badge-tool mb-4 inline-block">Tool</span>
-                        <h3 class="font-semibold mb-2">Amnesia</h3>
-                        <p class="text-sm text-carbon-text-secondary mb-4">Tabular & text anonymization by OpenAIRE.</p>
-                        <div class="flex flex-wrap gap-2 mb-4">
-                            <span class="text-xs px-2 py-1 bg-carbon-bg-hover">Privacy</span>
-                            <span class="text-xs px-2 py-1 bg-carbon-bg-hover">Tabular Data</span>
+                <h3 class="ds-h3 mb-6"><i class="fas fa-user-shield mr-2"></i>Privacy and anonymization</h3>
+                <div class="ds-grid ds-grid--3 mb-12">
+                    <div class="ds-card">
+                        <span class="ds-tag self-start">Tool</span>
+                        <h3 class="ds-card__title">Amnesia</h3>
+                        <p class="ds-card__text">Tabular & text anonymization by OpenAIRE.</p>
+                        <div class="flex flex-wrap gap-2 mb-2">
+                            <span class="ds-tag">Privacy</span>
+                            <span class="ds-tag">Tabular Data</span>
                         </div>
-                        <a href="https://amnesia.openaire.eu/" class="btn-secondary px-4 py-2 text-sm inline-block">
-                            <i class="fas fa-arrow-up-right-from-square mr-2"></i>Visit
+                        <a href="https://amnesia.openaire.eu/" class="ds-btn ds-btn--secondary ds-btn--sm self-start mt-auto">
+                            <i class="fas fa-arrow-up-right-from-square"></i>Visit
                         </a>
                     </div>
-                    <div class="card bg-white p-6">
-                        <span class="resource-badge resource-badge-tool mb-4 inline-block">Tool</span>
-                        <h3 class="font-semibold mb-2">ARX</h3>
-                        <p class="text-sm text-carbon-text-secondary mb-4">K-anonymity, l-diversity, differential privacy.</p>
-                        <div class="flex flex-wrap gap-2 mb-4">
-                            <span class="text-xs px-2 py-1 bg-carbon-bg-hover">Privacy</span>
-                            <span class="text-xs px-2 py-1 bg-carbon-bg-hover">Statistical</span>
+                    <div class="ds-card">
+                        <span class="ds-tag self-start">Tool</span>
+                        <h3 class="ds-card__title">ARX</h3>
+                        <p class="ds-card__text">K-anonymity, l-diversity, differential privacy.</p>
+                        <div class="flex flex-wrap gap-2 mb-2">
+                            <span class="ds-tag">Privacy</span>
+                            <span class="ds-tag">Statistical</span>
                         </div>
-                        <a href="https://arx.deidentifier.org/" class="btn-secondary px-4 py-2 text-sm inline-block">
-                            <i class="fas fa-arrow-up-right-from-square mr-2"></i>Visit
+                        <a href="https://arx.deidentifier.org/" class="ds-btn ds-btn--secondary ds-btn--sm self-start mt-auto">
+                            <i class="fas fa-arrow-up-right-from-square"></i>Visit
                         </a>
                     </div>
-                    <div class="card bg-white p-6">
-                        <span class="resource-badge resource-badge-code mb-4 inline-block">Repository</span>
-                        <h3 class="font-semibold mb-2">DeepPrivacy2</h3>
-                        <p class="text-sm text-carbon-text-secondary mb-4">GAN-based face anonymization.</p>
-                        <div class="flex flex-wrap gap-2 mb-4">
-                            <span class="text-xs px-2 py-1 bg-carbon-bg-hover">Python</span>
-                            <span class="text-xs px-2 py-1 bg-carbon-bg-hover">Computer Vision</span>
+                    <div class="ds-card">
+                        <span class="ds-tag ds-tag--success self-start">Repository</span>
+                        <h3 class="ds-card__title">DeepPrivacy2</h3>
+                        <p class="ds-card__text">GAN-based face anonymization.</p>
+                        <div class="flex flex-wrap gap-2 mb-2">
+                            <span class="ds-tag">Python</span>
+                            <span class="ds-tag">Computer Vision</span>
                         </div>
-                        <a href="https://github.com/hukkelas/deep_privacy2" class="btn-secondary px-4 py-2 text-sm inline-block">
-                            <i class="fab fa-github mr-2"></i>View on GitHub
+                        <a href="https://github.com/hukkelas/deep_privacy2" class="ds-btn ds-btn--secondary ds-btn--sm self-start mt-auto">
+                            <i class="fab fa-github"></i>View on GitHub
                         </a>
                     </div>
-                    <div class="card bg-white p-6">
-                        <span class="resource-badge resource-badge-code mb-4 inline-block">Repository</span>
-                        <h3 class="font-semibold mb-2">Cleanvision</h3>
-                        <p class="text-sm text-carbon-text-secondary mb-4">Automated image quality auditing for ML pipelines.</p>
-                        <div class="flex flex-wrap gap-2 mb-4">
-                            <span class="text-xs px-2 py-1 bg-carbon-bg-hover">Python</span>
-                            <span class="text-xs px-2 py-1 bg-carbon-bg-hover">Quality Assurance</span>
+                    <div class="ds-card">
+                        <span class="ds-tag ds-tag--success self-start">Repository</span>
+                        <h3 class="ds-card__title">Cleanvision</h3>
+                        <p class="ds-card__text">Automated image quality auditing for ML pipelines.</p>
+                        <div class="flex flex-wrap gap-2 mb-2">
+                            <span class="ds-tag">Python</span>
+                            <span class="ds-tag">Quality Assurance</span>
                         </div>
-                        <a href="https://github.com/cleanlab/cleanvision" class="btn-secondary px-4 py-2 text-sm inline-block">
-                            <i class="fab fa-github mr-2"></i>View on GitHub
+                        <a href="https://github.com/cleanlab/cleanvision" class="ds-btn ds-btn--secondary ds-btn--sm self-start mt-auto">
+                            <i class="fab fa-github"></i>View on GitHub
                         </a>
                     </div>
                 </div>
 
                 <!-- Data Management & Archiving -->
-                <h3 class="text-xl font-semibold mb-6"><i class="fas fa-database mr-2"></i>Data management and archiving</h3>
-                <div class="grid md:grid-cols-3 gap-6 mb-12">
-                    <div class="card bg-white p-6">
-                        <span class="resource-badge resource-badge-tool mb-4 inline-block">Tool</span>
-                        <h3 class="font-semibold mb-2">DMPonline</h3>
-                        <p class="text-sm text-carbon-text-secondary mb-4">DMP authoring tool (DCC/DANS).</p>
-                        <div class="flex flex-wrap gap-2 mb-4">
-                            <span class="text-xs px-2 py-1 bg-carbon-bg-hover">FAIR</span>
-                            <span class="text-xs px-2 py-1 bg-carbon-bg-hover">DMP</span>
+                <h3 class="ds-h3 mb-6"><i class="fas fa-database mr-2"></i>Data management and archiving</h3>
+                <div class="ds-grid ds-grid--3 mb-12">
+                    <div class="ds-card">
+                        <span class="ds-tag self-start">Tool</span>
+                        <h3 class="ds-card__title">DMPonline</h3>
+                        <p class="ds-card__text">DMP authoring tool (DCC/DANS).</p>
+                        <div class="flex flex-wrap gap-2 mb-2">
+                            <span class="ds-tag">FAIR</span>
+                            <span class="ds-tag">DMP</span>
                         </div>
-                        <a href="https://dmponline.dcc.ac.uk/" class="btn-secondary px-4 py-2 text-sm inline-block">
-                            <i class="fas fa-arrow-up-right-from-square mr-2"></i>Visit
+                        <a href="https://dmponline.dcc.ac.uk/" class="ds-btn ds-btn--secondary ds-btn--sm self-start mt-auto">
+                            <i class="fas fa-arrow-up-right-from-square"></i>Visit
                         </a>
                     </div>
-                    <div class="card bg-white p-6">
-                        <span class="resource-badge resource-badge-code mb-4 inline-block">Repository</span>
-                        <h3 class="font-semibold mb-2">RIVM DMP Dashboard</h3>
-                        <p class="text-sm text-carbon-text-secondary mb-4">DMP tracking & compliance monitoring.</p>
-                        <div class="flex flex-wrap gap-2 mb-4">
-                            <span class="text-xs px-2 py-1 bg-carbon-bg-hover">R</span>
-                            <span class="text-xs px-2 py-1 bg-carbon-bg-hover">Dashboard</span>
+                    <div class="ds-card">
+                        <span class="ds-tag ds-tag--success self-start">Repository</span>
+                        <h3 class="ds-card__title">RIVM DMP Dashboard</h3>
+                        <p class="ds-card__text">DMP tracking & compliance monitoring.</p>
+                        <div class="flex flex-wrap gap-2 mb-2">
+                            <span class="ds-tag">R</span>
+                            <span class="ds-tag">Dashboard</span>
                         </div>
-                        <a href="https://github.com/rivm-syso/dmp-dashboard" class="btn-secondary px-4 py-2 text-sm inline-block">
-                            <i class="fab fa-github mr-2"></i>View on GitHub
+                        <a href="https://github.com/rivm-syso/dmp-dashboard" class="ds-btn ds-btn--secondary ds-btn--sm self-start mt-auto">
+                            <i class="fab fa-github"></i>View on GitHub
                         </a>
                     </div>
-                    <div class="card bg-white p-6">
-                        <span class="resource-badge resource-badge-platform mb-4 inline-block">Platform</span>
-                        <h3 class="font-semibold mb-2">DataverseNL</h3>
-                        <p class="text-sm text-carbon-text-secondary mb-4">Dutch research data repository.</p>
-                        <div class="flex flex-wrap gap-2 mb-4">
-                            <span class="text-xs px-2 py-1 bg-carbon-bg-hover">FAIR</span>
-                            <span class="text-xs px-2 py-1 bg-carbon-bg-hover">Repository</span>
+                    <div class="ds-card">
+                        <span class="ds-tag self-start">Platform</span>
+                        <h3 class="ds-card__title">DataverseNL</h3>
+                        <p class="ds-card__text">Dutch research data repository.</p>
+                        <div class="flex flex-wrap gap-2 mb-2">
+                            <span class="ds-tag">FAIR</span>
+                            <span class="ds-tag">Repository</span>
                         </div>
-                        <a href="https://dataverse.nl/" class="btn-secondary px-4 py-2 text-sm inline-block">
-                            <i class="fas fa-arrow-up-right-from-square mr-2"></i>Visit
+                        <a href="https://dataverse.nl/" class="ds-btn ds-btn--secondary ds-btn--sm self-start mt-auto">
+                            <i class="fas fa-arrow-up-right-from-square"></i>Visit
                         </a>
                     </div>
-                    <div class="card bg-white p-6">
-                        <span class="resource-badge resource-badge-platform mb-4 inline-block">Platform</span>
-                        <h3 class="font-semibold mb-2">DANS</h3>
-                        <p class="text-sm text-carbon-text-secondary mb-4">Data Archiving and Networked Services.</p>
-                        <div class="flex flex-wrap gap-2 mb-4">
-                            <span class="text-xs px-2 py-1 bg-carbon-bg-hover">FAIR</span>
-                            <span class="text-xs px-2 py-1 bg-carbon-bg-hover">Archiving</span>
+                    <div class="ds-card">
+                        <span class="ds-tag self-start">Platform</span>
+                        <h3 class="ds-card__title">DANS</h3>
+                        <p class="ds-card__text">Data Archiving and Networked Services.</p>
+                        <div class="flex flex-wrap gap-2 mb-2">
+                            <span class="ds-tag">FAIR</span>
+                            <span class="ds-tag">Archiving</span>
                         </div>
-                        <a href="https://dans.knaw.nl/" class="btn-secondary px-4 py-2 text-sm inline-block">
-                            <i class="fas fa-arrow-up-right-from-square mr-2"></i>Visit
+                        <a href="https://dans.knaw.nl/" class="ds-btn ds-btn--secondary ds-btn--sm self-start mt-auto">
+                            <i class="fas fa-arrow-up-right-from-square"></i>Visit
                         </a>
                     </div>
-                    <div class="card bg-white p-6">
-                        <span class="resource-badge resource-badge-tool mb-4 inline-block">Tool</span>
-                        <h3 class="font-semibold mb-2">FAIRsharing</h3>
-                        <p class="text-sm text-carbon-text-secondary mb-4">Standards & repository registry.</p>
-                        <div class="flex flex-wrap gap-2 mb-4">
-                            <span class="text-xs px-2 py-1 bg-carbon-bg-hover">FAIR</span>
-                            <span class="text-xs px-2 py-1 bg-carbon-bg-hover">Standards</span>
+                    <div class="ds-card">
+                        <span class="ds-tag self-start">Tool</span>
+                        <h3 class="ds-card__title">FAIRsharing</h3>
+                        <p class="ds-card__text">Standards & repository registry.</p>
+                        <div class="flex flex-wrap gap-2 mb-2">
+                            <span class="ds-tag">FAIR</span>
+                            <span class="ds-tag">Standards</span>
                         </div>
-                        <a href="https://fairsharing.org/" class="btn-secondary px-4 py-2 text-sm inline-block">
-                            <i class="fas fa-arrow-up-right-from-square mr-2"></i>Visit
+                        <a href="https://fairsharing.org/" class="ds-btn ds-btn--secondary ds-btn--sm self-start mt-auto">
+                            <i class="fas fa-arrow-up-right-from-square"></i>Visit
                         </a>
                     </div>
-                    <div class="card bg-white p-6">
-                        <span class="resource-badge resource-badge-platform mb-4 inline-block">Platform</span>
-                        <h3 class="font-semibold mb-2">YODA</h3>
-                        <p class="text-sm text-carbon-text-secondary mb-4">Research data management platform (Utrecht University).</p>
-                        <div class="flex flex-wrap gap-2 mb-4">
-                            <span class="text-xs px-2 py-1 bg-carbon-bg-hover">FAIR</span>
-                            <span class="text-xs px-2 py-1 bg-carbon-bg-hover">RDM</span>
+                    <div class="ds-card">
+                        <span class="ds-tag self-start">Platform</span>
+                        <h3 class="ds-card__title">YODA</h3>
+                        <p class="ds-card__text">Research data management platform (Utrecht University).</p>
+                        <div class="flex flex-wrap gap-2 mb-2">
+                            <span class="ds-tag">FAIR</span>
+                            <span class="ds-tag">RDM</span>
                         </div>
-                        <a href="https://yoda.uu.nl/" class="btn-secondary px-4 py-2 text-sm inline-block">
-                            <i class="fas fa-arrow-up-right-from-square mr-2"></i>Visit
+                        <a href="https://yoda.uu.nl/" class="ds-btn ds-btn--secondary ds-btn--sm self-start mt-auto">
+                            <i class="fas fa-arrow-up-right-from-square"></i>Visit
                         </a>
                     </div>
-                    <div class="card bg-white p-6">
-                        <span class="resource-badge resource-badge-platform mb-4 inline-block">Platform</span>
-                        <h3 class="font-semibold mb-2">ODISSEI Portal</h3>
-                        <p class="text-sm text-carbon-text-secondary mb-4">SSH data discovery and access infrastructure.</p>
-                        <div class="flex flex-wrap gap-2 mb-4">
-                            <span class="text-xs px-2 py-1 bg-carbon-bg-hover">SSH</span>
-                            <span class="text-xs px-2 py-1 bg-carbon-bg-hover">Discovery</span>
+                    <div class="ds-card">
+                        <span class="ds-tag self-start">Platform</span>
+                        <h3 class="ds-card__title">ODISSEI Portal</h3>
+                        <p class="ds-card__text">SSH data discovery and access infrastructure.</p>
+                        <div class="flex flex-wrap gap-2 mb-2">
+                            <span class="ds-tag">SSH</span>
+                            <span class="ds-tag">Discovery</span>
                         </div>
-                        <a href="https://portal.odissei.nl/" class="btn-secondary px-4 py-2 text-sm inline-block">
-                            <i class="fas fa-arrow-up-right-from-square mr-2"></i>Visit
+                        <a href="https://portal.odissei.nl/" class="ds-btn ds-btn--secondary ds-btn--sm self-start mt-auto">
+                            <i class="fas fa-arrow-up-right-from-square"></i>Visit
                         </a>
                     </div>
                 </div>
 
                 <!-- Multimedia Research Tools -->
-                <h3 class="text-xl font-semibold mb-6"><i class="fas fa-film mr-2"></i>Multimedia research tools</h3>
-                <div class="grid md:grid-cols-3 gap-6">
-                    <div class="card bg-white p-6">
-                        <span class="resource-badge resource-badge-tool mb-4 inline-block">Tool</span>
-                        <h3 class="font-semibold mb-2">ELAN</h3>
-                        <p class="text-sm text-carbon-text-secondary mb-4">Multimedia annotation (Max Planck).</p>
-                        <div class="flex flex-wrap gap-2 mb-4">
-                            <span class="text-xs px-2 py-1 bg-carbon-bg-hover">Annotation</span>
-                            <span class="text-xs px-2 py-1 bg-carbon-bg-hover">Video</span>
+                <h3 class="ds-h3 mb-6"><i class="fas fa-film mr-2"></i>Multimedia research tools</h3>
+                <div class="ds-grid ds-grid--3">
+                    <div class="ds-card">
+                        <span class="ds-tag self-start">Tool</span>
+                        <h3 class="ds-card__title">ELAN</h3>
+                        <p class="ds-card__text">Multimedia annotation (Max Planck).</p>
+                        <div class="flex flex-wrap gap-2 mb-2">
+                            <span class="ds-tag">Annotation</span>
+                            <span class="ds-tag">Video</span>
                         </div>
-                        <a href="https://archive.mpi.nl/tla/elan" class="btn-secondary px-4 py-2 text-sm inline-block">
-                            <i class="fas fa-arrow-up-right-from-square mr-2"></i>Visit
+                        <a href="https://archive.mpi.nl/tla/elan" class="ds-btn ds-btn--secondary ds-btn--sm self-start mt-auto">
+                            <i class="fas fa-arrow-up-right-from-square"></i>Visit
                         </a>
                     </div>
-                    <div class="card bg-white p-6">
-                        <span class="resource-badge resource-badge-tool mb-4 inline-block">Tool</span>
-                        <h3 class="font-semibold mb-2">Label Studio</h3>
-                        <p class="text-sm text-carbon-text-secondary mb-4">Multi-modal data labeling.</p>
-                        <div class="flex flex-wrap gap-2 mb-4">
-                            <span class="text-xs px-2 py-1 bg-carbon-bg-hover">Annotation</span>
-                            <span class="text-xs px-2 py-1 bg-carbon-bg-hover">Open Source</span>
+                    <div class="ds-card">
+                        <span class="ds-tag self-start">Tool</span>
+                        <h3 class="ds-card__title">Label Studio</h3>
+                        <p class="ds-card__text">Multi-modal data labeling.</p>
+                        <div class="flex flex-wrap gap-2 mb-2">
+                            <span class="ds-tag">Annotation</span>
+                            <span class="ds-tag">Open Source</span>
                         </div>
-                        <a href="https://labelstud.io/" class="btn-secondary px-4 py-2 text-sm inline-block">
-                            <i class="fas fa-arrow-up-right-from-square mr-2"></i>Visit
+                        <a href="https://labelstud.io/" class="ds-btn ds-btn--secondary ds-btn--sm self-start mt-auto">
+                            <i class="fas fa-arrow-up-right-from-square"></i>Visit
                         </a>
                     </div>
-                    <div class="card bg-white p-6">
-                        <span class="resource-badge resource-badge-platform mb-4 inline-block">Platform</span>
-                        <h3 class="font-semibold mb-2">CLARIAH Tools</h3>
-                        <p class="text-sm text-carbon-text-secondary mb-4">NLP, multimedia, linked data for humanities.</p>
-                        <div class="flex flex-wrap gap-2 mb-4">
-                            <span class="text-xs px-2 py-1 bg-carbon-bg-hover">SSH</span>
-                            <span class="text-xs px-2 py-1 bg-carbon-bg-hover">Netherlands</span>
+                    <div class="ds-card">
+                        <span class="ds-tag self-start">Platform</span>
+                        <h3 class="ds-card__title">CLARIAH Tools</h3>
+                        <p class="ds-card__text">NLP, multimedia, linked data for humanities.</p>
+                        <div class="flex flex-wrap gap-2 mb-2">
+                            <span class="ds-tag">SSH</span>
+                            <span class="ds-tag">Netherlands</span>
                         </div>
-                        <a href="https://tools.clariah.nl/" class="btn-secondary px-4 py-2 text-sm inline-block">
-                            <i class="fas fa-arrow-up-right-from-square mr-2"></i>Visit
+                        <a href="https://tools.clariah.nl/" class="ds-btn ds-btn--secondary ds-btn--sm self-start mt-auto">
+                            <i class="fas fa-arrow-up-right-from-square"></i>Visit
                         </a>
                     </div>
-                    <div class="card bg-white p-6">
-                        <span class="resource-badge resource-badge-tool mb-4 inline-block">Tool</span>
-                        <h3 class="font-semibold mb-2">VIA (VGG Annotator)</h3>
-                        <p class="text-sm text-carbon-text-secondary mb-4">Lightweight browser-based image and video annotation.</p>
-                        <div class="flex flex-wrap gap-2 mb-4">
-                            <span class="text-xs px-2 py-1 bg-carbon-bg-hover">Annotation</span>
-                            <span class="text-xs px-2 py-1 bg-carbon-bg-hover">Browser</span>
+                    <div class="ds-card">
+                        <span class="ds-tag self-start">Tool</span>
+                        <h3 class="ds-card__title">VIA (VGG Annotator)</h3>
+                        <p class="ds-card__text">Lightweight browser-based image and video annotation.</p>
+                        <div class="flex flex-wrap gap-2 mb-2">
+                            <span class="ds-tag">Annotation</span>
+                            <span class="ds-tag">Browser</span>
                         </div>
-                        <a href="https://www.robots.ox.ac.uk/~vgg/software/via/" class="btn-secondary px-4 py-2 text-sm inline-block">
-                            <i class="fas fa-arrow-up-right-from-square mr-2"></i>Visit
+                        <a href="https://www.robots.ox.ac.uk/~vgg/software/via/" class="ds-btn ds-btn--secondary ds-btn--sm self-start mt-auto">
+                            <i class="fas fa-arrow-up-right-from-square"></i>Visit
                         </a>
                     </div>
                 </div>
 
                 <!-- Infrastructure & Ethics -->
-                <h3 class="text-xl font-semibold mb-6 mt-12"><i class="fas fa-building-columns mr-2"></i>Infrastructure and ethics</h3>
-                <div class="grid md:grid-cols-3 gap-6">
-                    <div class="card bg-white p-6">
-                        <span class="resource-badge resource-badge-platform mb-4 inline-block">Platform</span>
-                        <h3 class="font-semibold mb-2">SURF SANE</h3>
-                        <p class="text-sm text-carbon-text-secondary mb-4">Secure Analysis Environment for sensitive research data.</p>
-                        <div class="flex flex-wrap gap-2 mb-4">
-                            <span class="text-xs px-2 py-1 bg-carbon-bg-hover">Security</span>
-                            <span class="text-xs px-2 py-1 bg-carbon-bg-hover">Cloud</span>
+                <h3 class="ds-h3 mb-6 mt-12"><i class="fas fa-building-columns mr-2"></i>Infrastructure and ethics</h3>
+                <div class="ds-grid ds-grid--3">
+                    <div class="ds-card">
+                        <span class="ds-tag self-start">Platform</span>
+                        <h3 class="ds-card__title">SURF SANE</h3>
+                        <p class="ds-card__text">Secure Analysis Environment for sensitive research data.</p>
+                        <div class="flex flex-wrap gap-2 mb-2">
+                            <span class="ds-tag">Security</span>
+                            <span class="ds-tag">Cloud</span>
                         </div>
-                        <a href="https://www.surf.nl/en/services/compute/sane" class="btn-secondary px-4 py-2 text-sm inline-block">
-                            <i class="fas fa-arrow-up-right-from-square mr-2"></i>Visit
+                        <a href="https://www.surf.nl/en/services/compute/sane" class="ds-btn ds-btn--secondary ds-btn--sm self-start mt-auto">
+                            <i class="fas fa-arrow-up-right-from-square"></i>Visit
                         </a>
                     </div>
-                    <div class="card bg-white p-6">
-                        <span class="resource-badge resource-badge-platform mb-4 inline-block">Platform</span>
-                        <h3 class="font-semibold mb-2">Netherlands eScience Center</h3>
-                        <p class="text-sm text-carbon-text-secondary mb-4">Reusable research software and digital skills training.</p>
-                        <div class="flex flex-wrap gap-2 mb-4">
-                            <span class="text-xs px-2 py-1 bg-carbon-bg-hover">Research Software</span>
-                            <span class="text-xs px-2 py-1 bg-carbon-bg-hover">Training</span>
+                    <div class="ds-card">
+                        <span class="ds-tag self-start">Platform</span>
+                        <h3 class="ds-card__title">Netherlands eScience Center</h3>
+                        <p class="ds-card__text">Reusable research software and digital skills training.</p>
+                        <div class="flex flex-wrap gap-2 mb-2">
+                            <span class="ds-tag">Research Software</span>
+                            <span class="ds-tag">Training</span>
                         </div>
-                        <a href="https://www.esciencecenter.nl/" class="btn-secondary px-4 py-2 text-sm inline-block">
-                            <i class="fas fa-arrow-up-right-from-square mr-2"></i>Visit
+                        <a href="https://www.esciencecenter.nl/" class="ds-btn ds-btn--secondary ds-btn--sm self-start mt-auto">
+                            <i class="fas fa-arrow-up-right-from-square"></i>Visit
                         </a>
                     </div>
-                    <div class="card bg-white p-6">
-                        <span class="resource-badge resource-badge-doc mb-4 inline-block">Guide</span>
-                        <h3 class="font-semibold mb-2">DPIA Template (Dutch DPA)</h3>
-                        <p class="text-sm text-carbon-text-secondary mb-4">Official DPIA template from the Autoriteit Persoonsgegevens.</p>
-                        <div class="flex flex-wrap gap-2 mb-4">
-                            <span class="text-xs px-2 py-1 bg-carbon-bg-hover">GDPR</span>
-                            <span class="text-xs px-2 py-1 bg-carbon-bg-hover">Ethics</span>
+                    <div class="ds-card">
+                        <span class="ds-tag ds-tag--accent self-start">Guide</span>
+                        <h3 class="ds-card__title">DPIA Template (Dutch DPA)</h3>
+                        <p class="ds-card__text">Official DPIA template from the Autoriteit Persoonsgegevens.</p>
+                        <div class="flex flex-wrap gap-2 mb-2">
+                            <span class="ds-tag">GDPR</span>
+                            <span class="ds-tag">Ethics</span>
                         </div>
-                        <a href="https://www.autoriteitpersoonsgegevens.nl/themas/basis-avg/praktisch-avg/data-protection-impact-assessment-dpia" class="btn-secondary px-4 py-2 text-sm inline-block">
-                            <i class="fas fa-arrow-up-right-from-square mr-2"></i>Visit
+                        <a href="https://www.autoriteitpersoonsgegevens.nl/themas/basis-avg/praktisch-avg/data-protection-impact-assessment-dpia" class="ds-btn ds-btn--secondary ds-btn--sm self-start mt-auto">
+                            <i class="fas fa-arrow-up-right-from-square"></i>Visit
                         </a>
                     </div>
                 </div>
@@ -929,102 +878,102 @@
         </section>
 
         <!-- Publications -->
-        <section id="publications" class="py-20 px-6 bg-carbon-bg-hover border-y border-carbon-border">
-            <div class="container mx-auto max-w-5xl">
-                <div class="mb-12">
-                    <span class="text-xs font-mono uppercase tracking-widest text-carbon-text-secondary">Research</span>
-                    <h2 class="text-3xl font-semibold mt-4"><i class="fas fa-newspaper mr-2"></i>Publications</h2>
+        <section id="publications" class="ds-section ds-section--tint">
+            <div class="ds-container">
+                <div class="ds-section__head">
+                    <span class="ds-label">Research</span>
+                    <h2 class="ds-h2"><i class="fas fa-newspaper mr-2"></i>Publications</h2>
                 </div>
-                <div class="space-y-6">
-                    <div class="border border-carbon-border bg-white p-6">
+                <div class="ds-stack">
+                    <div class="ds-card">
                         <div class="flex items-start gap-4">
-                            <div class="w-10 h-10 bg-carbon-text text-white flex items-center justify-center flex-shrink-0 font-mono text-sm">
+                            <div class="ds-icon-box ds-icon-box--solid font-mono text-sm">
                                 2022
                             </div>
                             <div>
-                                <h3 class="font-semibold mb-1">Masked-Piper: Masking personal identities in visual recordings while preserving multimodal information</h3>
-                                <p class="text-sm text-carbon-text-secondary mb-2">Owoyele, B., Trujillo, J., de Melo, G., & Pouw, W.</p>
-                                <p class="text-xs text-carbon-text-secondary mb-4">SoftwareX, Volume 20, 2022</p>
+                                <h3 class="ds-card__title mb-1">Masked-Piper: Masking personal identities in visual recordings while preserving multimodal information</h3>
+                                <p class="ds-card__text mb-2">Owoyele, B., Trujillo, J., de Melo, G., & Pouw, W.</p>
+                                <p class="ds-muted text-xs mb-4">SoftwareX, Volume 20, 2022</p>
                                 <div class="flex gap-2">
-                                    <a href="https://www.sciencedirect.com/science/article/pii/S2352711022001546" class="text-xs btn-secondary px-3 py-1">Paper</a>
+                                    <a href="https://www.sciencedirect.com/science/article/pii/S2352711022001546" class="ds-btn ds-btn--secondary ds-btn--sm">Paper</a>
                                 </div>
                             </div>
                         </div>
                     </div>
-                    <div class="border border-carbon-border bg-white p-6">
+                    <div class="ds-card">
                         <div class="flex items-start gap-4">
-                            <div class="w-10 h-10 bg-carbon-text text-white flex items-center justify-center flex-shrink-0 font-mono text-sm">
+                            <div class="ds-icon-box ds-icon-box--solid font-mono text-sm">
                                 2024
                             </div>
                             <div>
-                                <h3 class="font-semibold mb-1">MaskAnyone Toolkit: Offering Strategies for Minimizing Privacy Risks and Maximizing Utility in Audio-Visual Data Archiving</h3>
-                                <p class="text-sm text-carbon-text-secondary mb-2">Owoyele, B. A., Schilling, M., Sawahn, R., Kaemer, N., Zherebenkov, P., Verma, B., Pouw, W., & de Melo, G.</p>
-                                <p class="text-xs text-carbon-text-secondary mb-4">ICIS 2024 Proceedings</p>
+                                <h3 class="ds-card__title mb-1">MaskAnyone Toolkit: Offering Strategies for Minimizing Privacy Risks and Maximizing Utility in Audio-Visual Data Archiving</h3>
+                                <p class="ds-card__text mb-2">Owoyele, B. A., Schilling, M., Sawahn, R., Kaemer, N., Zherebenkov, P., Verma, B., Pouw, W., & de Melo, G.</p>
+                                <p class="ds-muted text-xs mb-4">ICIS 2024 Proceedings</p>
                                 <div class="flex gap-2">
-                                    <a href="https://aisel.aisnet.org/icis2024/adv_theory/adv_theory/1" class="text-xs btn-secondary px-3 py-1">Paper</a>
-                                    <a href="https://github.com/MaskAnyone/MaskAnyone" class="text-xs btn-secondary px-3 py-1">Code</a>
+                                    <a href="https://aisel.aisnet.org/icis2024/adv_theory/adv_theory/1" class="ds-btn ds-btn--secondary ds-btn--sm">Paper</a>
+                                    <a href="https://github.com/MaskAnyone/MaskAnyone" class="ds-btn ds-btn--secondary ds-btn--sm">Code</a>
                                 </div>
                             </div>
                         </div>
                     </div>
-                    <div class="border border-carbon-border bg-white p-6">
+                    <div class="ds-card">
                         <div class="flex items-start gap-4">
-                            <div class="w-10 h-10 bg-carbon-text text-white flex items-center justify-center flex-shrink-0 font-mono text-sm">
+                            <div class="ds-icon-box ds-icon-box--solid font-mono text-sm">
                                 2025
                             </div>
                             <div>
-                                <h3 class="font-semibold mb-1">MaskBench: Benchmarking Pose Estimation Under Privacy-Preserving Masking Conditions</h3>
-                                <p class="text-sm text-carbon-text-secondary mb-2">Benchmark site, videos and code</p>
-                                <p class="text-xs text-carbon-text-secondary mb-4">Results are reported in the MaskingOPS tutorial (preprint, 2026)</p>
+                                <h3 class="ds-card__title mb-1">MaskBench: Benchmarking Pose Estimation Under Privacy-Preserving Masking Conditions</h3>
+                                <p class="ds-card__text mb-2">Benchmark site, videos and code</p>
+                                <p class="ds-muted text-xs mb-4">Results are reported in the MaskingOPS tutorial (preprint, 2026)</p>
                                 <div class="flex gap-2">
-                                    <a href="https://maskbench.github.io/maskbench/" class="text-xs btn-secondary px-3 py-1">Benchmark site</a>
-                                    <a href="https://github.com/maskbench/maskbench" class="text-xs btn-secondary px-3 py-1">Code</a>
+                                    <a href="https://maskbench.github.io/maskbench/" class="ds-btn ds-btn--secondary ds-btn--sm">Benchmark site</a>
+                                    <a href="https://github.com/maskbench/maskbench" class="ds-btn ds-btn--secondary ds-btn--sm">Code</a>
                                 </div>
                             </div>
                         </div>
                     </div>
-                    <div class="border border-carbon-border bg-white p-6">
+                    <div class="ds-card">
                         <div class="flex items-start gap-4">
-                            <div class="w-10 h-10 bg-carbon-text text-white flex items-center justify-center flex-shrink-0 font-mono text-sm">
+                            <div class="ds-icon-box ds-icon-box--solid font-mono text-sm">
                                 2026
                             </div>
                             <div>
-                                <h3 class="font-semibold mb-1">MaskingOPS: A Tutorial for Navigating Video De-identification and Analytic Utility Workflows in Behavioral Research</h3>
-                                <p class="text-sm text-carbon-text-secondary mb-2">Owoyele, B.A., Schilling, M., Riedel, T., Shaikh, S., Zafari, Z., Pouw, W., &amp; de Melo, G.</p>
-                                <p class="text-xs text-carbon-text-secondary mb-4">Preprint on Zenodo. Paper in preparation.</p>
+                                <h3 class="ds-card__title mb-1">MaskingOPS: A Tutorial for Navigating Video De-identification and Analytic Utility Workflows in Behavioral Research</h3>
+                                <p class="ds-card__text mb-2">Owoyele, B.A., Schilling, M., Riedel, T., Shaikh, S., Zafari, Z., Pouw, W., &amp; de Melo, G.</p>
+                                <p class="ds-muted text-xs mb-4">Preprint on Zenodo. Paper in preparation.</p>
                                 <div class="flex gap-2">
-                                    <a href="https://doi.org/10.5281/zenodo.20624439" class="text-xs btn-secondary px-3 py-1">Preprint</a>
-                                    <a href="maskingops.html" class="text-xs btn-secondary px-3 py-1">Overview</a>
+                                    <a href="https://doi.org/10.5281/zenodo.20624439" class="ds-btn ds-btn--secondary ds-btn--sm">Preprint</a>
+                                    <a href="maskingops.html" class="ds-btn ds-btn--secondary ds-btn--sm">Overview</a>
                                 </div>
                             </div>
                         </div>
                     </div>
-                    <div class="border border-carbon-border bg-white p-6">
+                    <div class="ds-card">
                         <div class="flex items-start gap-4">
-                            <div class="w-10 h-10 bg-carbon-text text-white flex items-center justify-center flex-shrink-0 font-mono text-sm">
+                            <div class="ds-icon-box ds-icon-box--solid font-mono text-sm">
                                 2026
                             </div>
                             <div>
-                                <h3 class="font-semibold mb-1">An Open-Source Standardized Pipeline for Equitable Observations of Interactive Behavioral Dynamics: Theory-Driven Measurement, Analysis, and Masking</h3>
-                                <p class="text-sm text-carbon-text-secondary mb-2">Bia&#322;ek, A., Pouw, W., Trujillo, J., Hasselman, F., Owoyele, B. A., Siekiera, N., R&#261;czaszek-Leonardi, J., &amp; Wiltshire, T. J.</p>
-                                <p class="text-xs text-carbon-text-secondary mb-4">American Psychologist, 81(8), 1249&ndash;1264, 2026 &mdash; CV pipeline with the MaskingOPS-style layered masking and archiving workflow (Step 5)</p>
+                                <h3 class="ds-card__title mb-1">An Open-Source Standardized Pipeline for Equitable Observations of Interactive Behavioral Dynamics: Theory-Driven Measurement, Analysis, and Masking</h3>
+                                <p class="ds-card__text mb-2">Bia&#322;ek, A., Pouw, W., Trujillo, J., Hasselman, F., Owoyele, B. A., Siekiera, N., R&#261;czaszek-Leonardi, J., &amp; Wiltshire, T. J.</p>
+                                <p class="ds-muted text-xs mb-4">American Psychologist, 81(8), 1249&ndash;1264, 2026 &mdash; CV pipeline with the MaskingOPS-style layered masking and archiving workflow (Step 5)</p>
                                 <div class="flex gap-2">
-                                    <a href="https://doi.org/10.1037/amp0001718" class="text-xs btn-secondary px-3 py-1">Paper</a>
-                                    <a href="https://codeberg.org/wimpouw/InterPerDynPipeline" class="text-xs btn-secondary px-3 py-1">Code + Notebook</a>
+                                    <a href="https://doi.org/10.1037/amp0001718" class="ds-btn ds-btn--secondary ds-btn--sm">Paper</a>
+                                    <a href="https://codeberg.org/wimpouw/InterPerDynPipeline" class="ds-btn ds-btn--secondary ds-btn--sm">Code + Notebook</a>
                                 </div>
                             </div>
                         </div>
                     </div>
-                    <div class="border border-carbon-border bg-white p-6">
+                    <div class="ds-card">
                         <div class="flex items-start gap-4">
-                            <div class="w-10 h-10 bg-carbon-bg-hover text-carbon-text flex items-center justify-center flex-shrink-0 font-mono text-sm">
+                            <div class="ds-icon-box ds-card--tint font-mono text-sm">
                                 TBD
                             </div>
                             <div>
-                                <h3 class="font-semibold mb-1">SYNAPSIS Policy Paper: Privacy-Aware Audiovisual Data Sharing for SSH</h3>
-                                <p class="text-sm text-carbon-text-secondary mb-2">SYNAPSIS Consortium</p>
-                                <p class="text-xs text-carbon-text-secondary mb-4">In preparation</p>
-                                <span class="text-xs bg-carbon-bg-hover px-3 py-1">Coming 2027</span>
+                                <h3 class="ds-card__title mb-1">SYNAPSIS Policy Paper: Privacy-Aware Audiovisual Data Sharing for SSH</h3>
+                                <p class="ds-card__text mb-2">SYNAPSIS Consortium</p>
+                                <p class="ds-muted text-xs mb-4">In preparation</p>
+                                <span class="ds-tag">Coming 2027</span>
                             </div>
                         </div>
                     </div>
@@ -1034,155 +983,155 @@
 
         <!-- FAQ -->
         <!-- Further reading -->
-        <section id="further-reading" class="py-20 px-6">
-            <div class="container mx-auto max-w-5xl">
-                <div class="mb-12">
-                    <span class="text-xs font-mono uppercase tracking-widest text-carbon-text-secondary">Background</span>
-                    <h2 class="text-3xl font-semibold mt-4"><i class="fas fa-book-open mr-2"></i>Further reading</h2>
-                    <p class="text-sm text-carbon-text-secondary mt-4 max-w-2xl">
+        <section id="further-reading" class="ds-section">
+            <div class="ds-container">
+                <div class="ds-section__head">
+                    <span class="ds-label">Background</span>
+                    <h2 class="ds-h2"><i class="fas fa-book-open mr-2"></i>Further reading</h2>
+                    <p class="ds-muted ds-small max-w-2xl">
                         Papers on masking methods, what data remains usable after masking, and sharing sensitive
                         recordings. Each entry links to its DOI.
                     </p>
                 </div>
-                <div class="grid md:grid-cols-2 gap-6 items-start">
-                <div class="card bg-white p-6">
-                    <div class="flex items-center gap-3 mb-4">
-                        <div class="w-10 h-10 border border-carbon-border flex items-center justify-center">
+                <div class="ds-grid ds-grid--2 ds-grid--top">
+                <div class="ds-card">
+                    <div class="flex items-center gap-3 mb-2">
+                        <div class="ds-icon-box">
                             <i class="fas fa-user-shield"></i>
                         </div>
-                        <h3 class="font-semibold">De-identifying faces and bodies</h3>
+                        <h3 class="ds-card__title">De-identifying faces and bodies</h3>
                     </div>
                     <ul>
                         <li class="py-3 border-b border-carbon-border last:border-0">
                             <a href="https://doi.org/10.1109/wacv56688.2023.00138" class="group block">
                                 <span class="text-sm font-medium group-hover:underline">DeepPrivacy2: Towards realistic full-body anonymization</span>
-                                <span class="block text-xs text-carbon-text-secondary mt-1">Hukkelås &amp; Lindseth (2023) &nbsp;·&nbsp; <span class="font-mono">10.1109/wacv56688.2023.00138</span></span>
+                                <span class="block text-xs ds-muted mt-1">Hukkelås &amp; Lindseth (2023) &nbsp;·&nbsp; <span class="font-mono">10.1109/wacv56688.2023.00138</span></span>
                             </a>
                         </li>
                         <li class="py-3 border-b border-carbon-border last:border-0">
                             <a href="https://doi.org/10.1109/ICCV.2019.00947" class="group block">
                                 <span class="text-sm font-medium group-hover:underline">Live Face De-Identification in Video</span>
-                                <span class="block text-xs text-carbon-text-secondary mt-1">Gafni, Wolf &amp; Taigman (2019) &nbsp;·&nbsp; <span class="font-mono">10.1109/ICCV.2019.00947</span></span>
+                                <span class="block text-xs ds-muted mt-1">Gafni, Wolf &amp; Taigman (2019) &nbsp;·&nbsp; <span class="font-mono">10.1109/ICCV.2019.00947</span></span>
                             </a>
                         </li>
                         <li class="py-3 border-b border-carbon-border last:border-0">
                             <a href="https://doi.org/10.48550/arxiv.1902.06967" class="group block">
                                 <span class="text-sm font-medium group-hover:underline">Evaluating the Effectiveness of Automated Identity Masking Methods</span>
-                                <span class="block text-xs text-carbon-text-secondary mt-1">Orsten-Hooge et al. (2019) &nbsp;·&nbsp; <span class="font-mono">10.48550/arxiv.1902.06967</span></span>
+                                <span class="block text-xs ds-muted mt-1">Orsten-Hooge et al. (2019) &nbsp;·&nbsp; <span class="font-mono">10.48550/arxiv.1902.06967</span></span>
                             </a>
                         </li>
                         <li class="py-3 border-b border-carbon-border last:border-0">
                             <a href="https://doi.org/10.1016/j.softx.2022.101236" class="group block">
                                 <span class="text-sm font-medium group-hover:underline">Masked-Piper: Masking personal identities while preserving multimodal information</span>
-                                <span class="block text-xs text-carbon-text-secondary mt-1">Owoyele, Trujillo, de Melo &amp; Pouw (2022) &nbsp;·&nbsp; <span class="font-mono">10.1016/j.softx.2022.101236</span></span>
+                                <span class="block text-xs ds-muted mt-1">Owoyele, Trujillo, de Melo &amp; Pouw (2022) &nbsp;·&nbsp; <span class="font-mono">10.1016/j.softx.2022.101236</span></span>
                             </a>
                         </li>
                     </ul>
                 </div>
-                <div class="card bg-white p-6">
-                    <div class="flex items-center gap-3 mb-4">
-                        <div class="w-10 h-10 border border-carbon-border flex items-center justify-center">
+                <div class="ds-card">
+                    <div class="flex items-center gap-3 mb-2">
+                        <div class="ds-icon-box">
                             <i class="fas fa-person-running"></i>
                         </div>
-                        <h3 class="font-semibold">Movement data after masking</h3>
+                        <h3 class="ds-card__title">Movement data after masking</h3>
                     </div>
                     <ul>
                         <li class="py-3 border-b border-carbon-border last:border-0">
                             <a href="https://doi.org/10.3758/s13428-024-02546-6" class="group block">
                                 <span class="text-sm font-medium group-hover:underline">How accurately can we estimate spontaneous body kinematics from video recordings?</span>
-                                <span class="block text-xs text-carbon-text-secondary mt-1">Koul &amp; Novembre (2025) &nbsp;·&nbsp; <span class="font-mono">10.3758/s13428-024-02546-6</span></span>
+                                <span class="block text-xs ds-muted mt-1">Koul &amp; Novembre (2025) &nbsp;·&nbsp; <span class="font-mono">10.3758/s13428-024-02546-6</span></span>
                             </a>
                         </li>
                         <li class="py-3 border-b border-carbon-border last:border-0">
                             <a href="https://doi.org/10.3758/s13428-019-01271-9" class="group block">
                                 <span class="text-sm font-medium group-hover:underline">The quantification of gesture&ndash;speech synchrony: A tutorial and validation</span>
-                                <span class="block text-xs text-carbon-text-secondary mt-1">Pouw, Trujillo &amp; Dixon (2020) &nbsp;·&nbsp; <span class="font-mono">10.3758/s13428-019-01271-9</span></span>
+                                <span class="block text-xs ds-muted mt-1">Pouw, Trujillo &amp; Dixon (2020) &nbsp;·&nbsp; <span class="font-mono">10.3758/s13428-019-01271-9</span></span>
                             </a>
                         </li>
                         <li class="py-3 border-b border-carbon-border last:border-0">
                             <a href="https://doi.org/10.31234/osf.io/psg5f_v1" class="group block">
                                 <span class="text-sm font-medium group-hover:underline">EnvisionHGdetector: Co-speech gesture detection and kinematic analysis</span>
-                                <span class="block text-xs text-carbon-text-secondary mt-1">Pouw et al. (2025) &nbsp;·&nbsp; <span class="font-mono">10.31234/osf.io/psg5f_v1</span></span>
+                                <span class="block text-xs ds-muted mt-1">Pouw et al. (2025) &nbsp;·&nbsp; <span class="font-mono">10.31234/osf.io/psg5f_v1</span></span>
                             </a>
                         </li>
                         <li class="py-3 border-b border-carbon-border last:border-0">
                             <a href="https://doi.org/10.3390/s21217315" class="group block">
                                 <span class="text-sm font-medium group-hover:underline">Applications of Pose Estimation in Human Health and Performance</span>
-                                <span class="block text-xs text-carbon-text-secondary mt-1">Stenum et al. (2021) &nbsp;·&nbsp; <span class="font-mono">10.3390/s21217315</span></span>
+                                <span class="block text-xs ds-muted mt-1">Stenum et al. (2021) &nbsp;·&nbsp; <span class="font-mono">10.3390/s21217315</span></span>
                             </a>
                         </li>
                         <li class="py-3 border-b border-carbon-border last:border-0">
                             <a href="https://doi.org/10.3758/s13428-025-02816-x" class="group block">
                                 <span class="text-sm font-medium group-hover:underline">Automatic infant 2D pose estimation: Comparing seven deep neural networks</span>
-                                <span class="block text-xs text-carbon-text-secondary mt-1">Gama et al. (2025) &nbsp;·&nbsp; <span class="font-mono">10.3758/s13428-025-02816-x</span></span>
+                                <span class="block text-xs ds-muted mt-1">Gama et al. (2025) &nbsp;·&nbsp; <span class="font-mono">10.3758/s13428-025-02816-x</span></span>
                             </a>
                         </li>
                     </ul>
                 </div>
-                <div class="card bg-white p-6">
-                    <div class="flex items-center gap-3 mb-4">
-                        <div class="w-10 h-10 border border-carbon-border flex items-center justify-center">
+                <div class="ds-card">
+                    <div class="flex items-center gap-3 mb-2">
+                        <div class="ds-icon-box">
                             <i class="fas fa-scale-balanced"></i>
                         </div>
-                        <h3 class="font-semibold">Sharing sensitive recordings</h3>
+                        <h3 class="ds-card__title">Sharing sensitive recordings</h3>
                     </div>
                     <ul>
                         <li class="py-3 border-b border-carbon-border last:border-0">
                             <a href="https://doi.org/10.1038/sdata.2016.18" class="group block">
                                 <span class="text-sm font-medium group-hover:underline">The FAIR Guiding Principles for scientific data management and stewardship</span>
-                                <span class="block text-xs text-carbon-text-secondary mt-1">Wilkinson et al. (2016) &nbsp;·&nbsp; <span class="font-mono">10.1038/sdata.2016.18</span></span>
+                                <span class="block text-xs ds-muted mt-1">Wilkinson et al. (2016) &nbsp;·&nbsp; <span class="font-mono">10.1038/sdata.2016.18</span></span>
                             </a>
                         </li>
                         <li class="py-3 border-b border-carbon-border last:border-0">
                             <a href="https://doi.org/10.1016/j.isci.2023.106348" class="group block">
                                 <span class="text-sm font-medium group-hover:underline">Open video data sharing in developmental science and clinical practice</span>
-                                <span class="block text-xs text-carbon-text-secondary mt-1">Marschik et al. (2023) &nbsp;·&nbsp; <span class="font-mono">10.1016/j.isci.2023.106348</span></span>
+                                <span class="block text-xs ds-muted mt-1">Marschik et al. (2023) &nbsp;·&nbsp; <span class="font-mono">10.1016/j.isci.2023.106348</span></span>
                             </a>
                         </li>
                         <li class="py-3 border-b border-carbon-border last:border-0">
                             <a href="https://doi.org/10.1002/eahr.500205" class="group block">
                                 <span class="text-sm font-medium group-hover:underline">Should Researchers Destroy Audio or Video Recordings?</span>
-                                <span class="block text-xs text-carbon-text-secondary mt-1">Resnik, Antes &amp; Mozersky (2024) &nbsp;·&nbsp; <span class="font-mono">10.1002/eahr.500205</span></span>
+                                <span class="block text-xs ds-muted mt-1">Resnik, Antes &amp; Mozersky (2024) &nbsp;·&nbsp; <span class="font-mono">10.1002/eahr.500205</span></span>
                             </a>
                         </li>
                         <li class="py-3 border-b border-carbon-border last:border-0">
                             <a href="https://doi.org/10.1515/lingvan-2022-0017" class="group block">
                                 <span class="text-sm font-medium group-hover:underline">The Red Hen Anonymizer and Protocol for de-identifying audiovisual data</span>
-                                <span class="block text-xs text-carbon-text-secondary mt-1">Khasbage et al. (2022) &nbsp;·&nbsp; <span class="font-mono">10.1515/lingvan-2022-0017</span></span>
+                                <span class="block text-xs ds-muted mt-1">Khasbage et al. (2022) &nbsp;·&nbsp; <span class="font-mono">10.1515/lingvan-2022-0017</span></span>
                             </a>
                         </li>
                         <li class="py-3 border-b border-carbon-border last:border-0">
                             <a href="https://doi.org/10.1038/s41562-017-0128" class="group block">
                                 <span class="text-sm font-medium group-hover:underline">Video can make behavioural science more reproducible</span>
-                                <span class="block text-xs text-carbon-text-secondary mt-1">Gilmore &amp; Adolph (2017) &nbsp;·&nbsp; <span class="font-mono">10.1038/s41562-017-0128</span></span>
+                                <span class="block text-xs ds-muted mt-1">Gilmore &amp; Adolph (2017) &nbsp;·&nbsp; <span class="font-mono">10.1038/s41562-017-0128</span></span>
                             </a>
                         </li>
                         <li class="py-3 border-b border-carbon-border last:border-0">
                             <a href="https://doi.org/10.1111/bjso.12568" class="group block">
                                 <span class="text-sm font-medium group-hover:underline">&lsquo;One size doesn&rsquo;t fit all&rsquo;: Tailoring open science to interaction analysis</span>
-                                <span class="block text-xs text-carbon-text-secondary mt-1">Huma &amp; Joyce (2022) &nbsp;·&nbsp; <span class="font-mono">10.1111/bjso.12568</span></span>
+                                <span class="block text-xs ds-muted mt-1">Huma &amp; Joyce (2022) &nbsp;·&nbsp; <span class="font-mono">10.1111/bjso.12568</span></span>
                             </a>
                         </li>
                     </ul>
                 </div>
-                <div class="card bg-white p-6">
-                    <div class="flex items-center gap-3 mb-4">
-                        <div class="w-10 h-10 border border-carbon-border flex items-center justify-center">
+                <div class="ds-card">
+                    <div class="flex items-center gap-3 mb-2">
+                        <div class="ds-icon-box">
                             <i class="fas fa-diagram-project"></i>
                         </div>
-                        <h3 class="font-semibold">Multimodal corpora and open pipelines</h3>
+                        <h3 class="ds-card__title">Multimodal corpora and open pipelines</h3>
                     </div>
                     <ul>
                         <li class="py-3 border-b border-carbon-border last:border-0">
                             <a href="https://doi.org/10.1016/j.neuroimage.2022.119734" class="group block">
                                 <span class="text-sm font-medium group-hover:underline">The CABB dataset: A multimodal corpus of communicative interactions</span>
-                                <span class="block text-xs text-carbon-text-secondary mt-1">Eijk et al. (2022) &nbsp;·&nbsp; <span class="font-mono">10.1016/j.neuroimage.2022.119734</span></span>
+                                <span class="block text-xs ds-muted mt-1">Eijk et al. (2022) &nbsp;·&nbsp; <span class="font-mono">10.1016/j.neuroimage.2022.119734</span></span>
                             </a>
                         </li>
                         <li class="py-3 border-b border-carbon-border last:border-0">
                             <a href="https://doi.org/10.31234/osf.io/ajks6_v2" class="group block">
                                 <span class="text-sm font-medium group-hover:underline">An Open-Source Standardized Pipeline for Equitable Observations of Interactive Behavioural Dynamics</span>
-                                <span class="block text-xs text-carbon-text-secondary mt-1">Bia&lstrok;ek et al. (2025) &nbsp;·&nbsp; <span class="font-mono">10.31234/osf.io/ajks6_v2</span></span>
+                                <span class="block text-xs ds-muted mt-1">Bia&lstrok;ek et al. (2025) &nbsp;·&nbsp; <span class="font-mono">10.31234/osf.io/ajks6_v2</span></span>
                             </a>
                         </li>
                     </ul>
@@ -1191,69 +1140,69 @@
             </div>
         </section>
 
-        <section id="faq" class="py-20 px-6">
-            <div class="container mx-auto max-w-5xl">
-                <div class="mb-12">
-                    <span class="text-xs font-mono uppercase tracking-widest text-carbon-text-secondary">Help</span>
-                    <h2 class="text-3xl font-semibold mt-4"><i class="fas fa-circle-question mr-2"></i>Frequently asked questions</h2>
+        <section id="faq" class="ds-section">
+            <div class="ds-container">
+                <div class="ds-section__head">
+                    <span class="ds-label">Help</span>
+                    <h2 class="ds-h2"><i class="fas fa-circle-question mr-2"></i>Frequently asked questions</h2>
                 </div>
-                <div class="space-y-4">
-                    <details class="border border-carbon-border bg-white">
-                        <summary class="p-6 cursor-pointer font-medium flex items-center justify-between">
+                <div class="ds-stack">
+                    <details class="faq-item">
+                        <summary class="cursor-pointer font-medium flex items-center justify-between">
                             <span>What video formats are supported?</span>
                             <i class="fas fa-chevron-down transition-transform"></i>
                         </summary>
-                        <div class="px-6 pb-6 text-sm text-carbon-text-secondary">
+                        <div class="ds-card__text">
                             MP4, AVI, MOV and MKV. The maximum upload size depends on the instance (the standard configuration allows up to 2 GB per video). For many videos at once, run MaskAnyone locally with its command-line interface.
                         </div>
                     </details>
-                    <details class="border border-carbon-border bg-white">
-                        <summary class="p-6 cursor-pointer font-medium flex items-center justify-between">
+                    <details class="faq-item">
+                        <summary class="cursor-pointer font-medium flex items-center justify-between">
                             <span>How long does processing take?</span>
                             <i class="fas fa-chevron-down transition-transform"></i>
                         </summary>
-                        <div class="px-6 pb-6 text-sm text-carbon-text-secondary">
+                        <div class="ds-card__text">
                             It depends on video length, resolution, masking method and hardware. With a GPU, expect several minutes per minute of video. The job list in MaskAnyone shows when a job is done.
                         </div>
                     </details>
-                    <details class="border border-carbon-border bg-white">
-                        <summary class="p-6 cursor-pointer font-medium flex items-center justify-between">
+                    <details class="faq-item">
+                        <summary class="cursor-pointer font-medium flex items-center justify-between">
                             <span>Is my data secure during processing?</span>
                             <i class="fas fa-chevron-down transition-transform"></i>
                         </summary>
-                        <div class="px-6 pb-6 text-sm text-carbon-text-secondary">
+                        <div class="ds-card__text">
                             On a hosted instance, videos are sent over HTTPS and processed on the hosting university's servers in the Netherlands (currently Radboud University's Ponyland), with no cloud service or third party. Other users cannot see your uploads; administrators can. Uploads are not yet deleted automatically, so delete them when you are done. If your video may not leave your computer, run MaskAnyone or Masking Lite locally. GDPR compliance depends on your legal basis and your institution's approval, not on the tool alone.
                         </div>
                     </details>
-                    <details class="border border-carbon-border bg-white">
-                        <summary class="p-6 cursor-pointer font-medium flex items-center justify-between">
+                    <details class="faq-item">
+                        <summary class="cursor-pointer font-medium flex items-center justify-between">
                             <span>Can I use the tools for commercial purposes?</span>
                             <i class="fas fa-chevron-down transition-transform"></i>
                         </summary>
-                        <div class="px-6 pb-6 text-sm text-carbon-text-secondary">
+                        <div class="ds-card__text">
                             The tools are made for academic research. Commercial use depends on each tool's licence; see its repository, or contact us.
                         </div>
                     </details>
-                    <details class="border border-carbon-border bg-white">
-                        <summary class="p-6 cursor-pointer font-medium flex items-center justify-between">
+                    <details class="faq-item">
+                        <summary class="cursor-pointer font-medium flex items-center justify-between">
                             <span>How do I cite SYNAPSIS and its tools?</span>
                             <i class="fas fa-chevron-down transition-transform"></i>
                         </summary>
-                        <div class="px-6 pb-6 text-sm text-carbon-text-secondary">
+                        <div class="ds-card__text">
                             <p class="mb-2">Cite the tool you used, and the SYNAPSIS project where relevant:</p>
-                            <div class="bg-carbon-bg-hover p-4 font-mono text-xs space-y-3">
+                            <div class="ds-pre space-y-3">
                                 <p>MaskAnyone: Owoyele, B. A., Schilling, M., Sawahn, R., Kaemer, N., Zherebenkov, P., Verma, B., Pouw, W., &amp; de Melo, G. (2024). MaskAnyone Toolkit: Offering strategies for minimizing privacy risks and maximizing utility in audio-visual data archiving. https://hdl.handle.net/2066/311609</p>
                                 <p>Masked-Piper: Owoyele, B., Trujillo, J., de Melo, G., &amp; Pouw, W. (2022). Masked-Piper: Masking personal identities in visual recordings while preserving multimodal information. SoftwareX. https://doi.org/10.1016/j.softx.2022.101236</p>
                                 <p>SYNAPSIS project: Dingemanse, M., Slouwerhof, I., van den Heuvel, H., Huma, B., Trujillo, J., Pouw, W., &amp; Owoyele, B. (2025). Project Proposal &ndash; SYNAPSIS: Synergy Network and Platform for Integrating Audiovisual Data Archiving and Stewardship in Social Sciences and Humanities. Zenodo. https://doi.org/10.5281/zenodo.16996002</p>
                             </div>
                         </div>
                     </details>
-                    <details class="border border-carbon-border bg-white">
-                        <summary class="p-6 cursor-pointer font-medium flex items-center justify-between">
+                    <details class="faq-item">
+                        <summary class="cursor-pointer font-medium flex items-center justify-between">
                             <span>What if I need help with a specific use case?</span>
                             <i class="fas fa-chevron-down transition-transform"></i>
                         </summary>
-                        <div class="px-6 pb-6 text-sm text-carbon-text-secondary">
+                        <div class="ds-card__text">
                             Ask your local data steward or contact the SYNAPSIS team. We advise on complex use cases and can set up workflows for institutional pilots.
                         </div>
                     </details>
@@ -1262,16 +1211,16 @@
         </section>
 
         <!-- Contact Support -->
-        <section class="py-20 px-6 bg-carbon-bg-hover border-y border-carbon-border">
-            <div class="container mx-auto max-w-5xl text-center">
-                <h2 class="text-3xl font-semibold mb-4"><i class="fas fa-envelope mr-2"></i>Contact</h2>
-                <p class="text-carbon-text-secondary mb-8 max-w-xl mx-auto">Email us about technical questions, use cases or institutional partnerships.</p>
+        <section class="ds-section ds-section--tint">
+            <div class="ds-container text-center">
+                <h2 class="ds-h2 mb-4"><i class="fas fa-envelope mr-2"></i>Contact</h2>
+                <p class="ds-muted mb-8 max-w-xl mx-auto">Email us about technical questions, use cases or institutional partnerships.</p>
                 <div class="flex flex-wrap justify-center gap-4">
-                    <a href="mailto:contact@synapsismasking.org" class="btn-primary px-6 py-3 font-medium">
-                        <i class="fas fa-envelope mr-2"></i> Contact Support
+                    <a href="mailto:contact@synapsismasking.org" class="ds-btn ds-btn--primary">
+                        <i class="fas fa-envelope"></i> Contact Support
                     </a>
-                    <a href="https://github.com/MaskAnyone/MaskAnyone/issues" class="btn-secondary px-6 py-3 font-medium">
-                        <i class="fab fa-github mr-2"></i> Report Issue
+                    <a href="https://github.com/MaskAnyone/MaskAnyone/issues" class="ds-btn ds-btn--secondary">
+                        <i class="fab fa-github"></i> Report Issue
                     </a>
                 </div>
             </div>
@@ -1279,24 +1228,43 @@
     </main>
 
     <!-- Footer -->
-    <footer class="border-t border-carbon-border py-12 px-6">
-        <div class="container mx-auto max-w-5xl">
-            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-8">
-                <div>
-                    <div class="font-semibold text-lg mb-2">SYNAPSIS</div>
-                    <div class="text-sm text-carbon-text-secondary">
-                        Funded by NWO TDCC-SSH
-                    </div>
+    <footer class="ds-footer">
+        <div class="ds-container">
+            <div class="ds-footer__inner">
+                <div class="ds-footer__brand">
+                    <div class="ds-brand"><img src="logo-mark.svg" alt="" class="ds-brand__logo">SYNAPSIS</div>
+                    <p>Masking tools, training and infrastructure for audiovisual research data. Funded by <a href="https://www.nwo.nl/en/projects/zazlb40252">NWO</a> through <a href="https://tdcc.nl/tdcc-ssh-challenge-projects/synapsis/">TDCC-SSH</a>.</p>
                 </div>
-                <div class="flex gap-8">
-                    <a href="index.html" class="text-sm text-carbon-text-secondary hover:text-carbon-text">Home</a>
-                    <a href="tools.html" class="text-sm text-carbon-text-secondary hover:text-carbon-text">Tools</a>
-                    <a href="training.html" class="text-sm text-carbon-text-secondary hover:text-carbon-text">Training</a>
-                    <a href="https://github.com/MaskAnyone/MaskAnyone" class="text-sm text-carbon-text-secondary hover:text-carbon-text">GitHub</a>
+                <div>
+                    <p class="ds-footer__title">Site</p>
+                    <ul class="ds-footer__links">
+                        <li><a href="start.html">Start here</a></li>
+                        <li><a href="tools.html">Tools</a></li>
+                        <li><a href="training.html">Training</a></li>
+                        <li><a href="resources.html">Resources</a></li>
+                        <li><a href="press.html">Roadmap</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <p class="ds-footer__title">Project</p>
+                    <ul class="ds-footer__links">
+                        <li><a href="network.html">Network</a></li>
+                        <li><a href="guides/index.html">Setup guides</a></li>
+                        <li><a href="terms.html">Terms of use</a></li>
+                        <li><a href="https://zenodo.org/records/16996002">Zenodo</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <p class="ds-footer__title">Code and contact</p>
+                    <ul class="ds-footer__links">
+                        <li><a href="https://github.com/MaskAnyone/MaskAnyone"><i class="fab fa-github" aria-hidden="true"></i>MaskAnyone</a></li>
+                        <li><a href="https://github.com/maskbench/maskbench"><i class="fab fa-github" aria-hidden="true"></i>MaskBench</a></li>
+                        <li><a href="mailto:contact@synapsismasking.org"><i class="fas fa-envelope" aria-hidden="true"></i>contact@synapsismasking.org</a></li>
+                    </ul>
                 </div>
             </div>
-            <div class="mt-8 pt-8 border-t border-carbon-border text-sm text-carbon-text-secondary">
-                © 2026 SYNAPSIS Project. Radboud University. Use of this site's content for AI/ML training is not permitted (text-and-data-mining rights reserved, EU Directive 2019/790 Art. 4(3)).
+            <div class="ds-footer__bottom">
+                &copy; 2026 SYNAPSIS Project &middot; Radboud University. Use of this site's content for AI/ML training is not permitted (text-and-data-mining rights reserved, EU Directive 2019/790 Art. 4(3)).
             </div>
         </div>
     </footer>

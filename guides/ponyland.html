@@ -67,6 +67,7 @@
     </style>
     <meta name="tdm-reservation" content="1">
     <link rel="stylesheet" href="../brand.css">
+    <link rel="stylesheet" href="../ds/ds.css">
     <meta name="description" content="Getting started with MaskAnyone on Ponyland, the Radboud University compute cluster: access, setup and your first masking job.">
     <link rel="canonical" href="https://synapsismasking.org/guides/ponyland.html">
     <meta property="og:type" content="website">
@@ -78,20 +79,30 @@
     <meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
-    <header class="border-b border-carbon-border sticky top-0 z-50" style="background: var(--color-bg);">
-        <div class="container mx-auto max-w-5xl px-6 py-4 flex items-center justify-between">
-            <a href="../index.html" class="flex items-center gap-2 text-xl font-semibold tracking-tight">SYNAPSIS</a>
-            <nav class="hidden md:flex gap-6 items-center">
-                <a href="../index.html" class="text-sm font-medium text-carbon-text-secondary hover:text-carbon-text">Home</a>
-                <a href="../start.html" class="text-sm font-medium border-b-2 border-carbon-text pb-1">Start here</a>
-                <a href="../tools.html" class="text-sm font-medium text-carbon-text-secondary hover:text-carbon-text">Tools</a>
-                <a href="../training.html" class="text-sm font-medium text-carbon-text-secondary hover:text-carbon-text">Training</a>
-                <a href="../resources.html" class="text-sm font-medium text-carbon-text-secondary hover:text-carbon-text">Resources</a>
-                <button onclick="toggleTheme()" class="theme-toggle" title="Toggle dark mode">
-                    <i class="fas fa-moon"></i><i class="fas fa-sun"></i>
-                </button>
+    <header class="ds-header">
+        <div class="ds-container ds-header__inner">
+            <a href="../index.html" class="ds-brand"><img src="../logo-mark.svg" alt="" class="ds-brand__logo">SYNAPSIS</a>
+            <nav class="ds-nav" aria-label="Main">
+                <a href="../index.html" class="ds-nav__link">Home</a>
+                <a href="../start.html" class="ds-nav__link">Start here</a>
+                <a href="../tools.html" class="ds-nav__link" aria-current="page">Tools</a>
+                <a href="../training.html" class="ds-nav__link">Training</a>
+                <a href="../resources.html" class="ds-nav__link">Resources</a>
+                <a href="../press.html" class="ds-nav__link">Roadmap</a>
             </nav>
+            <div class="ds-header__actions">
+                <button type="button" onclick="toggleTheme()" class="ds-icon-btn theme-toggle" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="fas fa-moon"></i><i class="fas fa-sun"></i></button>
+                <button type="button" onclick="toggleMobileMenu()" class="ds-icon-btn ds-menu-btn" aria-label="Open menu" aria-controls="mobile-menu"><i class="fas fa-bars"></i></button>
+            </div>
         </div>
+        <nav id="mobile-menu" class="ds-mobile-menu hidden" aria-label="Main (mobile)">
+            <a href="../index.html">Home</a>
+            <a href="../start.html">Start here</a>
+            <a href="../tools.html" aria-current="page">Tools</a>
+            <a href="../training.html">Training</a>
+            <a href="../resources.html">Resources</a>
+            <a href="../press.html">Roadmap</a>
+        </nav>
     </header>
 
     <main class="container mx-auto max-w-5xl px-6 py-12">
@@ -305,16 +316,45 @@
         </div>
     </main>
 
-    <footer class="border-t border-carbon-border py-12 px-6 mt-16">
-        <div class="container mx-auto max-w-5xl flex flex-col md:flex-row justify-between gap-6 text-sm text-carbon-text-secondary">
-            <div>&copy; 2026 SYNAPSIS Project &middot; Radboud University</div>
-            <div class="flex gap-6">
-                <a href="../start.html" class="hover:text-carbon-text">Start here</a>
-                <a href="../resources.html" class="hover:text-carbon-text">Resources</a>
-                <a href="https://github.com/MaskAnyone/MaskAnyone" class="hover:text-carbon-text">GitHub</a>
+    <footer class="ds-footer">
+        <div class="ds-container">
+            <div class="ds-footer__inner">
+                <div class="ds-footer__brand">
+                    <div class="ds-brand"><img src="../logo-mark.svg" alt="" class="ds-brand__logo">SYNAPSIS</div>
+                    <p>Masking tools, training and infrastructure for audiovisual research data. Funded by <a href="https://www.nwo.nl/en/projects/zazlb40252">NWO</a> through <a href="https://tdcc.nl/tdcc-ssh-challenge-projects/synapsis/">TDCC-SSH</a>.</p>
+                </div>
+                <div>
+                    <p class="ds-footer__title">Site</p>
+                    <ul class="ds-footer__links">
+                        <li><a href="../start.html">Start here</a></li>
+                        <li><a href="../tools.html">Tools</a></li>
+                        <li><a href="../training.html">Training</a></li>
+                        <li><a href="../resources.html">Resources</a></li>
+                        <li><a href="../press.html">Roadmap</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <p class="ds-footer__title">Project</p>
+                    <ul class="ds-footer__links">
+                        <li><a href="../network.html">Network</a></li>
+                        <li><a href="../guides/index.html">Setup guides</a></li>
+                        <li><a href="../terms.html">Terms of use</a></li>
+                        <li><a href="https://zenodo.org/records/16996002">Zenodo</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <p class="ds-footer__title">Code and contact</p>
+                    <ul class="ds-footer__links">
+                        <li><a href="https://github.com/MaskAnyone/MaskAnyone"><i class="fab fa-github" aria-hidden="true"></i>MaskAnyone</a></li>
+                        <li><a href="https://github.com/maskbench/maskbench"><i class="fab fa-github" aria-hidden="true"></i>MaskBench</a></li>
+                        <li><a href="mailto:contact@synapsismasking.org"><i class="fas fa-envelope" aria-hidden="true"></i>contact@synapsismasking.org</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="ds-footer__bottom">
+                &copy; 2026 SYNAPSIS Project &middot; Radboud University. Use of this site's content for AI/ML training is not permitted (text-and-data-mining rights reserved, EU Directive 2019/790 Art. 4(3)).
             </div>
         </div>
-            <div class="mt-8 pt-6 border-t border-carbon-border text-xs text-carbon-text-secondary">© 2026 SYNAPSIS. Use of this site's content for AI/ML training is not permitted (text-and-data-mining rights reserved, EU Directive 2019/790 Art. 4(3)).</div>
     </footer>
 <script data-goatcounter="https://synapsis-masking.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>

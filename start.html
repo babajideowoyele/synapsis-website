@@ -36,71 +36,36 @@
         }
     </script>
     <style>
-        body { font-family: 'Source Sans 3', sans-serif; background-color: var(--color-bg); color: var(--color-text); }
+        /* Header (shared header comes later) */
         .accent-bar { height: 3px; background: var(--color-accent); }
         .nav-link { position: relative; padding-bottom: 4px; }
         .nav-link::after { content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 2px; background: var(--color-accent); transition: width .2s ease; }
         .nav-link:hover::after { width: 100%; }
-        .btn-primary { background: var(--color-accent); color: var(--color-inverse); transition: all .15s ease; }
-        .btn-primary:hover { background: var(--color-accent-hover); }
-        .btn-secondary { background: var(--color-bg); color: var(--color-text); border: 1px solid var(--color-accent); transition: all .15s ease; }
-        .btn-secondary:hover { background: var(--color-bg-hover); }
 
-        /* ── Route chooser cards ── */
-        .route-card {
-            border: 1px solid var(--color-border);
-            padding: 22px 22px 20px;
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-            text-decoration: none;
-            color: var(--color-text);
-            background: var(--color-bg);
-            transition: border-color .15s ease, transform .15s ease, box-shadow .15s ease;
-        }
-        .route-card:hover { border-color: var(--color-text); transform: translateY(-2px); box-shadow: 0 6px 18px rgba(0,0,0,.08); }
-        .route-num { font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: .1em; color: var(--color-text-secondary); }
-        .route-card h3 { font-weight: 600; font-size: 1.05rem; line-height: 1.35; }
-        .route-card p { font-size: 13px; color: var(--color-text-secondary); line-height: 1.55; }
-        .route-card .go { margin-top: auto; padding-top: 10px; font-size: 12px; font-family: 'IBM Plex Mono', monospace; text-transform: uppercase; letter-spacing: .06em; }
+        /* DS-CANDIDATE: section-divider (detail section with a rule above and anchor offset) */
+        .route-detail { border-top: 1px solid var(--ds-border); padding-top: var(--ds-space-7); margin-top: var(--ds-space-7); scroll-margin-top: 90px; }
 
-        /* ── Detail sections ── */
-        .route-detail { border-top: 1px solid var(--color-border); padding-top: 3rem; margin-top: 3rem; scroll-margin-top: 90px; }
-        .kicker { font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--color-text-secondary); }
-        .pill { display: inline-block; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: .04em; text-transform: uppercase; padding: 3px 9px; border: 1px solid var(--color-border); color: var(--color-text-secondary); }
-        .pill-live { border-color: #198038; color: #198038; }
-        .pill-pilot { border-color: #8a3ffc; color: #8a3ffc; }
-        .pill-soon { border-color: #b28600; color: #b28600; }
-        html.dark .pill-live { border-color: #42be65; color: #42be65; }
-        html.dark .pill-pilot { border-color: #be95ff; color: #be95ff; }
-        html.dark .pill-soon { border-color: #f1c21b; color: #f1c21b; }
-
-        .pc-list { list-style: none; padding: 0; margin: 0; font-size: 14px; line-height: 1.5; }
-        .pc-list li { display: flex; gap: 10px; padding: 7px 0; border-bottom: 1px solid var(--color-border); }
+        /* DS-CANDIDATE: pros-cons list */
+        .pc-list { list-style: none; padding: 0; margin: 0; font-size: var(--ds-text-sm); line-height: 1.5; }
+        .pc-list li { display: flex; gap: 10px; padding: 7px 0; border-bottom: 1px solid var(--ds-border); }
         .pc-list li:last-child { border-bottom: none; }
         .pc-list i { flex-shrink: 0; margin-top: 4px; font-size: 12px; }
-        .pro i { color: #198038; }
-        .con i { color: #b28600; }
-        html.dark .pro i { color: #42be65; }
-        html.dark .con i { color: #f1c21b; }
+        .pro i { color: var(--ds-success); }
+        .con i { color: var(--ds-warning); }
 
-        .spec { border: 1px solid var(--color-border); }
-        .spec div { padding: 12px 16px; border-bottom: 1px solid var(--color-border); font-size: 14px; }
+        /* DS-CANDIDATE: spec-list (key above value, stacked rows in one box) */
+        .spec { border: 1px solid var(--ds-border); border-radius: var(--ds-radius); }
+        .spec div { padding: var(--ds-space-3) var(--ds-space-4); border-bottom: 1px solid var(--ds-border); font-size: var(--ds-text-sm); }
         .spec div:last-child { border-bottom: none; }
-        .spec .k { font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--color-text-secondary); display: block; margin-bottom: 3px; }
+        .spec .k { font-family: var(--ds-font-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--ds-text-2); display: block; margin-bottom: 3px; }
 
-        .table-wrap { overflow-x: auto; border: 1px solid var(--color-border); }
-        table.compare { border-collapse: collapse; width: 100%; font-size: 14px; min-width: 720px; }
-        table.compare th, table.compare td { border-bottom: 1px solid var(--color-border); border-right: 1px solid var(--color-border); padding: 11px 14px; text-align: left; vertical-align: top; }
-        table.compare th:last-child, table.compare td:last-child { border-right: none; }
-        table.compare thead th { background: var(--color-bg-hover); font-weight: 600; }
-        table.compare tbody th { font-weight: 500; color: var(--color-text-secondary); font-size: 13px; white-space: nowrap; }
-        table.compare tr:last-child th, table.compare tr:last-child td { border-bottom: none; }
-
-        .callout { border: 1px solid var(--color-border); border-left: 3px solid var(--color-accent); padding: 22px 26px; background: var(--color-bg-hover); }
+        /* Comparison table: wide columns scroll on small screens; sub-line under column heads */
+        table.compare { min-width: 720px; }
+        table.compare .compare-sub { font-family: var(--ds-font-text); text-transform: none; letter-spacing: 0; font-weight: 400; }
     </style>
     <meta name="tdm-reservation" content="1">
     <link rel="stylesheet" href="brand.css">
+    <link rel="stylesheet" href="ds/ds.css">
     <meta name="description" content="Seven starting points for privacy-aware audiovisual research: learn about masking, get templates for your DMP or ethics review, mask locally, deploy on a department server, or use a hosted service.">
     <link rel="canonical" href="https://synapsismasking.org/start.html">
     <meta property="og:type" content="website">
@@ -111,49 +76,41 @@
     <meta property="og:image" content="https://synapsismasking.org/og-image.png">
     <meta name="twitter:card" content="summary_large_image">
 </head>
-<body class="min-h-screen">
+<body class="ds-page min-h-screen">
     <!-- Header -->
-    <header class="border-b border-carbon-border sticky top-0 z-50" style="background: var(--color-bg);">
-        <div class="accent-bar"></div>
-        <nav class="container mx-auto px-6 py-4">
-            <div class="flex justify-between items-center">
-                <a href="index.html" class="flex items-center gap-2 text-xl font-semibold tracking-tight">
-                    <img src="logo-mark.svg" alt="" class="h-20 w-auto">
-                    SYNAPSIS
-                </a>
-                <div class="hidden md:flex items-center space-x-8">
-                    <a href="index.html" class="nav-link text-sm font-medium text-carbon-text-secondary hover:text-carbon-text">Home</a>
-                    <a href="start.html" class="text-sm font-medium border-b-2 border-carbon-text pb-1">Start here</a>
-                    <a href="tools.html" class="nav-link text-sm font-medium text-carbon-text-secondary hover:text-carbon-text">Tools</a>
-                    <a href="training.html" class="nav-link text-sm font-medium text-carbon-text-secondary hover:text-carbon-text">Training</a>
-                    <a href="resources.html" class="nav-link text-sm font-medium text-carbon-text-secondary hover:text-carbon-text">Resources</a>
-                    <a href="press.html" class="nav-link text-sm font-medium text-carbon-text-secondary hover:text-carbon-text">Roadmap</a>
-                </div>
-                <button class="md:hidden p-2 -mr-2" onclick="toggleMobileMenu()" aria-label="Toggle navigation menu">
-                    <i class="fas fa-bars text-xl"></i>
-                </button>
-                <button onclick="toggleTheme()" class="theme-toggle" title="Toggle dark mode">
-                    <i class="fas fa-moon"></i><i class="fas fa-sun"></i>
-                </button>
+    <header class="ds-header">
+        <div class="ds-container ds-header__inner">
+            <a href="index.html" class="ds-brand"><img src="logo-mark.svg" alt="" class="ds-brand__logo">SYNAPSIS</a>
+            <nav class="ds-nav" aria-label="Main">
+                <a href="index.html" class="ds-nav__link">Home</a>
+                <a href="start.html" class="ds-nav__link" aria-current="page">Start here</a>
+                <a href="tools.html" class="ds-nav__link">Tools</a>
+                <a href="training.html" class="ds-nav__link">Training</a>
+                <a href="resources.html" class="ds-nav__link">Resources</a>
+                <a href="press.html" class="ds-nav__link">Roadmap</a>
+            </nav>
+            <div class="ds-header__actions">
+                <button type="button" onclick="toggleTheme()" class="ds-icon-btn theme-toggle" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="fas fa-moon"></i><i class="fas fa-sun"></i></button>
+                <button type="button" onclick="toggleMobileMenu()" class="ds-icon-btn ds-menu-btn" aria-label="Open menu" aria-controls="mobile-menu"><i class="fas fa-bars"></i></button>
             </div>
-        </nav>
-        <div id="mobile-menu" class="hidden md:hidden border-t border-carbon-border">
-            <a href="index.html" class="block px-6 py-3 text-sm font-medium text-carbon-text-secondary hover:text-carbon-text hover:bg-carbon-bg-hover">Home</a>
-            <a href="start.html" class="block px-6 py-3 text-sm font-medium bg-carbon-bg-hover border-l-2 border-carbon-text">Start here</a>
-            <a href="tools.html" class="block px-6 py-3 text-sm font-medium text-carbon-text-secondary hover:text-carbon-text hover:bg-carbon-bg-hover">Tools</a>
-            <a href="training.html" class="block px-6 py-3 text-sm font-medium text-carbon-text-secondary hover:text-carbon-text hover:bg-carbon-bg-hover">Training</a>
-            <a href="resources.html" class="block px-6 py-3 text-sm font-medium text-carbon-text-secondary hover:text-carbon-text hover:bg-carbon-bg-hover">Resources</a>
-            <a href="press.html" class="block px-6 py-3 text-sm font-medium text-carbon-text-secondary hover:text-carbon-text hover:bg-carbon-bg-hover">Roadmap</a>
         </div>
+        <nav id="mobile-menu" class="ds-mobile-menu hidden" aria-label="Main (mobile)">
+            <a href="index.html">Home</a>
+            <a href="start.html" aria-current="page">Start here</a>
+            <a href="tools.html">Tools</a>
+            <a href="training.html">Training</a>
+            <a href="resources.html">Resources</a>
+            <a href="press.html">Roadmap</a>
+        </nav>
     </header>
 
     <main>
         <!-- Hero -->
         <section class="pt-16 pb-10 px-6">
             <div class="container mx-auto max-w-5xl">
-                <span class="kicker">Start here</span>
-                <h1 class="text-4xl md:text-5xl font-semibold mt-3 mb-5 leading-tight"><i class="fas fa-compass mr-2"></i>What do you need?</h1>
-                <p class="text-lg text-carbon-text-secondary max-w-3xl leading-relaxed">
+                <span class="ds-label">Start here</span>
+                <h1 class="ds-h1 mt-3 mb-5"><i class="fas fa-compass mr-2"></i>What do you need?</h1>
+                <p class="ds-lead">
                     Masking a research video can be a short command-line run on your laptop or a job on a shared
                     GPU server. The right option depends on your data, your ethics approval and your hardware.
                 </p>
@@ -163,54 +120,54 @@
         <!-- Route chooser -->
         <section class="pb-16 px-6">
             <div class="container mx-auto max-w-5xl">
-                <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                    <a href="#route-1" class="route-card">
-                        <span class="route-num">01</span>
-                        <h3><i class="fas fa-book-open mr-2"></i>I need to learn about masking</h3>
-                        <p>What masking is, how it affects data quality, and whether you need it.</p>
-                        <span class="go">Learn <i class="fas fa-arrow-right ml-1"></i></span>
+                <div class="ds-grid ds-grid--3">
+                    <a href="#route-1" class="ds-card ds-card--link">
+                        <span class="ds-label">01</span>
+                        <h3 class="ds-card__title"><i class="fas fa-book-open"></i>I need to learn about masking</h3>
+                        <p class="ds-card__text">What masking is, how it affects data quality, and whether you need it.</p>
+                        <span class="ds-card__go">Learn <i class="fas fa-arrow-right"></i></span>
                     </a>
-                    <a href="#route-2" class="route-card">
-                        <span class="route-num">02</span>
-                        <h3><i class="fas fa-file-signature mr-2"></i>I need resources for a DMP or ethics review</h3>
-                        <p>Templates for consent forms, DPIA screening, DMP text and masking reports.</p>
-                        <span class="go">Templates <i class="fas fa-arrow-right ml-1"></i></span>
+                    <a href="#route-2" class="ds-card ds-card--link">
+                        <span class="ds-label">02</span>
+                        <h3 class="ds-card__title"><i class="fas fa-file-signature"></i>I need resources for a DMP or ethics review</h3>
+                        <p class="ds-card__text">Templates for consent forms, DPIA screening, DMP text and masking reports.</p>
+                        <span class="ds-card__go">Templates <i class="fas fa-arrow-right"></i></span>
                     </a>
-                    <a href="#route-3" class="route-card">
-                        <span class="route-num">03</span>
-                        <h3><i class="fas fa-laptop mr-2"></i>I need light-weight bulk masking on my own machine</h3>
-                        <p>Any laptop; no GPU, Docker or account. Command line, scriptable over a folder.</p>
-                        <span class="go">Masked-Piper <i class="fas fa-arrow-right ml-1"></i></span>
+                    <a href="#route-3" class="ds-card ds-card--link">
+                        <span class="ds-label">03</span>
+                        <h3 class="ds-card__title"><i class="fas fa-laptop"></i>I need light-weight bulk masking on my own machine</h3>
+                        <p class="ds-card__text">Any laptop; no GPU, Docker or account. Command line, scriptable over a folder.</p>
+                        <span class="ds-card__go">Masked-Piper <i class="fas fa-arrow-right"></i></span>
                     </a>
-                    <a href="#route-4" class="route-card">
-                        <span class="route-num">04</span>
-                        <h3><i class="fas fa-microchip mr-2"></i>I need precise masking on my own machine</h3>
-                        <p>Pixel-accurate SAM2 masks in a graphical interface. Needs a GPU and Docker; data stays on your machine.</p>
-                        <span class="go">Local MaskAnyone <i class="fas fa-arrow-right ml-1"></i></span>
+                    <a href="#route-4" class="ds-card ds-card--link">
+                        <span class="ds-label">04</span>
+                        <h3 class="ds-card__title"><i class="fas fa-microchip"></i>I need precise masking on my own machine</h3>
+                        <p class="ds-card__text">Pixel-accurate SAM2 masks in a graphical interface. Needs a GPU and Docker; data stays on your machine.</p>
+                        <span class="ds-card__go">Local MaskAnyone <i class="fas fa-arrow-right"></i></span>
                     </a>
-                    <a href="#route-5" class="route-card">
-                        <span class="route-num">05</span>
-                        <h3><i class="fas fa-server mr-2"></i>Our department needs a masking server</h3>
-                        <p>One GPU server for the department, managed by IT, used through a browser. Ansible playbooks provided.</p>
-                        <span class="go">Deploy <i class="fas fa-arrow-right ml-1"></i></span>
+                    <a href="#route-5" class="ds-card ds-card--link">
+                        <span class="ds-label">05</span>
+                        <h3 class="ds-card__title"><i class="fas fa-server"></i>Our department needs a masking server</h3>
+                        <p class="ds-card__text">One GPU server for the department, managed by IT, used through a browser. Ansible playbooks provided.</p>
+                        <span class="ds-card__go">Deploy <i class="fas fa-arrow-right"></i></span>
                     </a>
-                    <a href="#route-6" class="route-card">
-                        <span class="route-num">06</span>
-                        <h3><i class="fas fa-cloud mr-2"></i>We need a hosted masking service</h3>
-                        <p>No installation or hardware. You upload data to a hosted instance that runs on our GPUs.</p>
-                        <span class="go">Hosted <i class="fas fa-arrow-right ml-1"></i></span>
+                    <a href="#route-6" class="ds-card ds-card--link">
+                        <span class="ds-label">06</span>
+                        <h3 class="ds-card__title"><i class="fas fa-cloud"></i>We need a hosted masking service</h3>
+                        <p class="ds-card__text">No installation or hardware. You upload data to a hosted instance that runs on our GPUs.</p>
+                        <span class="ds-card__go">Hosted <i class="fas fa-arrow-right"></i></span>
                     </a>
-                    <a href="#route-7" class="route-card">
-                        <span class="route-num">07</span>
-                        <h3><i class="fas fa-calendar-days mr-2"></i>Events</h3>
-                        <p>Masking School, the Masking Lab, the Maskathon, and hosting one at your institute.</p>
-                        <span class="go">Calendar <i class="fas fa-arrow-right ml-1"></i></span>
+                    <a href="#route-7" class="ds-card ds-card--link">
+                        <span class="ds-label">07</span>
+                        <h3 class="ds-card__title"><i class="fas fa-calendar-days"></i>Events</h3>
+                        <p class="ds-card__text">Masking School, the Masking Lab, the Maskathon, and hosting one at your institute.</p>
+                        <span class="ds-card__go">Calendar <i class="fas fa-arrow-right"></i></span>
                     </a>
-                    <a href="#compare" class="route-card" style="background: var(--color-bg-hover);">
-                        <span class="route-num">&mdash;</span>
-                        <h3><i class="fas fa-table-columns mr-2"></i>Not sure yet?</h3>
-                        <p>Compare routes 3&ndash;6: hardware, effort, precision and where your data goes.</p>
-                        <span class="go">Compare <i class="fas fa-arrow-right ml-1"></i></span>
+                    <a href="#compare" class="ds-card ds-card--link ds-card--tint">
+                        <span class="ds-label">&mdash;</span>
+                        <h3 class="ds-card__title"><i class="fas fa-table-columns"></i>Not sure yet?</h3>
+                        <p class="ds-card__text">Compare routes 3&ndash;6: hardware, effort, precision and where your data goes.</p>
+                        <span class="ds-card__go">Compare <i class="fas fa-arrow-right"></i></span>
                     </a>
                 </div>
             </div>
@@ -219,15 +176,18 @@
         <!-- Account question, answered up front -->
         <section class="px-6 pb-4">
             <div class="container mx-auto max-w-5xl">
-                <div class="callout">
-                    <h2 class="font-semibold mb-3"><i class="fas fa-circle-question mr-2"></i>Do I need an account?</h2>
-                    <p class="text-sm text-carbon-text-secondary leading-relaxed mb-3">
+                <div class="ds-callout">
+                    <i class="fas fa-circle-question"></i>
+                    <div>
+                    <h2 class="ds-callout__title mb-2">Do I need an account?</h2>
+                    <p class="ds-muted mb-3">
                         Not for routes 3 and 4. They run on your own machine, with no upload and no login.
                     </p>
-                    <p class="text-sm text-carbon-text-secondary leading-relaxed">
+                    <p class="ds-muted">
                         Routes 5 and 6 run on a shared server and need an account. The account controls who can open
                         your uploads and produces the access log that a DPIA or ethics committee will ask for.
                     </p>
+                    </div>
                 </div>
             </div>
         </section>
@@ -236,59 +196,57 @@
 
             <!-- ROUTE 1 -->
             <section id="route-1" class="route-detail">
-                <span class="kicker">Route 01</span>
-                <h2 class="text-3xl font-semibold mt-3 mb-4"><i class="fas fa-book-open mr-2"></i>I need to learn about masking</h2>
-                <p class="text-carbon-text-secondary leading-relaxed max-w-3xl mb-8">
+                <span class="ds-label">Route 01</span>
+                <h2 class="ds-h2 mt-3 mb-4"><i class="fas fa-book-open mr-2"></i>I need to learn about masking</h2>
+                <p class="ds-muted max-w-3xl mb-8">
                     For anyone asked to "anonymise the video" who is not sure what that involves or whether blurring
                     faces is enough. Takes about half an hour.
                 </p>
-                <div class="grid md:grid-cols-3 gap-4">
-                    <a href="training/tutorials/01-what-is-masking.html" class="route-card">
-                        <span class="route-num">Tutorial &middot; 7 min</span>
-                        <h3><i class="fas fa-circle-info mr-2"></i>What is video masking?</h3>
-                        <p>The privacy&ndash;utility trade-off, five kinds of identifying information in a recording, and a checklist for deciding whether to mask.</p>
-                        <span class="go">Read <i class="fas fa-arrow-right ml-1"></i></span>
+                <div class="ds-grid ds-grid--3">
+                    <a href="training/tutorials/01-what-is-masking.html" class="ds-card ds-card--link">
+                        <span class="ds-label">Tutorial &middot; 7 min</span>
+                        <h3 class="ds-card__title"><i class="fas fa-circle-info"></i>What is video masking?</h3>
+                        <p class="ds-card__text">The privacy&ndash;utility trade-off, five kinds of identifying information in a recording, and a checklist for deciding whether to mask.</p>
+                        <span class="ds-card__go">Read <i class="fas fa-arrow-right"></i></span>
                     </a>
-                    <a href="maskingops.html" class="route-card">
-                        <span class="route-num">Overview</span>
-                        <h3><i class="fas fa-diagram-project mr-2"></i>The MaskingOPS workflow</h3>
-                        <p>The four steps (de-identify, benchmark, evaluate, archive), with worked examples per research context.</p>
-                        <span class="go">Read <i class="fas fa-arrow-right ml-1"></i></span>
+                    <a href="maskingops.html" class="ds-card ds-card--link">
+                        <span class="ds-label">Overview</span>
+                        <h3 class="ds-card__title"><i class="fas fa-diagram-project"></i>The MaskingOPS workflow</h3>
+                        <p class="ds-card__text">The four steps (de-identify, benchmark, evaluate, archive), with worked examples per research context.</p>
+                        <span class="ds-card__go">Read <i class="fas fa-arrow-right"></i></span>
                     </a>
-                    <a href="utility-triad.html" class="route-card">
-                        <span class="route-num">Concept</span>
-                        <h3><i class="fas fa-scale-balanced mr-2"></i>The utility triad</h3>
-                        <p>How masking affects your data differently depending on whether you analyse gestures, faces or annotations.</p>
-                        <span class="go">Read <i class="fas fa-arrow-right ml-1"></i></span>
+                    <a href="utility-triad.html" class="ds-card ds-card--link">
+                        <span class="ds-label">Concept</span>
+                        <h3 class="ds-card__title"><i class="fas fa-scale-balanced"></i>The utility triad</h3>
+                        <p class="ds-card__text">How masking affects your data differently depending on whether you analyse gestures, faces or annotations.</p>
+                        <span class="ds-card__go">Read <i class="fas fa-arrow-right"></i></span>
                     </a>
-                </div>
-                <div class="mt-4 grid md:grid-cols-3 gap-4">
-                    <a href="training/tutorials/index.html" class="route-card">
-                        <span class="route-num">Series</span>
-                        <h3><i class="fas fa-video mr-2"></i>All video tutorials</h3>
-                        <p>Five-part series plus deep dives on installation, first masking job, quality checks and troubleshooting.</p>
-                        <span class="go">Browse <i class="fas fa-arrow-right ml-1"></i></span>
+                    <a href="training/tutorials/index.html" class="ds-card ds-card--link">
+                        <span class="ds-label">Series</span>
+                        <h3 class="ds-card__title"><i class="fas fa-video"></i>All video tutorials</h3>
+                        <p class="ds-card__text">Five-part series plus deep dives on installation, first masking job, quality checks and troubleshooting.</p>
+                        <span class="ds-card__go">Browse <i class="fas fa-arrow-right"></i></span>
                     </a>
-                    <a href="tools.html#see" class="route-card">
-                        <span class="route-num">Demo</span>
-                        <h3><i class="fas fa-eye mr-2"></i>Masking examples</h3>
-                        <p>Original and masked footage side by side, the masking techniques, and the pose data that remains.</p>
-                        <span class="go">Watch <i class="fas fa-arrow-right ml-1"></i></span>
+                    <a href="tools.html#see" class="ds-card ds-card--link">
+                        <span class="ds-label">Demo</span>
+                        <h3 class="ds-card__title"><i class="fas fa-eye"></i>Masking examples</h3>
+                        <p class="ds-card__text">Original and masked footage side by side, the masking techniques, and the pose data that remains.</p>
+                        <span class="ds-card__go">Watch <i class="fas fa-arrow-right"></i></span>
                     </a>
-                    <a href="events/masking-lab/deck/index.html" class="route-card">
-                        <span class="route-num">Card deck</span>
-                        <h3><i class="fas fa-layer-group mr-2"></i>The Masking Lab Deck</h3>
-                        <p>Thirty cards for discussing masking with your own group.</p>
-                        <span class="go">Browse <i class="fas fa-arrow-right ml-1"></i></span>
+                    <a href="events/masking-lab/deck/index.html" class="ds-card ds-card--link">
+                        <span class="ds-label">Card deck</span>
+                        <h3 class="ds-card__title"><i class="fas fa-layer-group"></i>The Masking Lab Deck</h3>
+                        <p class="ds-card__text">Thirty cards for discussing masking with your own group.</p>
+                        <span class="ds-card__go">Browse <i class="fas fa-arrow-right"></i></span>
                     </a>
                 </div>
             </section>
 
             <!-- ROUTE 2 -->
             <section id="route-2" class="route-detail">
-                <span class="kicker">Route 02</span>
-                <h2 class="text-3xl font-semibold mt-3 mb-4"><i class="fas fa-file-signature mr-2"></i>I need resources for a data management plan or ethics review</h2>
-                <p class="text-carbon-text-secondary leading-relaxed max-w-3xl mb-8">
+                <span class="ds-label">Route 02</span>
+                <h2 class="ds-h2 mt-3 mb-4"><i class="fas fa-file-signature mr-2"></i>I need resources for a data management plan or ethics review</h2>
+                <p class="ds-muted max-w-3xl mb-8">
                     Editable templates for DMPs, consent forms and privacy reviews, written for SSH audiovisual data.
                 </p>
                 <div class="grid md:grid-cols-2 gap-4 mb-6">
@@ -305,22 +263,22 @@
                         <div><span class="k">Software</span><a href="downloads/templates/software-management-plan.md" class="hover:underline">Software management plan</a></div>
                     </div>
                 </div>
-                <p class="text-sm text-carbon-text-secondary leading-relaxed mb-6">
-                    <i class="fas fa-triangle-exclamation mr-2"></i>These templates are drafting aids, not legal advice.
-                    Requirements differ per university and your privacy officer decides. Edit them before use.
+                <p class="ds-callout ds-callout--warning mb-6">
+                    <i class="fas fa-triangle-exclamation"></i><span>These templates are drafting aids, not legal advice.
+                    Requirements differ per university and your privacy officer decides. Edit them before use.</span>
                 </p>
-                <a href="resources.html#templates" class="btn-secondary px-6 py-3 font-medium inline-block">All templates and forms <i class="fas fa-arrow-right ml-2"></i></a>
+                <a href="resources.html#templates" class="ds-btn ds-btn--secondary">All templates and forms <i class="fas fa-arrow-right"></i></a>
             </section>
 
             <!-- ROUTE 3 -->
             <section id="route-3" class="route-detail">
                 <div class="flex flex-wrap items-center gap-3 mb-3">
-                    <span class="kicker">Route 03</span>
-                    <span class="pill pill-live">Available now</span>
-                    <span class="pill">No account needed</span>
+                    <span class="ds-label">Route 03</span>
+                    <span class="ds-tag ds-tag--success">Available now</span>
+                    <span class="ds-tag">No account needed</span>
                 </div>
-                <h2 class="text-3xl font-semibold mb-4"><i class="fas fa-laptop mr-2"></i>Light-weight bulk masking on your own machine</h2>
-                <p class="text-carbon-text-secondary leading-relaxed max-w-3xl mb-8">
+                <h2 class="ds-h2 mb-4"><i class="fas fa-laptop mr-2"></i>Light-weight bulk masking on your own machine</h2>
+                <p class="ds-muted max-w-3xl mb-8">
                     <strong class="text-carbon-text">Masked-Piper</strong> is a Python command-line tool that blurs,
                     pixelates or silhouettes people in a video and exports COCO-17 pose data. It runs on CPU on any
                     laptop, and the video stays on your disk. Use it for large folders of recordings that need the same
@@ -329,7 +287,7 @@
                 <div class="grid md:grid-cols-3 gap-8">
                     <div class="md:col-span-2 grid sm:grid-cols-2 gap-8">
                         <div>
-                            <h3 class="font-semibold mb-3 text-sm uppercase tracking-wide">Pros</h3>
+                            <h3 class="ds-h3 mb-3">Pros</h3>
                             <ul class="pc-list pro">
                                 <li><i class="fas fa-check"></i><span>Runs on any laptop without GPU, Docker or admin rights</span></li>
                                 <li><i class="fas fa-check"></i><span>Data stays local; no upload, no account, works offline</span></li>
@@ -339,7 +297,7 @@
                             </ul>
                         </div>
                         <div>
-                            <h3 class="font-semibold mb-3 text-sm uppercase tracking-wide">Cons</h3>
+                            <h3 class="ds-h3 mb-3">Cons</h3>
                             <ul class="pc-list con">
                                 <li><i class="fas fa-circle-exclamation"></i><span>Segmentation is MediaPipe / bounding box, not pixel-accurate SAM2</span></li>
                                 <li><i class="fas fa-circle-exclamation"></i><span>No graphical interface; terminal only</span></li>
@@ -357,7 +315,7 @@
                             <div><span class="k">Data leaves machine</span>No</div>
                             <div><span class="k">Best for</span>Gesture and movement corpora, large batches</div>
                         </div>
-                        <a href="guides/masked-piper.html" class="btn-primary px-6 py-3 font-medium block text-center mt-4">Get started <i class="fas fa-arrow-right ml-2"></i></a>
+                        <a href="guides/masked-piper.html" class="ds-btn ds-btn--primary flex w-full mt-4">Get started <i class="fas fa-arrow-right"></i></a>
                     </div>
                 </div>
             </section>
@@ -365,12 +323,12 @@
             <!-- ROUTE 4 -->
             <section id="route-4" class="route-detail">
                 <div class="flex flex-wrap items-center gap-3 mb-3">
-                    <span class="kicker">Route 04</span>
-                    <span class="pill pill-live">Available now</span>
-                    <span class="pill">No account needed</span>
+                    <span class="ds-label">Route 04</span>
+                    <span class="ds-tag ds-tag--success">Available now</span>
+                    <span class="ds-tag">No account needed</span>
                 </div>
-                <h2 class="text-3xl font-semibold mb-4"><i class="fas fa-microchip mr-2"></i>Precise masking on your own machine</h2>
-                <p class="text-carbon-text-secondary leading-relaxed max-w-3xl mb-8">
+                <h2 class="ds-h2 mb-4"><i class="fas fa-microchip mr-2"></i>Precise masking on your own machine</h2>
+                <p class="ds-muted max-w-3xl mb-8">
                     <strong class="text-carbon-text">MaskAnyone in local Docker</strong> runs on your own hardware:
                     pixel-level SAM2 segmentation, a browser interface for reviewing clips, per-person control when
                     several people share a frame, and voice anonymisation. It needs an NVIDIA GPU. Choose it when your
@@ -379,7 +337,7 @@
                 <div class="grid md:grid-cols-3 gap-8">
                     <div class="md:col-span-2 grid sm:grid-cols-2 gap-8">
                         <div>
-                            <h3 class="font-semibold mb-3 text-sm uppercase tracking-wide">Pros</h3>
+                            <h3 class="ds-h3 mb-3">Pros</h3>
                             <ul class="pc-list pro">
                                 <li><i class="fas fa-check"></i><span>Pixel-accurate SAM2 masks that track people across frames</span></li>
                                 <li><i class="fas fa-check"></i><span>Graphical interface: preview, correct, re-run per clip</span></li>
@@ -389,7 +347,7 @@
                             </ul>
                         </div>
                         <div>
-                            <h3 class="font-semibold mb-3 text-sm uppercase tracking-wide">Cons</h3>
+                            <h3 class="ds-h3 mb-3">Cons</h3>
                             <ul class="pc-list con">
                                 <li><i class="fas fa-circle-exclamation"></i><span>Needs an NVIDIA GPU (6 GB VRAM minimum) &mdash; rules out most managed laptops</span></li>
                                 <li><i class="fas fa-circle-exclamation"></i><span>Docker Desktop plus ~50 GB free disk</span></li>
@@ -407,7 +365,7 @@
                             <div><span class="k">Data leaves machine</span>No</div>
                             <div><span class="k">Best for</span>Clinical and face-focused data under a strict DPIA</div>
                         </div>
-                        <a href="guides/local-docker.html" class="btn-primary px-6 py-3 font-medium block text-center mt-4">Get started <i class="fas fa-arrow-right ml-2"></i></a>
+                        <a href="guides/local-docker.html" class="ds-btn ds-btn--primary flex w-full mt-4">Get started <i class="fas fa-arrow-right"></i></a>
                     </div>
                 </div>
             </section>
@@ -415,12 +373,12 @@
             <!-- ROUTE 5 -->
             <section id="route-5" class="route-detail">
                 <div class="flex flex-wrap items-center gap-3 mb-3">
-                    <span class="kicker">Route 05</span>
-                    <span class="pill pill-pilot">Pilot deployments running</span>
-                    <span class="pill">Account required</span>
+                    <span class="ds-label">Route 05</span>
+                    <span class="ds-tag ds-tag--accent">Pilot deployments running</span>
+                    <span class="ds-tag">Account required</span>
                 </div>
-                <h2 class="text-3xl font-semibold mb-4"><i class="fas fa-server mr-2"></i>Masking server for a department</h2>
-                <p class="text-carbon-text-secondary leading-relaxed max-w-3xl mb-8">
+                <h2 class="ds-h2 mb-4"><i class="fas fa-server mr-2"></i>Masking server for a department</h2>
+                <p class="ds-muted max-w-3xl mb-8">
                     One GPU server, run by your IT, used by the whole department through a browser. Data stays inside
                     your institution's network and security policy. We provide Ansible playbooks, a deployment
                     checklist and security documentation. Pilot sites at Radboud, Groningen and Tilburg use this route.
@@ -428,7 +386,7 @@
                 <div class="grid md:grid-cols-3 gap-8">
                     <div class="md:col-span-2 grid sm:grid-cols-2 gap-8">
                         <div>
-                            <h3 class="font-semibold mb-3 text-sm uppercase tracking-wide">Pros</h3>
+                            <h3 class="ds-h3 mb-3">Pros</h3>
                             <ul class="pc-list pro">
                                 <li><i class="fas fa-check"></i><span>One GPU serves the whole group; no hardware per researcher</span></li>
                                 <li><i class="fas fa-check"></i><span>Researchers need only a browser and their institutional login</span></li>
@@ -438,7 +396,7 @@
                             </ul>
                         </div>
                         <div>
-                            <h3 class="font-semibold mb-3 text-sm uppercase tracking-wide">Cons</h3>
+                            <h3 class="ds-h3 mb-3">Cons</h3>
                             <ul class="pc-list con">
                                 <li><i class="fas fa-circle-exclamation"></i><span>Needs a GPU server and a named owner in IT</span></li>
                                 <li><i class="fas fa-circle-exclamation"></i><span>Institutional login (SSO/Keycloak) integration takes time</span></li>
@@ -456,11 +414,11 @@
                             <div><span class="k">Data leaves machine</span>Stays within your institution</div>
                             <div><span class="k">Best for</span>Departments with recurring video work</div>
                         </div>
-                        <a href="guides/ponyland.html" class="btn-primary px-6 py-3 font-medium block text-center mt-4">See a live deployment <i class="fas fa-arrow-right ml-2"></i></a>
-                        <a href="downloads/templates/deployment-checklist.md" class="btn-secondary px-6 py-3 font-medium block text-center mt-3">Deployment checklist</a>
+                        <a href="guides/ponyland.html" class="ds-btn ds-btn--primary flex w-full mt-4">See a live deployment <i class="fas fa-arrow-right"></i></a>
+                        <a href="downloads/templates/deployment-checklist.md" class="ds-btn ds-btn--secondary flex w-full mt-3">Deployment checklist</a>
                     </div>
                 </div>
-                <p class="text-sm text-carbon-text-secondary mt-8 max-w-3xl leading-relaxed">
+                <p class="ds-small ds-muted mt-8 max-w-3xl">
                     Planning a deployment? Write to <a href="mailto:babajide.owoyele@ru.nl" class="underline">babajide.owoyele@ru.nl</a>.
                     We help pilot sites with the installation and the usual security questions.
                 </p>
@@ -469,13 +427,13 @@
             <!-- ROUTE 6 -->
             <section id="route-6" class="route-detail">
                 <div class="flex flex-wrap items-center gap-3 mb-3">
-                    <span class="kicker">Route 06</span>
-                    <span class="pill pill-pilot">Radboud &amp; partners now</span>
-                    <span class="pill pill-soon">National rollout in WP3</span>
-                    <span class="pill">Account required</span>
+                    <span class="ds-label">Route 06</span>
+                    <span class="ds-tag ds-tag--accent">Radboud &amp; partners now</span>
+                    <span class="ds-tag ds-tag--warning">National rollout in WP3</span>
+                    <span class="ds-tag">Account required</span>
                 </div>
-                <h2 class="text-3xl font-semibold mb-4"><i class="fas fa-cloud mr-2"></i>Hosted masking service</h2>
-                <p class="text-carbon-text-secondary leading-relaxed max-w-3xl mb-8">
+                <h2 class="ds-h2 mb-4"><i class="fas fa-cloud mr-2"></i>Hosted masking service</h2>
+                <p class="ds-muted max-w-3xl mb-8">
                     For researchers with videos and ethics approval but no GPU or server. Today this is the shared
                     MaskAnyone instance on <strong class="text-carbon-text">Ponyland</strong>, the Radboud Humanities
                     Lab cluster, open to Radboud researchers and pilot partners on request. A broader SURF-hosted
@@ -484,7 +442,7 @@
                 <div class="grid md:grid-cols-3 gap-8">
                     <div class="md:col-span-2 grid sm:grid-cols-2 gap-8">
                         <div>
-                            <h3 class="font-semibold mb-3 text-sm uppercase tracking-wide">Pros</h3>
+                            <h3 class="ds-h3 mb-3">Pros</h3>
                             <ul class="pc-list pro">
                                 <li><i class="fas fa-check"></i><span>Nothing to install and no hardware to buy</span></li>
                                 <li><i class="fas fa-check"></i><span>Full-precision masking on GPUs</span></li>
@@ -494,7 +452,7 @@
                             </ul>
                         </div>
                         <div>
-                            <h3 class="font-semibold mb-3 text-sm uppercase tracking-wide">Cons</h3>
+                            <h3 class="ds-h3 mb-3">Cons</h3>
                             <ul class="pc-list con">
                                 <li><i class="fas fa-circle-exclamation"></i><span>Unmasked footage leaves your machine; the host must fit your DPIA and processing agreement</span></li>
                                 <li><i class="fas fa-circle-exclamation"></i><span>Access is granted per person; expect 2&ndash;3 working days</span></li>
@@ -512,45 +470,45 @@
                             <div><span class="k">Data leaves machine</span>Yes &mdash; check your DPIA first</div>
                             <div><span class="k">Best for</span>Bulk jobs without local hardware</div>
                         </div>
-                        <a href="guides/ponyland.html" class="btn-primary px-6 py-3 font-medium block text-center mt-4">Request access <i class="fas fa-arrow-right ml-2"></i></a>
-                        <a href="downloads/templates/dpia-screening-audiovisual.md" class="btn-secondary px-6 py-3 font-medium block text-center mt-3">Check your DPIA first</a>
+                        <a href="guides/ponyland.html" class="ds-btn ds-btn--primary flex w-full mt-4">Request access <i class="fas fa-arrow-right"></i></a>
+                        <a href="downloads/templates/dpia-screening-audiovisual.md" class="ds-btn ds-btn--secondary flex w-full mt-3">Check your DPIA first</a>
                     </div>
                 </div>
             </section>
 
             <!-- ROUTE 7 -->
             <section id="route-7" class="route-detail">
-                <span class="kicker">Route 07</span>
-                <h2 class="text-3xl font-semibold mt-3 mb-4"><i class="fas fa-calendar-days mr-2"></i>Events</h2>
-                <p class="text-carbon-text-secondary leading-relaxed max-w-3xl mb-8">
+                <span class="ds-label">Route 07</span>
+                <h2 class="ds-h2 mt-3 mb-4"><i class="fas fa-calendar-days mr-2"></i>Events</h2>
+                <p class="ds-muted max-w-3xl mb-8">
                     SYNAPSIS runs hands-on training, co-creation workshops and a hackathon across the Dutch SSH
                     network, and can bring a session to your institute.
                 </p>
-                <div class="grid md:grid-cols-3 gap-4">
-                    <a href="training.html#calendar" class="route-card">
-                        <span class="route-num">Calendar</span>
-                        <h3><i class="fas fa-calendar-check mr-2"></i>Upcoming events</h3>
-                        <p>Workshops, Masking School sessions, pilot demonstrations and the Maskathon, with dates and hosts.</p>
-                        <span class="go">See dates <i class="fas fa-arrow-right ml-1"></i></span>
+                <div class="ds-grid ds-grid--3">
+                    <a href="training.html#calendar" class="ds-card ds-card--link">
+                        <span class="ds-label">Calendar</span>
+                        <h3 class="ds-card__title"><i class="fas fa-calendar-check"></i>Upcoming events</h3>
+                        <p class="ds-card__text">Workshops, Masking School sessions, pilot demonstrations and the Maskathon, with dates and hosts.</p>
+                        <span class="ds-card__go">See dates <i class="fas fa-arrow-right"></i></span>
                     </a>
-                    <a href="events/masking-lab/index.html" class="route-card">
-                        <span class="route-num">Workshop</span>
-                        <h3><i class="fas fa-people-group mr-2"></i>The Masking Lab</h3>
-                        <p>A full-day co-creation workshop on the ethics and practice of masking, using the card decks.</p>
-                        <span class="go">Details <i class="fas fa-arrow-right ml-1"></i></span>
+                    <a href="events/masking-lab/index.html" class="ds-card ds-card--link">
+                        <span class="ds-label">Workshop</span>
+                        <h3 class="ds-card__title"><i class="fas fa-people-group"></i>The Masking Lab</h3>
+                        <p class="ds-card__text">A full-day co-creation workshop on the ethics and practice of masking, using the card decks.</p>
+                        <span class="ds-card__go">Details <i class="fas fa-arrow-right"></i></span>
                     </a>
-                    <a href="training.html#courses" class="route-card">
-                        <span class="route-num">Courses</span>
-                        <h3><i class="fas fa-graduation-cap mr-2"></i>Masking School</h3>
-                        <p>Hands-on training for researchers and data stewards, from a 1.5-hour introduction to a full practical day.</p>
-                        <span class="go">Courses <i class="fas fa-arrow-right ml-1"></i></span>
+                    <a href="training.html#courses" class="ds-card ds-card--link">
+                        <span class="ds-label">Courses</span>
+                        <h3 class="ds-card__title"><i class="fas fa-graduation-cap"></i>Masking School</h3>
+                        <p class="ds-card__text">Hands-on training for researchers and data stewards, from a 1.5-hour introduction to a full practical day.</p>
+                        <span class="ds-card__go">Courses <i class="fas fa-arrow-right"></i></span>
                     </a>
                 </div>
-                <p class="text-sm text-carbon-text-secondary mt-6 max-w-3xl leading-relaxed">
+                <p class="ds-small ds-muted mt-6 max-w-3xl">
                     <strong class="text-carbon-text">Masking Lab:</strong> held on 19 October 2026 at VU Amsterdam.
                     <a href="events/masking-lab/" class="underline">Programme and outputs</a>.
                 </p>
-                <p class="text-sm text-carbon-text-secondary mt-3 max-w-3xl leading-relaxed">
+                <p class="ds-small ds-muted mt-3 max-w-3xl">
                     Want to host a session? The <a href="downloads/templates/workshop-checklist.md" class="underline">workshop planning checklist</a>
                     lists what we need from you, or write to <a href="mailto:babajide.owoyele@ru.nl" class="underline">babajide.owoyele@ru.nl</a>.
                 </p>
@@ -558,21 +516,21 @@
 
             <!-- COMPARISON -->
             <section id="compare" class="route-detail">
-                <span class="kicker">Side by side</span>
-                <h2 class="text-3xl font-semibold mt-3 mb-4"><i class="fas fa-table-columns mr-2"></i>Comparing the four masking routes</h2>
-                <p class="text-carbon-text-secondary leading-relaxed max-w-3xl mb-8">
+                <span class="ds-label">Side by side</span>
+                <h2 class="ds-h2 mt-3 mb-4"><i class="fas fa-table-columns mr-2"></i>Comparing the four masking routes</h2>
+                <p class="ds-muted max-w-3xl mb-8">
                     Routes 3 and 4 keep the data on your machine; routes 5 and 6 are easier to use but move the data
                     to a server. Check first whether your ethics approval allows unmasked footage to leave your machine.
                 </p>
-                <div class="table-wrap">
-                    <table class="compare">
+                <div class="ds-table-wrap">
+                    <table class="ds-table compare">
                         <thead>
                             <tr>
                                 <th></th>
-                                <th>03 &middot; Masked-Piper<br><span class="font-normal text-carbon-text-secondary">light, local, bulk</span></th>
-                                <th>04 &middot; Local MaskAnyone<br><span class="font-normal text-carbon-text-secondary">heavy, local, precise</span></th>
-                                <th>05 &middot; Department server<br><span class="font-normal text-carbon-text-secondary">heavy, self-hosted</span></th>
-                                <th>06 &middot; Hosted service<br><span class="font-normal text-carbon-text-secondary">heavy, hosted</span></th>
+                                <th>03 &middot; Masked-Piper<br><span class="compare-sub">light, local, bulk</span></th>
+                                <th>04 &middot; Local MaskAnyone<br><span class="compare-sub">heavy, local, precise</span></th>
+                                <th>05 &middot; Department server<br><span class="compare-sub">heavy, self-hosted</span></th>
+                                <th>06 &middot; Hosted service<br><span class="compare-sub">heavy, hosted</span></th>
                             </tr>
                         </thead>
                         <tbody>
@@ -656,7 +614,7 @@
                         </tbody>
                     </table>
                 </div>
-                <p class="text-sm text-carbon-text-secondary mt-6 max-w-3xl leading-relaxed">
+                <p class="ds-small ds-muted mt-6 max-w-3xl">
                     For any route, check how masking affected your analysis.
                     <a href="maskingops.html" class="underline">MaskingOPS</a> and
                     <a href="resources.html#publications" class="underline">MaskBench</a> compare the masked output
@@ -666,43 +624,60 @@
 
             <!-- HELP -->
             <section class="route-detail">
-                <span class="kicker">Help</span>
-                <h2 class="text-3xl font-semibold mt-3 mb-4"><i class="fas fa-life-ring mr-2"></i>None of these fit?</h2>
-                <p class="text-carbon-text-secondary leading-relaxed max-w-3xl mb-8">
+                <span class="ds-label">Help</span>
+                <h2 class="ds-h2 mt-3 mb-4"><i class="fas fa-life-ring mr-2"></i>None of these fit?</h2>
+                <p class="ds-muted max-w-3xl mb-8">
                     For example sign language corpora where the face carries grammatical information, clinical
                     recordings under a strict DPIA, or archives too large to move. Tell us what you have and what you
                     may do with it, and we will tell you which route fits, if any.
                 </p>
                 <div class="flex flex-wrap gap-4">
-                    <a href="mailto:babajide.owoyele@ru.nl" class="btn-primary px-6 py-3 font-medium">Email the team <i class="fas fa-arrow-right ml-2"></i></a>
+                    <a href="mailto:babajide.owoyele@ru.nl" class="ds-btn ds-btn--primary">Email the team <i class="fas fa-arrow-right"></i></a>
                 </div>
             </section>
         </div>
     </main>
 
     <!-- Footer -->
-    <footer class="border-t border-carbon-border py-12 px-6">
-        <div class="container mx-auto max-w-5xl">
-            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-8">
-                <div>
-                    <div class="font-semibold text-lg mb-2">SYNAPSIS</div>
-                    <div class="text-sm text-carbon-text-secondary">
-                        Funded by NWO Thematic Digital Competence Centers<br>
-                        ICT.001.TDCC.013
-                    </div>
+    <footer class="ds-footer">
+        <div class="ds-container">
+            <div class="ds-footer__inner">
+                <div class="ds-footer__brand">
+                    <div class="ds-brand"><img src="logo-mark.svg" alt="" class="ds-brand__logo">SYNAPSIS</div>
+                    <p>Masking tools, training and infrastructure for audiovisual research data. Funded by <a href="https://www.nwo.nl/en/projects/zazlb40252">NWO</a> through <a href="https://tdcc.nl/tdcc-ssh-challenge-projects/synapsis/">TDCC-SSH</a>.</p>
                 </div>
-                <div class="flex flex-wrap gap-8">
-                    <a href="index.html" class="text-sm text-carbon-text-secondary hover:text-carbon-text">Home</a>
-                    <a href="guides/index.html" class="text-sm text-carbon-text-secondary hover:text-carbon-text">Guides</a>
-                    <a href="resources.html" class="text-sm text-carbon-text-secondary hover:text-carbon-text">Resources</a>
-                    <a href="https://github.com/MaskAnyone/MaskAnyone" class="text-sm text-carbon-text-secondary hover:text-carbon-text">GitHub</a>
+                <div>
+                    <p class="ds-footer__title">Site</p>
+                    <ul class="ds-footer__links">
+                        <li><a href="start.html">Start here</a></li>
+                        <li><a href="tools.html">Tools</a></li>
+                        <li><a href="training.html">Training</a></li>
+                        <li><a href="resources.html">Resources</a></li>
+                        <li><a href="press.html">Roadmap</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <p class="ds-footer__title">Project</p>
+                    <ul class="ds-footer__links">
+                        <li><a href="network.html">Network</a></li>
+                        <li><a href="guides/index.html">Setup guides</a></li>
+                        <li><a href="terms.html">Terms of use</a></li>
+                        <li><a href="https://zenodo.org/records/16996002">Zenodo</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <p class="ds-footer__title">Code and contact</p>
+                    <ul class="ds-footer__links">
+                        <li><a href="https://github.com/MaskAnyone/MaskAnyone"><i class="fab fa-github" aria-hidden="true"></i>MaskAnyone</a></li>
+                        <li><a href="https://github.com/maskbench/maskbench"><i class="fab fa-github" aria-hidden="true"></i>MaskBench</a></li>
+                        <li><a href="mailto:contact@synapsismasking.org"><i class="fas fa-envelope" aria-hidden="true"></i>contact@synapsismasking.org</a></li>
+                    </ul>
                 </div>
             </div>
-            <div class="mt-8 pt-8 border-t border-carbon-border text-sm text-carbon-text-secondary">
-                &copy; 2026 SYNAPSIS Project. Radboud University.
+            <div class="ds-footer__bottom">
+                &copy; 2026 SYNAPSIS Project &middot; Radboud University. Use of this site's content for AI/ML training is not permitted (text-and-data-mining rights reserved, EU Directive 2019/790 Art. 4(3)).
             </div>
         </div>
-            <div class="mt-8 pt-6 border-t border-carbon-border text-xs text-carbon-text-secondary">© 2026 SYNAPSIS. Use of this site's content for AI/ML training is not permitted (text-and-data-mining rights reserved, EU Directive 2019/790 Art. 4(3)).</div>
     </footer>
 <script data-goatcounter="https://synapsis-masking.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
