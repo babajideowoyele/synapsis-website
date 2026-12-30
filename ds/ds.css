@@ -1,0 +1,280 @@
+/* SYNAPSIS design system: ds.css
+   One file: tokens, base styles and components.
+   All component classes start with "ds-" so they can sit next to older page CSS
+   while pages move over. Dark mode follows html.dark (set by the site's theme.js).
+   Fonts are not bundled: load Source Sans 3, Nunito and IBM Plex Mono (see README). */
+
+/* ───────────────────────── 1. Tokens ───────────────────────── */
+:root {
+  /* Colour */
+  --ds-bg: #ffffff;
+  --ds-surface: #ffffff;          /* cards */
+  --ds-surface-alt: #f4f4f4;      /* tinted sections, hover */
+  --ds-border: #e0e0e0;
+  --ds-border-strong: #161616;
+  --ds-text: #161616;
+  --ds-text-2: #525252;           /* secondary text */
+  --ds-inverse: #ffffff;
+  --ds-accent: #0f62fe;           /* links, focus, accent tags */
+  --ds-success: #198038;
+  --ds-warning: #8e6a00;
+  --ds-error: #da1e28;
+  --ds-accent-bg: #edf5ff;
+  --ds-success-bg: #defbe6;
+  --ds-warning-bg: #fcf4d6;
+  --ds-error-bg: #fff1f1;
+
+  /* Type */
+  --ds-font-text: 'Source Sans 3', system-ui, sans-serif;
+  --ds-font-heading: 'Nunito', 'Source Sans 3', system-ui, sans-serif;
+  --ds-font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --ds-text-xs: 0.75rem;    /* 12 */
+  --ds-text-sm: 0.875rem;   /* 14 */
+  --ds-text-md: 1rem;       /* 16 */
+  --ds-text-lg: 1.125rem;   /* 18 */
+  --ds-text-xl: 1.375rem;   /* 22 */
+  --ds-text-2xl: 1.75rem;   /* 28 */
+  --ds-text-3xl: 2.25rem;   /* 36 */
+  --ds-text-4xl: 3rem;      /* 48 */
+
+  /* Spacing */
+  --ds-space-1: 4px;
+  --ds-space-2: 8px;
+  --ds-space-3: 12px;
+  --ds-space-4: 16px;
+  --ds-space-5: 24px;
+  --ds-space-6: 32px;
+  --ds-space-7: 48px;
+  --ds-space-8: 64px;
+
+  /* Box padding: three sizes only */
+  --ds-pad-sm: 16px;   /* compact: list items, small tiles */
+  --ds-pad: 20px;      /* standard card */
+  --ds-pad-lg: 24px;   /* feature card */
+
+  /* Shape */
+  --ds-radius: 12px;     /* cards, panels, inputs */
+  --ds-radius-sm: 8px;   /* buttons, icon boxes, code blocks */
+  --ds-radius-xs: 6px;   /* tags, inline code */
+  --ds-shadow-hover: 0 6px 18px rgba(0, 0, 0, .08);
+
+  /* Layout */
+  --ds-container: 1120px;
+  --ds-container-narrow: 820px;
+  --ds-gap: 24px;
+}
+
+html.dark {
+  --ds-bg: #161616;
+  --ds-surface: #1c1c1c;
+  --ds-surface-alt: #262626;
+  --ds-border: #393939;
+  --ds-border-strong: #f4f4f4;
+  --ds-text: #f4f4f4;
+  --ds-text-2: #a8a8a8;
+  --ds-inverse: #161616;
+  --ds-accent: #78a9ff;
+  --ds-success: #42be65;
+  --ds-warning: #f1c21b;
+  --ds-error: #ff8389;
+  --ds-accent-bg: #001d3d;
+  --ds-success-bg: #0d3321;
+  --ds-warning-bg: #3a3000;
+  --ds-error-bg: #3a0d10;
+  --ds-shadow-hover: 0 6px 18px rgba(0, 0, 0, .4);
+}
+
+/* ───────────────────────── 2. Base ───────────────────────── */
+.ds-page {
+  margin: 0;
+  background: var(--ds-bg);
+  color: var(--ds-text);
+  font-family: var(--ds-font-text);
+  font-size: var(--ds-text-md);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+.ds-page :where(h1, h2, h3, h4) {
+  font-family: var(--ds-font-heading);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+  margin: 0;
+}
+.ds-page :where(p) { margin: 0; }
+.ds-page :where(a) { color: inherit; }
+.ds-page :where(a, button, input, select, textarea):focus-visible {
+  outline: 2px solid var(--ds-accent);
+  outline-offset: 2px;
+}
+
+.ds-h1 { font-size: var(--ds-text-4xl); }
+.ds-h2 { font-size: var(--ds-text-2xl); }
+.ds-h3 { font-size: var(--ds-text-lg); }
+.ds-lead { font-size: var(--ds-text-lg); color: var(--ds-text-2); max-width: 42rem; }
+.ds-muted { color: var(--ds-text-2); }
+.ds-small { font-size: var(--ds-text-sm); }
+.ds-link { color: var(--ds-accent); text-decoration: underline; text-underline-offset: 3px; }
+
+/* Label: small mono caps above a heading or on a card */
+.ds-label {
+  display: inline-flex; align-items: center; gap: var(--ds-space-2);
+  font-family: var(--ds-font-mono);
+  font-size: 11px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--ds-text-2);
+}
+
+/* ───────────────────────── 3. Layout ───────────────────────── */
+.ds-container { width: 100%; max-width: var(--ds-container); margin: 0 auto; padding: 0 var(--ds-space-5); box-sizing: border-box; }
+.ds-container--narrow { max-width: var(--ds-container-narrow); }
+.ds-section { padding: var(--ds-space-8) 0; }
+.ds-section--tint { background: var(--ds-surface-alt); border-block: 1px solid var(--ds-border); }
+.ds-section__head { display: flex; flex-direction: column; gap: var(--ds-space-3); margin-bottom: var(--ds-space-6); }
+
+.ds-grid { display: grid; gap: var(--ds-gap); grid-template-columns: 1fr; }
+@media (min-width: 768px) {
+  .ds-grid--2 { grid-template-columns: repeat(2, 1fr); }
+  .ds-grid--3 { grid-template-columns: repeat(3, 1fr); }
+  .ds-grid--4 { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 1024px) { .ds-grid--4 { grid-template-columns: repeat(4, 1fr); } }
+.ds-grid--top { align-items: start; }   /* boxes keep their own height */
+.ds-stack { display: flex; flex-direction: column; gap: var(--ds-space-4); }
+.ds-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ds-space-3); }
+
+/* ───────────────────────── 4. Components ───────────────────────── */
+
+/* Card: standard / compact / feature. Add --link for a clickable card. */
+.ds-card {
+  display: flex; flex-direction: column; gap: var(--ds-space-2);
+  padding: var(--ds-pad);
+  background: var(--ds-surface);
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius);
+  color: var(--ds-text);
+  text-decoration: none;
+  box-sizing: border-box;
+}
+.ds-card--compact { padding: var(--ds-pad-sm); gap: var(--ds-space-1); }
+.ds-card--feature { padding: var(--ds-pad-lg); gap: var(--ds-space-3); }
+.ds-card--tint { background: var(--ds-surface-alt); }
+.ds-card--link { transition: border-color .15s ease, box-shadow .15s ease, transform .15s ease; }
+.ds-card--link:hover { border-color: var(--ds-border-strong); box-shadow: var(--ds-shadow-hover); transform: translateY(-2px); }
+.ds-card__title { font-family: var(--ds-font-heading); font-weight: 700; font-size: var(--ds-text-md); line-height: 1.35; display: flex; align-items: baseline; gap: var(--ds-space-2); }
+.ds-card--feature .ds-card__title { font-size: var(--ds-text-xl); }
+.ds-card__text { font-size: var(--ds-text-sm); color: var(--ds-text-2); line-height: 1.55; }
+.ds-card__meta { display: flex; flex-wrap: wrap; gap: var(--ds-space-2) var(--ds-space-5); font-size: var(--ds-text-sm); color: var(--ds-text-2); }
+.ds-card__go {
+  margin-top: auto; padding-top: var(--ds-space-2);
+  font-family: var(--ds-font-mono); font-size: var(--ds-text-xs);
+  text-transform: uppercase; letter-spacing: .06em;
+  display: inline-flex; align-items: center; gap: var(--ds-space-2);
+}
+
+/* Icon box: square with an icon, next to a card title */
+.ds-icon-box {
+  flex: none; width: 40px; height: 40px;
+  display: inline-flex; align-items: center; justify-content: center;
+  border: 1px solid var(--ds-border); border-radius: var(--ds-radius-sm);
+  color: var(--ds-text);
+}
+.ds-icon-box--solid { background: var(--ds-text); color: var(--ds-inverse); border-color: var(--ds-text); }
+
+/* Date box: month / day / year block on event cards */
+.ds-date {
+  flex: none; width: 88px; padding: var(--ds-space-3);
+  border: 1px solid var(--ds-border); border-radius: var(--ds-radius-sm);
+  text-align: center; box-sizing: border-box;
+}
+.ds-date__day { font-family: var(--ds-font-heading); font-weight: 700; font-size: var(--ds-text-3xl); line-height: 1; margin: var(--ds-space-1) 0; }
+
+/* Buttons */
+.ds-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--ds-space-2);
+  padding: 10px 18px;
+  font: 600 var(--ds-text-sm)/1.2 var(--ds-font-text);
+  border: 1px solid transparent; border-radius: var(--ds-radius-sm);
+  text-decoration: none; cursor: pointer;
+  transition: background-color .15s ease, border-color .15s ease, color .15s ease;
+}
+.ds-btn--primary { background: var(--ds-text); color: var(--ds-inverse); }
+.ds-btn--primary:hover { background: var(--ds-text-2); }
+.ds-btn--secondary { background: transparent; color: var(--ds-text); border-color: var(--ds-border-strong); }
+.ds-btn--secondary:hover { background: var(--ds-surface-alt); }
+.ds-btn--ghost { background: transparent; color: var(--ds-text); }
+.ds-btn--ghost:hover { background: var(--ds-surface-alt); }
+.ds-btn--sm { padding: 6px 12px; font-size: var(--ds-text-xs); }
+
+/* Tags */
+.ds-tag {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 2px 8px;
+  font: 500 11px/1.6 var(--ds-font-mono);
+  letter-spacing: .04em; text-transform: uppercase;
+  color: var(--ds-text-2);
+  border: 1px solid var(--ds-border); border-radius: var(--ds-radius-xs);
+  background: transparent;
+}
+.ds-tag--accent  { color: var(--ds-accent);  border-color: currentColor; background: var(--ds-accent-bg); }
+.ds-tag--success { color: var(--ds-success); border-color: currentColor; background: var(--ds-success-bg); }
+.ds-tag--warning { color: var(--ds-warning); border-color: currentColor; background: var(--ds-warning-bg); }
+.ds-tag--error   { color: var(--ds-error);   border-color: currentColor; background: var(--ds-error-bg); }
+
+/* Callout: a short note set off from the text */
+.ds-callout {
+  display: flex; gap: var(--ds-space-3);
+  padding: var(--ds-pad-sm) var(--ds-pad);
+  border: 1px solid var(--ds-border); border-left: 3px solid var(--ds-border-strong);
+  border-radius: var(--ds-radius);
+  background: var(--ds-surface-alt);
+  font-size: var(--ds-text-sm);
+}
+.ds-callout > i { margin-top: 3px; }
+.ds-callout--info    { border-left-color: var(--ds-accent);  background: var(--ds-accent-bg); }
+.ds-callout--warning { border-left-color: var(--ds-warning); background: var(--ds-warning-bg); }
+.ds-callout--error   { border-left-color: var(--ds-error);   background: var(--ds-error-bg); }
+.ds-callout__title { font-weight: 700; margin-bottom: 2px; }
+
+/* List row: date or key on the left, content on the right (news, roadmap) */
+.ds-list { display: flex; flex-direction: column; }
+.ds-list-row {
+  display: grid; grid-template-columns: 120px 1fr; gap: var(--ds-space-5);
+  padding: var(--ds-space-5) 0;
+  border-top: 1px solid var(--ds-border);
+}
+.ds-list-row:last-child { border-bottom: 1px solid var(--ds-border); }
+.ds-list-row__key { font-family: var(--ds-font-mono); font-size: var(--ds-text-xs); color: var(--ds-text-2); text-transform: uppercase; letter-spacing: .06em; padding-top: 3px; }
+@media (max-width: 640px) { .ds-list-row { grid-template-columns: 1fr; gap: var(--ds-space-2); } }
+
+/* Table */
+.ds-table-wrap { border: 1px solid var(--ds-border); border-radius: var(--ds-radius); overflow-x: auto; }
+.ds-table { width: 100%; border-collapse: collapse; font-size: var(--ds-text-sm); }
+.ds-table th { text-align: left; font-family: var(--ds-font-mono); font-size: var(--ds-text-xs); text-transform: uppercase; letter-spacing: .06em; color: var(--ds-text-2); background: var(--ds-surface-alt); }
+.ds-table th, .ds-table td { padding: var(--ds-space-3) var(--ds-space-4); border-bottom: 1px solid var(--ds-border); vertical-align: top; }
+.ds-table tr:last-child td { border-bottom: 0; }
+
+/* Code */
+.ds-page :where(code) { font-family: var(--ds-font-mono); font-size: .9em; padding: 1px 5px; background: var(--ds-surface-alt); border-radius: var(--ds-radius-xs); }
+.ds-pre { font-family: var(--ds-font-mono); font-size: var(--ds-text-xs); line-height: 1.6; padding: var(--ds-pad-sm); background: var(--ds-surface-alt); border: 1px solid var(--ds-border); border-radius: var(--ds-radius-sm); overflow-x: auto; margin: 0; }
+.ds-pre code { padding: 0; background: none; }
+
+/* Header and navigation */
+.ds-header { position: sticky; top: 0; z-index: 50; background: var(--ds-bg); border-bottom: 1px solid var(--ds-border); }
+.ds-header__inner { display: flex; align-items: center; justify-content: space-between; gap: var(--ds-space-5); height: 72px; }
+.ds-brand { display: inline-flex; align-items: center; gap: var(--ds-space-3); font-family: var(--ds-font-heading); font-weight: 800; font-size: var(--ds-text-lg); text-decoration: none; color: var(--ds-text); }
+.ds-nav { display: flex; gap: var(--ds-space-6); }
+.ds-nav__link { font-size: var(--ds-text-sm); font-weight: 500; color: var(--ds-text-2); text-decoration: none; padding: var(--ds-space-1) 0; border-bottom: 2px solid transparent; }
+.ds-nav__link:hover { color: var(--ds-text); }
+.ds-nav__link[aria-current="page"] { color: var(--ds-text); border-bottom-color: var(--ds-text); }
+@media (max-width: 900px) { .ds-nav { display: none; } }
+
+/* Footer */
+.ds-footer { border-top: 1px solid var(--ds-border); padding: var(--ds-space-7) 0; font-size: var(--ds-text-sm); color: var(--ds-text-2); }
+.ds-footer a { color: inherit; }
+
+/* Utilities that pages need often */
+.ds-mt-0 { margin-top: 0; } .ds-mt-2 { margin-top: var(--ds-space-2); } .ds-mt-4 { margin-top: var(--ds-space-4); } .ds-mt-6 { margin-top: var(--ds-space-6); }
+.ds-mb-0 { margin-bottom: 0; } .ds-mb-2 { margin-bottom: var(--ds-space-2); } .ds-mb-4 { margin-bottom: var(--ds-space-4); } .ds-mb-6 { margin-bottom: var(--ds-space-6); }
+.ds-sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }

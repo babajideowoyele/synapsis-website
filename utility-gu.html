@@ -73,6 +73,7 @@ footer a{color:#78a9ff;text-decoration:none;}
     <meta name="twitter:card" content="summary_large_image">
     <meta name="tdm-reservation" content="1">
     <link rel="stylesheet" href="brand.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
 </head>
 <body>
 <header class="cds-header">
@@ -108,72 +109,72 @@ footer a{color:#78a9ff;text-decoration:none;}
       </svg>
     </div>
     <h1><strong>GU</strong> — Generative Utility</h1>
-    <p class="hero-def">The capacity to synthesize new data, representations, and research artifacts from existing corpora using generative AI. The most powerful tier of the triad — and the most governance-demanding. Requires explicit safeguards against hallucination, re-identification, and epistemic laundering.</p>
+    <p class="hero-def">The capacity to create new data, representations and research artifacts from existing corpora with generative AI. GU needs the most governance of the three and requires safeguards against hallucination, re-identification and epistemic laundering.</p>
     <div class="hero-badge">Frontier tier · bottom-right vertex · open research agenda</div>
   </div>
 </section>
 
 <section class="page-section">
   <div class="page-inner">
-    <p class="section-label">Opportunities and risks — two faces of generative utility</p>
+    <p class="section-label"><i class="fas fa-arrows-left-right" style="margin-right:8px" aria-hidden="true"></i>Opportunities and risks of generative utility</p>
     <div class="use-case-grid">
       <div class="use-case-tile opportunity">
         <div class="tile-marker"></div>
-        <h4>Synthetic corpus generation</h4>
-        <p>Generate pose-conditioned or speech-conditioned synthetic video clips to augment training sets, fill corpus gaps, or simulate rare interaction patterns. Privacy-safe by construction — no real participants in the generated data.</p>
+        <h4><i class="fas fa-clone" style="margin-right:6px" aria-hidden="true"></i>Synthetic corpus generation</h4>
+        <p>Pose- or speech-conditioned synthetic video clips can augment training sets, fill corpus gaps or simulate rare interaction patterns. The generated data contains no real participants.</p>
         <div style="margin-top:12px;"><span class="gu-tag">data augmentation</span><span class="gu-tag">synthetic training</span></div>
       </div>
       <div class="use-case-tile risk">
         <div class="tile-marker"></div>
-        <h4>Deepfake production</h4>
-        <p>The same synthesis capability that generates synthetic training data can reconstruct identifiable faces from masked corpora, or produce convincing false recordings of real participants. A governance failure at this frontier undermines every RU protection in the infrastructure.</p>
+        <h4><i class="fas fa-user-secret" style="margin-right:6px" aria-hidden="true"></i>Deepfake production</h4>
+        <p>The same synthesis methods can reconstruct identifiable faces from masked corpora or produce false recordings of real participants. If governance fails here, the RU protections in the infrastructure no longer hold.</p>
         <div style="margin-top:12px;"><span class="risk-tag">re-identification risk</span><span class="risk-tag">governance critical</span></div>
       </div>
       <div class="use-case-tile opportunity">
         <div class="tile-marker"></div>
-        <h4>Model training on de-identified corpora</h4>
-        <p>Train gesture detection, emotion recognition, or speaker diarization models on masked corpora — using SMASH's provenance schema to ensure the masking history travels with the training data, making the model's data lineage auditable.</p>
+        <h4><i class="fas fa-microchip" style="margin-right:6px" aria-hidden="true"></i>Model training on de-identified corpora</h4>
+        <p>Gesture detection, emotion recognition or speaker diarization models can be trained on masked corpora. SMASH's provenance schema keeps the masking history with the training data, so the model's data lineage can be audited.</p>
         <div style="margin-top:12px;"><span class="gu-tag">model training</span><span class="gu-tag">data lineage</span></div>
       </div>
       <div class="use-case-tile risk">
         <div class="tile-marker"></div>
-        <h4>Epistemic laundering</h4>
-        <p>LLM-assisted annotation — asking a language model to fill in missing transcription, label gesture types, or summarize interactions — can introduce systematic hallucination that is then treated as ground truth if the provenance chain does not record the synthesis step.</p>
+        <h4><i class="fas fa-triangle-exclamation" style="margin-right:6px" aria-hidden="true"></i>Epistemic laundering</h4>
+        <p>When a language model fills in transcription, labels gesture types or summarises interactions, its hallucinations can end up treated as ground truth unless the provenance chain records that step.</p>
         <div style="margin-top:12px;"><span class="risk-tag">hallucination risk</span><span class="risk-tag">provenance critical</span></div>
       </div>
       <div class="use-case-tile opportunity">
         <div class="tile-marker"></div>
-        <h4>Cross-modal representation learning</h4>
-        <p>JEGAL (Joint Embedding for Gesture and Language Alignment) learns a shared representational space across gesture kinematics and speech tokens. This opens generative use cases: gesture-to-speech synthesis, speech-conditioned gesture prediction, cross-corpus embedding alignment.</p>
+        <h4><i class="fas fa-link" style="margin-right:6px" aria-hidden="true"></i>Cross-modal representation learning</h4>
+        <p>JEGAL (Joint Embedding for Gesture and Language Alignment) learns a shared space for gesture kinematics and speech tokens. Uses include gesture-to-speech synthesis, speech-conditioned gesture prediction and cross-corpus embedding alignment.</p>
         <div style="margin-top:12px;"><span class="gu-tag">JEGAL</span><span class="gu-tag">cross-modal</span><span class="gu-tag">embedding</span></div>
       </div>
       <div class="use-case-tile risk">
         <div class="tile-marker"></div>
-        <h4>Synthetic identity construction</h4>
-        <p>Combining voice synthesis, pose generation, and face swap in a single pipeline can construct a synthetic identity that appears to be a real research participant — a failure mode with serious implications for clinical, legal, and educational research contexts.</p>
+        <h4><i class="fas fa-id-card" style="margin-right:6px" aria-hidden="true"></i>Synthetic identity construction</h4>
+        <p>Voice synthesis, pose generation and face swap combined can create a synthetic identity that looks like a real research participant. This is a serious risk in clinical, legal and educational research.</p>
         <div style="margin-top:12px;"><span class="risk-tag">identity synthesis</span><span class="risk-tag">future governance</span></div>
       </div>
     </div>
     <div class="risk-notice">
-      <h4>⚠ Governance principle: RU must precede GU</h4>
-      <p>Every generative operation in SMASH writes a <code style="font-size:11px;background:#ffd7d9;padding:1px 4px;">provenance: synthetic</code> event to the canonical log. This ensures the audit chain that RU built is not erased by GU. Infrastructure that enables GU without an operationalised RU layer is not merely incomplete — it is a governance liability for the institutions that deploy it.</p>
+      <h4><i class="fas fa-triangle-exclamation" style="margin-right:6px" aria-hidden="true"></i>Governance rule: RU before GU</h4>
+      <p>Every generative operation in SMASH writes a <code style="font-size:11px;background:#ffd7d9;padding:1px 4px;">provenance: synthetic</code> event to the event log, so the RU audit chain stays intact. Institutions that deploy GU without RU take on a governance risk.</p>
     </div>
   </div>
 </section>
 
 <section class="page-section" style="background:var(--cds-layer-01);padding:56px 0;">
   <div class="page-inner">
-    <p class="section-label">JEGAL — The GU substrate in SMASH</p>
+    <p class="section-label"><i class="fas fa-diagram-project" style="margin-right:8px" aria-hidden="true"></i>JEGAL — the basis for GU in SMASH</p>
     <div class="two-col">
       <div>
-        <h2 style="font-size:22px;font-weight:300;margin-bottom:16px;">Joint Embedding for<br><strong style="font-weight:600;">Gesture and Language Alignment</strong></h2>
-        <p style="font-size:14px;color:var(--cds-text-secondary);line-height:1.75;margin-bottom:14px;">JEGAL is a cross-modal attention model that computes token-level coupling scores between gesture stroke events and co-occurring word tokens from the transcription stream. Its output is a G×W coupling heatmap — the intensity at (g, w) representing the degree to which gesture event g and word token w co-occur systematically across the corpus.</p>
-        <p style="font-size:14px;color:var(--cds-text-secondary);line-height:1.75;margin-bottom:14px;">The representational space JEGAL learns is the substrate for GU: once gesture and speech are embedded in a shared space, generative operations become tractable — speech-conditioned gesture prediction, gesture-conditioned transcription scoring, and eventually full cross-modal synthesis.</p>
-        <p style="font-size:14px;color:var(--cds-text-secondary);line-height:1.75;">All JEGAL outputs are stored as typed events in the canonical log with <code style="font-size:12px;background:#e0e0e0;padding:1px 4px;">provenance: auto</code> and a model version tag, making them subject to the same audit chain as any other extraction.</p>
+        <h2 style="font-size:22px;font-weight:300;margin-bottom:16px;"><i class="fas fa-hands" style="margin-right:8px" aria-hidden="true"></i>Joint Embedding for<br><strong style="font-weight:600;">Gesture and Language Alignment</strong></h2>
+        <p style="font-size:14px;color:var(--cds-text-secondary);line-height:1.75;margin-bottom:14px;">JEGAL is a cross-modal attention model that computes token-level coupling scores between gesture stroke events and co-occurring word tokens in the transcript. Its output is a G×W coupling heatmap: the value at (g, w) shows how systematically gesture event g and word token w co-occur across the corpus.</p>
+        <p style="font-size:14px;color:var(--cds-text-secondary);line-height:1.75;margin-bottom:14px;">With gesture and speech in a shared space, generative tasks become feasible: speech-conditioned gesture prediction, gesture-conditioned transcription scoring and, later, full cross-modal synthesis.</p>
+        <p style="font-size:14px;color:var(--cds-text-secondary);line-height:1.75;">All JEGAL outputs are stored as typed events in the event log with <code style="font-size:12px;background:#e0e0e0;padding:1px 4px;">provenance: auto</code> and a model version tag, and are audited like any other extraction.</p>
       </div>
       <div>
         <div style="background:var(--cds-background);border:1px solid var(--cds-border-subtle);padding:24px;">
-          <p style="font-size:11px;font-family:'IBM Plex Mono',monospace;color:var(--cds-text-placeholder);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:16px;">JEGAL event schema</p>
+          <p style="font-size:11px;font-family:'IBM Plex Mono',monospace;color:var(--cds-text-placeholder);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:16px;"><i class="fas fa-code" style="margin-right:6px" aria-hidden="true"></i>JEGAL event schema</p>
           <pre style="font-size:11px;font-family:'IBM Plex Mono',monospace;line-height:1.7;color:var(--cds-text-secondary);white-space:pre-wrap;">{
   "kind":        "jegal_coupling",
   "t_start_ms":  1240,
@@ -200,21 +201,21 @@ footer a{color:#78a9ff;text-decoration:none;}
 
 <section class="page-section">
   <div class="page-inner">
-    <p class="section-label">Open research agenda for GU</p>
+    <p class="section-label"><i class="fas fa-route" style="margin-right:8px" aria-hidden="true"></i>Open research agenda for GU</p>
     <div class="three-col">
       <div class="content-tile">
-        <h3>Governance frameworks for synthetic corpora</h3>
-        <p>No agreed standard exists for how synthetic research data should be labelled, audited, or cited. The SMASH provenance schema is a starting point — the research agenda is to make it interoperable with emerging standards from EOSC, CLARIN, and ISO/IEC AI governance frameworks.</p>
+        <h3><i class="fas fa-scale-balanced" style="margin-right:8px" aria-hidden="true"></i>Governance frameworks for synthetic corpora</h3>
+        <p>There is no agreed standard for labelling, auditing or citing synthetic research data. The aim is to make the SMASH provenance schema interoperable with emerging standards from EOSC, CLARIN and ISO/IEC AI governance frameworks.</p>
         <div style="margin-top:16px;"><span class="gu-tag">EOSC</span><span class="gu-tag">CLARIN</span><span class="gu-tag">ISO AI</span></div>
       </div>
       <div class="content-tile">
-        <h3>Deepfake detection benchmarks for SSH</h3>
-        <p>Deepfake detection benchmarks exist for news media and social platforms but not for the specific modalities of SSH research video (close-up conversational data, clinical recordings, classroom interaction). MaskBench v2 will include synthetic detection as a benchmark track.</p>
+        <h3><i class="fas fa-magnifying-glass" style="margin-right:8px" aria-hidden="true"></i>Deepfake detection benchmarks for SSH</h3>
+        <p>Existing deepfake detection benchmarks cover news media and social platforms, not SSH research video (close-up conversation, clinical recordings, classroom interaction). MaskBench v2 will include synthetic detection as a benchmark track.</p>
         <div style="margin-top:16px;"><span class="gu-tag">MaskBench v2</span><span class="risk-tag">detection</span></div>
       </div>
       <div class="content-tile">
-        <h3>Differential privacy for generative fine-tuning</h3>
-        <p>Fine-tuning generative models on private SSH corpora risks memorising participant data. Differential privacy techniques can bound this risk — but their application to multimodal (video + audio + text) corpora is an open engineering and governance problem.</p>
+        <h3><i class="fas fa-user-shield" style="margin-right:8px" aria-hidden="true"></i>Differential privacy for generative fine-tuning</h3>
+        <p>Fine-tuning generative models on private SSH corpora can memorise participant data. Differential privacy can limit this, but how to apply it to multimodal (video + audio + text) corpora is still an open problem.</p>
         <div style="margin-top:16px;"><span class="gu-tag">differential privacy</span><span class="gu-tag">fine-tuning</span></div>
       </div>
     </div>
@@ -230,9 +231,9 @@ footer a{color:#78a9ff;text-decoration:none;}
 
 <section class="theory-block">
   <div class="page-inner">
-    <p style="font-size:11px;font-family:'IBM Plex Mono',monospace;letter-spacing:0.14em;text-transform:uppercase;color:#d4bbff;margin-bottom:12px;">Beyond Maass et al. 2018 — Challenge 5</p>
-    <p>Maass et al.'s four IS challenges were framed before large-scale generative AI became a research tool. GU opens a fifth challenge they did not anticipate: <strong>how to govern synthesis</strong> — the production of new research artifacts from existing data using models that may hallucinate, memorise, or re-identify. This challenge sits at the intersection of information systems, AI ethics, and SSH methodology, and it will define the field's infrastructure priorities for the next decade.</p>
-    <p>The utility triad — and SMASH as its reference implementation — positions AU and RU as necessary prerequisites for responsible GU. Infrastructure that reaches for GU without having operationalised AU and RU is building on an unstable foundation: high synthesis capacity with low audit coverage is precisely the failure mode that erodes public trust in research data systems.</p>
+    <p style="font-size:11px;font-family:'IBM Plex Mono',monospace;letter-spacing:0.14em;text-transform:uppercase;color:#d4bbff;margin-bottom:12px;"><i class="fas fa-book-open" style="margin-right:8px" aria-hidden="true"></i>Beyond Maass et al. 2018 — Challenge 5</p>
+    <p>Maass et al.'s four IS challenges were written before generative AI was a common research tool. GU adds a fifth: <strong>how to govern synthesis</strong>, meaning the creation of new research artifacts from existing data with models that may hallucinate, memorise or re-identify.</p>
+    <p>In the Utility Triad and in SMASH, AU and RU come before GU. Infrastructure with strong synthesis but weak auditing can reduce public trust in research data systems.</p>
   </div>
 </section>
 

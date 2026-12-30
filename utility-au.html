@@ -69,6 +69,7 @@ footer a{color:#78a9ff;text-decoration:none;}
     <meta name="twitter:card" content="summary_large_image">
     <meta name="tdm-reservation" content="1">
     <link rel="stylesheet" href="brand.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
 </head>
 <body>
 <header class="cds-header">
@@ -104,20 +105,19 @@ footer a{color:#78a9ff;text-decoration:none;}
       </svg>
     </div>
     <h1><strong>AU</strong> — Analytic Utility</h1>
-    <p class="hero-def">The signal extractable from a corpus using available analytic methods. Every pipeline decision either preserves or reduces it. Maximising AU enables novel research designs that are otherwise computationally or logistically impossible.</p>
+    <p class="hero-def">The signal that available analytic methods can extract from a corpus. Pipeline steps such as masking can reduce it. High AU makes research designs possible that would otherwise be too costly or impractical.</p>
     <div class="hero-badge">Primary goal · apex of the triad</div>
   </div>
 </section>
 
 <section class="page-section">
   <div class="page-inner">
-    <p class="section-label">What analytic utility means in practice</p>
+    <p class="section-label"><i class="fas fa-lightbulb" style="margin-right:8px" aria-hidden="true"></i>What analytic utility means in practice</p>
     <div class="two-col">
       <div>
-        <h2 style="font-size:24px;font-weight:300;margin-bottom:16px;">Not just "quality data" — <strong style="font-weight:600;">legible tradeoffs</strong></h2>
-        <p style="font-size:14px;color:var(--cds-text-secondary);line-height:1.75;margin-bottom:14px;">Analytic utility is not a binary property of a dataset. It is a function of the relationship between a corpus, a set of analytic methods, and a research question. The same video corpus has high AU for gesture stroke detection and lower AU for facial action unit coding after face-blurring — because the analytic pipeline and the masking operation interact.</p>
-        <p style="font-size:14px;color:var(--cds-text-secondary);line-height:1.75;margin-bottom:14px;">SMASH makes this interaction explicit. Rather than treating masking as a prior step that happens before analysis, the canonical event log records every masking decision as a typed, provenanced event — which means AU can be assessed relative to specific pipeline configurations.</p>
-        <p style="font-size:14px;color:var(--cds-text-secondary);line-height:1.75;">This is what distinguishes AU from raw data quality: AU is always relative to a research purpose, and responsible infrastructure must preserve that relativity rather than collapsing it.</p>
+        <h2 style="font-size:24px;font-weight:300;margin-bottom:16px;"><i class="fas fa-scale-balanced" style="margin-right:8px" aria-hidden="true"></i>AU depends on the <strong style="font-weight:600;">research question</strong></h2>
+        <p style="font-size:14px;color:var(--cds-text-secondary);line-height:1.75;margin-bottom:14px;">AU depends on the corpus, the analytic methods and the research question together. After face blurring, the same video corpus has high AU for gesture stroke detection and lower AU for facial action unit coding.</p>
+        <p style="font-size:14px;color:var(--cds-text-secondary);line-height:1.75;">SMASH records every masking decision in the event log as a typed event with provenance, so AU can be assessed for a specific pipeline configuration.</p>
       </div>
       <div>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
@@ -145,31 +145,31 @@ footer a{color:#78a9ff;text-decoration:none;}
 
 <section class="page-section" style="background:var(--cds-layer-01);padding:56px 0;">
   <div class="page-inner">
-    <p class="section-label">SMASH modules that maximise AU</p>
+    <p class="section-label"><i class="fas fa-cubes" style="margin-right:8px" aria-hidden="true"></i>SMASH modules that support AU</p>
     <div class="module-row" style="border:1px solid var(--cds-border-subtle);">
       <div class="module-item">
-        <div class="module-name">L0 · Ingest</div>
-        <div class="module-desc">Video, audio, transcript, and annotation import. All formats normalised to a single event schema. Provenance set to <code style="font-size:11px;background:#e0e0e0;padding:1px 4px;">auto</code> or <code style="font-size:11px;background:#e0e0e0;padding:1px 4px;">human</code> at import time.</div>
+        <div class="module-name"><i class="fas fa-file-import" style="margin-right:6px" aria-hidden="true"></i>L0 · Ingest</div>
+        <div class="module-desc">Imports video, audio, transcripts and annotations into one event schema. Provenance set to <code style="font-size:11px;background:#e0e0e0;padding:1px 4px;">auto</code> or <code style="font-size:11px;background:#e0e0e0;padding:1px 4px;">human</code> at import time.</div>
       </div>
       <div class="module-item">
-        <div class="module-name">L2 · Masking</div>
-        <div class="module-desc">SAM2, YOLO-based segmentation, MaskBench evaluation. AU cost of each masking strategy is computed and stored alongside the mask operation in the event log.</div>
+        <div class="module-name"><i class="fas fa-mask" style="margin-right:6px" aria-hidden="true"></i>L2 · Masking</div>
+        <div class="module-desc">SAM2, YOLO-based segmentation, MaskBench evaluation. The AU cost of each masking strategy is stored with the mask operation in the event log.</div>
       </div>
       <div class="module-item">
-        <div class="module-name">L3 · Extractors</div>
+        <div class="module-name"><i class="fas fa-filter" style="margin-right:6px" aria-hidden="true"></i>L3 · Extractors</div>
         <div class="module-desc">Whisper (ASR), pyannote (diarization), MediaPipe / OpenPose / ViTPose (pose), openSMILE / Praat (audio features), BERTopic (topic modelling), JEGAL (cross-modal embedding).</div>
       </div>
       <div class="module-item">
-        <div class="module-name">L4 · Cross-modal Analytics</div>
-        <div class="module-desc">Gesture–prosody coupling, acoustic–gestural synchrony, trouble moments detection. Output is new events in the canonical log, composable with human annotations.</div>
+        <div class="module-name"><i class="fas fa-chart-line" style="margin-right:6px" aria-hidden="true"></i>L4 · Cross-modal Analytics</div>
+        <div class="module-desc">Gesture–prosody coupling, acoustic–gestural synchrony, trouble moments detection. Results are written as new events that can be combined with human annotations.</div>
       </div>
       <div class="module-item">
-        <div class="module-name">L5 · Run Management</div>
-        <div class="module-desc">YAML pipeline manifests, <code style="font-size:11px;background:#e0e0e0;padding:1px 4px;">smash reproduce</code>, inference cache. Every analysis run is reproducible from the manifest + event log alone.</div>
+        <div class="module-name"><i class="fas fa-gears" style="margin-right:6px" aria-hidden="true"></i>L5 · Run Management</div>
+        <div class="module-desc">YAML pipeline manifests, <code style="font-size:11px;background:#e0e0e0;padding:1px 4px;">smash reproduce</code>, inference cache. Each run can be reproduced from the manifest and event log.</div>
       </div>
       <div class="module-item">
-        <div class="module-name">L6 · UI Shell</div>
-        <div class="module-desc">Carbon Design System interface. Lite Wizard for non-technical researchers; full Pipeline editor for advanced users. Baselines and Results Viewer for AU comparison across runs.</div>
+        <div class="module-name"><i class="fas fa-display" style="margin-right:6px" aria-hidden="true"></i>L6 · UI Shell</div>
+        <div class="module-desc">Lite Wizard for non-technical researchers, Pipeline editor for advanced users, Baselines and Results Viewer to compare AU across runs.</div>
       </div>
     </div>
   </div>
@@ -177,21 +177,21 @@ footer a{color:#78a9ff;text-decoration:none;}
 
 <section class="page-section">
   <div class="page-inner">
-    <p class="section-label">Research designs AU enables</p>
+    <p class="section-label"><i class="fas fa-flask" style="margin-right:8px" aria-hidden="true"></i>Research designs AU enables</p>
     <div class="three-col">
       <div class="content-tile">
-        <h3>Cross-corpus comparison</h3>
-        <p>The canonical event schema is corpus-agnostic. Once two corpora are ingested and extracted, their event streams can be aligned by timestamp and modality — enabling comparisons across recording conditions, languages, or speaker populations that were previously blocked by format incompatibility.</p>
+        <h3><i class="fas fa-code-compare" style="margin-right:8px" aria-hidden="true"></i>Cross-corpus comparison</h3>
+        <p>The event schema works for any corpus. Once two corpora are ingested, their events can be aligned by timestamp and modality to compare recording conditions, languages or speaker populations despite different source formats.</p>
         <div style="margin-top:16px;"><span class="au-tag">EnvisionBOX</span><span class="au-tag">ELAN import</span><span class="au-tag">schema alignment</span></div>
       </div>
       <div class="content-tile">
-        <h3>Longitudinal kinematic tracking</h3>
-        <p>Pose estimation events carry speaker identity, session metadata, and corpus provenance. Tracking kinematic change over time — within a clinical population, across an educational intervention, or through a conversation — requires reliable event linkage across recording sessions that SMASH makes native.</p>
+        <h3><i class="fas fa-person-walking" style="margin-right:8px" aria-hidden="true"></i>Longitudinal kinematic tracking</h3>
+        <p>Pose estimation events carry speaker identity, session metadata and corpus provenance. SMASH links them across recording sessions, so kinematic change can be tracked in a clinical population, an educational intervention or a conversation.</p>
         <div style="margin-top:16px;"><span class="au-tag">ViTPose</span><span class="au-tag">MediaPipe</span><span class="au-tag">longitudinal</span></div>
       </div>
       <div class="content-tile">
-        <h3>Gesture–prosody synchrony at scale</h3>
-        <p>The simultaneous availability of kinematic, acoustic, and transcription events in a single schema makes gesture–prosody coupling analysis tractable at corpus scale. JEGAL produces token-level coupling heatmaps across the gesture stroke and speech waveform for entire corpora.</p>
+        <h3><i class="fas fa-wave-square" style="margin-right:8px" aria-hidden="true"></i>Gesture–prosody synchrony at scale</h3>
+        <p>Kinematic, acoustic and transcription events share one schema, so gesture–prosody coupling can be analysed for whole corpora. JEGAL produces token-level coupling heatmaps across the gesture stroke and speech waveform.</p>
         <div style="margin-top:16px;"><span class="au-tag">JEGAL</span><span class="au-tag">Whisper</span><span class="au-tag">synchrony</span></div>
       </div>
     </div>
@@ -210,9 +210,9 @@ footer a{color:#78a9ff;text-decoration:none;}
 
 <section class="theory-block">
   <div class="page-inner">
-    <p style="font-size:11px;font-family:'IBM Plex Mono',monospace;letter-spacing:0.14em;text-transform:uppercase;color:#78a9ff;margin-bottom:12px;">Maass et al. 2018 — Challenges 1 &amp; 2</p>
-    <p>Maass et al.'s first challenge — <strong>reconciling data-driven and theory-driven knowledge creation</strong> — is directly addressed by AU as SMASH operationalises it. The canonical event log carries both: automated feature extraction (data-driven) and human annotation with codebook references (theory-driven) co-exist as events with typed provenance. A researcher can impose McNeill gesture types onto MediaPipe keypoint events without discarding the confidence scores the estimator produced.</p>
-    <p>The second challenge — <strong>selecting data and analytical techniques appropriate for theory testing</strong> — maps onto AU's relativity to research purpose. The Baselines module in SMASH lets researchers compare the analytic output of different extraction pipelines on the same corpus before committing to one, making technique selection an empirical rather than incidental decision.</p>
+    <p style="font-size:11px;font-family:'IBM Plex Mono',monospace;letter-spacing:0.14em;text-transform:uppercase;color:#78a9ff;margin-bottom:12px;"><i class="fas fa-book-open" style="margin-right:8px" aria-hidden="true"></i>Maass et al. 2018 — Challenges 1 &amp; 2</p>
+    <p>Maass et al.'s first challenge is <strong>reconciling data-driven and theory-driven knowledge creation</strong>. In SMASH, automated feature extraction (data-driven) and human annotation with codebook references (theory-driven) are stored side by side as events with typed provenance. A researcher can add McNeill gesture types to MediaPipe keypoint events and keep the estimator's confidence scores.</p>
+    <p>The second challenge is <strong>selecting data and analytical techniques appropriate for theory testing</strong>. The Baselines module in SMASH lets researchers compare the output of different extraction pipelines on the same corpus before choosing one.</p>
   </div>
 </section>
 

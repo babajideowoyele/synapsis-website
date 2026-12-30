@@ -58,3 +58,11 @@ button:not([class*="rounded"]) {
 
 /* Tables keep square cells: rounding a border-collapse table only works by
    redrawing every cell border. */
+
+/* Box padding scale: compact 16px, standard 20px, feature 24px.
+   Page-level p-6/p-8/p-10 on bordered boxes are mapped onto it so boxes fit their content. */
+:root { --pad-sm: 16px; --pad: 20px; --pad-lg: 24px; }
+:is(.card, .route-card, [class~="border"]):is(.p-6) { padding: var(--pad) !important; }
+:is(.card, [class~="border"]):is(.p-8, .p-10, .p-12) { padding: var(--pad-lg) !important; }
+@media (min-width: 768px) { :is(.card, [class~="border"]):is(.md\:p-8, .md\:p-10, .md\:p-12) { padding: var(--pad-lg) !important; } }
+.route-card { padding: var(--pad) !important; }

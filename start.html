@@ -127,7 +127,7 @@
                     <a href="tools.html" class="nav-link text-sm font-medium text-carbon-text-secondary hover:text-carbon-text">Tools</a>
                     <a href="training.html" class="nav-link text-sm font-medium text-carbon-text-secondary hover:text-carbon-text">Training</a>
                     <a href="resources.html" class="nav-link text-sm font-medium text-carbon-text-secondary hover:text-carbon-text">Resources</a>
-                    <a href="press.html" class="nav-link text-sm font-medium text-carbon-text-secondary hover:text-carbon-text">News</a>
+                    <a href="press.html" class="nav-link text-sm font-medium text-carbon-text-secondary hover:text-carbon-text">Roadmap</a>
                 </div>
                 <button class="md:hidden p-2 -mr-2" onclick="toggleMobileMenu()" aria-label="Toggle navigation menu">
                     <i class="fas fa-bars text-xl"></i>
@@ -143,7 +143,7 @@
             <a href="tools.html" class="block px-6 py-3 text-sm font-medium text-carbon-text-secondary hover:text-carbon-text hover:bg-carbon-bg-hover">Tools</a>
             <a href="training.html" class="block px-6 py-3 text-sm font-medium text-carbon-text-secondary hover:text-carbon-text hover:bg-carbon-bg-hover">Training</a>
             <a href="resources.html" class="block px-6 py-3 text-sm font-medium text-carbon-text-secondary hover:text-carbon-text hover:bg-carbon-bg-hover">Resources</a>
-            <a href="press.html" class="block px-6 py-3 text-sm font-medium text-carbon-text-secondary hover:text-carbon-text hover:bg-carbon-bg-hover">News</a>
+            <a href="press.html" class="block px-6 py-3 text-sm font-medium text-carbon-text-secondary hover:text-carbon-text hover:bg-carbon-bg-hover">Roadmap</a>
         </div>
     </header>
 
@@ -152,12 +152,10 @@
         <section class="pt-16 pb-10 px-6">
             <div class="container mx-auto max-w-5xl">
                 <span class="kicker">Start here</span>
-                <h1 class="text-4xl md:text-5xl font-semibold mt-3 mb-5 leading-tight">What do you need?</h1>
+                <h1 class="text-4xl md:text-5xl font-semibold mt-3 mb-5 leading-tight"><i class="fas fa-compass mr-2"></i>What do you need?</h1>
                 <p class="text-lg text-carbon-text-secondary max-w-3xl leading-relaxed">
-                    There is no single "SYNAPSIS button". Masking a research video can mean a ten-minute
-                    command-line run on your own laptop or a GPU server your whole department shares — and the right
-                    choice depends on your data, your ethics approval, and your hardware. Pick the row that sounds
-                    like you.
+                    Masking a research video can be a short command-line run on your laptop or a job on a shared
+                    GPU server. The right option depends on your data, your ethics approval and your hardware.
                 </p>
             </div>
         </section>
@@ -168,50 +166,50 @@
                 <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
                     <a href="#route-1" class="route-card">
                         <span class="route-num">01</span>
-                        <h3>I need to learn about masking</h3>
-                        <p>What it is, what it costs you in data quality, and how to decide whether you need it.</p>
+                        <h3><i class="fas fa-book-open mr-2"></i>I need to learn about masking</h3>
+                        <p>What masking is, how it affects data quality, and whether you need it.</p>
                         <span class="go">Learn <i class="fas fa-arrow-right ml-1"></i></span>
                     </a>
                     <a href="#route-2" class="route-card">
                         <span class="route-num">02</span>
-                        <h3>I need resources for a DMP or ethics review</h3>
-                        <p>Consent forms, DPIA screening, DMP text, masking reports — templates you can paste in.</p>
+                        <h3><i class="fas fa-file-signature mr-2"></i>I need resources for a DMP or ethics review</h3>
+                        <p>Templates for consent forms, DPIA screening, DMP text and masking reports.</p>
                         <span class="go">Templates <i class="fas fa-arrow-right ml-1"></i></span>
                     </a>
                     <a href="#route-3" class="route-card">
                         <span class="route-num">03</span>
-                        <h3>I need to mask — light-weight, in bulk, on my own machine</h3>
-                        <p>Any laptop, no GPU, no Docker, no account. Command line, scriptable over a whole folder.</p>
+                        <h3><i class="fas fa-laptop mr-2"></i>I need light-weight bulk masking on my own machine</h3>
+                        <p>Any laptop; no GPU, Docker or account. Command line, scriptable over a folder.</p>
                         <span class="go">Masked-Piper <i class="fas fa-arrow-right ml-1"></i></span>
                     </a>
                     <a href="#route-4" class="route-card">
                         <span class="route-num">04</span>
-                        <h3>I need to mask — heavy-weight precision, on my own machine</h3>
-                        <p>Pixel-accurate SAM2 masks in a graphical interface. Needs a GPU and Docker. Data never leaves.</p>
+                        <h3><i class="fas fa-microchip mr-2"></i>I need precise masking on my own machine</h3>
+                        <p>Pixel-accurate SAM2 masks in a graphical interface. Needs a GPU and Docker; data stays on your machine.</p>
                         <span class="go">Local MaskAnyone <i class="fas fa-arrow-right ml-1"></i></span>
                     </a>
                     <a href="#route-5" class="route-card">
                         <span class="route-num">05</span>
-                        <h3>Our department needs to mask — server deploy</h3>
-                        <p>One GPU box, many researchers, browser access, IT-managed. Ansible playbooks provided.</p>
+                        <h3><i class="fas fa-server mr-2"></i>Our department needs a masking server</h3>
+                        <p>One GPU server for the department, managed by IT, used through a browser. Ansible playbooks provided.</p>
                         <span class="go">Deploy <i class="fas fa-arrow-right ml-1"></i></span>
                     </a>
                     <a href="#route-6" class="route-card">
                         <span class="route-num">06</span>
-                        <h3>We need a masking service — at bulk, hosted for us</h3>
-                        <p>No install, no hardware. You send data to a hosted instance; we run the GPUs.</p>
+                        <h3><i class="fas fa-cloud mr-2"></i>We need a hosted masking service</h3>
+                        <p>No installation or hardware. You upload data to a hosted instance that runs on our GPUs.</p>
                         <span class="go">Hosted <i class="fas fa-arrow-right ml-1"></i></span>
                     </a>
                     <a href="#route-7" class="route-card">
                         <span class="route-num">07</span>
-                        <h3>Events</h3>
-                        <p>Masking School, the Masking Lab, the Maskathon — and how to bring one to your institute.</p>
+                        <h3><i class="fas fa-calendar-days mr-2"></i>Events</h3>
+                        <p>Masking School, the Masking Lab, the Maskathon, and hosting one at your institute.</p>
                         <span class="go">Calendar <i class="fas fa-arrow-right ml-1"></i></span>
                     </a>
                     <a href="#compare" class="route-card" style="background: var(--color-bg-hover);">
                         <span class="route-num">&mdash;</span>
-                        <h3>Not sure yet?</h3>
-                        <p>Compare routes 3&ndash;6 side by side: hardware, effort, precision, and where your data ends up.</p>
+                        <h3><i class="fas fa-table-columns mr-2"></i>Not sure yet?</h3>
+                        <p>Compare routes 3&ndash;6: hardware, effort, precision and where your data goes.</p>
                         <span class="go">Compare <i class="fas fa-arrow-right ml-1"></i></span>
                     </a>
                 </div>
@@ -224,14 +222,11 @@
                 <div class="callout">
                     <h2 class="font-semibold mb-3"><i class="fas fa-circle-question mr-2"></i>Do I need an account?</h2>
                     <p class="text-sm text-carbon-text-secondary leading-relaxed mb-3">
-                        For routes 3 and 4 &mdash; no. Those run entirely on your own machine: nothing is uploaded, nothing is
-                        registered, and there is no login. You install a tool and mask your videos.
+                        Not for routes 3 and 4. They run on your own machine, with no upload and no login.
                     </p>
                     <p class="text-sm text-carbon-text-secondary leading-relaxed">
-                        An account only appears in routes 5 and 6, where masking happens on a shared server. There, an
-                        account is what keeps your unmasked footage separated from everyone else's: it decides who can
-                        open your uploads, and it produces the access log that a DPIA or ethics committee will ask you
-                        for. It is a privacy control, not a sign-up wall.
+                        Routes 5 and 6 run on a shared server and need an account. The account controls who can open
+                        your uploads and produces the access log that a DPIA or ethics committee will ask for.
                     </p>
                 </div>
             </div>
@@ -242,49 +237,48 @@
             <!-- ROUTE 1 -->
             <section id="route-1" class="route-detail">
                 <span class="kicker">Route 01</span>
-                <h2 class="text-3xl font-semibold mt-3 mb-4">I need to learn about masking</h2>
+                <h2 class="text-3xl font-semibold mt-3 mb-4"><i class="fas fa-book-open mr-2"></i>I need to learn about masking</h2>
                 <p class="text-carbon-text-secondary leading-relaxed max-w-3xl mb-8">
-                    Start here if someone has told you to "anonymise the video" and you are not yet sure what that
-                    means, what it costs, or whether blurring faces is enough. Roughly half an hour gets you a working
-                    mental model &mdash; and the vocabulary to argue your case with an ethics committee.
+                    For anyone asked to "anonymise the video" who is not sure what that involves or whether blurring
+                    faces is enough. Takes about half an hour.
                 </p>
                 <div class="grid md:grid-cols-3 gap-4">
                     <a href="training/tutorials/01-what-is-masking.html" class="route-card">
                         <span class="route-num">Tutorial &middot; 7 min</span>
-                        <h3>What is video masking?</h3>
-                        <p>The privacy&ndash;utility trade-off, the five kinds of identifying information in a recording, and a checklist for deciding if masking is worth your time.</p>
+                        <h3><i class="fas fa-circle-info mr-2"></i>What is video masking?</h3>
+                        <p>The privacy&ndash;utility trade-off, five kinds of identifying information in a recording, and a checklist for deciding whether to mask.</p>
                         <span class="go">Read <i class="fas fa-arrow-right ml-1"></i></span>
                     </a>
                     <a href="maskingops.html" class="route-card">
                         <span class="route-num">Overview</span>
-                        <h3>The MaskingOPS workflow</h3>
-                        <p>De-identify, benchmark, evaluate, archive. The full end-to-end method in four steps, with worked examples per research context.</p>
+                        <h3><i class="fas fa-diagram-project mr-2"></i>The MaskingOPS workflow</h3>
+                        <p>The four steps (de-identify, benchmark, evaluate, archive), with worked examples per research context.</p>
                         <span class="go">Read <i class="fas fa-arrow-right ml-1"></i></span>
                     </a>
                     <a href="utility-triad.html" class="route-card">
                         <span class="route-num">Concept</span>
-                        <h3>The utility triad</h3>
-                        <p>Why "how much did masking break my data?" has three different answers depending on whether you analyse gestures, faces, or annotations.</p>
+                        <h3><i class="fas fa-scale-balanced mr-2"></i>The utility triad</h3>
+                        <p>How masking affects your data differently depending on whether you analyse gestures, faces or annotations.</p>
                         <span class="go">Read <i class="fas fa-arrow-right ml-1"></i></span>
                     </a>
                 </div>
                 <div class="mt-4 grid md:grid-cols-3 gap-4">
                     <a href="training/tutorials/index.html" class="route-card">
                         <span class="route-num">Series</span>
-                        <h3>All video tutorials</h3>
+                        <h3><i class="fas fa-video mr-2"></i>All video tutorials</h3>
                         <p>Five-part series plus deep dives on installation, first masking job, quality checks and troubleshooting.</p>
                         <span class="go">Browse <i class="fas fa-arrow-right ml-1"></i></span>
                     </a>
                     <a href="tools.html#see" class="route-card">
                         <span class="route-num">Demo</span>
-                        <h3>See it applied</h3>
-                        <p>Side-by-side original and masked footage, the available masking techniques, and what pose data survives.</p>
+                        <h3><i class="fas fa-eye mr-2"></i>Masking examples</h3>
+                        <p>Original and masked footage side by side, the masking techniques, and the pose data that remains.</p>
                         <span class="go">Watch <i class="fas fa-arrow-right ml-1"></i></span>
                     </a>
                     <a href="events/masking-lab/deck/index.html" class="route-card">
                         <span class="route-num">Card deck</span>
-                        <h3>The Masking Lab Deck</h3>
-                        <p>Thirty reflective cards for running a masking conversation with your own group, rather than reading about one.</p>
+                        <h3><i class="fas fa-layer-group mr-2"></i>The Masking Lab Deck</h3>
+                        <p>Thirty cards for discussing masking with your own group.</p>
                         <span class="go">Browse <i class="fas fa-arrow-right ml-1"></i></span>
                     </a>
                 </div>
@@ -293,11 +287,9 @@
             <!-- ROUTE 2 -->
             <section id="route-2" class="route-detail">
                 <span class="kicker">Route 02</span>
-                <h2 class="text-3xl font-semibold mt-3 mb-4">I need resources for a data management plan or ethics review</h2>
+                <h2 class="text-3xl font-semibold mt-3 mb-4"><i class="fas fa-file-signature mr-2"></i>I need resources for a data management plan or ethics review</h2>
                 <p class="text-carbon-text-secondary leading-relaxed max-w-3xl mb-8">
-                    You are writing a DMP, a consent form, or a response to a privacy officer, and you need
-                    language that already accounts for video. These are editable templates, written for SSH
-                    audiovisual data specifically &mdash; not generic RDM boilerplate.
+                    Editable templates for DMPs, consent forms and privacy reviews, written for SSH audiovisual data.
                 </p>
                 <div class="grid md:grid-cols-2 gap-4 mb-6">
                     <div class="spec">
@@ -314,9 +306,8 @@
                     </div>
                 </div>
                 <p class="text-sm text-carbon-text-secondary leading-relaxed mb-6">
-                    <i class="fas fa-triangle-exclamation mr-2"></i>These are drafting aids, not legal advice. Your
-                    institution's privacy officer has the final word, and requirements differ per university &mdash; the
-                    templates are written to be edited, not submitted as-is.
+                    <i class="fas fa-triangle-exclamation mr-2"></i>These templates are drafting aids, not legal advice.
+                    Requirements differ per university and your privacy officer decides. Edit them before use.
                 </p>
                 <a href="resources.html#templates" class="btn-secondary px-6 py-3 font-medium inline-block">All templates and forms <i class="fas fa-arrow-right ml-2"></i></a>
             </section>
@@ -328,12 +319,11 @@
                     <span class="pill pill-live">Available now</span>
                     <span class="pill">No account needed</span>
                 </div>
-                <h2 class="text-3xl font-semibold mb-4">Light-weight masking, in bulk, on your own machine</h2>
+                <h2 class="text-3xl font-semibold mb-4"><i class="fas fa-laptop mr-2"></i>Light-weight bulk masking on your own machine</h2>
                 <p class="text-carbon-text-secondary leading-relaxed max-w-3xl mb-8">
                     <strong class="text-carbon-text">Masked-Piper</strong> is a Python command-line tool that blurs,
-                    pixelates or silhouettes the people in a video and writes out COCO-17 pose data alongside. It runs
-                    on any laptop, on CPU. Nothing is uploaded and nothing is registered &mdash; the video never leaves
-                    your disk. This is the route for a folder of two hundred recordings that all need the same
+                    pixelates or silhouettes people in a video and exports COCO-17 pose data. It runs on CPU on any
+                    laptop, and the video stays on your disk. Use it for large folders of recordings that need the same
                     treatment.
                 </p>
                 <div class="grid md:grid-cols-3 gap-8">
@@ -341,10 +331,10 @@
                         <div>
                             <h3 class="font-semibold mb-3 text-sm uppercase tracking-wide">Pros</h3>
                             <ul class="pc-list pro">
-                                <li><i class="fas fa-check"></i><span>Runs on any laptop &mdash; no GPU, no Docker, no admin rights</span></li>
+                                <li><i class="fas fa-check"></i><span>Runs on any laptop without GPU, Docker or admin rights</span></li>
                                 <li><i class="fas fa-check"></i><span>Data stays local; no upload, no account, works offline</span></li>
-                                <li><i class="fas fa-check"></i><span>Scriptable: one loop masks a whole folder overnight</span></li>
-                                <li><i class="fas fa-check"></i><span>Exports pose JSON you can feed straight into analysis</span></li>
+                                <li><i class="fas fa-check"></i><span>Scriptable over a whole folder</span></li>
+                                <li><i class="fas fa-check"></i><span>Exports pose JSON for analysis</span></li>
                                 <li><i class="fas fa-check"></i><span>Ten minutes from <code>pip install</code> to first masked video</span></li>
                             </ul>
                         </div>
@@ -352,10 +342,10 @@
                             <h3 class="font-semibold mb-3 text-sm uppercase tracking-wide">Cons</h3>
                             <ul class="pc-list con">
                                 <li><i class="fas fa-circle-exclamation"></i><span>Segmentation is MediaPipe / bounding box, not pixel-accurate SAM2</span></li>
-                                <li><i class="fas fa-circle-exclamation"></i><span>No graphical interface &mdash; you work in a terminal</span></li>
+                                <li><i class="fas fa-circle-exclamation"></i><span>No graphical interface; terminal only</span></li>
                                 <li><i class="fas fa-circle-exclamation"></i><span>Limited control when several people overlap in frame</span></li>
                                 <li><i class="fas fa-circle-exclamation"></i><span>CPU speed: roughly 3&ndash;15 fps, so long recordings run overnight</span></li>
-                                <li><i class="fas fa-circle-exclamation"></i><span>You verify the output yourself; there is no review queue</span></li>
+                                <li><i class="fas fa-circle-exclamation"></i><span>You check the output yourself; no review queue</span></li>
                             </ul>
                         </div>
                     </div>
@@ -379,13 +369,12 @@
                     <span class="pill pill-live">Available now</span>
                     <span class="pill">No account needed</span>
                 </div>
-                <h2 class="text-3xl font-semibold mb-4">Heavy-weight precision masking, on your own machine</h2>
+                <h2 class="text-3xl font-semibold mb-4"><i class="fas fa-microchip mr-2"></i>Precise masking on your own machine</h2>
                 <p class="text-carbon-text-secondary leading-relaxed max-w-3xl mb-8">
-                    <strong class="text-carbon-text">MaskAnyone in local Docker</strong> gives you the full platform on
-                    your own hardware: SAM2 segmentation that follows a person pixel by pixel, a browser interface for
-                    reviewing every clip, per-person control when several people share a frame, and voice
-                    anonymisation. It asks for an NVIDIA GPU in return. Choose this when your DPIA says the raw footage
-                    may not leave the machine and blur-by-bounding-box is not good enough.
+                    <strong class="text-carbon-text">MaskAnyone in local Docker</strong> runs on your own hardware:
+                    pixel-level SAM2 segmentation, a browser interface for reviewing clips, per-person control when
+                    several people share a frame, and voice anonymisation. It needs an NVIDIA GPU. Choose it when your
+                    DPIA does not allow raw footage to leave the machine and bounding-box blur is not enough.
                 </p>
                 <div class="grid md:grid-cols-3 gap-8">
                     <div class="md:col-span-2 grid sm:grid-cols-2 gap-8">
@@ -405,8 +394,8 @@
                                 <li><i class="fas fa-circle-exclamation"></i><span>Needs an NVIDIA GPU (6 GB VRAM minimum) &mdash; rules out most managed laptops</span></li>
                                 <li><i class="fas fa-circle-exclamation"></i><span>Docker Desktop plus ~50 GB free disk</span></li>
                                 <li><i class="fas fa-circle-exclamation"></i><span>30&ndash;60 minutes of setup, mostly downloading</span></li>
-                                <li><i class="fas fa-circle-exclamation"></i><span>Single machine, single user &mdash; nothing is shared with colleagues</span></li>
-                                <li><i class="fas fa-circle-exclamation"></i><span>You own the updates and the backups</span></li>
+                                <li><i class="fas fa-circle-exclamation"></i><span>Single machine, single user</span></li>
+                                <li><i class="fas fa-circle-exclamation"></i><span>You handle updates and backups</span></li>
                             </ul>
                         </div>
                     </div>
@@ -430,34 +419,32 @@
                     <span class="pill pill-pilot">Pilot deployments running</span>
                     <span class="pill">Account required</span>
                 </div>
-                <h2 class="text-3xl font-semibold mb-4">Our department needs to mask &mdash; server deploy</h2>
+                <h2 class="text-3xl font-semibold mb-4"><i class="fas fa-server mr-2"></i>Masking server for a department</h2>
                 <p class="text-carbon-text-secondary leading-relaxed max-w-3xl mb-8">
-                    One GPU machine, run by your own IT, serving everyone in the department through a browser. Nobody
-                    installs anything; the data stays inside your institution's network and under your institution's
-                    security policy. We provide Ansible playbooks, a deployment checklist and the security
-                    documentation your CISO will ask for. This is the route that pilot sites at Radboud, Groningen and
-                    Tilburg are following.
+                    One GPU server, run by your IT, used by the whole department through a browser. Data stays inside
+                    your institution's network and security policy. We provide Ansible playbooks, a deployment
+                    checklist and security documentation. Pilot sites at Radboud, Groningen and Tilburg use this route.
                 </p>
                 <div class="grid md:grid-cols-3 gap-8">
                     <div class="md:col-span-2 grid sm:grid-cols-2 gap-8">
                         <div>
                             <h3 class="font-semibold mb-3 text-sm uppercase tracking-wide">Pros</h3>
                             <ul class="pc-list pro">
-                                <li><i class="fas fa-check"></i><span>One GPU serves the whole group &mdash; no per-researcher hardware</span></li>
+                                <li><i class="fas fa-check"></i><span>One GPU serves the whole group; no hardware per researcher</span></li>
                                 <li><i class="fas fa-check"></i><span>Researchers need only a browser and their institutional login</span></li>
                                 <li><i class="fas fa-check"></i><span>Data stays inside your network and your security policy</span></li>
                                 <li><i class="fas fa-check"></i><span>Central access control and audit logs for your DPIA</span></li>
-                                <li><i class="fas fa-check"></i><span>IT owns backups, updates and capacity &mdash; not the researcher</span></li>
+                                <li><i class="fas fa-check"></i><span>IT handles backups, updates and capacity</span></li>
                             </ul>
                         </div>
                         <div>
                             <h3 class="font-semibold mb-3 text-sm uppercase tracking-wide">Cons</h3>
                             <ul class="pc-list con">
                                 <li><i class="fas fa-circle-exclamation"></i><span>Needs a GPU server and a named owner in IT</span></li>
-                                <li><i class="fas fa-circle-exclamation"></i><span>Institutional login (SSO/Keycloak) integration takes real time</span></li>
+                                <li><i class="fas fa-circle-exclamation"></i><span>Institutional login (SSO/Keycloak) integration takes time</span></li>
                                 <li><i class="fas fa-circle-exclamation"></i><span>A security and classification review is usually required first</span></li>
-                                <li><i class="fas fa-circle-exclamation"></i><span>Lead time measured in weeks, not an afternoon</span></li>
-                                <li><i class="fas fa-circle-exclamation"></i><span>Shared GPU means queueing when a deadline hits everyone at once</span></li>
+                                <li><i class="fas fa-circle-exclamation"></i><span>Lead time of several weeks</span></li>
+                                <li><i class="fas fa-circle-exclamation"></i><span>Shared GPU: jobs queue at busy times</span></li>
                             </ul>
                         </div>
                     </div>
@@ -474,9 +461,8 @@
                     </div>
                 </div>
                 <p class="text-sm text-carbon-text-secondary mt-8 max-w-3xl leading-relaxed">
-                    Considering a deployment? Write to <a href="mailto:babajide.owoyele@ru.nl" class="underline">babajide.owoyele@ru.nl</a>
-                    &mdash; we walk pilot sites through the install, and the questions your security officer will raise have
-                    mostly been answered once already.
+                    Planning a deployment? Write to <a href="mailto:babajide.owoyele@ru.nl" class="underline">babajide.owoyele@ru.nl</a>.
+                    We help pilot sites with the installation and the usual security questions.
                 </p>
             </section>
 
@@ -488,13 +474,12 @@
                     <span class="pill pill-soon">National rollout in WP3</span>
                     <span class="pill">Account required</span>
                 </div>
-                <h2 class="text-3xl font-semibold mb-4">We need a masking service &mdash; hosted, at bulk</h2>
+                <h2 class="text-3xl font-semibold mb-4"><i class="fas fa-cloud mr-2"></i>Hosted masking service</h2>
                 <p class="text-carbon-text-secondary leading-relaxed max-w-3xl mb-8">
-                    You have the videos and the ethics approval but no GPU, no server and no appetite for running
-                    infrastructure. A hosted instance takes the upload and does the work. Today that means the shared
+                    For researchers with videos and ethics approval but no GPU or server. Today this is the shared
                     MaskAnyone instance on <strong class="text-carbon-text">Ponyland</strong>, the Radboud Humanities
                     Lab cluster, open to Radboud researchers and pilot partners on request. A broader SURF-hosted
-                    service is the WP3 goal for the last phase of the project.
+                    service is the WP3 goal.
                 </p>
                 <div class="grid md:grid-cols-3 gap-8">
                     <div class="md:col-span-2 grid sm:grid-cols-2 gap-8">
@@ -502,20 +487,20 @@
                             <h3 class="font-semibold mb-3 text-sm uppercase tracking-wide">Pros</h3>
                             <ul class="pc-list pro">
                                 <li><i class="fas fa-check"></i><span>Nothing to install and no hardware to buy</span></li>
-                                <li><i class="fas fa-check"></i><span>GPU-backed, so full-precision masking at usable speed</span></li>
+                                <li><i class="fas fa-check"></i><span>Full-precision masking on GPUs</span></li>
                                 <li><i class="fas fa-check"></i><span>Roughly fifteen minutes from request to first masked video</span></li>
-                                <li><i class="fas fa-check"></i><span>We run the updates, the models and the monitoring</span></li>
+                                <li><i class="fas fa-check"></i><span>We handle updates, models and monitoring</span></li>
                                 <li><i class="fas fa-check"></i><span>Suits bulk jobs that would take a laptop weeks</span></li>
                             </ul>
                         </div>
                         <div>
                             <h3 class="font-semibold mb-3 text-sm uppercase tracking-wide">Cons</h3>
                             <ul class="pc-list con">
-                                <li><i class="fas fa-circle-exclamation"></i><span>Your unmasked footage leaves your machine &mdash; the host must fit your DPIA and processing agreement</span></li>
+                                <li><i class="fas fa-circle-exclamation"></i><span>Unmasked footage leaves your machine; the host must fit your DPIA and processing agreement</span></li>
                                 <li><i class="fas fa-circle-exclamation"></i><span>Access is granted per person; expect 2&ndash;3 working days</span></li>
-                                <li><i class="fas fa-circle-exclamation"></i><span>Currently Radboud-first &mdash; other institutions join as pilot partners</span></li>
+                                <li><i class="fas fa-circle-exclamation"></i><span>Currently Radboud first; other institutions join as pilot partners</span></li>
                                 <li><i class="fas fa-circle-exclamation"></i><span>Shared cluster: queueing at peak times</span></li>
-                                <li><i class="fas fa-circle-exclamation"></i><span>Some ethics approvals simply forbid this route</span></li>
+                                <li><i class="fas fa-circle-exclamation"></i><span>Some ethics approvals do not allow this route</span></li>
                             </ul>
                         </div>
                     </div>
@@ -536,35 +521,34 @@
             <!-- ROUTE 7 -->
             <section id="route-7" class="route-detail">
                 <span class="kicker">Route 07</span>
-                <h2 class="text-3xl font-semibold mt-3 mb-4">Events</h2>
+                <h2 class="text-3xl font-semibold mt-3 mb-4"><i class="fas fa-calendar-days mr-2"></i>Events</h2>
                 <p class="text-carbon-text-secondary leading-relaxed max-w-3xl mb-8">
-                    Masking is easier to learn with other people's data problems in the room. SYNAPSIS runs
-                    hands-on training, co-creation workshops and a hackathon across the Dutch SSH network &mdash; and
-                    will bring a session to your institute if you host it.
+                    SYNAPSIS runs hands-on training, co-creation workshops and a hackathon across the Dutch SSH
+                    network, and can bring a session to your institute.
                 </p>
                 <div class="grid md:grid-cols-3 gap-4">
                     <a href="training.html#calendar" class="route-card">
                         <span class="route-num">Calendar</span>
-                        <h3>Upcoming events</h3>
+                        <h3><i class="fas fa-calendar-check mr-2"></i>Upcoming events</h3>
                         <p>Workshops, Masking School sessions, pilot demonstrations and the Maskathon, with dates and hosts.</p>
                         <span class="go">See dates <i class="fas fa-arrow-right ml-1"></i></span>
                     </a>
                     <a href="events/masking-lab/index.html" class="route-card">
                         <span class="route-num">Workshop</span>
-                        <h3>The Masking Lab</h3>
-                        <p>A full-day co-creation format on the ethics and practice of masking, run with the reflection card decks.</p>
+                        <h3><i class="fas fa-people-group mr-2"></i>The Masking Lab</h3>
+                        <p>A full-day co-creation workshop on the ethics and practice of masking, using the card decks.</p>
                         <span class="go">Details <i class="fas fa-arrow-right ml-1"></i></span>
                     </a>
                     <a href="training.html#courses" class="route-card">
                         <span class="route-num">Courses</span>
-                        <h3>Masking School</h3>
+                        <h3><i class="fas fa-graduation-cap mr-2"></i>Masking School</h3>
                         <p>Hands-on training for researchers and data stewards, from a 1.5-hour introduction to a full practical day.</p>
                         <span class="go">Courses <i class="fas fa-arrow-right ml-1"></i></span>
                     </a>
                 </div>
                 <p class="text-sm text-carbon-text-secondary mt-6 max-w-3xl leading-relaxed">
-                    <strong class="text-carbon-text">Masking Lab, 19 October 2026 at VU Amsterdam:</strong> registration is open —
-                    <a href="https://docs.google.com/forms/d/e/1FAIpQLSedaarmiKs7WJ8x_LJA1yTYvkyMEIsyhBLgvQyPNX2r9vAgWA/viewform" target="_blank" rel="noopener" class="underline">register here</a>.
+                    <strong class="text-carbon-text">Masking Lab:</strong> held on 19 October 2026 at VU Amsterdam.
+                    <a href="events/masking-lab/" class="underline">Programme and outputs</a>.
                 </p>
                 <p class="text-sm text-carbon-text-secondary mt-3 max-w-3xl leading-relaxed">
                     Want to host a session? The <a href="downloads/templates/workshop-checklist.md" class="underline">workshop planning checklist</a>
@@ -575,11 +559,10 @@
             <!-- COMPARISON -->
             <section id="compare" class="route-detail">
                 <span class="kicker">Side by side</span>
-                <h2 class="text-3xl font-semibold mt-3 mb-4">Comparing the four masking routes</h2>
+                <h2 class="text-3xl font-semibold mt-3 mb-4"><i class="fas fa-table-columns mr-2"></i>Comparing the four masking routes</h2>
                 <p class="text-carbon-text-secondary leading-relaxed max-w-3xl mb-8">
-                    The honest summary: routes 3 and 4 trade convenience for control, routes 5 and 6 trade control for
-                    convenience. The decisive question is usually not technical &mdash; it is whether your ethics approval
-                    lets the unmasked footage leave your machine at all.
+                    Routes 3 and 4 keep the data on your machine; routes 5 and 6 are easier to use but move the data
+                    to a server. Check first whether your ethics approval allows unmasked footage to leave your machine.
                 </p>
                 <div class="table-wrap">
                     <table class="compare">
@@ -589,7 +572,7 @@
                                 <th>03 &middot; Masked-Piper<br><span class="font-normal text-carbon-text-secondary">light, local, bulk</span></th>
                                 <th>04 &middot; Local MaskAnyone<br><span class="font-normal text-carbon-text-secondary">heavy, local, precise</span></th>
                                 <th>05 &middot; Department server<br><span class="font-normal text-carbon-text-secondary">heavy, self-hosted</span></th>
-                                <th>06 &middot; Hosted service<br><span class="font-normal text-carbon-text-secondary">heavy, at your service</span></th>
+                                <th>06 &middot; Hosted service<br><span class="font-normal text-carbon-text-secondary">heavy, hosted</span></th>
                             </tr>
                         </thead>
                         <tbody>
@@ -674,21 +657,21 @@
                     </table>
                 </div>
                 <p class="text-sm text-carbon-text-secondary mt-6 max-w-3xl leading-relaxed">
-                    Whichever route you take, the quality question is the same one: how much did masking cost your
-                    analysis? That is what <a href="maskingops.html" class="underline">MaskingOPS</a> and
-                    <a href="resources.html#publications" class="underline">MaskBench</a> are for &mdash; benchmark the
-                    masked output against the original before you build a study on it.
+                    For any route, check how masking affected your analysis.
+                    <a href="maskingops.html" class="underline">MaskingOPS</a> and
+                    <a href="resources.html#publications" class="underline">MaskBench</a> compare the masked output
+                    with the original.
                 </p>
             </section>
 
             <!-- HELP -->
             <section class="route-detail">
-                <span class="kicker">Still stuck</span>
-                <h2 class="text-3xl font-semibold mt-3 mb-4">None of these quite fit?</h2>
+                <span class="kicker">Help</span>
+                <h2 class="text-3xl font-semibold mt-3 mb-4"><i class="fas fa-life-ring mr-2"></i>None of these fit?</h2>
                 <p class="text-carbon-text-secondary leading-relaxed max-w-3xl mb-8">
-                    Some datasets do not sort neatly &mdash; sign language corpora where the face carries the grammar,
-                    clinical recordings under a strict DPIA, archives too large to move. Tell us what you have and what
-                    you are allowed to do with it, and we will say which route fits, or that none of them do yet.
+                    For example sign language corpora where the face carries grammatical information, clinical
+                    recordings under a strict DPIA, or archives too large to move. Tell us what you have and what you
+                    may do with it, and we will tell you which route fits, if any.
                 </p>
                 <div class="flex flex-wrap gap-4">
                     <a href="mailto:babajide.owoyele@ru.nl" class="btn-primary px-6 py-3 font-medium">Email the team <i class="fas fa-arrow-right ml-2"></i></a>

@@ -371,6 +371,7 @@ footer a:hover { text-decoration: underline; }
     <meta name="twitter:card" content="summary_large_image">
     <meta name="tdm-reservation" content="1">
     <link rel="stylesheet" href="brand.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
 </head>
 <body>
 
@@ -393,7 +394,7 @@ footer a:hover { text-decoration: underline; }
   <div class="hero-inner">
     <p class="hero-eyebrow">SMASH · SYNAPSIS · NWO TDCC-SSH · 2026</p>
     <h1>The <strong>Utility Triad</strong><br>for Multimodal<br>Data Infrastructure</h1>
-    <p>A conceptual framework for what researchers need from audiovisual data systems — and what responsible infrastructure must provide at each tier.</p>
+    <p>A framework for what researchers need from audiovisual data systems, and what infrastructure must provide at each tier.</p>
     <div class="hero-cta-row">
       <a href="#vertices" class="cds-btn cds-btn-primary">
         <svg width="16" height="16" viewBox="0 0 32 32" fill="currentColor"><path d="M16 4L28 24H4L16 4Z" fill="none" stroke="currentColor" stroke-width="2"/></svg>
@@ -410,29 +411,29 @@ footer a:hover { text-decoration: underline; }
 
     <!-- Left: text + legend -->
     <div class="triad-text">
-      <h2>Three vertices.<br><strong>One infrastructure.</strong></h2>
-      <p>Most discussions of research data infrastructure treat analytic power and privacy compliance as opposing forces. The utility triad reframes this: AU, RU, and GU are not competing goals but three interdependent dimensions of what a mature multimodal data system must address.</p>
-      <p>SMASH is the reference implementation of this framework — operationalising all three tiers through its canonical event log, MaskBench benchmarks, and embedding substrate.</p>
+      <h2><i class="fas fa-circle-nodes" style="margin-right:8px" aria-hidden="true"></i><strong>Three utilities</strong> of data infrastructure</h2>
+      <p>The Utility Triad names three connected dimensions that a multimodal data system has to address: AU, RU and GU.</p>
+      <p>SMASH implements all three through its event log, MaskBench benchmarks and embeddings.</p>
       <div class="triad-legend">
         <div class="legend-item">
           <div class="legend-dot" style="background:var(--au-core)"></div>
           <div class="legend-text">
             <strong style="color:var(--au-core)">AU — Analytic Utility</strong>
-            <span>Extract maximum signal · enable novel research design</span>
+            <span>Signal extraction · new research designs</span>
           </div>
         </div>
         <div class="legend-item">
           <div class="legend-dot" style="background:var(--ru-core)"></div>
           <div class="legend-text">
             <strong style="color:var(--ru-core)">RU — Reflexive Utility</strong>
-            <span>Privacy & de-identification · accessible to SSH early career researchers</span>
+            <span>Privacy and de-identification for SSH early career researchers</span>
           </div>
         </div>
         <div class="legend-item">
           <div class="legend-dot" style="background:var(--gu-core)"></div>
           <div class="legend-text">
             <strong style="color:var(--gu-core)">GU — Generative Utility</strong>
-            <span>Synthetic data · model training · deepfakes · responsible by design</span>
+            <span>Synthetic data · model training · deepfakes</span>
           </div>
         </div>
       </div>
@@ -525,7 +526,7 @@ footer a:hover { text-decoration: underline; }
 <!-- ── Vertex cards ───────────────────────────────────────────────────────── -->
 <section class="vertices-section" id="vertices">
   <div class="page-section">
-    <p class="section-label">Three vertices</p>
+    <p class="section-label"><i class="fas fa-layer-group" style="margin-right:8px" aria-hidden="true"></i>Three vertices</p>
   </div>
   <div class="page-section" style="padding-bottom:64px;">
     <div class="vertices-grid">
@@ -552,8 +553,8 @@ footer a:hover { text-decoration: underline; }
             <line x1="1" y1="2"  x2="1"  y2="30" stroke="var(--au-core)" stroke-width="1.5" stroke-linecap="round"/>
           </svg>
         </div>
-        <h3>Analytic Utility</h3>
-        <p>The signal extractable from a corpus using available methods. Every pipeline decision — masking, segmentation, extraction — either preserves or reduces it. Maximising AU enables novel research designs: cross-corpus comparisons, longitudinal kinematic tracking, gesture–prosody synchrony analysis at scale.</p>
+        <h3><i class="fas fa-chart-column" style="margin-right:8px" aria-hidden="true"></i>Analytic Utility</h3>
+        <p>The signal that available methods can extract from a corpus. Masking, segmentation and extraction can each reduce it. High AU allows cross-corpus comparisons, longitudinal kinematic tracking and gesture–prosody synchrony analysis at scale.</p>
         <div class="vertex-tags">
           <span class="cds-tag">pose estimation</span>
           <span class="cds-tag">speech features</span>
@@ -581,8 +582,8 @@ footer a:hover { text-decoration: underline; }
             <path d="M15 9.5 C15 8.5 17 8.5 17 9.5" stroke="var(--ru-core)" stroke-width="1.25" fill="none"/>
           </svg>
         </div>
-        <h3>Reflexive Utility</h3>
-        <p>Privacy and de-identification made accessible to SSH early career researchers. RU is the capacity to reason explicitly about what each masking choice costs in analytic quality — so researchers balance rather than toggle. SMASH operationalises RU through MaskBench benchmarks and provenance metadata that travel with every event in the log.</p>
+        <h3><i class="fas fa-shield-halved" style="margin-right:8px" aria-hidden="true"></i>Reflexive Utility</h3>
+        <p>The ability to judge what each masking choice costs in analytic quality, made accessible to SSH early career researchers. SMASH supports RU with MaskBench benchmarks and provenance metadata stored with every event in the log.</p>
         <div class="vertex-tags">
           <span class="cds-tag">de-identification</span>
           <span class="cds-tag">MaskBench</span>
@@ -617,8 +618,8 @@ footer a:hover { text-decoration: underline; }
             <line x1="10" y1="15" x2="22" y2="15" stroke="var(--gu-core)" stroke-width="1"  stroke-linecap="round" opacity="0.7"/>
           </svg>
         </div>
-        <h3>Generative Utility</h3>
-        <p>The capacity to synthesize new data and representations using generative AI. Use cases span synthetic data generation, model training on privacy-preserved corpora, and — at the risk frontier — deepfake production that responsible governance must anticipate. The most powerful tier and the most governance-demanding: GU requires explicit safeguards against hallucination, re-identification, and epistemic laundering.</p>
+        <h3><i class="fas fa-wand-magic-sparkles" style="margin-right:8px" aria-hidden="true"></i>Generative Utility</h3>
+        <p>The capacity to create new data and representations with generative AI: synthetic data, model training on privacy-preserved corpora, and deepfakes that governance has to anticipate. GU needs safeguards against hallucination, re-identification and epistemic laundering.</p>
         <div class="vertex-tags">
           <span class="cds-tag">synthetic data</span>
           <span class="cds-tag">model training</span>
@@ -637,13 +638,13 @@ footer a:hover { text-decoration: underline; }
 <section class="theory-section" id="preprint">
   <div class="theory-inner">
     <div>
-      <p style="font-size:11px;font-family:'IBM Plex Mono',monospace;letter-spacing:0.12em;text-transform:uppercase;color:#78a9ff;margin-bottom:16px;">Theoretical grounding</p>
-      <h2><strong>Extending</strong> Maass et al.<br>into multimodal<br>infrastructure</h2>
+      <p style="font-size:11px;font-family:'IBM Plex Mono',monospace;letter-spacing:0.12em;text-transform:uppercase;color:#78a9ff;margin-bottom:16px;"><i class="fas fa-book-open" style="margin-right:8px" aria-hidden="true"></i>Theoretical grounding</p>
+      <h2>How the triad builds on <strong>Maass et al. (2018)</strong></h2>
     </div>
     <div class="theory-body">
-      <p>The utility triad extends the <strong>data-driven / theory-driven framework</strong> of Maass, Parsons, Purao, Storey &amp; Woo (2018, <em>JAIS</em>) into the specific context of multimodal data infrastructure. Their four IS challenges — reconciling knowledge creation modes, selecting data for theory testing, solving cross-disciplinary problems, sharing data across teams — map cleanly onto the three vertices: AU addresses challenges 1 and 2; RU addresses challenge 4 (sharing under privacy constraints); GU opens challenge 5 (synthesis), which was beyond scope in 2018.</p>
-      <p>The base edge of the triangle — RU ↔ GU — is the governance frontier: as generative AI increases the power to produce synthetic corpora, the reflexive capacity to audit and constrain that production becomes existentially important. Infrastructure that operationalises only AU without RU is incomplete; infrastructure that enables GU without RU is dangerous.</p>
-      <p>SMASH is the reference implementation. The canonical event log ensures that every automated extraction, masking operation, and synthetic generation is traceable, auditable, and reversible — making the triad not a diagram but a design specification.</p>
+      <p>The Utility Triad applies the <strong>data-driven / theory-driven framework</strong> of Maass, Parsons, Purao, Storey &amp; Woo (2018, <em>JAIS</em>) to multimodal data infrastructure. Their four IS challenges are reconciling knowledge creation modes, selecting data for theory testing, solving cross-disciplinary problems and sharing data across teams. AU addresses challenges 1 and 2, RU addresses challenge 4 (sharing under privacy constraints), and GU adds a fifth challenge, synthesis, which was outside the 2018 scope.</p>
+      <p>The base edge of the triangle (RU–GU) covers governance. The more synthetic data generative AI can produce, the more it matters to audit and limit that production, so infrastructure that supports AU or GU should also support RU.</p>
+      <p>In SMASH, the event log records every automated extraction, masking operation and synthetic generation, so each one can be traced, audited and reversed.</p>
       <div class="theory-cite">
         Maass, W., Parsons, J., Purao, S., Storey, V. C., &amp; Woo, C. (2018). Data-Driven Meets Theory-Driven Research in the Era of Big Data. <em>Journal of the Association for Information Systems</em>, 19(12), 1253–1273. doi:10.17705/1jais.00526
       </div>
