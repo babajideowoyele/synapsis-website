@@ -19,58 +19,15 @@
                     },
                     colors: {
                         'carbon': {
-                            'bg': 'var(--color-bg)',
-                            'bg-hover': 'var(--color-bg-hover)',
                             'border': 'var(--color-border)',
                             'text': 'var(--color-text)',
                             'text-secondary': 'var(--color-text-secondary)',
-                            'interactive': '#0f62fe',
                         }
                     }
                 }
             }
         }
     </script>
-    <style>
-        .accent-bar { height: 3px; background: var(--color-accent); }
-        .nav-link {
-            position: relative;
-            padding-bottom: 4px;
-        }
-        .nav-link::after {
-            content: '';
-            position: absolute;
-            bottom: 0; left: 0;
-            width: 0; height: 2px;
-            background: var(--color-accent);
-            transition: width 0.2s ease;
-        }
-        .nav-link:hover::after { width: 100%; }
-
-        /* DS-CANDIDATE: tag colours for news types that ds-tag has no modifier for */
-        .ds-tag.tag-press { color: var(--ds-inverse); background: var(--ds-text); border-color: var(--ds-text); }
-        .ds-tag.tag-paper { color: #007d79; border-color: currentColor; background: transparent; }
-        html.dark .ds-tag.tag-paper { color: #08bdba; }
-
-        /* DS-CANDIDATE: prose (long-form text with headings and blockquotes, press release) */
-        .prose h3 {
-            font-size: var(--ds-text-lg);
-            margin-top: 1.75rem;
-            margin-bottom: 0.6rem;
-        }
-        .prose p {
-            margin-bottom: 1rem;
-            line-height: 1.75;
-            color: var(--ds-text-2);
-        }
-        .prose blockquote {
-            border-left: 3px solid var(--ds-border-strong);
-            padding-left: 1.25rem;
-            margin: 1.25rem 0;
-            font-style: italic;
-        }
-        .prose blockquote p { color: var(--ds-text); }
-    </style>
     <meta name="description" content="News and events from SYNAPSIS: releases, workshops, talks and press material on privacy-aware audiovisual research infrastructure.">
     <link rel="canonical" href="https://synapsismasking.org/press.html">
     <meta property="og:type" content="website">
@@ -307,7 +264,7 @@
                         <div class="ds-list-row__key">Nov 2026</div>
                         <div>
                             <div class="ds-mb-2">
-                                <span class="ds-tag tag-paper"><i class="fas fa-file-lines"></i> Paper</span>
+                                <span class="ds-tag ds-tag--teal"><i class="fas fa-file-lines"></i> Paper</span>
                             </div>
                             <h3 class="ds-card__title ds-mb-2">Masking workflow published in American Psychologist</h3>
                             <p class="ds-card__text ds-mb-2">
@@ -341,7 +298,7 @@
                         <div class="ds-list-row__key">Oct 2026</div>
                         <div>
                             <div class="ds-mb-2">
-                                <span class="ds-tag ds-tag--warning"><i class="fas fa-award"></i> Grant</span>
+                                <span class="ds-tag ds-tag--purple"><i class="fas fa-award"></i> Grant</span>
                             </div>
                             <h3 class="ds-card__title ds-mb-2">RSSF 2026 fellowship awarded — Maskathon in mid-2027</h3>
                             <p class="ds-card__text">
@@ -403,7 +360,7 @@
                         <div class="ds-list-row__key">June 2026</div>
                         <div>
                             <div class="ds-mb-2">
-                                <span class="ds-tag ds-tag--warning"><i class="fas fa-file-pen"></i> Grant</span>
+                                <span class="ds-tag ds-tag--purple"><i class="fas fa-file-pen"></i> Grant</span>
                             </div>
                             <h3 class="ds-card__title ds-mb-2">RSSF 2026 Fellowship application — MaskBench</h3>
                             <p class="ds-card__text">
@@ -434,7 +391,7 @@
                         <div class="ds-list-row__key">Feb 2026</div>
                         <div>
                             <div class="ds-mb-2">
-                                <span class="ds-tag tag-press"><i class="fas fa-bullhorn"></i> Press release</span>
+                                <span class="ds-tag ds-tag--dark"><i class="fas fa-bullhorn"></i> Press release</span>
                             </div>
                             <h3 class="ds-card__title ds-mb-2">Radboud University launches SYNAPSIS: a platform and training programme for privacy-aware research with video and audio data</h3>
                             <p class="ds-card__text ds-mb-4">
@@ -447,7 +404,7 @@
                             <!-- Collapsible press release -->
                             <div id="press-release" class="hidden mt-6">
                                 <div class="ds-card ds-card--feature">
-                                    <div class="prose text-sm">
+                                    <div class="ds-prose">
                                         <p class="ds-callout"><em>Press release from February 2026, kept as published. Some plans have changed since: hosting is at the universities themselves (SURF SANE being tested), and voice masking is offered in Masking Lite. See <a href="tools.html" class="underline">Tools</a> for what the tools do today.</em></p>
                                         <p><strong>Nijmegen</strong> — Radboud University has launched SYNAPSIS, a collaborative project to help researchers in the social sciences and humanities share video and audio data while protecting the privacy of the people in those recordings. The project is funded by the Dutch Research Council (NWO) through its Thematic Digital Competence Centres programme.</p>
 
@@ -548,7 +505,7 @@
             <div class="ds-footer__inner">
                 <div class="ds-footer__brand">
                     <div class="ds-brand"><img src="logo-mark.svg" alt="" class="ds-brand__logo">SYNAPSIS</div>
-                    <p>Masking tools, training and infrastructure for audiovisual research data. Funded by <a href="https://www.nwo.nl/en/projects/zazlb40252">NWO</a> through <a href="https://tdcc.nl/tdcc-ssh-challenge-projects/synapsis/">TDCC-SSH</a>.</p>
+                    <p>Masking tools, training and infrastructure for audiovisual research data. Funded by <a href="https://www.nwo.nl/en/projects/zazlb40252">NWO</a> through <a href="https://tdcc.nl/tdcc-ssh-challenge-projects/synapsis/">TDCC-SSH</a> (ICT.001.TDCC.013).</p>
                 </div>
                 <div>
                     <p class="ds-footer__title">Site</p>
@@ -563,7 +520,6 @@
                 <div>
                     <p class="ds-footer__title">Project</p>
                     <ul class="ds-footer__links">
-                        <li><a href="network.html">Network</a></li>
                         <li><a href="guides/index.html">Setup guides</a></li>
                         <li><a href="terms.html">Terms of use</a></li>
                         <li><a href="https://zenodo.org/records/16996002">Zenodo</a></li>

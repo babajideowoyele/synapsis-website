@@ -17,151 +17,19 @@
                 extend: {
                     fontFamily: {
                         'sans': ['Source Sans 3', 'sans-serif'],
-                        'mono': ['IBM Plex Mono', 'monospace'],
-                    },
-                    colors: {
-                        'carbon': {
-                            'bg': 'var(--color-bg)',
-                            'bg-hover': 'var(--color-bg-hover)',
-                            'border': 'var(--color-border)',
-                            'text': 'var(--color-text)',
-                            'text-secondary': 'var(--color-text-secondary)',
-                            'interactive': '#0f62fe',
-                            'support-success': '#198038',
-                        }
                     }
                 }
             }
         }
     </script>
     <style>
-        body {
-            font-family: 'Source Sans 3', sans-serif;
-            background-color: var(--color-bg);
-            color: var(--color-text);
-        }
-        .accent-bar { height: 3px; background: var(--color-accent); }
-        .card {
-            border: 1px solid var(--color-border);
-            transition: all 0.15s ease;
-        }
-        .card:hover {
-            border-color: var(--color-text);
-            box-shadow: 0 4px 14px rgba(0,0,0,0.06);
-        }
-        .btn-primary {
-            background: var(--color-accent);
-            color: var(--color-inverse);
-            transition: all 0.15s ease;
-        }
-        .btn-primary:hover { background: var(--color-accent-hover); }
-        .btn-secondary {
-            background: var(--color-bg);
-            color: var(--color-text);
-            border: 1px solid var(--color-accent);
-            transition: all 0.15s ease;
-        }
-        .btn-secondary:hover { background: var(--color-bg-hover); }
-
-        /* Pictogram square — matches SYNAPSIS index */
-        .pictogram {
-            width: 48px;
-            height: 48px;
-            border: 1px solid var(--color-border);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-        }
-        .pictogram.lg {
-            width: 64px;
-            height: 64px;
-        }
-        .pictogram.sm {
-            width: 36px;
-            height: 36px;
-        }
-
-        /* Schedule row */
-        .schedule-row {
-            display: grid;
-            grid-template-columns: 40px 110px 1fr;
-            gap: 1rem;
-            align-items: start;
-            padding: 0.875rem 0;
-            border-bottom: 1px solid var(--color-border);
-        }
-        .schedule-row:last-child { border-bottom: 0; }
-        .schedule-row .time {
-            font-family: 'IBM Plex Mono', monospace;
-            font-size: 12px;
-            color: var(--color-text-secondary);
-            padding-top: 8px;
-        }
-        .schedule-row .title { font-weight: 500; font-size: 14px; }
-        .schedule-row .meta {
-            font-size: 12px;
-            color: var(--color-text-secondary);
-            margin-top: 3px;
-        }
-        .schedule-row.is-break .title {
-            font-weight: 400;
-            color: var(--color-text-secondary);
-        }
-        .schedule-row .schedule-icon {
-            width: 32px;
-            height: 32px;
-            border: 1px solid var(--color-border);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 12px;
-            color: var(--color-text-secondary);
-        }
-        .schedule-row.is-keynote .schedule-icon {
-            border-color: var(--color-text);
-            color: var(--color-text);
-            background: var(--color-bg-hover);
-        }
-
-        /* Status chip */
-        .chip {
-            display: inline-flex;
-            align-items: center;
-            gap: 4px;
-            font-family: 'IBM Plex Mono', monospace;
-            font-size: 10px;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            padding: 2px 6px;
-            border: 1px solid var(--color-border);
-            color: var(--color-text-secondary);
-        }
-        .chip.confirmed {
-            border-color: #198038;
-            color: #198038;
-        }
-        html.dark .chip.confirmed {
-            border-color: #42be65;
-            color: #42be65;
-        }
-        .chip.tbc { font-style: italic; }
-
-        .label-mono {
-            font-family: 'IBM Plex Mono', monospace;
-            font-size: 11px;
-            text-transform: uppercase;
-            letter-spacing: 0.12em;
-            color: var(--color-text-secondary);
-        }
-
-        /* Speaker card */
+        /* DS-CANDIDATE: person-row (avatar, name, role tag, short bio; divider between rows) */
         .speaker {
             display: flex;
             gap: 0.875rem;
             align-items: flex-start;
             padding: 1rem 0;
-            border-bottom: 1px solid var(--color-border);
+            border-bottom: 1px solid var(--ds-border);
         }
         .speaker:last-child { border-bottom: 0; }
         .speaker .avatar {
@@ -170,33 +38,6 @@
             flex-shrink: 0;
             border-radius: 9999px;
             object-fit: cover;
-        }
-        .speaker .avatar-placeholder {
-            width: 56px;
-            height: 56px;
-            border-radius: 9999px;
-            background: var(--color-bg-hover);
-            border: 1px dashed var(--color-border);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--color-text-secondary);
-            flex-shrink: 0;
-        }
-
-        @media (max-width: 640px) {
-            .schedule-row {
-                grid-template-columns: 32px 1fr;
-                gap: 0.75rem;
-            }
-            .schedule-row .time {
-                grid-column: 2;
-                padding-top: 0;
-                margin-bottom: 4px;
-            }
-            .schedule-row > div:last-child {
-                grid-column: 2;
-            }
         }
     </style>
     <meta name="description" content="The Masking Lab: a working day on privacy-preserving audiovisual research data — from anonymization to FAIR sharing. Held 19 October 2026; programme, worksheets and archived outputs.">
@@ -212,7 +53,7 @@
     <link rel="stylesheet" href="../../brand.css">
     <link rel="stylesheet" href="../../ds/ds.css">
 </head>
-<body class="min-h-screen">
+<body class="min-h-screen ds-page">
 
     <!-- Header -->
     <header class="ds-header">
@@ -242,87 +83,93 @@
     </header>
 
     <!-- Hero -->
-    <section class="container mx-auto px-6 py-16 md:py-24">
-        <div class="max-w-4xl mx-auto">
-            <span class="label-mono"><i class="fas fa-people-group mr-2"></i>SYNAPSIS · WP2 · CO-CREATION DAY</span>
-            <h1 class="text-4xl md:text-6xl font-semibold tracking-tight leading-tight mt-4 mb-6">
+    <section class="ds-section">
+        <div class="ds-container">
+            <span class="ds-label"><i class="fas fa-people-group"></i>SYNAPSIS · WP2 · CO-CREATION DAY</span>
+            <h1 class="ds-h1 mt-4 mb-4">
                 The Masking Lab
             </h1>
-            <p class="text-xl md:text-2xl text-carbon-text-secondary leading-relaxed mb-10 max-w-3xl">
+            <p class="ds-lead mb-10">
                 A working day on masking audiovisual research data and sharing it in line with FAIR.
             </p>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                <div class="card p-5 bg-white flex gap-4 items-start">
-                    <div class="pictogram"><i class="fas fa-calendar-day"></i></div>
-                    <div>
-                        <div class="label-mono mb-1">Date</div>
-                        <div class="font-medium text-sm">October 19, 2026</div>
-                        <div class="text-xs text-carbon-text-secondary mt-1">09:00 – 17:30</div>
-                        <div class="text-xs font-medium mt-2" data-countdown data-start="2026-10-19T09:00:00+02:00" data-end="2026-10-19T17:30:00+02:00">19 October 2026</div>
+            <div class="ds-grid ds-grid--3">
+                <div class="ds-card ds-card--compact">
+                    <div class="flex gap-4 items-start">
+                        <span class="ds-icon-box"><i class="fas fa-calendar-day"></i></span>
+                        <div>
+                            <div class="ds-label mb-1">Date</div>
+                            <div class="ds-card__title">October 19, 2026</div>
+                            <div class="ds-card__text">09:00 – 17:30</div>
+                            <div class="ds-small ds-strong mt-2" data-countdown data-start="2026-10-19T09:00:00+02:00" data-end="2026-10-19T17:30:00+02:00">19 October 2026</div>
+                        </div>
                     </div>
                 </div>
-                <div class="card p-5 bg-white flex gap-4 items-start">
-                    <div class="pictogram"><i class="fas fa-location-dot"></i></div>
-                    <div>
-                        <div class="label-mono mb-1">Venue</div>
-                        <div class="font-medium text-sm">VU Amsterdam</div>
-                        <div class="text-xs text-carbon-text-secondary mt-1">Nieuw Universiteitsgebouw (NU), 4th floor · <a href="#map" class="underline">map</a></div>
+                <div class="ds-card ds-card--compact">
+                    <div class="flex gap-4 items-start">
+                        <span class="ds-icon-box"><i class="fas fa-location-dot"></i></span>
+                        <div>
+                            <div class="ds-label mb-1">Venue</div>
+                            <div class="ds-card__title">VU Amsterdam</div>
+                            <div class="ds-card__text">Nieuw Universiteitsgebouw (NU), 4th floor · <a href="#map" class="underline">map</a></div>
+                        </div>
                     </div>
                 </div>
-                <div class="card p-5 bg-white flex gap-4 items-start">
-                    <div class="pictogram"><i class="fas fa-users"></i></div>
-                    <div>
-                        <div class="label-mono mb-1">Capacity</div>
-                        <div class="font-medium text-sm">~50 participants</div>
-                        <div class="text-xs text-carbon-text-secondary mt-1">Held 19 October 2026 · no fee</div>
+                <div class="ds-card ds-card--compact">
+                    <div class="flex gap-4 items-start">
+                        <span class="ds-icon-box"><i class="fas fa-users"></i></span>
+                        <div>
+                            <div class="ds-label mb-1">Capacity</div>
+                            <div class="ds-card__title">~50 participants</div>
+                            <div class="ds-card__text">Held 19 October 2026 · no fee</div>
+                        </div>
                     </div>
                 </div>
             </div>
-            <div class="card p-5 mt-4 flex gap-5 items-center" style="background: var(--color-text); color: var(--color-bg);">
-                <i class="fas fa-box-archive text-4xl" aria-hidden="true"></i>
-                <div class="text-sm md:text-base"><span class="font-semibold">Outputs archived.</span> <span style="opacity: 0.75;">Synthesis notes and welcome slides are on Zenodo: <a href="https://doi.org/10.5281/zenodo.23503500" target="_blank" rel="noopener" class="underline" style="color: inherit;" data-goatcounter-click="zenodo-maskinglab:events/masking-lab/index.html">doi:10.5281/zenodo.23503500</a>.</span></div>
+            <div class="ds-callout ds-callout--info mt-4">
+                <i class="fas fa-box-archive" aria-hidden="true"></i>
+                <div><span class="ds-strong">Outputs archived.</span> <span>Synthesis notes and welcome slides are on Zenodo: <a href="https://doi.org/10.5281/zenodo.23503500" target="_blank" rel="noopener" class="underline" data-goatcounter-click="zenodo-maskinglab:events/masking-lab/index.html">doi:10.5281/zenodo.23503500</a>.</span></div>
             </div>
             <div class="flex flex-col sm:flex-row sm:items-center gap-4 mt-8">
-                <a href="https://docs.google.com/forms/d/e/1FAIpQLSedaarmiKs7WJ8x_LJA1yTYvkyMEIsyhBLgvQyPNX2r9vAgWA/viewform" target="_blank" rel="noopener" data-countdown-when="upcoming live" class="btn-primary px-6 py-3 font-medium text-sm inline-flex items-center justify-center" data-goatcounter-click="register:events/masking-lab/index.html">
-                    <i class="fas fa-pen-to-square mr-2"></i> Register for the Masking Lab
+                <a href="https://docs.google.com/forms/d/e/1FAIpQLSedaarmiKs7WJ8x_LJA1yTYvkyMEIsyhBLgvQyPNX2r9vAgWA/viewform" target="_blank" rel="noopener" data-countdown-when="upcoming live" class="ds-btn ds-btn--primary" data-goatcounter-click="register:events/masking-lab/index.html">
+                    <i class="fas fa-pen-to-square"></i> Register for the Masking Lab
                 </a>
-                <span class="text-sm text-carbon-text-secondary" data-countdown-when="upcoming live">Short form: you rank your two preferred parallel sessions.</span>
-                <span class="text-sm text-carbon-text-secondary" data-countdown-when="past" hidden>The Masking Lab took place on 19 October 2026. Synthesis notes and slides are <a href="https://doi.org/10.5281/zenodo.23503500" target="_blank" rel="noopener" class="underline">on Zenodo</a>.</span>
+                <span class="ds-small ds-muted" data-countdown-when="upcoming live">Short form: you rank your two preferred parallel sessions.</span>
+                <span class="ds-small ds-muted" data-countdown-when="past" hidden>The Masking Lab took place on 19 October 2026. Synthesis notes and slides are <a href="https://doi.org/10.5281/zenodo.23503500" target="_blank" rel="noopener" class="underline">on Zenodo</a>.</span>
             </div>
             <!-- Add to calendar: Google, Outlook.com, Office 365, Yahoo, and a static .ics for Apple Calendar, Outlook desktop, Thunderbird, etc. -->
             <div class="flex flex-wrap items-center gap-2 mt-5" data-countdown-when="upcoming live">
-                <span class="label-mono mr-1"><i class="fas fa-calendar-plus mr-1"></i> Add to calendar</span>
-                <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=The%20Masking%20Lab%202026%20%28SYNAPSIS%29&amp;dates=20261019T070000Z/20261019T153000Z&amp;details=Privacy-preserving%20audiovisual%20research%20data%2C%20from%20anonymization%20to%20FAIR%20sharing.%20Programme%20and%20registration%3A%20https%3A//synapsismasking.org/events/masking-lab/&amp;location=VU%20Amsterdam%2C%20Nieuw%20Universiteitsgebouw%20%28NU%29%2C%204th%20floor%2C%20De%20Boelelaan%201111%2C%201081%20HV%20Amsterdam" target="_blank" rel="noopener" class="btn-secondary px-3 py-2 text-xs font-medium inline-flex items-center"><i class="fa-brands fa-google mr-2"></i> Google</a>
-                <a href="https://outlook.live.com/calendar/0/action/compose?rru=addevent&amp;subject=The%20Masking%20Lab%202026%20%28SYNAPSIS%29&amp;startdt=2026-10-19T07:00:00Z&amp;enddt=2026-10-19T15:30:00Z&amp;body=Privacy-preserving%20audiovisual%20research%20data%2C%20from%20anonymization%20to%20FAIR%20sharing.%20Programme%20and%20registration%3A%20https%3A//synapsismasking.org/events/masking-lab/&amp;location=VU%20Amsterdam%2C%20Nieuw%20Universiteitsgebouw%20%28NU%29%2C%204th%20floor%2C%20De%20Boelelaan%201111%2C%201081%20HV%20Amsterdam" target="_blank" rel="noopener" class="btn-secondary px-3 py-2 text-xs font-medium inline-flex items-center"><i class="fa-brands fa-microsoft mr-2"></i> Outlook.com</a>
-                <a href="https://outlook.office.com/calendar/0/action/compose?rru=addevent&amp;subject=The%20Masking%20Lab%202026%20%28SYNAPSIS%29&amp;startdt=2026-10-19T07:00:00Z&amp;enddt=2026-10-19T15:30:00Z&amp;body=Privacy-preserving%20audiovisual%20research%20data%2C%20from%20anonymization%20to%20FAIR%20sharing.%20Programme%20and%20registration%3A%20https%3A//synapsismasking.org/events/masking-lab/&amp;location=VU%20Amsterdam%2C%20Nieuw%20Universiteitsgebouw%20%28NU%29%2C%204th%20floor%2C%20De%20Boelelaan%201111%2C%201081%20HV%20Amsterdam" target="_blank" rel="noopener" class="btn-secondary px-3 py-2 text-xs font-medium inline-flex items-center"><i class="fa-brands fa-microsoft mr-2"></i> Office 365</a>
-                <a href="https://calendar.yahoo.com/?v=60&amp;title=The%20Masking%20Lab%202026%20%28SYNAPSIS%29&amp;st=20261019T070000Z&amp;et=20261019T153000Z&amp;desc=Privacy-preserving%20audiovisual%20research%20data%2C%20from%20anonymization%20to%20FAIR%20sharing.%20Programme%20and%20registration%3A%20https%3A//synapsismasking.org/events/masking-lab/&amp;in_loc=VU%20Amsterdam%2C%20Nieuw%20Universiteitsgebouw%20%28NU%29%2C%204th%20floor%2C%20De%20Boelelaan%201111%2C%201081%20HV%20Amsterdam" target="_blank" rel="noopener" class="btn-secondary px-3 py-2 text-xs font-medium inline-flex items-center"><i class="fa-brands fa-yahoo mr-2"></i> Yahoo</a>
-                <a href="masking-lab-2026.ics" download class="btn-secondary px-3 py-2 text-xs font-medium inline-flex items-center"><i class="fa-brands fa-apple mr-2"></i> Apple / iCal (.ics)</a>
+                <span class="ds-label mr-1"><i class="fas fa-calendar-plus"></i> Add to calendar</span>
+                <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=The%20Masking%20Lab%202026%20%28SYNAPSIS%29&amp;dates=20261019T070000Z/20261019T153000Z&amp;details=Privacy-preserving%20audiovisual%20research%20data%2C%20from%20anonymization%20to%20FAIR%20sharing.%20Programme%20and%20registration%3A%20https%3A//synapsismasking.org/events/masking-lab/&amp;location=VU%20Amsterdam%2C%20Nieuw%20Universiteitsgebouw%20%28NU%29%2C%204th%20floor%2C%20De%20Boelelaan%201111%2C%201081%20HV%20Amsterdam" target="_blank" rel="noopener" class="ds-btn ds-btn--secondary ds-btn--sm"><i class="fa-brands fa-google"></i> Google</a>
+                <a href="https://outlook.live.com/calendar/0/action/compose?rru=addevent&amp;subject=The%20Masking%20Lab%202026%20%28SYNAPSIS%29&amp;startdt=2026-10-19T07:00:00Z&amp;enddt=2026-10-19T15:30:00Z&amp;body=Privacy-preserving%20audiovisual%20research%20data%2C%20from%20anonymization%20to%20FAIR%20sharing.%20Programme%20and%20registration%3A%20https%3A//synapsismasking.org/events/masking-lab/&amp;location=VU%20Amsterdam%2C%20Nieuw%20Universiteitsgebouw%20%28NU%29%2C%204th%20floor%2C%20De%20Boelelaan%201111%2C%201081%20HV%20Amsterdam" target="_blank" rel="noopener" class="ds-btn ds-btn--secondary ds-btn--sm"><i class="fa-brands fa-microsoft"></i> Outlook.com</a>
+                <a href="https://outlook.office.com/calendar/0/action/compose?rru=addevent&amp;subject=The%20Masking%20Lab%202026%20%28SYNAPSIS%29&amp;startdt=2026-10-19T07:00:00Z&amp;enddt=2026-10-19T15:30:00Z&amp;body=Privacy-preserving%20audiovisual%20research%20data%2C%20from%20anonymization%20to%20FAIR%20sharing.%20Programme%20and%20registration%3A%20https%3A//synapsismasking.org/events/masking-lab/&amp;location=VU%20Amsterdam%2C%20Nieuw%20Universiteitsgebouw%20%28NU%29%2C%204th%20floor%2C%20De%20Boelelaan%201111%2C%201081%20HV%20Amsterdam" target="_blank" rel="noopener" class="ds-btn ds-btn--secondary ds-btn--sm"><i class="fa-brands fa-microsoft"></i> Office 365</a>
+                <a href="https://calendar.yahoo.com/?v=60&amp;title=The%20Masking%20Lab%202026%20%28SYNAPSIS%29&amp;st=20261019T070000Z&amp;et=20261019T153000Z&amp;desc=Privacy-preserving%20audiovisual%20research%20data%2C%20from%20anonymization%20to%20FAIR%20sharing.%20Programme%20and%20registration%3A%20https%3A//synapsismasking.org/events/masking-lab/&amp;in_loc=VU%20Amsterdam%2C%20Nieuw%20Universiteitsgebouw%20%28NU%29%2C%204th%20floor%2C%20De%20Boelelaan%201111%2C%201081%20HV%20Amsterdam" target="_blank" rel="noopener" class="ds-btn ds-btn--secondary ds-btn--sm"><i class="fa-brands fa-yahoo"></i> Yahoo</a>
+                <a href="masking-lab-2026.ics" download class="ds-btn ds-btn--secondary ds-btn--sm"><i class="fa-brands fa-apple"></i> Apple / iCal (.ics)</a>
             </div>
         </div>
     </section>
 
     <!-- Why / What / Output -->
-    <section class="border-y border-carbon-border bg-carbon-bg-hover py-20">
-        <div class="container mx-auto px-6 max-w-5xl">
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                <div class="card p-6 bg-white">
-                    <div class="pictogram mb-4"><i class="fas fa-triangle-exclamation"></i></div>
-                    <h3 class="font-semibold mb-2 text-base">Why this event</h3>
-                    <p class="text-sm text-carbon-text-secondary leading-relaxed">
+    <section class="ds-section ds-section--tint">
+        <div class="ds-container">
+            <div class="ds-grid ds-grid--3">
+                <div class="ds-card">
+                    <span class="ds-icon-box mb-2"><i class="fas fa-triangle-exclamation"></i></span>
+                    <h3 class="ds-card__title">Why this event</h3>
+                    <p class="ds-card__text">
                         Communication research, social science, clinical work and humanities archives rely on video and audio of people. These recordings are hard to share.
                     </p>
                 </div>
-                <div class="card p-6 bg-white">
-                    <div class="pictogram mb-4"><i class="fas fa-screwdriver-wrench"></i></div>
-                    <h3 class="font-semibold mb-2 text-base">Format</h3>
-                    <p class="text-sm text-carbon-text-secondary leading-relaxed">
+                <div class="ds-card">
+                    <span class="ds-icon-box mb-2"><i class="fas fa-screwdriver-wrench"></i></span>
+                    <h3 class="ds-card__title">Format</h3>
+                    <p class="ds-card__text">
                         Two keynotes, a demo and four "Masking meets X" sessions in two parallel slots. In each session, participants build a new workflow with an expert or revise one they bring.
                     </p>
                 </div>
-                <div class="card p-6 bg-white">
-                    <div class="pictogram mb-4"><i class="fas fa-file-export"></i></div>
-                    <h3 class="font-semibold mb-2 text-base">Planned outputs</h3>
-                    <p class="text-sm text-carbon-text-secondary leading-relaxed">
+                <div class="ds-card">
+                    <span class="ds-icon-box mb-2"><i class="fas fa-file-export"></i></span>
+                    <h3 class="ds-card__title">Planned outputs</h3>
+                    <p class="ds-card__text">
                         Four workflow drafts, an FAQ on video anonymization, a draft training pathway with RDNL, and input to the SYNAPSIS policy paper.
                     </p>
                 </div>
@@ -331,319 +178,328 @@
     </section>
 
     <!-- Programme -->
-    <section class="bg-white">
-        <div class="container mx-auto px-6 py-20">
-            <div class="max-w-4xl mx-auto">
-                <div class="flex items-center gap-3 mb-3">
-                    <div class="pictogram sm"><i class="fas fa-calendar-days text-sm"></i></div>
-                    <span class="label-mono">Programme</span>
-                </div>
-                <h2 class="text-3xl font-semibold tracking-tight mb-2">Programme</h2>
-                <p class="text-carbon-text-secondary mb-3 text-sm">09:00 – 17:30 · Plenary sessions in the NU-04C47 Theatre · Final programme, updated 16 October 2026</p>
-                <p class="text-sm mb-10 text-carbon-text-secondary"><span class="label-mono mr-1"><i class="fas fa-toolbox mr-1"></i>Materials</span>
+    <section class="ds-section">
+        <div class="ds-container">
+                <div class="ds-section__head">
+                    <div class="flex items-center gap-3">
+                        <span class="ds-icon-box"><i class="fas fa-calendar-days"></i></span>
+                        <span class="ds-label">Programme</span>
+                    </div>
+                    <h2 class="ds-h2">Programme</h2>
+                    <p class="ds-small ds-muted">09:00 – 17:30 · Plenary sessions in the NU-04C47 Theatre · Final programme, updated 16 October 2026</p>
+                    <p class="ds-small ds-muted"><span class="ds-label mr-1"><i class="fas fa-toolbox"></i>Materials</span>
                     <a href="../../masking-lite/" target="_blank" rel="noopener" class="underline">Masking Lite (runs in the browser)</a> ·
                     <a href="https://github.com/MaskAnyone/MaskAnyone" target="_blank" rel="noopener" class="underline">MaskAnyone (source)</a> ·
                     <a href="https://github.com/maskbench/maskbench" target="_blank" rel="noopener" class="underline">MaskBench</a> ·
                     <a href="../../cheatsheet/" target="_blank" rel="noopener" class="underline">cheat sheet (Google Doc, access on request)</a> ·
                     <a href="https://doi.org/10.5281/zenodo.23503500" target="_blank" rel="noopener" class="underline">event record on Zenodo (doi:10.5281/zenodo.23503500)</a>
-                </p>
+                    </p>
+                </div>
 
-                <div class="schedule-row">
-                    <div class="schedule-icon"><i class="fas fa-user-check"></i></div>
-                    <div class="time">09:00 – 09:30</div>
-                    <div>
-                        <div class="title">Registration &amp; coffee</div>
-                        <div class="meta">Lobby</div>
+                <div class="ds-list">
+                <div class="ds-list-row">
+                    <div class="ds-list-row__key">09:00 – 09:30</div>
+                    <div class="flex gap-3 items-center">
+                        <span class="ds-icon-box"><i class="fas fa-user-check"></i></span>
+                        <div>
+                        <div class="ds-strong">Registration &amp; coffee</div>
+                        <div class="ds-small ds-muted">Lobby</div>
                     </div>
                 </div>
+                </div>
 
-                <div class="schedule-row">
-                    <div class="schedule-icon"><i class="fas fa-door-open"></i></div>
-                    <div class="time">09:30 – 09:45</div>
-                    <div>
-                        <div class="title">Welcome &amp; warm-up</div>
-                        <div class="meta">Bogdana Huma (VU Amsterdam) · Babajide Owoyele</div>
+                <div class="ds-list-row">
+                    <div class="ds-list-row__key">09:30 – 09:45</div>
+                    <div class="flex gap-3 items-center">
+                        <span class="ds-icon-box"><i class="fas fa-door-open"></i></span>
+                        <div>
+                        <div class="ds-strong">Welcome &amp; warm-up</div>
+                        <div class="ds-small ds-muted">Bogdana Huma (VU Amsterdam) · Babajide Owoyele</div>
                     </div>
                 </div>
+                </div>
 
-                <div class="schedule-row is-keynote">
-                    <div class="schedule-icon"><i class="fas fa-microphone"></i></div>
-                    <div class="time">09:45 – 10:30</div>
-                    <div>
-                        <div class="title">Keynote 1 — AV Archives, Access &amp; the CLARIAH Media Suite</div>
-                        <div class="meta">Roeland Ordelman (Sound &amp; Vision / Univ. Twente) · Chair: Henk van den Heuvel</div>
+                <div class="ds-list-row">
+                    <div class="ds-list-row__key">09:45 – 10:30</div>
+                    <div class="flex gap-3 items-center">
+                        <span class="ds-icon-box ds-icon-box--solid"><i class="fas fa-microphone"></i></span>
+                        <div>
+                        <div class="ds-strong">Keynote 1 — AV Archives, Access &amp; the CLARIAH Media Suite</div>
+                        <div class="ds-small ds-muted">Roeland Ordelman (Sound &amp; Vision / Univ. Twente) · Chair: Henk van den Heuvel</div>
                     </div>
                 </div>
-
-                <div class="schedule-row is-break">
-                    <div class="schedule-icon"><i class="fas fa-mug-hot"></i></div>
-                    <div class="time">10:30 – 10:45</div>
-                    <div><div class="title">Coffee break</div></div>
                 </div>
 
-                <div class="schedule-row is-keynote">
-                    <div class="schedule-icon"><i class="fas fa-microphone"></i></div>
-                    <div class="time">10:45 – 11:30</div>
-                    <div>
-                        <div class="title">Keynote 2 — What becomes (im)possible when sensitive video data can be responsibly used and shared?</div>
-                        <div class="meta">Prof. Marie Rosenkrantz Lindegaard (VU Amsterdam) · Chair: Inge Slouwerhof</div>
+                <div class="ds-list-row">
+                    <div class="ds-list-row__key">10:30 – 10:45</div>
+                    <div class="flex gap-3 items-center">
+                        <span class="ds-icon-box"><i class="fas fa-mug-hot"></i></span>
+                        <div><div class="ds-muted">Coffee break</div>
                     </div>
                 </div>
+                </div>
 
-                <div class="schedule-row">
-                    <div class="schedule-icon"><i class="fas fa-display"></i></div>
-                    <div class="time">11:30 – 11:50</div>
-                    <div>
-                        <div class="title">Demo: MaskingOPS workflow</div>
-                        <div class="meta">Babajide Owoyele · Wessel Stoop</div>
+                <div class="ds-list-row">
+                    <div class="ds-list-row__key">10:45 – 11:30</div>
+                    <div class="flex gap-3 items-center">
+                        <span class="ds-icon-box ds-icon-box--solid"><i class="fas fa-microphone"></i></span>
+                        <div>
+                        <div class="ds-strong">Keynote 2 — What becomes (im)possible when sensitive video data can be responsibly used and shared?</div>
+                        <div class="ds-small ds-muted">Prof. Marie Rosenkrantz Lindegaard (VU Amsterdam) · Chair: Inge Slouwerhof</div>
                     </div>
                 </div>
+                </div>
 
-                <div class="schedule-row">
-                    <div class="schedule-icon"><i class="fas fa-map"></i></div>
-                    <div class="time">11:50 – 12:00</div>
-                    <div>
-                        <div class="title">Intro to the afternoon format</div>
-                        <div class="meta">Nthabiseng Shongwe</div>
+                <div class="ds-list-row">
+                    <div class="ds-list-row__key">11:30 – 11:50</div>
+                    <div class="flex gap-3 items-center">
+                        <span class="ds-icon-box"><i class="fas fa-display"></i></span>
+                        <div>
+                        <div class="ds-strong">Demo: MaskingOPS workflow</div>
+                        <div class="ds-small ds-muted">Babajide Owoyele · Wessel Stoop</div>
                     </div>
                 </div>
-
-                <div class="schedule-row is-break">
-                    <div class="schedule-icon"><i class="fas fa-utensils"></i></div>
-                    <div class="time">12:00 – 13:00</div>
-                    <div><div class="title">Lunch</div></div>
                 </div>
 
-                <div class="schedule-row">
-                    <div class="schedule-icon"><i class="fas fa-people-arrows"></i></div>
-                    <div class="time">13:00 – 13:45</div>
-                    <div>
-                        <div class="title">"Masking meets X" — Slot 1 (pick one)</div>
-                        <div class="meta">A: FAIR &amp; Metadata (NU-4B17) | B: Digital Humanities &amp; Archives (NU-4A54). <a href="#sessions" class="underline">See below.</a></div>
+                <div class="ds-list-row">
+                    <div class="ds-list-row__key">11:50 – 12:00</div>
+                    <div class="flex gap-3 items-center">
+                        <span class="ds-icon-box"><i class="fas fa-map"></i></span>
+                        <div>
+                        <div class="ds-strong">Intro to the afternoon format</div>
+                        <div class="ds-small ds-muted">Nthabiseng Shongwe</div>
                     </div>
                 </div>
-
-                <div class="schedule-row is-break">
-                    <div class="schedule-icon"><i class="fas fa-mug-hot"></i></div>
-                    <div class="time">13:45 – 14:00</div>
-                    <div><div class="title">Transfer + coffee</div></div>
                 </div>
 
-                <div class="schedule-row">
-                    <div class="schedule-icon"><i class="fas fa-arrows-rotate"></i></div>
-                    <div class="time">14:00 – 14:45</div>
-                    <div>
-                        <div class="title">"Masking meets X" — Slot 2 (pick one)</div>
-                        <div class="meta">C: Data Stewardship &amp; GDPR (NU-4B05) | D: Compute Infrastructure (NU-4B11).</div>
+                <div class="ds-list-row">
+                    <div class="ds-list-row__key">12:00 – 13:00</div>
+                    <div class="flex gap-3 items-center">
+                        <span class="ds-icon-box"><i class="fas fa-utensils"></i></span>
+                        <div><div class="ds-muted">Lunch</div>
                     </div>
                 </div>
-
-                <div class="schedule-row is-break">
-                    <div class="schedule-icon"><i class="fas fa-mug-hot"></i></div>
-                    <div class="time">14:45 – 15:00</div>
-                    <div><div class="title">Coffee break</div></div>
                 </div>
 
-                <div class="schedule-row">
-                    <div class="schedule-icon"><i class="fas fa-pen-ruler"></i></div>
-                    <div class="time">15:00 – 15:45</div>
-                    <div>
-                        <div class="title">Speed talks &amp; panel — "How to argue for (NOT) anonymising your video data"</div>
-                        <div class="meta">Panel &amp; speed talks · Eleonora Sciubba · Lisette de Jonge-Hoekstra · Wim Pouw · James Trujillo</div>
+                <div class="ds-list-row">
+                    <div class="ds-list-row__key">13:00 – 13:45</div>
+                    <div class="flex gap-3 items-center">
+                        <span class="ds-icon-box"><i class="fas fa-people-arrows"></i></span>
+                        <div>
+                        <div class="ds-strong">"Masking meets X" — Slot 1 (pick one)</div>
+                        <div class="ds-small ds-muted">A: FAIR &amp; Metadata (NU-4B17) | B: Digital Humanities &amp; Archives (NU-4A54). <a href="#sessions" class="underline">See below.</a></div>
                     </div>
                 </div>
-
-                <div class="schedule-row">
-                    <div class="schedule-icon"><i class="fas fa-diagram-project"></i></div>
-                    <div class="time">15:45 – 16:00</div>
-                    <div>
-                        <div class="title">Synthesis &amp; next steps</div>
-                        <div class="meta">Nthabiseng Shongwe · Inge Slouwerhof</div>
-                    </div>
                 </div>
 
-                <div class="schedule-row">
-                    <div class="schedule-icon"><i class="fas fa-flag-checkered"></i></div>
-                    <div class="time">16:00 – 16:15</div>
-                    <div>
-                        <div class="title">Closing remarks</div>
-                        <div class="meta">Bogdana Huma · Babajide Owoyele</div>
+                <div class="ds-list-row">
+                    <div class="ds-list-row__key">13:45 – 14:00</div>
+                    <div class="flex gap-3 items-center">
+                        <span class="ds-icon-box"><i class="fas fa-mug-hot"></i></span>
+                        <div><div class="ds-muted">Transfer + coffee</div>
                     </div>
                 </div>
+                </div>
 
-                <div class="schedule-row is-break">
-                    <div class="schedule-icon"><i class="fas fa-wine-glass"></i></div>
-                    <div class="time">16:15 – 17:30</div>
-                    <div><div class="title">Drinks &amp; networking (optional)</div></div>
+                <div class="ds-list-row">
+                    <div class="ds-list-row__key">14:00 – 14:45</div>
+                    <div class="flex gap-3 items-center">
+                        <span class="ds-icon-box"><i class="fas fa-arrows-rotate"></i></span>
+                        <div>
+                        <div class="ds-strong">"Masking meets X" — Slot 2 (pick one)</div>
+                        <div class="ds-small ds-muted">C: Data Stewardship &amp; GDPR (NU-4B05) | D: Compute Infrastructure (NU-4B11).</div>
+                    </div>
+                </div>
+                </div>
+
+                <div class="ds-list-row">
+                    <div class="ds-list-row__key">14:45 – 15:00</div>
+                    <div class="flex gap-3 items-center">
+                        <span class="ds-icon-box"><i class="fas fa-mug-hot"></i></span>
+                        <div><div class="ds-muted">Coffee break</div>
+                    </div>
+                </div>
+                </div>
+
+                <div class="ds-list-row">
+                    <div class="ds-list-row__key">15:00 – 15:45</div>
+                    <div class="flex gap-3 items-center">
+                        <span class="ds-icon-box"><i class="fas fa-pen-ruler"></i></span>
+                        <div>
+                        <div class="ds-strong">Speed talks &amp; panel — "How to argue for (NOT) anonymising your video data"</div>
+                        <div class="ds-small ds-muted">Panel &amp; speed talks · Eleonora Sciubba · Lisette de Jonge-Hoekstra · Wim Pouw · James Trujillo</div>
+                    </div>
+                </div>
+                </div>
+
+                <div class="ds-list-row">
+                    <div class="ds-list-row__key">15:45 – 16:00</div>
+                    <div class="flex gap-3 items-center">
+                        <span class="ds-icon-box"><i class="fas fa-diagram-project"></i></span>
+                        <div>
+                        <div class="ds-strong">Synthesis &amp; next steps</div>
+                        <div class="ds-small ds-muted">Nthabiseng Shongwe · Inge Slouwerhof</div>
+                    </div>
+                </div>
+                </div>
+
+                <div class="ds-list-row">
+                    <div class="ds-list-row__key">16:00 – 16:15</div>
+                    <div class="flex gap-3 items-center">
+                        <span class="ds-icon-box"><i class="fas fa-flag-checkered"></i></span>
+                        <div>
+                        <div class="ds-strong">Closing remarks</div>
+                        <div class="ds-small ds-muted">Bogdana Huma · Babajide Owoyele</div>
+                    </div>
+                </div>
+                </div>
+
+                <div class="ds-list-row">
+                    <div class="ds-list-row__key">16:15 – 17:30</div>
+                    <div class="flex gap-3 items-center">
+                        <span class="ds-icon-box"><i class="fas fa-wine-glass"></i></span>
+                        <div><div class="ds-muted">Drinks &amp; networking (optional)</div>
+                    </div>
+                </div>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- Parallel sessions -->
-    <section id="sessions" class="border-y border-carbon-border bg-carbon-bg-hover py-20">
-        <div class="container mx-auto px-6 max-w-5xl">
-            <div class="flex items-center gap-3 mb-3">
-                <div class="pictogram sm"><i class="fas fa-people-arrows text-sm"></i></div>
-                <span class="label-mono">Parallel sessions</span>
+    <section id="sessions" class="ds-section ds-section--tint">
+        <div class="ds-container">
+            <div class="ds-section__head">
+                <div class="flex items-center gap-3">
+                    <span class="ds-icon-box"><i class="fas fa-people-arrows"></i></span>
+                    <span class="ds-label">Parallel sessions</span>
+                </div>
+                <h2 class="ds-h2">"Masking meets X"</h2>
+                <p class="ds-lead">
+                    Four sessions in two slots: A and B at 13:00, C and D at 14:00. Each participant attends one session per slot. In each session the group builds a new workflow or revises one a participant brings.
+                </p>
             </div>
-            <h2 class="text-3xl font-semibold tracking-tight mb-3">"Masking meets X"</h2>
-            <p class="text-carbon-text-secondary mb-8 text-base max-w-3xl">
-                Four sessions in two slots: A and B at 13:00, C and D at 14:00. Each participant attends one session per slot. In each session the group builds a new workflow or revises one a participant brings.
-            </p>
 
             <!-- 4-quadrant exploration grid template -->
-            <div class="card bg-white p-6 mb-10">
-                <div class="flex items-start gap-4 mb-4">
-                    <div class="pictogram"><i class="fas fa-table-cells-large"></i></div>
+            <div class="ds-card ds-card--feature mb-6">
+                <div class="flex items-start gap-4">
+                    <span class="ds-icon-box"><i class="fas fa-table-cells-large"></i></span>
                     <div>
-                        <div class="label-mono">Shared template</div>
-                        <h3 class="font-semibold text-base mt-1">4-quadrant grid</h3>
-                        <p class="text-xs text-carbon-text-secondary mt-1 max-w-2xl leading-relaxed">Each session also fills in this grid, to record points the workflow draft does not cover.</p>
+                        <div class="ds-label">Shared template</div>
+                        <h3 class="ds-card__title mt-1">4-quadrant grid</h3>
+                        <p class="ds-card__text mt-1">Each session also fills in this grid, to record points the workflow draft does not cover.</p>
                     </div>
                 </div>
-                <div class="grid grid-cols-2 gap-0 border border-carbon-border">
-                    <div class="border-r border-b border-carbon-border p-4">
-                        <div class="flex items-center gap-2 mb-2">
-                            <i class="fas fa-lightbulb text-xs text-carbon-text-secondary"></i>
-                            <span class="label-mono">Opportunities</span>
-                        </div>
-                        <p class="text-xs text-carbon-text-secondary leading-relaxed">What the workflow makes possible, and for whom.</p>
+                <div class="ds-grid ds-grid--2">
+                    <div class="ds-card ds-card--compact ds-card--tint">
+                        <span class="ds-label"><i class="fas fa-lightbulb"></i>Opportunities</span>
+                        <p class="ds-card__text">What the workflow makes possible, and for whom.</p>
                     </div>
-                    <div class="border-b border-carbon-border p-4">
-                        <div class="flex items-center gap-2 mb-2">
-                            <i class="fas fa-bolt text-xs text-carbon-text-secondary"></i>
-                            <span class="label-mono">Tensions</span>
-                        </div>
-                        <p class="text-xs text-carbon-text-secondary leading-relaxed">Goals that conflict, such as openness and consent.</p>
+                    <div class="ds-card ds-card--compact ds-card--tint">
+                        <span class="ds-label"><i class="fas fa-bolt"></i>Tensions</span>
+                        <p class="ds-card__text">Goals that conflict, such as openness and consent.</p>
                     </div>
-                    <div class="border-r border-carbon-border p-4">
-                        <div class="flex items-center gap-2 mb-2">
-                            <i class="fas fa-infinity text-xs text-carbon-text-secondary"></i>
-                            <span class="label-mono">Paradoxes</span>
-                        </div>
-                        <p class="text-xs text-carbon-text-secondary leading-relaxed">Findings that seem contradictory but are both true, for example that more masking can lower trust.</p>
+                    <div class="ds-card ds-card--compact ds-card--tint">
+                        <span class="ds-label"><i class="fas fa-infinity"></i>Paradoxes</span>
+                        <p class="ds-card__text">Findings that seem contradictory but are both true, for example that more masking can lower trust.</p>
                     </div>
-                    <div class="p-4">
-                        <div class="flex items-center gap-2 mb-2">
-                            <i class="fas fa-mountain text-xs text-carbon-text-secondary"></i>
-                            <span class="label-mono">Challenges</span>
-                        </div>
-                        <p class="text-xs text-carbon-text-secondary leading-relaxed">Technical, legal or organisational blockers.</p>
+                    <div class="ds-card ds-card--compact ds-card--tint">
+                        <span class="ds-label"><i class="fas fa-mountain"></i>Challenges</span>
+                        <p class="ds-card__text">Technical, legal or organisational blockers.</p>
                     </div>
                 </div>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="ds-grid ds-grid--2">
                 <!-- Session A -->
-                <div class="card p-6 bg-white">
-                    <div class="flex items-start gap-4 mb-4">
-                        <div class="pictogram lg"><i class="fas fa-share-nodes text-lg"></i></div>
+                <div class="ds-card">
+                    <div class="flex items-start gap-4 mb-2">
+                        <span class="ds-icon-box"><i class="fas fa-share-nodes"></i></span>
                         <div>
-                            <div class="label-mono">Session A · 45 min · NU-4B17</div>
-                            <h3 class="font-semibold text-lg mt-1">Masking meets FAIR and Metadata</h3>
+                            <div class="ds-label">Session A · 45 min · NU-4B17</div>
+                            <h3 class="ds-card__title mt-1">Masking meets FAIR and Metadata</h3>
                         </div>
                     </div>
-                    <p class="text-sm text-carbon-text-secondary mb-3 leading-relaxed">
-                        <strong class="text-carbon-text">Build</strong> a metadata extension for masked AV datasets: fields that describe how the data was masked, what reuse needs, and where DDI and Dublin Core fall short.
+                    <p class="ds-card__text">
+                        <strong class="ds-strong">Build</strong> a metadata extension for masked AV datasets: fields that describe how the data was masked, what reuse needs, and where DDI and Dublin Core fall short.
                     </p>
-                    <p class="text-sm text-carbon-text-secondary mb-4 leading-relaxed">
-                        <strong class="text-carbon-text">Or review</strong> an existing FAIR deposit workflow (ODISSEI / DANS) and find where masked AV data does not fit.
+                    <p class="ds-card__text">
+                        <strong class="ds-strong">Or review</strong> an existing FAIR deposit workflow (ODISSEI / DANS) and find where masked AV data does not fit.
                     </p>
-                    <div class="border-t border-carbon-border pt-3 flex items-start gap-3">
-                        <i class="fas fa-user-tie text-xs text-carbon-text-secondary mt-1"></i>
-                        <div class="text-xs text-carbon-text-secondary">
-                            <span class="label-mono">Facilitators (joint)</span><br>
-                            Angelica Maineri (ODISSEI) · Tadas Bernotas (ODISSEI)
+                    <div class="mt-auto pt-2">
+                        <div class="ds-spec">
+                            <div class="ds-spec__row"><span class="ds-spec__key"><i class="fas fa-user-tie mr-1"></i>Facilitators (joint)</span>Angelica Maineri (ODISSEI) · Tadas Bernotas (ODISSEI)</div>
+                            <div class="ds-spec__row"><span class="ds-spec__key"><i class="fas fa-file-lines mr-1"></i>Outputs</span>Draft metadata schema + gap analysis · 4-quadrant grid</div>
                         </div>
-                    </div>
-                    <div class="mt-3 flex items-start gap-3">
-                        <i class="fas fa-file-lines text-xs text-carbon-text-secondary mt-1"></i>
-                        <div class="text-xs text-carbon-text-secondary"><span class="label-mono">Outputs</span> &nbsp;Draft metadata schema + gap analysis · 4-quadrant grid</div>
                     </div>
                 </div>
 
                 <!-- Session B -->
-                <div class="card p-6 bg-white">
-                    <div class="flex items-start gap-4 mb-4">
-                        <div class="pictogram lg"><i class="fas fa-book-open text-lg"></i></div>
+                <div class="ds-card">
+                    <div class="flex items-start gap-4 mb-2">
+                        <span class="ds-icon-box"><i class="fas fa-book-open"></i></span>
                         <div>
-                            <div class="label-mono">Session B · 45 min · NU-4A54</div>
-                            <h3 class="font-semibold text-lg mt-1">Masking meets Digital Humanities & Archives</h3>
+                            <div class="ds-label">Session B · 45 min · NU-4A54</div>
+                            <h3 class="ds-card__title mt-1">Masking meets Digital Humanities & Archives</h3>
                         </div>
                     </div>
-                    <p class="text-sm text-carbon-text-secondary mb-3 leading-relaxed">
-                        <strong class="text-carbon-text">Build</strong> a workflow for archiving and publishing sensitive humanities AV data for reuse, with its methodological, technical and ethical pros and cons.
+                    <p class="ds-card__text">
+                        <strong class="ds-strong">Build</strong> a workflow for archiving and publishing sensitive humanities AV data for reuse, with its methodological, technical and ethical pros and cons.
                     </p>
-                    <p class="text-sm text-carbon-text-secondary mb-4 leading-relaxed">
-                        <strong class="text-carbon-text">Or review</strong> how workflows for spoken narratives fit into the CLARIAH infrastructure.
+                    <p class="ds-card__text">
+                        <strong class="ds-strong">Or review</strong> how workflows for spoken narratives fit into the CLARIAH infrastructure.
                     </p>
-                    <div class="border-t border-carbon-border pt-3 flex items-start gap-3">
-                        <i class="fas fa-user-tie text-xs text-carbon-text-secondary mt-1"></i>
-                        <div class="text-xs text-carbon-text-secondary">
-                            <span class="label-mono">Facilitators</span><br>
-                            Jetze Touber (DANS-KNAW / CLARIAH) · Norah Karrouche (VU)
+                    <div class="mt-auto pt-2">
+                        <div class="ds-spec">
+                            <div class="ds-spec__row"><span class="ds-spec__key"><i class="fas fa-user-tie mr-1"></i>Facilitators</span>Jetze Touber (DANS-KNAW / CLARIAH) · Norah Karrouche (VU)</div>
+                            <div class="ds-spec__row"><span class="ds-spec__key"><i class="fas fa-file-lines mr-1"></i>Outputs</span>Workflow sketch + advantages and pitfalls · 4-quadrant grid</div>
                         </div>
-                    </div>
-                    <div class="mt-3 flex items-start gap-3">
-                        <i class="fas fa-file-lines text-xs text-carbon-text-secondary mt-1"></i>
-                        <div class="text-xs text-carbon-text-secondary"><span class="label-mono">Outputs</span> &nbsp;Workflow sketch + advantages and pitfalls · 4-quadrant grid</div>
                     </div>
                 </div>
 
                 <!-- Session C - training-led -->
-                <div class="card p-6 bg-white">
-                    <div class="flex items-start gap-4 mb-4">
-                        <div class="pictogram lg"><i class="fas fa-graduation-cap text-lg"></i></div>
+                <div class="ds-card">
+                    <div class="flex items-start gap-4 mb-2">
+                        <span class="ds-icon-box"><i class="fas fa-graduation-cap"></i></span>
                         <div>
-                            <div class="label-mono">Session C · 45 min · Training-led · NU-4B05</div>
-                            <h3 class="font-semibold text-lg mt-1">Masking meets Data Stewardship & GDPR</h3>
+                            <div class="ds-label">Session C · 45 min · Training-led · NU-4B05</div>
+                            <h3 class="ds-card__title mt-1">Masking meets Data Stewardship & GDPR</h3>
                         </div>
                     </div>
-                    <p class="text-sm text-carbon-text-secondary mb-3 leading-relaxed">
-                        <strong class="text-carbon-text">Outline</strong> new training pathways for data stewards on hard-to-share AV data: modules, order, handoffs between steward and researcher, and what can build on Essentials 4 Data Support and Beyond Personal Data.
+                    <p class="ds-card__text">
+                        <strong class="ds-strong">Outline</strong> new training pathways for data stewards on hard-to-share AV data: modules, order, handoffs between steward and researcher, and what can build on Essentials 4 Data Support and Beyond Personal Data.
                     </p>
-                    <p class="text-sm text-carbon-text-secondary mb-4 leading-relaxed">
-                        <strong class="text-carbon-text">Or review</strong> the current data-steward intake for projects with AV data and find where the decision tree breaks.
+                    <p class="ds-card__text">
+                        <strong class="ds-strong">Or review</strong> the current data-steward intake for projects with AV data and find where the decision tree breaks.
                     </p>
-                    <div class="border-t border-carbon-border pt-3 flex items-start gap-3">
-                        <i class="fas fa-user-tie text-xs text-carbon-text-secondary mt-1"></i>
-                        <div class="text-xs text-carbon-text-secondary">
-                            <span class="label-mono">Facilitators (paired)</span><br>
-                            Dorien Huijser (4TU.ResearchData / RDNL training) · Santosh Ilamparuthi (TU Delft EEMCS data steward)
+                    <div class="mt-auto pt-2">
+                        <div class="ds-spec">
+                            <div class="ds-spec__row"><span class="ds-spec__key"><i class="fas fa-user-tie mr-1"></i>Facilitators (paired)</span>Dorien Huijser (4TU.ResearchData / RDNL training) · Santosh Ilamparuthi (TU Delft EEMCS data steward)</div>
+                            <div class="ds-spec__row"><span class="ds-spec__key"><i class="fas fa-file-lines mr-1"></i>Outputs</span>Training-pathway outline for RDNL · 4-quadrant grid</div>
                         </div>
-                    </div>
-                    <div class="mt-3 flex items-start gap-3">
-                        <i class="fas fa-file-lines text-xs text-carbon-text-secondary mt-1"></i>
-                        <div class="text-xs text-carbon-text-secondary"><span class="label-mono">Outputs</span> &nbsp;Training-pathway outline for RDNL · 4-quadrant grid</div>
                     </div>
                 </div>
 
                 <!-- Session D -->
-                <div class="card p-6 bg-white">
-                    <div class="flex items-start gap-4 mb-4">
-                        <div class="pictogram lg"><i class="fas fa-server text-lg"></i></div>
+                <div class="ds-card">
+                    <div class="flex items-start gap-4 mb-2">
+                        <span class="ds-icon-box"><i class="fas fa-server"></i></span>
                         <div>
-                            <div class="label-mono">Session D · 45 min · NU-4B11</div>
-                            <h3 class="font-semibold text-lg mt-1">Masking meets Compute Infrastructure</h3>
+                            <div class="ds-label">Session D · 45 min · NU-4B11</div>
+                            <h3 class="ds-card__title mt-1">Masking meets Compute Infrastructure</h3>
                         </div>
                     </div>
-                    <p class="text-sm text-carbon-text-secondary mb-3 leading-relaxed">
-                        <strong class="text-carbon-text">Build</strong> a reference deployment for large-scale masking on SANE (Tinker & Blind), SURF Research Cloud and Ponyland HPC, including an option for institutions without a local GPU.
+                    <p class="ds-card__text">
+                        <strong class="ds-strong">Build</strong> a reference deployment for large-scale masking on SANE (Tinker & Blind), SURF Research Cloud and Ponyland HPC, including an option for institutions without a local GPU.
                     </p>
-                    <p class="text-sm text-carbon-text-secondary mb-4 leading-relaxed">
-                        <strong class="text-carbon-text">Or test</strong> a pipeline a participant already runs, to find its limits for throughput and sensitive data.
+                    <p class="ds-card__text">
+                        <strong class="ds-strong">Or test</strong> a pipeline a participant already runs, to find its limits for throughput and sensitive data.
                     </p>
-                    <div class="border-t border-carbon-border pt-3 flex items-start gap-3">
-                        <i class="fas fa-user-tie text-xs text-carbon-text-secondary mt-1"></i>
-                        <div class="text-xs text-carbon-text-secondary">
-                            <span class="label-mono">Facilitators (paired)</span><br>
-                            Carsten Schelp (SURF)
+                    <div class="mt-auto pt-2">
+                        <div class="ds-spec">
+                            <div class="ds-spec__row"><span class="ds-spec__key"><i class="fas fa-user-tie mr-1"></i>Facilitators (paired)</span>Carsten Schelp (SURF)</div>
+                            <div class="ds-spec__row"><span class="ds-spec__key"><i class="fas fa-file-lines mr-1"></i>Outputs</span>Deployment sketch + minimum viable masking setup · 4-quadrant grid</div>
                         </div>
-                    </div>
-                    <div class="mt-3 flex items-start gap-3">
-                        <i class="fas fa-file-lines text-xs text-carbon-text-secondary mt-1"></i>
-                        <div class="text-xs text-carbon-text-secondary"><span class="label-mono">Outputs</span> &nbsp;Deployment sketch + minimum viable masking setup · 4-quadrant grid</div>
                     </div>
                 </div>
             </div>
@@ -651,14 +507,16 @@
     </section>
 
     <!-- Speakers & facilitators -->
-    <section class="bg-white">
-        <div class="container mx-auto px-6 py-20 max-w-5xl">
-            <div class="flex items-center gap-3 mb-3">
-                <div class="pictogram sm"><i class="fas fa-users text-sm"></i></div>
-                <span class="label-mono">People</span>
+    <section class="ds-section">
+        <div class="ds-container">
+            <div class="ds-section__head">
+                <div class="flex items-center gap-3">
+                    <span class="ds-icon-box"><i class="fas fa-users"></i></span>
+                    <span class="ds-label">People</span>
+                </div>
+                <h2 class="ds-h2">Speakers & facilitators</h2>
+                <p class="ds-small ds-muted">About twenty contributors across keynotes, demo, parallel sessions and synthesis.</p>
             </div>
-            <h2 class="text-3xl font-semibold tracking-tight mb-3">Speakers & facilitators</h2>
-            <p class="text-sm text-carbon-text-secondary mb-10 max-w-2xl">About twenty contributors across keynotes, demo, parallel sessions and synthesis.</p>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-x-12">
 
@@ -667,11 +525,11 @@
                     <img src="../../assets/team/ordelman.jpg" alt="Roeland Ordelman" class="avatar">
                     <div class="flex-1">
                         <div class="flex justify-between items-start gap-2">
-                            <h4 class="font-semibold"><a href="https://beeldengeluid.nl/en/knowledge/experts/roeland-ordelman" target="_blank" rel="noopener" class="hover:underline underline-offset-4 decoration-1">Roeland Ordelman</a></h4>
-                            <span class="chip"><i class="fas fa-microphone"></i>K1</span>
+                            <h4><a href="https://beeldengeluid.nl/en/knowledge/experts/roeland-ordelman" target="_blank" rel="noopener" class="hover:underline underline-offset-4 decoration-1">Roeland Ordelman</a></h4>
+                            <span class="ds-tag"><i class="fas fa-microphone"></i>K1</span>
                         </div>
-                        <p class="text-xs text-carbon-text-secondary mt-1">Netherlands Institute for Sound & Vision · University of Twente</p>
-                        <p class="text-xs text-carbon-text-secondary mt-2 leading-relaxed">CTO of CLARIAH for Sound &amp; Vision; coordinates R&amp;D, Sound &amp; Vision LABS and the Media Suite. Works on privacy-aware access to broadcast and research AV archives.</p>
+                        <p class="ds-small ds-muted mt-1">Netherlands Institute for Sound & Vision · University of Twente</p>
+                        <p class="ds-small ds-muted mt-2">CTO of CLARIAH for Sound &amp; Vision; coordinates R&amp;D, Sound &amp; Vision LABS and the Media Suite. Works on privacy-aware access to broadcast and research AV archives.</p>
                     </div>
                 </div>
 
@@ -680,11 +538,11 @@
                     <img src="../../assets/team/lindegaard.jpg" alt="Marie Rosenkrantz Lindegaard" class="avatar">
                     <div class="flex-1">
                         <div class="flex justify-between items-start gap-2">
-                            <h4 class="font-semibold"><a href="https://research.vu.nl/en/persons/marie-rosenkrantz-lindegaard/" target="_blank" rel="noopener" class="hover:underline underline-offset-4 decoration-1">Marie Rosenkrantz Lindegaard</a></h4>
-                            <span class="chip"><i class="fas fa-microphone"></i>K2</span>
+                            <h4><a href="https://research.vu.nl/en/persons/marie-rosenkrantz-lindegaard/" target="_blank" rel="noopener" class="hover:underline underline-offset-4 decoration-1">Marie Rosenkrantz Lindegaard</a></h4>
+                            <span class="ds-tag"><i class="fas fa-microphone"></i>K2</span>
                         </div>
-                        <p class="text-xs text-carbon-text-secondary mt-1">VU Amsterdam · Professor of Sociology · Anthropologist & criminologist</p>
-                        <p class="text-xs text-carbon-text-secondary mt-2 leading-relaxed">PI of "The Collective Bystander" (ERC) and "De-Escalating" (ORC-NWA); uses video to study behaviour in high-stakes public settings. Member of the Scientific Advisory Board of the Dutch Police.</p>
+                        <p class="ds-small ds-muted mt-1">VU Amsterdam · Professor of Sociology · Anthropologist & criminologist</p>
+                        <p class="ds-small ds-muted mt-2">PI of "The Collective Bystander" (ERC) and "De-Escalating" (ORC-NWA); uses video to study behaviour in high-stakes public settings. Member of the Scientific Advisory Board of the Dutch Police.</p>
                     </div>
                 </div>
 
@@ -693,11 +551,11 @@
                     <img src="../../assets/team/owoyele-square.jpg" alt="Babajide Owoyele" class="avatar">
                     <div class="flex-1">
                         <div class="flex justify-between items-start gap-2">
-                            <h4 class="font-semibold">Babajide Owoyele</h4>
-                            <span class="chip"><i class="fas fa-user-group"></i>Co-host · Demo &amp; Panel</span>
+                            <h4>Babajide Owoyele</h4>
+                            <span class="ds-tag"><i class="fas fa-user-group"></i>Co-host · Demo &amp; Panel</span>
                         </div>
-                        <p class="text-xs text-carbon-text-secondary mt-1">Radboud University · HPI Potsdam</p>
-                        <p class="text-xs text-carbon-text-secondary mt-2 leading-relaxed">SYNAPSIS design scientist; builds MaskingOPS and runs the Masking School and Masking Lab.</p>
+                        <p class="ds-small ds-muted mt-1">Radboud University · HPI Potsdam</p>
+                        <p class="ds-small ds-muted mt-2">SYNAPSIS design scientist; builds MaskingOPS and runs the Masking School and Masking Lab.</p>
                     </div>
                 </div>
 
@@ -705,11 +563,11 @@
                     <img src="../../assets/team/shongwe.jpg" alt="Nthabiseng Shongwe" class="avatar">
                     <div class="flex-1">
                         <div class="flex justify-between items-start gap-2">
-                            <h4 class="font-semibold">Nthabiseng Shongwe</h4>
-                            <span class="chip"><i class="fas fa-user-group"></i>Co-host · Synthesis</span>
+                            <h4>Nthabiseng Shongwe</h4>
+                            <span class="ds-tag"><i class="fas fa-user-group"></i>Co-host · Synthesis</span>
                         </div>
-                        <p class="text-xs text-carbon-text-secondary mt-1">SYNAPSIS</p>
-                        <p class="text-xs text-carbon-text-secondary mt-2 leading-relaxed">Day-of facilitation, format intro, synthesis lead.</p>
+                        <p class="ds-small ds-muted mt-1">SYNAPSIS</p>
+                        <p class="ds-small ds-muted mt-2">Day-of facilitation, format intro, synthesis lead.</p>
                     </div>
                 </div>
 
@@ -717,9 +575,9 @@
                 <div class="speaker" data-pair="hosts">
                     <img src="../../assets/team/huma.jpg" alt="Bogdana Huma" class="avatar">
                     <div class="flex-1">
-                        <h4 class="font-semibold"><a href="https://vu.nl/en/research/scientists/bogdana-raluca-huma" target="_blank" rel="noopener" class="hover:underline underline-offset-4 decoration-1">Bogdana Huma</a></h4>
-                        <p class="text-xs text-carbon-text-secondary mt-1">VU Amsterdam · Host</p>
-                        <p class="text-xs text-carbon-text-secondary mt-2 leading-relaxed">Conversation analyst at VU; SYNAPSIS partner lead at VU Amsterdam.</p>
+                        <h4><a href="https://vu.nl/en/research/scientists/bogdana-raluca-huma" target="_blank" rel="noopener" class="hover:underline underline-offset-4 decoration-1">Bogdana Huma</a></h4>
+                        <p class="ds-small ds-muted mt-1">VU Amsterdam · Host</p>
+                        <p class="ds-small ds-muted mt-2">Conversation analyst at VU; SYNAPSIS partner lead at VU Amsterdam.</p>
                     </div>
                 </div>
 
@@ -728,11 +586,11 @@
                     <img src="../../assets/team/pouw.png" alt="Wim Pouw" class="avatar">
                     <div class="flex-1">
                         <div class="flex justify-between items-start gap-2">
-                            <h4 class="font-semibold"><a href="https://wimpouw.com" target="_blank" rel="noopener" class="hover:underline underline-offset-4 decoration-1">Wim Pouw</a></h4>
-                            <span class="chip">Panel</span>
+                            <h4><a href="https://wimpouw.com" target="_blank" rel="noopener" class="hover:underline underline-offset-4 decoration-1">Wim Pouw</a></h4>
+                            <span class="ds-tag">Panel</span>
                         </div>
-                        <p class="text-xs text-carbon-text-secondary mt-1">Tilburg University · Donders Institute</p>
-                        <p class="text-xs text-carbon-text-secondary mt-2 leading-relaxed">Multimodal communication researcher; SYNAPSIS pilot lead at Tilburg.</p>
+                        <p class="ds-small ds-muted mt-1">Tilburg University · Donders Institute</p>
+                        <p class="ds-small ds-muted mt-2">Multimodal communication researcher; SYNAPSIS pilot lead at Tilburg.</p>
                     </div>
                 </div>
 
@@ -740,11 +598,11 @@
                     <img src="../../assets/team/slouwerhof.jpg" alt="Inge Slouwerhof" class="avatar">
                     <div class="flex-1">
                         <div class="flex justify-between items-start gap-2">
-                            <h4 class="font-semibold"><a href="https://www.ru.nl/en/people/slouwerhof-i" target="_blank" rel="noopener" class="hover:underline underline-offset-4 decoration-1">Inge Slouwerhof</a></h4>
-                            <span class="chip"><i class="fas fa-gavel"></i>Chair · K2</span>
+                            <h4><a href="https://www.ru.nl/en/people/slouwerhof-i" target="_blank" rel="noopener" class="hover:underline underline-offset-4 decoration-1">Inge Slouwerhof</a></h4>
+                            <span class="ds-tag"><i class="fas fa-gavel"></i>Chair · K2</span>
                         </div>
-                        <p class="text-xs text-carbon-text-secondary mt-1">Radboud University · Digital Competence Centre</p>
-                        <p class="text-xs text-carbon-text-secondary mt-2 leading-relaxed">Team Lead Publications and coordinator of Radboud’s Digital Competence Centre; chairs Keynote 2 and co-leads the synthesis for the SYNAPSIS policy paper.</p>
+                        <p class="ds-small ds-muted mt-1">Radboud University · Digital Competence Centre</p>
+                        <p class="ds-small ds-muted mt-2">Team Lead Publications and coordinator of Radboud’s Digital Competence Centre; chairs Keynote 2 and co-leads the synthesis for the SYNAPSIS policy paper.</p>
                     </div>
                 </div>
 
@@ -752,9 +610,9 @@
                 <div class="speaker">
                     <img src="../../assets/team/stoop.jpg" alt="Wessel Stoop" class="avatar">
                     <div class="flex-1">
-                        <h4 class="font-semibold"><a href="https://www.ru.nl/en/people/stoop-w" target="_blank" rel="noopener" class="hover:underline underline-offset-4 decoration-1">Wessel Stoop</a></h4>
-                        <p class="text-xs text-carbon-text-secondary mt-1">Radboud University · Humanities Lab, Faculty of Arts · Demo</p>
-                        <p class="text-xs text-carbon-text-secondary mt-2 leading-relaxed">ICT developer at the Humanities Lab; leads the Radboud pilot deployment of the masking tools.</p>
+                        <h4><a href="https://www.ru.nl/en/people/stoop-w" target="_blank" rel="noopener" class="hover:underline underline-offset-4 decoration-1">Wessel Stoop</a></h4>
+                        <p class="ds-small ds-muted mt-1">Radboud University · Humanities Lab, Faculty of Arts · Demo</p>
+                        <p class="ds-small ds-muted mt-2">ICT developer at the Humanities Lab; leads the Radboud pilot deployment of the masking tools.</p>
                     </div>
                 </div>
 
@@ -763,11 +621,11 @@
                     <img src="../../assets/team/maineri.jpg" alt="Angelica Maineri" class="avatar">
                     <div class="flex-1">
                         <div class="flex justify-between items-start gap-2">
-                            <h4 class="font-semibold"><a href="https://angelicamaineri.github.io/" target="_blank" rel="noopener" class="hover:underline underline-offset-4 decoration-1">Angelica Maineri</a></h4>
-                            <span class="chip">Session A</span>
+                            <h4><a href="https://angelicamaineri.github.io/" target="_blank" rel="noopener" class="hover:underline underline-offset-4 decoration-1">Angelica Maineri</a></h4>
+                            <span class="ds-tag">Session A</span>
                         </div>
-                        <p class="text-xs text-carbon-text-secondary mt-1">ODISSEI</p>
-                        <p class="text-xs text-carbon-text-secondary mt-2 leading-relaxed">Works on FAIR and metadata at ODISSEI, the Dutch social science infrastructure.</p>
+                        <p class="ds-small ds-muted mt-1">ODISSEI</p>
+                        <p class="ds-small ds-muted mt-2">Works on FAIR and metadata at ODISSEI, the Dutch social science infrastructure.</p>
                     </div>
                 </div>
 
@@ -775,11 +633,11 @@
                     <img src="../../assets/team/bernotas.jpg" alt="Tadas Bernotas" class="avatar">
                     <div class="flex-1">
                         <div class="flex justify-between items-start gap-2">
-                            <h4 class="font-semibold">Tadas Bernotas</h4>
-                            <span class="chip">Session A</span>
+                            <h4>Tadas Bernotas</h4>
+                            <span class="ds-tag">Session A</span>
                         </div>
-                        <p class="text-xs text-carbon-text-secondary mt-1">ODISSEI · paired with Angelica</p>
-                        <p class="text-xs text-carbon-text-secondary mt-2 leading-relaxed">FAIR implementation and community engagement at ODISSEI; writes on licensing for sensitive data.</p>
+                        <p class="ds-small ds-muted mt-1">ODISSEI · paired with Angelica</p>
+                        <p class="ds-small ds-muted mt-2">FAIR implementation and community engagement at ODISSEI; writes on licensing for sensitive data.</p>
                     </div>
                 </div>
 
@@ -788,11 +646,11 @@
                     <img src="../../assets/team/touber.jpg" alt="Jetze Touber" class="avatar">
                     <div class="flex-1">
                         <div class="flex justify-between items-start gap-2">
-                            <h4 class="font-semibold"><a href="https://dans.knaw.nl/en/team/jetze-touber/" target="_blank" rel="noopener" class="hover:underline underline-offset-4 decoration-1">Jetze Touber</a></h4>
-                            <span class="chip">Session B</span>
+                            <h4><a href="https://dans.knaw.nl/en/team/jetze-touber/" target="_blank" rel="noopener" class="hover:underline underline-offset-4 decoration-1">Jetze Touber</a></h4>
+                            <span class="ds-tag">Session B</span>
                         </div>
-                        <p class="text-xs text-carbon-text-secondary mt-1">DANS-KNAW / CLARIAH · paired with Norah</p>
-                        <p class="text-xs text-carbon-text-secondary mt-2 leading-relaxed">Data Station Manager Humanities, and Coordinator of Data Management in CLARIAH-NL.</p>
+                        <p class="ds-small ds-muted mt-1">DANS-KNAW / CLARIAH · paired with Norah</p>
+                        <p class="ds-small ds-muted mt-2">Data Station Manager Humanities, and Coordinator of Data Management in CLARIAH-NL.</p>
                     </div>
                 </div>
 
@@ -800,11 +658,11 @@
                     <img src="../../assets/team/karrouche.jpg" alt="Norah Karrouche" class="avatar">
                     <div class="flex-1">
                         <div class="flex justify-between items-start gap-2">
-                            <h4 class="font-semibold"><a href="https://vu.nl/en/research/scientists/norah-karrouche" target="_blank" rel="noopener" class="hover:underline underline-offset-4 decoration-1">Norah Karrouche</a></h4>
-                            <span class="chip">Session B</span>
+                            <h4><a href="https://vu.nl/en/research/scientists/norah-karrouche" target="_blank" rel="noopener" class="hover:underline underline-offset-4 decoration-1">Norah Karrouche</a></h4>
+                            <span class="ds-tag">Session B</span>
                         </div>
-                        <p class="text-xs text-carbon-text-secondary mt-1">VU · paired with Jetze</p>
-                        <p class="text-xs text-carbon-text-secondary mt-2 leading-relaxed">Oral historian, digital humanist, responsible for the Dutch Ethical Code for Oral History.</p>
+                        <p class="ds-small ds-muted mt-1">VU · paired with Jetze</p>
+                        <p class="ds-small ds-muted mt-2">Oral historian, digital humanist, responsible for the Dutch Ethical Code for Oral History.</p>
                     </div>
                 </div>
 
@@ -813,11 +671,11 @@
                     <img src="../../assets/team/huijser.jpg" alt="Dorien Huijser" class="avatar">
                     <div class="flex-1">
                         <div class="flex justify-between items-start gap-2">
-                            <h4 class="font-semibold"><a href="https://www.tudelft.nl/en/staff/d.c.huijser/" target="_blank" rel="noopener" class="hover:underline underline-offset-4 decoration-1">Dorien Huijser</a></h4>
-                            <span class="chip">Session C</span>
+                            <h4><a href="https://www.tudelft.nl/en/staff/d.c.huijser/" target="_blank" rel="noopener" class="hover:underline underline-offset-4 decoration-1">Dorien Huijser</a></h4>
+                            <span class="ds-tag">Session C</span>
                         </div>
-                        <p class="text-xs text-carbon-text-secondary mt-1">4TU.ResearchData · Training Coordinator Research Data Netherlands · paired with Santosh</p>
-                        <p class="text-xs text-carbon-text-secondary mt-2 leading-relaxed">Coordinates training in the RDNL project on a national training and community platform for research data professionals.</p>
+                        <p class="ds-small ds-muted mt-1">4TU.ResearchData · Training Coordinator Research Data Netherlands · paired with Santosh</p>
+                        <p class="ds-small ds-muted mt-2">Coordinates training in the RDNL project on a national training and community platform for research data professionals.</p>
                     </div>
                 </div>
 
@@ -825,11 +683,11 @@
                     <img src="../../assets/team/ilamparuthi.webp" alt="Santosh Ilamparuthi" class="avatar">
                     <div class="flex-1">
                         <div class="flex justify-between items-start gap-2">
-                            <h4 class="font-semibold"><a href="https://www.tudelft.nl/en/library/data-management/get-support-on-data-management/contact-the-data-stewards/santosh-ilamparuthi" target="_blank" rel="noopener" class="hover:underline underline-offset-4 decoration-1">Santosh Ilamparuthi</a></h4>
-                            <span class="chip">Session C</span>
+                            <h4><a href="https://www.tudelft.nl/en/library/data-management/get-support-on-data-management/contact-the-data-stewards/santosh-ilamparuthi" target="_blank" rel="noopener" class="hover:underline underline-offset-4 decoration-1">Santosh Ilamparuthi</a></h4>
+                            <span class="ds-tag">Session C</span>
                         </div>
-                        <p class="text-xs text-carbon-text-secondary mt-1">TU Delft · Data Steward, Faculty of Electrical Engineering, Mathematics and Computer Science · paired with Dorien</p>
-                        <p class="text-xs text-carbon-text-secondary mt-2 leading-relaxed">Brings the institutional data-steward view on decisions about sensitive research data.</p>
+                        <p class="ds-small ds-muted mt-1">TU Delft · Data Steward, Faculty of Electrical Engineering, Mathematics and Computer Science · paired with Dorien</p>
+                        <p class="ds-small ds-muted mt-2">Brings the institutional data-steward view on decisions about sensitive research data.</p>
                     </div>
                 </div>
 
@@ -838,11 +696,11 @@
                     <img src="../../assets/team/schelp.jpg" alt="Carsten Schelp" class="avatar">
                     <div class="flex-1">
                         <div class="flex justify-between items-start gap-2">
-                            <h4 class="font-semibold">Carsten Schelp</h4>
-                            <span class="chip">Session D</span>
+                            <h4>Carsten Schelp</h4>
+                            <span class="ds-tag">Session D</span>
                         </div>
-                        <p class="text-xs text-carbon-text-secondary mt-1">SURF</p>
-                        <p class="text-xs text-carbon-text-secondary mt-2 leading-relaxed">SURF compute and data infrastructure; SURF Research Cloud and the SANE secure analysis environment.</p>
+                        <p class="ds-small ds-muted mt-1">SURF</p>
+                        <p class="ds-small ds-muted mt-2">SURF compute and data infrastructure; SURF Research Cloud and the SANE secure analysis environment.</p>
                     </div>
                 </div>
 
@@ -852,11 +710,11 @@
                     <img src="../../assets/team/trujillo.jpg" alt="James Trujillo" class="avatar">
                     <div class="flex-1">
                         <div class="flex justify-between items-start gap-2">
-                            <h4 class="font-semibold"><a href="https://www.uva.nl/en/profile/t/r/j.p.trujillo/j.p.trujillo.html" target="_blank" rel="noopener" class="hover:underline underline-offset-4 decoration-1">James Trujillo</a></h4>
-                            <span class="chip">Panel</span>
+                            <h4><a href="https://www.uva.nl/en/profile/t/r/j.p.trujillo/j.p.trujillo.html" target="_blank" rel="noopener" class="hover:underline underline-offset-4 decoration-1">James Trujillo</a></h4>
+                            <span class="ds-tag">Panel</span>
                         </div>
-                        <p class="text-xs text-carbon-text-secondary mt-1">UvA · ILLC</p>
-                        <p class="text-xs text-carbon-text-secondary mt-2 leading-relaxed">Gesture and kinematics researcher; SYNAPSIS co-creation lead.</p>
+                        <p class="ds-small ds-muted mt-1">UvA · ILLC</p>
+                        <p class="ds-small ds-muted mt-2">Gesture and kinematics researcher; SYNAPSIS co-creation lead.</p>
                     </div>
                 </div>
 
@@ -865,11 +723,11 @@
                     <img src="../../assets/team/hoekstra.jpg" alt="Lisette de Jonge-Hoekstra" class="avatar">
                     <div class="flex-1">
                         <div class="flex justify-between items-start gap-2">
-                            <h4 class="font-semibold"><a href="https://www.rug.nl/staff/lisette.hoekstra/" target="_blank" rel="noopener" class="hover:underline underline-offset-4 decoration-1">Lisette de Jonge-Hoekstra</a></h4>
-                            <span class="chip">Speed talk</span>
+                            <h4><a href="https://www.rug.nl/staff/lisette.hoekstra/" target="_blank" rel="noopener" class="hover:underline underline-offset-4 decoration-1">Lisette de Jonge-Hoekstra</a></h4>
+                            <span class="ds-tag">Speed talk</span>
                         </div>
-                        <p class="text-xs text-carbon-text-secondary mt-1">University of Groningen · Developmental Psychology</p>
-                        <p class="text-xs text-carbon-text-secondary mt-2 leading-relaxed">Studies children’s gesture–speech coordination from video; SYNAPSIS pilot contact at Groningen.</p>
+                        <p class="ds-small ds-muted mt-1">University of Groningen · Developmental Psychology</p>
+                        <p class="ds-small ds-muted mt-2">Studies children’s gesture–speech coordination from video; SYNAPSIS pilot contact at Groningen.</p>
                     </div>
                 </div>
 
@@ -877,11 +735,11 @@
                     <img src="../../assets/team/sciubba.jpg" alt="Eleonora Sciubba" class="avatar">
                     <div class="flex-1">
                         <div class="flex justify-between items-start gap-2">
-                            <h4 class="font-semibold"><a href="https://research.tilburguniversity.edu/en/persons/maria-eleonora-sciubba/" target="_blank" rel="noopener" class="hover:underline underline-offset-4 decoration-1">Eleonora Sciubba</a></h4>
-                            <span class="chip">Speed talk</span>
+                            <h4><a href="https://research.tilburguniversity.edu/en/persons/maria-eleonora-sciubba/" target="_blank" rel="noopener" class="hover:underline underline-offset-4 decoration-1">Eleonora Sciubba</a></h4>
+                            <span class="ds-tag">Speed talk</span>
                         </div>
-                        <p class="text-xs text-carbon-text-secondary mt-1">Tilburg University · Culture Studies</p>
-                        <p class="text-xs text-carbon-text-secondary mt-2 leading-relaxed">Interactional linguist researching embodied action and ecological interactions.</p>
+                        <p class="ds-small ds-muted mt-1">Tilburg University · Culture Studies</p>
+                        <p class="ds-small ds-muted mt-2">Interactional linguist researching embodied action and ecological interactions.</p>
                     </div>
                 </div>
 
@@ -890,11 +748,11 @@
                     <img src="../../assets/team/vandenheuvel.jpg" alt="Henk van den Heuvel" class="avatar">
                     <div class="flex-1">
                         <div class="flex justify-between items-start gap-2">
-                            <h4 class="font-semibold"><a href="https://www.ru.nl/en/people/heuvel-h-van-den" target="_blank" rel="noopener" class="hover:underline underline-offset-4 decoration-1">Henk van den Heuvel</a></h4>
-                            <span class="chip"><i class="fas fa-gavel"></i>Chair · K1</span>
+                            <h4><a href="https://www.ru.nl/en/people/heuvel-h-van-den" target="_blank" rel="noopener" class="hover:underline underline-offset-4 decoration-1">Henk van den Heuvel</a></h4>
+                            <span class="ds-tag"><i class="fas fa-gavel"></i>Chair · K1</span>
                         </div>
-                        <p class="text-xs text-carbon-text-secondary mt-1">Radboud University, CLST</p>
-                        <p class="text-xs text-carbon-text-secondary mt-2 leading-relaxed">CLARIN board, Radboud Centre for Language and Speech Technology; chairs Keynote 1.</p>
+                        <p class="ds-small ds-muted mt-1">Radboud University, CLST</p>
+                        <p class="ds-small ds-muted mt-2">CLARIN board, Radboud Centre for Language and Speech Technology; chairs Keynote 1.</p>
                     </div>
                 </div>
 
@@ -904,104 +762,108 @@
     </section>
 
     <!-- Outputs -->
-    <section id="register" class="border-y border-carbon-border bg-carbon-bg-hover py-20">
-        <div class="container mx-auto px-6 max-w-3xl">
-            <div class="flex items-center gap-3 mb-3">
-                <div class="pictogram sm"><i class="fas fa-box-archive text-sm"></i></div>
-                <span class="label-mono">Outputs</span>
+    <section id="register" class="ds-section ds-section--tint">
+        <div class="ds-container ds-container--narrow">
+            <div class="ds-section__head">
+                <div class="flex items-center gap-3">
+                    <span class="ds-icon-box"><i class="fas fa-box-archive"></i></span>
+                    <span class="ds-label">Outputs</span>
+                </div>
+                <h2 class="ds-h2">Outputs &amp; archive</h2>
+                <p class="ds-muted">
+                    The Masking Lab took place on 19 October 2026 at VU Amsterdam, with researchers, data stewards, privacy and ethics officers, archivists, research IT staff and students.
+                    Synthesis notes and welcome slides are in the TDCC-SSH Zenodo community under CC&nbsp;BY&nbsp;4.0: <code>doi:10.5281/zenodo.23503500</code>. The findings feed the SYNAPSIS policy paper.
+                </p>
             </div>
-            <h2 class="text-3xl font-semibold tracking-tight mb-4">Outputs &amp; archive</h2>
-            <p class="text-carbon-text-secondary mb-8 leading-relaxed">
-                The Masking Lab took place on 19 October 2026 at VU Amsterdam, with researchers, data stewards, privacy and ethics officers, archivists, research IT staff and students.
-                Synthesis notes and welcome slides are in the TDCC-SSH Zenodo community under CC&nbsp;BY&nbsp;4.0: <span class="font-mono text-sm">doi:10.5281/zenodo.23503500</span>. The findings feed the SYNAPSIS policy paper.
-            </p>
             <div class="flex flex-col sm:flex-row gap-3">
-                <a href="https://doi.org/10.5281/zenodo.23503500" target="_blank" rel="noopener" class="btn-primary px-6 py-3 font-medium text-sm inline-flex items-center justify-center" data-goatcounter-click="zenodo-maskinglab:events/masking-lab/index.html">
-                    <i class="fas fa-box-archive mr-2"></i> Event record on Zenodo
+                <a href="https://doi.org/10.5281/zenodo.23503500" target="_blank" rel="noopener" class="ds-btn ds-btn--primary" data-goatcounter-click="zenodo-maskinglab:events/masking-lab/index.html">
+                    <i class="fas fa-box-archive"></i> Event record on Zenodo
                 </a>
-                <a href="mailto:contact@synapsismasking.org?subject=Masking%20Lab%20%E2%80%94%20question" class="btn-secondary px-6 py-3 font-medium text-sm inline-flex items-center justify-center">
-                    <i class="fas fa-circle-question mr-2"></i> Ask a question
+                <a href="mailto:contact@synapsismasking.org?subject=Masking%20Lab%20%E2%80%94%20question" class="ds-btn ds-btn--secondary">
+                    <i class="fas fa-circle-question"></i> Ask a question
                 </a>
             </div>
-            <p class="label-mono mt-4">contact@synapsismasking.org</p>
+            <p class="ds-label mt-4">contact@synapsismasking.org</p>
             <!-- Add to calendar: Google, Outlook.com, Office 365, Yahoo, and a static .ics for Apple Calendar, Outlook desktop, Thunderbird, etc. -->
             <div class="flex flex-wrap items-center gap-2 mt-8" data-countdown-when="upcoming live">
-                <span class="label-mono mr-1"><i class="fas fa-calendar-plus mr-1"></i> Add to calendar</span>
-                <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=The%20Masking%20Lab%202026%20%28SYNAPSIS%29&amp;dates=20261019T070000Z/20261019T153000Z&amp;details=Privacy-preserving%20audiovisual%20research%20data%2C%20from%20anonymization%20to%20FAIR%20sharing.%20Programme%20and%20registration%3A%20https%3A//synapsismasking.org/events/masking-lab/&amp;location=VU%20Amsterdam%2C%20Nieuw%20Universiteitsgebouw%20%28NU%29%2C%204th%20floor%2C%20De%20Boelelaan%201111%2C%201081%20HV%20Amsterdam" target="_blank" rel="noopener" class="btn-secondary px-3 py-2 text-xs font-medium inline-flex items-center"><i class="fa-brands fa-google mr-2"></i> Google</a>
-                <a href="https://outlook.live.com/calendar/0/action/compose?rru=addevent&amp;subject=The%20Masking%20Lab%202026%20%28SYNAPSIS%29&amp;startdt=2026-10-19T07:00:00Z&amp;enddt=2026-10-19T15:30:00Z&amp;body=Privacy-preserving%20audiovisual%20research%20data%2C%20from%20anonymization%20to%20FAIR%20sharing.%20Programme%20and%20registration%3A%20https%3A//synapsismasking.org/events/masking-lab/&amp;location=VU%20Amsterdam%2C%20Nieuw%20Universiteitsgebouw%20%28NU%29%2C%204th%20floor%2C%20De%20Boelelaan%201111%2C%201081%20HV%20Amsterdam" target="_blank" rel="noopener" class="btn-secondary px-3 py-2 text-xs font-medium inline-flex items-center"><i class="fa-brands fa-microsoft mr-2"></i> Outlook.com</a>
-                <a href="https://outlook.office.com/calendar/0/action/compose?rru=addevent&amp;subject=The%20Masking%20Lab%202026%20%28SYNAPSIS%29&amp;startdt=2026-10-19T07:00:00Z&amp;enddt=2026-10-19T15:30:00Z&amp;body=Privacy-preserving%20audiovisual%20research%20data%2C%20from%20anonymization%20to%20FAIR%20sharing.%20Programme%20and%20registration%3A%20https%3A//synapsismasking.org/events/masking-lab/&amp;location=VU%20Amsterdam%2C%20Nieuw%20Universiteitsgebouw%20%28NU%29%2C%204th%20floor%2C%20De%20Boelelaan%201111%2C%201081%20HV%20Amsterdam" target="_blank" rel="noopener" class="btn-secondary px-3 py-2 text-xs font-medium inline-flex items-center"><i class="fa-brands fa-microsoft mr-2"></i> Office 365</a>
-                <a href="https://calendar.yahoo.com/?v=60&amp;title=The%20Masking%20Lab%202026%20%28SYNAPSIS%29&amp;st=20261019T070000Z&amp;et=20261019T153000Z&amp;desc=Privacy-preserving%20audiovisual%20research%20data%2C%20from%20anonymization%20to%20FAIR%20sharing.%20Programme%20and%20registration%3A%20https%3A//synapsismasking.org/events/masking-lab/&amp;in_loc=VU%20Amsterdam%2C%20Nieuw%20Universiteitsgebouw%20%28NU%29%2C%204th%20floor%2C%20De%20Boelelaan%201111%2C%201081%20HV%20Amsterdam" target="_blank" rel="noopener" class="btn-secondary px-3 py-2 text-xs font-medium inline-flex items-center"><i class="fa-brands fa-yahoo mr-2"></i> Yahoo</a>
-                <a href="masking-lab-2026.ics" download class="btn-secondary px-3 py-2 text-xs font-medium inline-flex items-center"><i class="fa-brands fa-apple mr-2"></i> Apple / iCal (.ics)</a>
+                <span class="ds-label mr-1"><i class="fas fa-calendar-plus"></i> Add to calendar</span>
+                <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=The%20Masking%20Lab%202026%20%28SYNAPSIS%29&amp;dates=20261019T070000Z/20261019T153000Z&amp;details=Privacy-preserving%20audiovisual%20research%20data%2C%20from%20anonymization%20to%20FAIR%20sharing.%20Programme%20and%20registration%3A%20https%3A//synapsismasking.org/events/masking-lab/&amp;location=VU%20Amsterdam%2C%20Nieuw%20Universiteitsgebouw%20%28NU%29%2C%204th%20floor%2C%20De%20Boelelaan%201111%2C%201081%20HV%20Amsterdam" target="_blank" rel="noopener" class="ds-btn ds-btn--secondary ds-btn--sm"><i class="fa-brands fa-google"></i> Google</a>
+                <a href="https://outlook.live.com/calendar/0/action/compose?rru=addevent&amp;subject=The%20Masking%20Lab%202026%20%28SYNAPSIS%29&amp;startdt=2026-10-19T07:00:00Z&amp;enddt=2026-10-19T15:30:00Z&amp;body=Privacy-preserving%20audiovisual%20research%20data%2C%20from%20anonymization%20to%20FAIR%20sharing.%20Programme%20and%20registration%3A%20https%3A//synapsismasking.org/events/masking-lab/&amp;location=VU%20Amsterdam%2C%20Nieuw%20Universiteitsgebouw%20%28NU%29%2C%204th%20floor%2C%20De%20Boelelaan%201111%2C%201081%20HV%20Amsterdam" target="_blank" rel="noopener" class="ds-btn ds-btn--secondary ds-btn--sm"><i class="fa-brands fa-microsoft"></i> Outlook.com</a>
+                <a href="https://outlook.office.com/calendar/0/action/compose?rru=addevent&amp;subject=The%20Masking%20Lab%202026%20%28SYNAPSIS%29&amp;startdt=2026-10-19T07:00:00Z&amp;enddt=2026-10-19T15:30:00Z&amp;body=Privacy-preserving%20audiovisual%20research%20data%2C%20from%20anonymization%20to%20FAIR%20sharing.%20Programme%20and%20registration%3A%20https%3A//synapsismasking.org/events/masking-lab/&amp;location=VU%20Amsterdam%2C%20Nieuw%20Universiteitsgebouw%20%28NU%29%2C%204th%20floor%2C%20De%20Boelelaan%201111%2C%201081%20HV%20Amsterdam" target="_blank" rel="noopener" class="ds-btn ds-btn--secondary ds-btn--sm"><i class="fa-brands fa-microsoft"></i> Office 365</a>
+                <a href="https://calendar.yahoo.com/?v=60&amp;title=The%20Masking%20Lab%202026%20%28SYNAPSIS%29&amp;st=20261019T070000Z&amp;et=20261019T153000Z&amp;desc=Privacy-preserving%20audiovisual%20research%20data%2C%20from%20anonymization%20to%20FAIR%20sharing.%20Programme%20and%20registration%3A%20https%3A//synapsismasking.org/events/masking-lab/&amp;in_loc=VU%20Amsterdam%2C%20Nieuw%20Universiteitsgebouw%20%28NU%29%2C%204th%20floor%2C%20De%20Boelelaan%201111%2C%201081%20HV%20Amsterdam" target="_blank" rel="noopener" class="ds-btn ds-btn--secondary ds-btn--sm"><i class="fa-brands fa-yahoo"></i> Yahoo</a>
+                <a href="masking-lab-2026.ics" download class="ds-btn ds-btn--secondary ds-btn--sm"><i class="fa-brands fa-apple"></i> Apple / iCal (.ics)</a>
             </div>
         </div>
     </section>
 
     <!-- Practical info -->
-    <section class="bg-white">
-        <div class="container mx-auto px-6 py-20 max-w-5xl">
-            <div class="flex items-center gap-3 mb-3">
-                <div class="pictogram sm"><i class="fas fa-circle-info text-sm"></i></div>
-                <span class="label-mono">Practical</span>
+    <section class="ds-section">
+        <div class="ds-container">
+            <div class="ds-section__head">
+                <div class="flex items-center gap-3">
+                    <span class="ds-icon-box"><i class="fas fa-circle-info"></i></span>
+                    <span class="ds-label">Practical</span>
+                </div>
+                <h2 class="ds-h2">Practical information</h2>
             </div>
-            <h2 class="text-3xl font-semibold tracking-tight mb-10">Practical information</h2>
 
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <div class="card p-6 bg-white">
-                    <div class="pictogram mb-4"><i class="fas fa-train"></i></div>
-                    <h3 class="font-semibold mb-2 text-base">Getting there</h3>
-                    <p class="text-sm text-carbon-text-secondary leading-relaxed">
+            <div class="ds-grid ds-grid--3">
+                <div class="ds-card">
+                    <span class="ds-icon-box mb-2"><i class="fas fa-train"></i></span>
+                    <h3 class="ds-card__title">Getting there</h3>
+                    <p class="ds-card__text">
                         VU Amsterdam main campus, Nieuw Universiteitsgebouw (NU), 4th floor. Plenary sessions in the NU-04C47 Theatre; session rooms are in the programme. Nearest stations: Amsterdam Zuid and De Boelelaan / VU.
                     </p>
                 </div>
-                <div class="card p-6 bg-white">
-                    <div class="pictogram mb-4"><i class="fas fa-laptop"></i></div>
-                    <h3 class="font-semibold mb-2 text-base">What to bring</h3>
-                    <p class="text-sm text-carbon-text-secondary leading-relaxed">
-                        <strong class="text-carbon-text">Participants brought laptops</strong>, and many brought a small AV dataset or a sharing problem to work on in the sessions.
+                <div class="ds-card">
+                    <span class="ds-icon-box mb-2"><i class="fas fa-laptop"></i></span>
+                    <h3 class="ds-card__title">What to bring</h3>
+                    <p class="ds-card__text">
+                        <strong class="ds-strong">Participants brought laptops</strong>, and many brought a small AV dataset or a sharing problem to work on in the sessions.
                     </p>
                 </div>
-                <div class="card p-6 bg-white">
-                    <div class="pictogram mb-4"><i class="fas fa-bowl-food"></i></div>
-                    <h3 class="font-semibold mb-2 text-base">Catering</h3>
-                    <p class="text-sm text-carbon-text-secondary leading-relaxed">
+                <div class="ds-card">
+                    <span class="ds-icon-box mb-2"><i class="fas fa-bowl-food"></i></span>
+                    <h3 class="ds-card__title">Catering</h3>
+                    <p class="ds-card__text">
                         Lunch, three coffee breaks and optional drinks were included. Dietary needs were collected at registration.
                     </p>
                 </div>
-                <div class="card p-6 bg-white">
-                    <div class="pictogram mb-4"><i class="fas fa-handshake"></i></div>
-                    <h3 class="font-semibold mb-2 text-base">Code of conduct</h3>
-                    <p class="text-sm text-carbon-text-secondary leading-relaxed mb-3">
+                <div class="ds-card">
+                    <span class="ds-icon-box mb-2"><i class="fas fa-handshake"></i></span>
+                    <h3 class="ds-card__title">Code of conduct</h3>
+                    <p class="ds-card__text mb-1">
                         SYNAPSIS events follow the <a href="https://vu.nl/en/about-vu/more-about/code-of-conduct-vu-amsterdam" target="_blank" rel="noopener" class="underline">VU Amsterdam Code of Conduct</a> and its six principles:
                     </p>
-                    <ul class="grid grid-cols-2 gap-x-3 gap-y-2 text-xs text-carbon-text-secondary">
-                        <li><i class="fas fa-heart mr-1.5 text-carbon-text"></i>Respect</li>
-                        <li><i class="fas fa-scale-balanced mr-1.5 text-carbon-text"></i>Equal treatment</li>
-                        <li><i class="fas fa-comments mr-1.5 text-carbon-text"></i>Approachability</li>
-                        <li><i class="fas fa-user-shield mr-1.5 text-carbon-text"></i>No conflicts of interest</li>
-                        <li><i class="fas fa-graduation-cap mr-1.5 text-carbon-text"></i>Academic freedom</li>
-                        <li><i class="fas fa-hand-holding-heart mr-1.5 text-carbon-text"></i>Care &amp; integrity</li>
+                    <ul class="grid grid-cols-2 gap-x-3 gap-y-2 ds-small ds-muted">
+                        <li><i class="fas fa-heart mr-1.5 ds-strong"></i>Respect</li>
+                        <li><i class="fas fa-scale-balanced mr-1.5 ds-strong"></i>Equal treatment</li>
+                        <li><i class="fas fa-comments mr-1.5 ds-strong"></i>Approachability</li>
+                        <li><i class="fas fa-user-shield mr-1.5 ds-strong"></i>No conflicts of interest</li>
+                        <li><i class="fas fa-graduation-cap mr-1.5 ds-strong"></i>Academic freedom</li>
+                        <li><i class="fas fa-hand-holding-heart mr-1.5 ds-strong"></i>Care &amp; integrity</li>
                     </ul>
                 </div>
-                <div class="card p-6 bg-white">
-                    <div class="pictogram mb-4"><i class="fas fa-arrows-spin"></i></div>
-                    <h3 class="font-semibold mb-2 text-base">Outputs</h3>
-                    <p class="text-sm text-carbon-text-secondary leading-relaxed">
+                <div class="ds-card">
+                    <span class="ds-icon-box mb-2"><i class="fas fa-arrows-spin"></i></span>
+                    <h3 class="ds-card__title">Outputs</h3>
+                    <p class="ds-card__text">
                         The speed talks and panel produced an FAQ on video anonymization in the shared day document. Contributors to the policy paper synthesis are credited unless they prefer not to be. Slides, worksheets and outputs are archived in the <a href="https://zenodo.org/communities/tdcc-ssh/" target="_blank" rel="noopener" class="underline">TDCC-SSH Zenodo community</a> for participants to access.
                     </p>
                 </div>
-                <div class="card p-6 bg-white">
-                    <div class="pictogram mb-4"><i class="fas fa-file-pen"></i></div>
-                    <h3 class="font-semibold mb-2 text-base">Cheat sheet</h3>
-                    <p class="text-sm text-carbon-text-secondary leading-relaxed mb-3">
+                <div class="ds-card">
+                    <span class="ds-icon-box mb-2"><i class="fas fa-file-pen"></i></span>
+                    <h3 class="ds-card__title">Cheat sheet</h3>
+                    <p class="ds-card__text mb-1">
                         Programme and shared session notes in one document. Scan the code or visit <a href="../../cheatsheet/" target="_blank" rel="noopener" class="underline">synapsismasking.org/cheatsheet</a> (access on request).
                     </p>
                     <img src="qr-cheatsheet.svg" alt="QR code to the Masking Lab day-of cheat sheet" class="w-28 h-28" loading="lazy">
                 </div>
             </div>
 
-            <div id="map" class="card bg-white mt-6 overflow-hidden">
+            <div id="map" class="ds-card mt-6 overflow-hidden" style="padding:0;">
                 <iframe title="Map: Nieuw Universiteitsgebouw (NU), VU Amsterdam" src="https://www.openstreetmap.org/export/embed.html?bbox=4.8590%2C52.3315%2C4.8690%2C52.3375&amp;layer=mapnik&amp;marker=52.33449%2C4.86402" width="100%" height="320" style="border:0;" loading="lazy"></iframe>
-                <p class="text-xs text-carbon-text-secondary px-4 py-3">Nieuw Universiteitsgebouw (NU) · De Boelelaan 1111, 1081 HV Amsterdam · <a class="underline" href="https://www.openstreetmap.org/?mlat=52.33449&amp;mlon=4.86402#map=17/52.33449/4.86402" target="_blank" rel="noopener">view on OpenStreetMap</a> · <a class="underline" href="https://maps.google.com/?q=Nieuw+Universiteitsgebouw,+De+Boelelaan+1111,+1081+HV+Amsterdam" target="_blank" rel="noopener">open in Google Maps</a></p>
+                <p class="ds-small ds-muted px-4 pb-3">Nieuw Universiteitsgebouw (NU) · De Boelelaan 1111, 1081 HV Amsterdam · <a class="underline" href="https://www.openstreetmap.org/?mlat=52.33449&amp;mlon=4.86402#map=17/52.33449/4.86402" target="_blank" rel="noopener">view on OpenStreetMap</a> · <a class="underline" href="https://maps.google.com/?q=Nieuw+Universiteitsgebouw,+De+Boelelaan+1111,+1081+HV+Amsterdam" target="_blank" rel="noopener">open in Google Maps</a></p>
             </div>
         </div>
     </section>
@@ -1012,7 +874,7 @@
             <div class="ds-footer__inner">
                 <div class="ds-footer__brand">
                     <div class="ds-brand"><img src="../../logo-mark.svg" alt="" class="ds-brand__logo">SYNAPSIS</div>
-                    <p>Masking tools, training and infrastructure for audiovisual research data. Funded by <a href="https://www.nwo.nl/en/projects/zazlb40252">NWO</a> through <a href="https://tdcc.nl/tdcc-ssh-challenge-projects/synapsis/">TDCC-SSH</a>.</p>
+                    <p>Masking tools, training and infrastructure for audiovisual research data. Funded by <a href="https://www.nwo.nl/en/projects/zazlb40252">NWO</a> through <a href="https://tdcc.nl/tdcc-ssh-challenge-projects/synapsis/">TDCC-SSH</a> (ICT.001.TDCC.013).</p>
                 </div>
                 <div>
                     <p class="ds-footer__title">Site</p>
@@ -1027,7 +889,6 @@
                 <div>
                     <p class="ds-footer__title">Project</p>
                     <ul class="ds-footer__links">
-                        <li><a href="../../network.html">Network</a></li>
                         <li><a href="../../guides/index.html">Setup guides</a></li>
                         <li><a href="../../terms.html">Terms of use</a></li>
                         <li><a href="https://zenodo.org/records/16996002">Zenodo</a></li>

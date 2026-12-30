@@ -36,87 +36,26 @@
         }
     </script>
     <style>
-        body {
-            font-family: 'Source Sans 3', sans-serif;
-            background-color: var(--color-bg);
-            color: var(--color-text);
-        }
-        .accent-bar {
-            height: 3px;
-            background: var(--color-accent);
-        }
-        .nav-link {
-            position: relative;
-            padding-bottom: 4px;
-        }
-        .nav-link::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 0;
-            height: 2px;
-            background: var(--color-accent);
-            transition: width 0.2s ease;
-        }
-        .nav-link:hover::after {
-            width: 100%;
-        }
-        .btn-primary {
-            background: var(--color-accent);
-            color: var(--color-inverse);
-            transition: all 0.15s ease;
-        }
-        .btn-primary:hover {
-            background: var(--color-accent-hover);
-        }
-        .btn-secondary {
-            background: var(--color-bg);
-            color: var(--color-text);
-            border: 1px solid var(--color-accent);
-            transition: all 0.15s ease;
-        }
-        .btn-secondary:hover {
-            background: var(--color-bg-hover);
-        }
+        /* Kept: colabograph canvas (no ds equivalent) */
         #network {
-            background: var(--color-bg-hover);
-            border: 1px solid var(--color-border);
+            background: var(--ds-surface-alt);
+            border: 1px solid var(--ds-border);
+            border-radius: var(--ds-radius);
             cursor: grab;
         }
         #network:active {
             cursor: grabbing;
         }
-        .node {
-            cursor: pointer;
-            transition: all 0.2s ease;
-        }
-        .node:hover {
-            filter: brightness(0.85);
-        }
-        .link {
-            stroke: #d1d5db;
-            stroke-opacity: 0.6;
-        }
-        .link.strong {
-            stroke: #525252;
-            stroke-opacity: 0.8;
-        }
-        .node-label {
-            font-size: 11px;
-            font-weight: 500;
-            text-anchor: middle;
-            pointer-events: none;
-            user-select: none;
-            font-family: 'Source Sans 3', sans-serif;
-        }
+        /* DS-CANDIDATE: legend-chip (line sample + label for a chart legend) */
         .legend-item {
             display: flex;
             align-items: center;
             gap: 8px;
-            padding: 6px 12px;
-            background: var(--color-bg);
-            border: 1px solid var(--color-border);
+            padding: 4px 10px;
+            background: var(--ds-surface);
+            border: 1px solid var(--ds-border);
+            border-radius: var(--ds-radius-xs);
+            color: var(--ds-text-2);
             font-size: 12px;
         }
         .legend-dot {
@@ -124,39 +63,43 @@
             height: 14px;
             border-radius: 50%;
         }
+        /* DS-CANDIDATE: toggle-button (segmented control with an .active state; also used by the script) */
         .control-btn {
-            background: var(--color-bg);
-            border: 1px solid var(--color-border);
-            padding: 8px 16px;
+            display: inline-flex;
+            align-items: center;
+            background: var(--ds-surface);
+            color: var(--ds-text);
+            border: 1px solid var(--ds-border);
+            border-radius: var(--ds-radius-sm);
+            padding: 6px 12px;
             font-size: 13px;
-            font-weight: 500;
+            font-weight: 600;
             cursor: pointer;
-            transition: all 0.15s ease;
+            transition: background-color .15s ease, border-color .15s ease, color .15s ease;
         }
         .control-btn:hover {
-            background: var(--color-accent);
-            color: white;
-            border-color: var(--color-text);
+            background: var(--ds-surface-alt);
+            border-color: var(--ds-border-strong);
         }
         .control-btn.active {
-            background: var(--color-accent);
-            color: var(--color-inverse);
-            border-color: var(--color-text);
+            background: var(--ds-text);
+            color: var(--ds-inverse);
+            border-color: var(--ds-text);
         }
+        /* Kept: info panel scrolls next to the graph; block layout for script-written content */
         .info-panel {
-            background: var(--color-bg);
-            border: 1px solid var(--color-border);
-            padding: 24px;
-            max-height: 600px;
+            display: block;
+            max-height: 650px;
             overflow-y: auto;
         }
 
+        /* Kept: colabograph graph, info-panel details written by the script (no ds equivalent) */
         .cg-node circle { stroke: var(--color-bg); stroke-width: 3px; cursor: pointer; }
         .cg-node.dim { opacity: .18; }
         .cg-node.sel circle { stroke: var(--color-text); stroke-width: 3px; }
         .cg-node text { font-family: 'Source Sans 3', sans-serif; font-size: 12px; font-weight: 500;
             fill: var(--color-text); text-anchor: middle; pointer-events: none; paint-order: stroke;
-            stroke: var(--color-bg-hover); stroke-width: 4px; }
+            stroke: var(--ds-surface-alt); stroke-width: 4px; }
         .cg-link { stroke: #8d8d8d; stroke-opacity: .55; fill: none; }
         .cg-link.dim { stroke-opacity: .07; }
         .cg-link.hi { stroke: var(--color-text); stroke-opacity: .9; }
@@ -170,9 +113,6 @@
             background: var(--color-bg-hover); border: 1px solid var(--color-border); }
         .cg-dep { padding: 8px 0; border-top: 1px solid var(--color-border); font-size: 13px; }
         .cg-dep button { font-weight: 500; text-decoration: underline; text-underline-offset: 2px; }
-        .contrib-card { border: 1px solid var(--color-border); background: var(--color-bg); padding: 24px;
-            display: block; transition: background .15s ease; }
-        .contrib-card:hover { background: var(--color-bg-hover); }
     </style>
     <script src="data/colabograph-maps.js"></script>
     <meta name="description" content="Who SYNAPSIS works with, and a colabograph: a map of the groups that privacy-aware video and audio research depends on, what holds each group back, and how they depend on each other.">
@@ -188,7 +128,7 @@
     <link rel="stylesheet" href="brand.css">
     <link rel="stylesheet" href="ds/ds.css">
 </head>
-<body class="min-h-screen">
+<body class="min-h-screen ds-page">
     <!-- Header -->
     <style>
         /* ?embed mode: the graph alone, for iframing (e.g. the News page box) */
@@ -234,37 +174,35 @@
 
     <main>
         <!-- Hero -->
-        <section class="py-16 px-6">
+        <section class="pt-16 pb-12 px-6">
             <div class="container mx-auto max-w-5xl">
-                <div class="mb-4">
-                    <span class="text-xs font-mono uppercase tracking-widest text-carbon-text-secondary">Network · Colabograph</span>
-                </div>
-                <h1 class="text-5xl font-semibold leading-tight mb-6">
+                <span class="ds-label">Network · Colabograph</span>
+                <h1 class="ds-h1 mt-4 mb-4">
                     Network and colabograph
                 </h1>
-                <p class="text-xl text-carbon-text-secondary max-w-2xl leading-relaxed">
+                <p class="ds-lead">
                     Who SYNAPSIS works with, and a map of the groups that privacy-aware video and audio research depends on.
                 </p>
-                <div class="mt-8 flex flex-wrap gap-3 items-center">
-                    <a href="partners/" class="btn-primary inline-flex items-center px-5 py-3 text-sm font-medium" data-goatcounter-click="partners-roadmap:network.html">
-                        <i class="fas fa-route mr-2"></i>Partner roadmap
+                <div class="mt-8 flex flex-wrap gap-4 items-center">
+                    <a href="partners/" class="ds-btn ds-btn--primary" data-goatcounter-click="partners-roadmap:network.html">
+                        <i class="fas fa-route"></i>Partner roadmap
                     </a>
-                    <span class="text-sm text-carbon-text-secondary max-w-md">Core, pilot and potential partners in the Netherlands and Europe on a timeline. Potential partners come from a desk search and have not been contacted yet.</span>
+                    <span class="ds-small ds-muted max-w-md">Core, pilot and potential partners in the Netherlands and Europe on a timeline. Potential partners come from a desk search and have not been contacted yet.</span>
                 </div>
             </div>
         </section>
 
         <!-- Network Visualization -->
-        <section class="px-6 pb-20 viz-section">
-            <div class="container mx-auto max-w-7xl">
+        <section class="px-6 pb-16 viz-section">
+            <div class="container mx-auto max-w-5xl">
                 <div class="controls-row flex flex-wrap gap-4 items-center justify-between mb-6">
                     <div class="flex flex-wrap gap-2" role="tablist" aria-label="Choose a map">
                         <button class="control-btn active" data-map="nl" role="tab"><i class="fas fa-location-dot mr-2"></i>Netherlands</button>
                         <button class="control-btn" data-map="eu" role="tab"><i class="fas fa-earth-europe mr-2"></i>Europe</button>
                         <button class="control-btn" onclick="cgReset()"><i class="fas fa-magnifying-glass-minus mr-2"></i>Reset view</button>
                     </div>
-                    <div class="flex flex-wrap gap-2 text-xs items-center text-carbon-text-secondary">
-                        <span class="font-mono uppercase tracking-widest mr-2">Dependency</span>
+                    <div class="flex flex-wrap gap-2 items-center">
+                        <span class="ds-label mr-2">Dependency</span>
                         <span class="legend-item"><svg width="28" height="8"><line x1="0" y1="4" x2="28" y2="4" stroke="#8d8d8d" stroke-width="1.2"/></svg>low</span>
                         <span class="legend-item"><svg width="28" height="8"><line x1="0" y1="4" x2="28" y2="4" stroke="#8d8d8d" stroke-width="2.4"/></svg>medium</span>
                         <span class="legend-item"><svg width="28" height="8"><line x1="0" y1="4" x2="28" y2="4" stroke="#8d8d8d" stroke-width="4"/></svg>high</span>
@@ -275,141 +213,145 @@
                 <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
                     <div class="lg:col-span-2 viz-col">
                         <svg id="network" width="100%" height="650" aria-label="Colabograph: groups and their dependencies"></svg>
-                        <p class="text-xs text-carbon-text-secondary mt-3" id="cgNote"></p>
+                        <p class="ds-small ds-muted mt-3" id="cgNote"></p>
                     </div>
                     <div class="lg:col-span-1 info-panel-col">
-                        <div class="info-panel" id="infoPanel"></div>
+                        <div class="ds-card ds-card--feature info-panel" id="infoPanel"></div>
                     </div>
                 </div>
             </div>
         </section>
 
         <!-- About colabographs -->
-        <section class="py-20 px-6 border-t border-carbon-border">
+        <section class="ds-section px-6 border-t border-carbon-border">
             <div class="container mx-auto max-w-5xl">
-                <span class="text-xs font-mono uppercase tracking-widest text-carbon-text-secondary">Method</span>
-                <h2 class="text-3xl font-semibold mt-4 mb-6"><i class="fas fa-map mr-2"></i>What is a colabograph?</h2>
-                <p class="text-carbon-text-secondary max-w-3xl mb-10 leading-relaxed">
-                    A colabograph maps the people and organisations a research practice depends on. For each group it records what holds it back and what is being done about it; for each dependency, what flows and how strong it is. SYNAPSIS runs until December 2027, and the map shows who could continue masking support after that.
-                </p>
-                <div class="grid md:grid-cols-3 gap-6">
-                    <div class="border border-carbon-border p-6">
-                        <i class="fas fa-people-group text-2xl mb-4"></i>
-                        <div class="font-semibold mb-2">Groups</div>
-                        <p class="text-sm text-carbon-text-secondary">Researchers, data stewards, ethics committees, infrastructure, funders, tool developers and the people in the recordings.</p>
+                <div class="ds-section__head">
+                    <span class="ds-label">Method</span>
+                    <h2 class="ds-h2"><i class="fas fa-map mr-2"></i>What is a colabograph?</h2>
+                    <p class="ds-muted max-w-3xl">
+                        A colabograph maps the people and organisations a research practice depends on. For each group it records what holds it back and what is being done about it; for each dependency, what flows and how strong it is. SYNAPSIS runs until December 2027, and the map shows who could continue masking support after that.
+                    </p>
+                </div>
+                <div class="ds-grid ds-grid--3">
+                    <div class="ds-card">
+                        <span class="ds-icon-box"><i class="fas fa-people-group"></i></span>
+                        <div class="ds-card__title">Groups</div>
+                        <p class="ds-card__text">Researchers, data stewards, ethics committees, infrastructure, funders, tool developers and the people in the recordings.</p>
                     </div>
-                    <div class="border border-carbon-border p-6">
-                        <i class="fas fa-triangle-exclamation text-2xl mb-4"></i>
-                        <div class="font-semibold mb-2">Obstacles and change efforts</div>
-                        <p class="text-sm text-carbon-text-secondary">For each group, the main thing that holds it back, and the work already under way to change that.</p>
+                    <div class="ds-card">
+                        <span class="ds-icon-box"><i class="fas fa-triangle-exclamation"></i></span>
+                        <div class="ds-card__title">Obstacles and change efforts</div>
+                        <p class="ds-card__text">For each group, the main thing that holds it back, and the work already under way to change that.</p>
                     </div>
-                    <div class="border border-carbon-border p-6">
-                        <i class="fas fa-diagram-project text-2xl mb-4"></i>
-                        <div class="font-semibold mb-2">Dependencies</div>
-                        <p class="text-sm text-carbon-text-secondary">What flows between groups (software, advice, money, data, policy) and how strong the dependency is, from low to very high.</p>
+                    <div class="ds-card">
+                        <span class="ds-icon-box"><i class="fas fa-diagram-project"></i></span>
+                        <div class="ds-card__title">Dependencies</div>
+                        <p class="ds-card__text">What flows between groups (software, advice, money, data, policy) and how strong the dependency is, from low to very high.</p>
                     </div>
                 </div>
             </div>
         </section>
 
         <!-- Contribute -->
-        <section class="py-20 px-6 bg-carbon-bg-hover border-t border-carbon-border">
+        <section class="ds-section ds-section--tint px-6">
             <div class="container mx-auto max-w-5xl">
-                <span class="text-xs font-mono uppercase tracking-widest text-carbon-text-secondary">Contribute</span>
-                <h2 class="text-3xl font-semibold mt-4 mb-4"><i class="fas fa-pen-to-square mr-2"></i>Help improve the map</h2>
-                <p class="text-carbon-text-secondary max-w-3xl mb-10 leading-relaxed">
-                    The maps are drafts written from inside the project. Each link opens an email to the SYNAPSIS team. We read every suggestion and publish changes as new versions of the map.
-                </p>
-                <div class="grid md:grid-cols-3 gap-4">
-                    <a class="contrib-card" href="mailto:contact@synapsismasking.org?subject=Colabograph%3A%20missing%20group&body=Which%20group%20is%20missing%2C%20and%20what%20do%20they%20do%3F%0A%0A">
-                        <i class="fas fa-user-plus text-xl mb-3"></i><div class="font-semibold mb-1">Suggest a missing group</div>
-                        <p class="text-sm text-carbon-text-secondary">A type of organisation or role the map leaves out.</p></a>
-                    <a class="contrib-card" href="mailto:contact@synapsismasking.org?subject=Colabograph%3A%20dependency&body=From%20which%20group%2C%20to%20which%20group%2C%20what%20flows%2C%20and%20how%20strong%20(low%2C%20medium%2C%20high%2C%20very%20high)%3F%0A%0A">
-                        <i class="fas fa-arrow-right-arrow-left text-xl mb-3"></i><div class="font-semibold mb-1">Add or correct a dependency</div>
-                        <p class="text-sm text-carbon-text-secondary">Who relies on whom, for what, and how much.</p></a>
-                    <a class="contrib-card" href="mailto:contact@synapsismasking.org?subject=Colabograph%3A%20obstacle&body=Which%20group%20are%20you%20in%2C%20and%20what%20holds%20you%20back%20when%20working%20with%20video%20or%20audio%20data%3F%0A%0A">
-                        <i class="fas fa-triangle-exclamation text-xl mb-3"></i><div class="font-semibold mb-1">Tell us about an obstacle</div>
-                        <p class="text-sm text-carbon-text-secondary">What gets in your way when you record, mask, store or share recordings of people.</p></a>
-                    <a class="contrib-card" href="mailto:contact@synapsismasking.org?subject=Colabograph%3A%20change%20effort&body=Which%20initiative%2C%20guideline%20or%20service%20is%20already%20addressing%20one%20of%20the%20obstacles%3F%20Please%20add%20a%20link.%0A%0A">
-                        <i class="fas fa-arrows-rotate text-xl mb-3"></i><div class="font-semibold mb-1">Share a change effort</div>
-                        <p class="text-sm text-carbon-text-secondary">An initiative, guideline or service already working on one of the obstacles.</p></a>
-                    <a class="contrib-card" href="mailto:contact@synapsismasking.org?subject=Colabograph%3A%20add%20our%20institution&body=Institution%20and%20unit%3A%0APublic%20web%20page%20of%20the%20unit%3A%0AWhich%20group(s)%20on%20the%20map%20you%20belong%20to%3A%0A%0A">
-                        <i class="fas fa-building-columns text-xl mb-3"></i><div class="font-semibold mb-1">Put your institution on the map</div>
-                        <p class="text-sm text-carbon-text-secondary">Opt in with your unit's public page. We only list institutions that agree.</p></a>
-                    <a class="contrib-card" href="training.html">
-                        <i class="fas fa-chalkboard-user text-xl mb-3"></i><div class="font-semibold mb-1">Map it together in a session</div>
-                        <p class="text-sm text-carbon-text-secondary">Masking Lab sessions include a short mapping exercise for your own institution.</p></a>
+                <div class="ds-section__head">
+                    <span class="ds-label">Contribute</span>
+                    <h2 class="ds-h2"><i class="fas fa-pen-to-square mr-2"></i>Help improve the map</h2>
+                    <p class="ds-muted max-w-3xl">
+                        The maps are drafts written from inside the project. Each link opens an email to the SYNAPSIS team. We read every suggestion and publish changes as new versions of the map.
+                    </p>
                 </div>
-                <p class="text-xs text-carbon-text-secondary mt-6">Please do not include the names of other people in your suggestions.</p>
+                <div class="ds-grid ds-grid--3">
+                    <a class="ds-card ds-card--link" href="mailto:contact@synapsismasking.org?subject=Colabograph%3A%20missing%20group&body=Which%20group%20is%20missing%2C%20and%20what%20do%20they%20do%3F%0A%0A">
+                        <div class="ds-card__title"><i class="fas fa-user-plus"></i>Suggest a missing group</div>
+                        <p class="ds-card__text">A type of organisation or role the map leaves out.</p></a>
+                    <a class="ds-card ds-card--link" href="mailto:contact@synapsismasking.org?subject=Colabograph%3A%20dependency&body=From%20which%20group%2C%20to%20which%20group%2C%20what%20flows%2C%20and%20how%20strong%20(low%2C%20medium%2C%20high%2C%20very%20high)%3F%0A%0A">
+                        <div class="ds-card__title"><i class="fas fa-arrow-right-arrow-left"></i>Add or correct a dependency</div>
+                        <p class="ds-card__text">Who relies on whom, for what, and how much.</p></a>
+                    <a class="ds-card ds-card--link" href="mailto:contact@synapsismasking.org?subject=Colabograph%3A%20obstacle&body=Which%20group%20are%20you%20in%2C%20and%20what%20holds%20you%20back%20when%20working%20with%20video%20or%20audio%20data%3F%0A%0A">
+                        <div class="ds-card__title"><i class="fas fa-triangle-exclamation"></i>Tell us about an obstacle</div>
+                        <p class="ds-card__text">What gets in your way when you record, mask, store or share recordings of people.</p></a>
+                    <a class="ds-card ds-card--link" href="mailto:contact@synapsismasking.org?subject=Colabograph%3A%20change%20effort&body=Which%20initiative%2C%20guideline%20or%20service%20is%20already%20addressing%20one%20of%20the%20obstacles%3F%20Please%20add%20a%20link.%0A%0A">
+                        <div class="ds-card__title"><i class="fas fa-arrows-rotate"></i>Share a change effort</div>
+                        <p class="ds-card__text">An initiative, guideline or service already working on one of the obstacles.</p></a>
+                    <a class="ds-card ds-card--link" href="mailto:contact@synapsismasking.org?subject=Colabograph%3A%20add%20our%20institution&body=Institution%20and%20unit%3A%0APublic%20web%20page%20of%20the%20unit%3A%0AWhich%20group(s)%20on%20the%20map%20you%20belong%20to%3A%0A%0A">
+                        <div class="ds-card__title"><i class="fas fa-building-columns"></i>Put your institution on the map</div>
+                        <p class="ds-card__text">Opt in with your unit's public page. We only list institutions that agree.</p></a>
+                    <a class="ds-card ds-card--link" href="training.html">
+                        <div class="ds-card__title"><i class="fas fa-chalkboard-user"></i>Map it together in a session</div>
+                        <p class="ds-card__text">Masking Lab sessions include a short mapping exercise for your own institution.</p></a>
+                </div>
+                <p class="ds-small ds-muted mt-6">Please do not include the names of other people in your suggestions.</p>
             </div>
         </section>
 
         <!-- Partners List -->
-        <section class="py-20 px-6 bg-carbon-bg-hover border-y border-carbon-border">
+        <section class="ds-section ds-section--tint px-6 border-t-0">
             <div class="container mx-auto max-w-5xl">
-                <div class="mb-12">
-                    <span class="text-xs font-mono uppercase tracking-widest text-carbon-text-secondary">Partners</span>
-                    <h2 class="text-3xl font-semibold mt-4"><i class="fas fa-handshake mr-2"></i>Core Partners</h2>
+                <div class="ds-section__head">
+                    <span class="ds-label">Partners</span>
+                    <h2 class="ds-h2"><i class="fas fa-handshake mr-2"></i>Core Partners</h2>
                 </div>
-                <div class="grid md:grid-cols-3 gap-6">
-                    <div class="border border-carbon-border bg-white p-6 text-center">
-                        <div class="font-semibold mb-1"><i class="fas fa-building-columns mr-2"></i>Radboud University</div>
-                        <div class="text-xs text-carbon-text-secondary mb-4">Lead Institution</div>
-                        <p class="text-xs text-carbon-text-secondary">Project lead, hosted MaskAnyone (Humanities Lab), privacy assessment</p>
+                <div class="ds-grid ds-grid--3">
+                    <div class="ds-card text-center">
+                        <div class="ds-card__title justify-center"><i class="fas fa-building-columns"></i>Radboud University</div>
+                        <div class="ds-label justify-center mb-2">Lead Institution</div>
+                        <p class="ds-card__text">Project lead, hosted MaskAnyone (Humanities Lab), privacy assessment</p>
                     </div>
-                    <div class="border border-carbon-border bg-white p-6 text-center">
-                        <div class="font-semibold mb-1"><i class="fas fa-building-columns mr-2"></i>VU Amsterdam</div>
-                        <div class="text-xs text-carbon-text-secondary mb-4">Partner</div>
-                        <p class="text-xs text-carbon-text-secondary">Masking Lab host and co-organiser; de-escalation research (exploratory)</p>
+                    <div class="ds-card text-center">
+                        <div class="ds-card__title justify-center"><i class="fas fa-building-columns"></i>VU Amsterdam</div>
+                        <div class="ds-label justify-center mb-2">Partner</div>
+                        <p class="ds-card__text">Masking Lab host and co-organiser; de-escalation research (exploratory)</p>
                     </div>
-                    <div class="border border-carbon-border bg-white p-6 text-center">
-                        <div class="font-semibold mb-1"><i class="fas fa-building-columns mr-2"></i>University of Amsterdam</div>
-                        <div class="text-xs text-carbon-text-secondary mb-4">Partner</div>
-                        <p class="text-xs text-carbon-text-secondary">Masking Lab co-organiser</p>
+                    <div class="ds-card text-center">
+                        <div class="ds-card__title justify-center"><i class="fas fa-building-columns"></i>University of Amsterdam</div>
+                        <div class="ds-label justify-center mb-2">Partner</div>
+                        <p class="ds-card__text">Masking Lab co-organiser</p>
                     </div>
-                    <div class="border border-carbon-border bg-white p-6 text-center">
-                        <div class="font-semibold mb-1"><i class="fas fa-building-columns mr-2"></i>Hasso Plattner Institute</div>
-                        <div class="text-xs text-carbon-text-secondary mb-4">International partner</div>
-                        <p class="text-xs text-carbon-text-secondary">Co-development of MaskAnyone, MaskBench and MaskingOPS</p>
+                    <div class="ds-card text-center">
+                        <div class="ds-card__title justify-center"><i class="fas fa-building-columns"></i>Hasso Plattner Institute</div>
+                        <div class="ds-label justify-center mb-2">International partner</div>
+                        <p class="ds-card__text">Co-development of MaskAnyone, MaskBench and MaskingOPS</p>
                     </div>
-                    <div class="border border-carbon-border bg-white p-6 text-center">
-                        <div class="font-semibold mb-1"><i class="fas fa-building-columns mr-2"></i>University of Groningen</div>
-                        <div class="text-xs text-carbon-text-secondary mb-4">Pilot partner</div>
-                        <p class="text-xs text-carbon-text-secondary">Pilot site: MaskAnyone in the university's virtual research environment</p>
+                    <div class="ds-card text-center">
+                        <div class="ds-card__title justify-center"><i class="fas fa-building-columns"></i>University of Groningen</div>
+                        <div class="ds-label justify-center mb-2">Pilot partner</div>
+                        <p class="ds-card__text">Pilot site: MaskAnyone in the university's virtual research environment</p>
                     </div>
-                    <div class="border border-carbon-border bg-white p-6 text-center">
-                        <div class="font-semibold mb-1"><i class="fas fa-building-columns mr-2"></i>Tilburg University</div>
-                        <div class="text-xs text-carbon-text-secondary mb-4">Pilot partner</div>
-                        <p class="text-xs text-carbon-text-secondary">Pilot site: MaskAnyone instance on SURF Research Cloud</p>
+                    <div class="ds-card text-center">
+                        <div class="ds-card__title justify-center"><i class="fas fa-building-columns"></i>Tilburg University</div>
+                        <div class="ds-label justify-center mb-2">Pilot partner</div>
+                        <p class="ds-card__text">Pilot site: MaskAnyone instance on SURF Research Cloud</p>
                     </div>
                 </div>
             </div>
         </section>
 
         <!-- Infrastructure Partners -->
-        <section class="py-20 px-6">
+        <section class="ds-section px-6">
             <div class="container mx-auto max-w-5xl">
-                <div class="mb-12">
-                    <span class="text-xs font-mono uppercase tracking-widest text-carbon-text-secondary">Infrastructure</span>
-                    <h2 class="text-3xl font-semibold mt-4"><i class="fas fa-server mr-2"></i>Infrastructure Partners</h2>
+                <div class="ds-section__head">
+                    <span class="ds-label">Infrastructure</span>
+                    <h2 class="ds-h2"><i class="fas fa-server mr-2"></i>Infrastructure Partners</h2>
                 </div>
-                <div class="grid md:grid-cols-3 gap-6">
-                    <div class="border border-carbon-border p-6">
-                        <div class="font-semibold mb-2"><i class="fas fa-cloud mr-2"></i>SURF</div>
-                        <p class="text-sm text-carbon-text-secondary mb-4">Dutch cooperative for research ICT: MaskAnyone runs in the SANE secure analysis environment (GPU support in progress), and SURFconext provides login for hosted instances.</p>
-                        <div class="flex flex-wrap gap-2">
-                            <span class="text-xs px-2 py-1 bg-carbon-bg-hover">SANE</span>
-                            <span class="text-xs px-2 py-1 bg-carbon-bg-hover">SURFconext</span>
-                            <span class="text-xs px-2 py-1 bg-carbon-bg-hover">Research Cloud</span>
+                <div class="ds-grid ds-grid--3">
+                    <div class="ds-card">
+                        <div class="ds-card__title"><i class="fas fa-cloud"></i>SURF</div>
+                        <p class="ds-card__text">Dutch cooperative for research ICT: MaskAnyone runs in the SANE secure analysis environment (GPU support in progress), and SURFconext provides login for hosted instances.</p>
+                        <div class="flex flex-wrap gap-2 mt-2">
+                            <span class="ds-tag">SANE</span>
+                            <span class="ds-tag">SURFconext</span>
+                            <span class="ds-tag">Research Cloud</span>
                         </div>
                     </div>
-                    <div class="border border-carbon-border p-6">
-                        <div class="font-semibold mb-2"><i class="fas fa-box-archive mr-2"></i>DANS</div>
-                        <p class="text-sm text-carbon-text-secondary mb-4">Dutch national centre for research data, for long-term FAIR deposit of masked datasets with persistent identifiers.</p>
-                        <div class="flex flex-wrap gap-2">
-                            <span class="text-xs px-2 py-1 bg-carbon-bg-hover">Archive</span>
-                            <span class="text-xs px-2 py-1 bg-carbon-bg-hover">FAIR</span>
-                            <span class="text-xs px-2 py-1 bg-carbon-bg-hover">DOI</span>
+                    <div class="ds-card">
+                        <div class="ds-card__title"><i class="fas fa-box-archive"></i>DANS</div>
+                        <p class="ds-card__text">Dutch national centre for research data, for long-term FAIR deposit of masked datasets with persistent identifiers.</p>
+                        <div class="flex flex-wrap gap-2 mt-2">
+                            <span class="ds-tag">Archive</span>
+                            <span class="ds-tag">FAIR</span>
+                            <span class="ds-tag">DOI</span>
                         </div>
                     </div>
                     <!-- eScience Center and CLARIAH: potential future partners
@@ -430,20 +372,20 @@
                         </div>
                     </div>
                     -->
-                    <div class="border border-carbon-border p-6">
-                        <div class="font-semibold mb-2"><i class="fas fa-database mr-2"></i>ODISSEI</div>
-                        <p class="text-sm text-carbon-text-secondary mb-4">Dutch social science research infrastructure; with SURF it offers the SANE secure analysis environment for sensitive data.</p>
-                        <div class="flex flex-wrap gap-2">
-                            <span class="text-xs px-2 py-1 bg-carbon-bg-hover">Social Science</span>
-                            <span class="text-xs px-2 py-1 bg-carbon-bg-hover">Data</span>
+                    <div class="ds-card">
+                        <div class="ds-card__title"><i class="fas fa-database"></i>ODISSEI</div>
+                        <p class="ds-card__text">Dutch social science research infrastructure; with SURF it offers the SANE secure analysis environment for sensitive data.</p>
+                        <div class="flex flex-wrap gap-2 mt-2">
+                            <span class="ds-tag">Social Science</span>
+                            <span class="ds-tag">Data</span>
                         </div>
                     </div>
-                    <div class="border border-carbon-border p-6">
-                        <div class="font-semibold mb-2"><i class="fas fa-flask mr-2"></i>Hasso Plattner Institute</div>
-                        <p class="text-sm text-carbon-text-secondary mb-4">International partner in Potsdam: technical expertise and method development.</p>
-                        <div class="flex flex-wrap gap-2">
-                            <span class="text-xs px-2 py-1 bg-carbon-bg-hover">Germany</span>
-                            <span class="text-xs px-2 py-1 bg-carbon-bg-hover">Technical</span>
+                    <div class="ds-card">
+                        <div class="ds-card__title"><i class="fas fa-flask"></i>Hasso Plattner Institute</div>
+                        <p class="ds-card__text">International partner in Potsdam: technical expertise and method development.</p>
+                        <div class="flex flex-wrap gap-2 mt-2">
+                            <span class="ds-tag">Germany</span>
+                            <span class="ds-tag">Technical</span>
                         </div>
                     </div>
                 </div>
@@ -451,16 +393,16 @@
         </section>
 
         <!-- Join Network -->
-        <section class="py-20 px-6 bg-carbon-text text-white">
+        <section class="ds-section ds-section--tint px-6">
             <div class="container mx-auto max-w-5xl text-center">
-                <h2 class="text-3xl font-semibold mb-4"><i class="fas fa-user-plus mr-2"></i>Join the Network</h2>
-                <p class="mb-8 max-w-xl mx-auto" style="opacity:.85">To become a pilot site or partner institution, or to contribute to the tools, contact the team.</p>
+                <h2 class="ds-h2 mb-4"><i class="fas fa-user-plus mr-2"></i>Join the Network</h2>
+                <p class="ds-muted mb-8 max-w-xl mx-auto">To become a pilot site or partner institution, or to contribute to the tools, contact the team.</p>
                 <div class="flex flex-wrap justify-center gap-4">
-                    <a href="mailto:contact@synapsismasking.org" class="bg-white text-carbon-text px-6 py-3 font-medium hover:bg-gray-100 transition-colors">
-                        <i class="fas fa-envelope mr-2"></i> Contact Us
+                    <a href="mailto:contact@synapsismasking.org" class="ds-btn ds-btn--primary">
+                        <i class="fas fa-envelope"></i> Contact Us
                     </a>
-                    <a href="training.html" class="border border-white px-6 py-3 font-medium hover:bg-white hover:text-carbon-text transition-colors">
-                        <i class="fas fa-chalkboard-user mr-2"></i>Join Training
+                    <a href="training.html" class="ds-btn ds-btn--secondary">
+                        <i class="fas fa-chalkboard-user"></i>Join Training
                     </a>
                 </div>
             </div>
@@ -473,7 +415,7 @@
             <div class="ds-footer__inner">
                 <div class="ds-footer__brand">
                     <div class="ds-brand"><img src="logo-mark.svg" alt="" class="ds-brand__logo">SYNAPSIS</div>
-                    <p>Masking tools, training and infrastructure for audiovisual research data. Funded by <a href="https://www.nwo.nl/en/projects/zazlb40252">NWO</a> through <a href="https://tdcc.nl/tdcc-ssh-challenge-projects/synapsis/">TDCC-SSH</a>.</p>
+                    <p>Masking tools, training and infrastructure for audiovisual research data. Funded by <a href="https://www.nwo.nl/en/projects/zazlb40252">NWO</a> through <a href="https://tdcc.nl/tdcc-ssh-challenge-projects/synapsis/">TDCC-SSH</a> (ICT.001.TDCC.013).</p>
                 </div>
                 <div>
                     <p class="ds-footer__title">Site</p>
@@ -488,7 +430,6 @@
                 <div>
                     <p class="ds-footer__title">Project</p>
                     <ul class="ds-footer__links">
-                        <li><a href="network.html">Network</a></li>
                         <li><a href="guides/index.html">Setup guides</a></li>
                         <li><a href="terms.html">Terms of use</a></li>
                         <li><a href="https://zenodo.org/records/16996002">Zenodo</a></li>

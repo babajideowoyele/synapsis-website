@@ -17,65 +17,25 @@
     <script>
         tailwind.config = {
             theme: { extend: {
-                fontFamily: { 'sans': ['Source Sans 3','sans-serif'], 'mono': ['IBM Plex Mono','monospace'] },
-                colors: { 'carbon': {
-                    'bg': 'var(--color-bg)', 'bg-hover': 'var(--color-bg-hover)',
-                    'border': 'var(--color-border)', 'text': 'var(--color-text)',
-                    'text-secondary': 'var(--color-text-secondary)',
-                }}
+                fontFamily: { 'sans': ['Source Sans 3','sans-serif'] }
             }}
         }
     </script>
     <style>
-        body {
-            font-family: 'Source Sans 3', sans-serif;
-            background-color: var(--color-bg);
-            color: var(--color-text);
-        }
-        .accent-bar { height: 3px; background: var(--color-accent); }
-        .card { border: 1px solid var(--color-border); background: var(--color-bg); }
-        .label-mono {
-            font-family: 'IBM Plex Mono', monospace;
-            font-size: 11px; text-transform: uppercase; letter-spacing: 0.12em;
-            color: var(--color-text-secondary);
-        }
-        .pictogram {
-            width: 40px; height: 40px;
-            border: 1px solid var(--color-border);
-            display: flex; align-items: center; justify-content: center;
-            flex-shrink: 0;
-        }
-        .stage-rule { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.25rem; }
-        .stage-rule .num {
-            font-family: 'IBM Plex Mono', monospace;
-            font-size: 11px; letter-spacing: 0.12em;
-            color: var(--color-text-secondary); white-space: nowrap;
-        }
-        .stage-rule .line { flex: 1; height: 1px; background: var(--color-border); }
-        table.spec { width: 100%; border-collapse: collapse; font-size: 13px; }
-        table.spec th, table.spec td {
-            border: 1px solid var(--color-border);
-            padding: 8px 10px; text-align: left; vertical-align: top;
-        }
-        table.spec th {
-            font-family: 'IBM Plex Mono', monospace;
-            font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
-            color: var(--color-text-secondary); font-weight: 500;
-            background: var(--color-bg-hover);
-        }
-        table.spec td:first-child { white-space: nowrap; font-weight: 500; }
-        .scroll-x { overflow-x: auto; }
+        /* Stealth banner above the shared header (no ds equivalent) */
         .stealth-banner {
-            background: var(--color-bg-hover);
-            border-bottom: 1px solid var(--color-border);
-            font-family: 'IBM Plex Mono', monospace;
-            font-size: 11px; color: var(--color-text-secondary);
+            background: var(--ds-surface-alt);
+            border-bottom: 1px solid var(--ds-border);
+            font-family: var(--ds-font-mono);
+            font-size: 11px; color: var(--ds-text-2);
         }
+        /* DS-CANDIDATE: table key column (first column does not wrap, slightly bolder) */
+        .ds-table td:first-child { white-space: nowrap; font-weight: 600; }
     </style>
     <link rel="stylesheet" href="../../brand.css">
     <link rel="stylesheet" href="../../ds/ds.css">
 </head>
-<body class="min-h-screen">
+<body class="min-h-screen ds-page">
 
     <div class="stealth-banner">
         <div class="container mx-auto px-6 py-2 flex justify-between items-center">
@@ -112,32 +72,37 @@
         </nav>
     </header>
 
+    <div class="ds-section">
+    <div class="ds-container">
+
     <!-- Hero -->
-    <section class="container mx-auto px-6 py-16 md:py-20 max-w-4xl">
-        <div class="label-mono mb-4"><i class="fas fa-fire-flame-curved mr-2"></i>Event · Tilburg University · 2027, date to be confirmed</div>
-        <h1 class="text-3xl md:text-5xl font-semibold tracking-tight leading-tight mb-6">fireML: machine learning for fire and emergency services</h1>
-        <p class="text-lg text-carbon-text-secondary leading-relaxed mb-4">
+    <section>
+        <div class="ds-label mb-4"><i class="fas fa-fire-flame-curved"></i>Event · Tilburg University · 2027, date to be confirmed</div>
+        <h1 class="ds-h1 mb-6">fireML: machine learning for fire and emergency services</h1>
+        <p class="ds-lead mb-4">
             A one-day event at Tilburg University on machine learning and computer vision for fire and emergency services, for ML researchers, Dutch safety regions and research software engineers.
         </p>
-        <p class="text-lg text-carbon-text-secondary leading-relaxed mb-4">
+        <p class="ds-lead mb-4">
             It covers what ML and computer vision can do for emergency services, and what emergency work can offer ML research.
         </p>
-        <p class="text-lg text-carbon-text-secondary leading-relaxed">
+        <p class="ds-lead">
             Privacy is part of every session: emergency footage shows bystanders, victims and responders, and most of it cannot be shared. Masking is one way to make it usable.
         </p>
-        <div class="flex flex-wrap gap-6 mt-8 text-sm">
-            <span><i class="fas fa-user-group mr-2 text-carbon-text-secondary"></i>Organised by Babajide Owoyele, Wim Pouw and the Netherlands eScience Center</span>
-            <span><i class="fas fa-location-dot mr-2 text-carbon-text-secondary"></i>Tilburg University</span>
-            <a href="#posters" class="underline"><i class="fas fa-clipboard-list mr-2 text-carbon-text-secondary"></i>Call for posters</a>
+        <div class="flex flex-wrap gap-6 mt-8 ds-small">
+            <span><i class="fas fa-user-group mr-2 ds-muted"></i>Organised by Babajide Owoyele, Wim Pouw and the Netherlands eScience Center</span>
+            <span><i class="fas fa-location-dot mr-2 ds-muted"></i>Tilburg University</span>
+            <a href="#posters" class="underline"><i class="fas fa-clipboard-list mr-2 ds-muted"></i>Call for posters</a>
         </div>
     </section>
 
     <!-- Direction 1 -->
-    <section class="container mx-auto px-6 pb-14 max-w-4xl">
-        <div class="stage-rule"><span class="num">01 · ML AND CV FOR EMERGENCY SERVICES</span><span class="line"></span></div>
-        <h2 class="text-2xl font-semibold mb-6"><i class="fas fa-truck-medical mr-2"></i>ML and computer vision for emergency services</h2>
-        <div class="scroll-x">
-        <table class="spec">
+    <section class="ds-part">
+        <div class="ds-section__head">
+            <span class="ds-label">01 · ML AND CV FOR EMERGENCY SERVICES</span>
+            <h2 class="ds-h2"><i class="fas fa-truck-medical mr-2"></i>ML and computer vision for emergency services</h2>
+        </div>
+        <div class="ds-table-wrap">
+        <table class="ds-table">
             <thead><tr><th>Area</th><th>Examples</th></tr></thead>
             <tbody>
                 <tr><td><i class="fas fa-person-falling-burst mr-2"></i>Finding people</td><td>Detecting people in smoke, darkness or rubble with thermal and drone cameras; indoor drones in collapsed or burning buildings</td></tr>
@@ -153,11 +118,13 @@
     </section>
 
     <!-- Direction 2 -->
-    <section class="container mx-auto px-6 pb-14 max-w-4xl">
-        <div class="stage-rule"><span class="num">02 · EMERGENCY SERVICES FOR ML AND CV</span><span class="line"></span></div>
-        <h2 class="text-2xl font-semibold mb-6"><i class="fas fa-microchip mr-2"></i>What emergency services offer ML and computer vision</h2>
-        <div class="scroll-x">
-        <table class="spec">
+    <section class="ds-part">
+        <div class="ds-section__head">
+            <span class="ds-label">02 · EMERGENCY SERVICES FOR ML AND CV</span>
+            <h2 class="ds-h2"><i class="fas fa-microchip mr-2"></i>What emergency services offer ML and computer vision</h2>
+        </div>
+        <div class="ds-table-wrap">
+        <table class="ds-table">
             <thead><tr><th>Area</th><th>Examples</th></tr></thead>
             <tbody>
                 <tr><td><i class="fas fa-smog mr-2"></i>Hard test conditions</td><td>Smoke, darkness, heat haze, thermal and sonar images, drone and body-camera views, where models trained on daylight images fail</td></tr>
@@ -172,10 +139,12 @@
     </section>
 
     <!-- Aims -->
-    <section class="container mx-auto px-6 pb-14 max-w-4xl">
-        <div class="stage-rule"><span class="num">03 · AIMS</span><span class="line"></span></div>
-        <h2 class="text-2xl font-semibold mb-6"><i class="fas fa-bullseye mr-2"></i>Aims</h2>
-        <ol class="space-y-3 text-carbon-text-secondary leading-relaxed list-decimal pl-5">
+    <section class="ds-part">
+        <div class="ds-section__head">
+            <span class="ds-label">03 · AIMS</span>
+            <h2 class="ds-h2"><i class="fas fa-bullseye mr-2"></i>Aims</h2>
+        </div>
+        <ol class="ds-prose list-decimal">
             <li>Map the ML problems that safety regions have, in their own words.</li>
             <li>Collect cases from emergency work where current models fail.</li>
             <li>Show what open, locally run tools can do on synthetic and masked footage.</li>
@@ -185,28 +154,33 @@
     </section>
 
     <!-- Who -->
-    <section class="container mx-auto px-6 pb-14 max-w-4xl">
-        <div class="stage-rule"><span class="num">04 · WHO SHOULD COME</span><span class="line"></span></div>
-        <h2 class="text-2xl font-semibold mb-6"><i class="fas fa-users mr-2"></i>Who should come</h2>
-        <div class="grid md:grid-cols-2 gap-4">
-            <div class="card p-5 flex gap-4"><div class="pictogram"><i class="fas fa-eye"></i></div><div><div class="font-semibold mb-1">ML and computer vision researchers</div><div class="text-sm text-carbon-text-secondary">Detection, segmentation, thermal imaging, pose, fire and smoke</div></div></div>
-            <div class="card p-5 flex gap-4"><div class="pictogram"><i class="fas fa-fire-extinguisher"></i></div><div><div class="font-semibold mb-1">Safety regions and emergency services</div><div class="text-sm text-carbon-text-secondary">Fire services, drone teams, control rooms and their partners</div></div></div>
-            <div class="card p-5 flex gap-4"><div class="pictogram"><i class="fas fa-code"></i></div><div><div class="font-semibold mb-1">Research software engineers</div><div class="text-sm text-carbon-text-secondary">eScience Center, SURF, university research IT</div></div></div>
-            <div class="card p-5 flex gap-4"><div class="pictogram"><i class="fas fa-scale-balanced"></i></div><div><div class="font-semibold mb-1">Legal and ethics researchers</div><div class="text-sm text-carbon-text-secondary">Data protection, archiving, privacy officers</div></div></div>
+    <section class="ds-part">
+        <div class="ds-section__head">
+            <span class="ds-label">04 · WHO SHOULD COME</span>
+            <h2 class="ds-h2"><i class="fas fa-users mr-2"></i>Who should come</h2>
+        </div>
+        <div class="ds-grid ds-grid--2">
+            <div class="ds-card"><div class="ds-card__title"><span class="ds-icon-box"><i class="fas fa-eye"></i></span>ML and computer vision researchers</div><div class="ds-card__text">Detection, segmentation, thermal imaging, pose, fire and smoke</div></div>
+            <div class="ds-card"><div class="ds-card__title"><span class="ds-icon-box"><i class="fas fa-fire-extinguisher"></i></span>Safety regions and emergency services</div><div class="ds-card__text">Fire services, drone teams, control rooms and their partners</div></div>
+            <div class="ds-card"><div class="ds-card__title"><span class="ds-icon-box"><i class="fas fa-code"></i></span>Research software engineers</div><div class="ds-card__text">eScience Center, SURF, university research IT</div></div>
+            <div class="ds-card"><div class="ds-card__title"><span class="ds-icon-box"><i class="fas fa-scale-balanced"></i></span>Legal and ethics researchers</div><div class="ds-card__text">Data protection, archiving, privacy officers</div></div>
         </div>
     </section>
 
     <!-- Call for posters -->
-    <section id="posters" class="container mx-auto px-6 pb-14 max-w-4xl">
-        <div class="stage-rule"><span class="num">05 · CALL FOR POSTERS</span><span class="line"></span></div>
-        <h2 class="text-2xl font-semibold mb-6"><i class="fas fa-clipboard-list mr-2"></i>Call for posters</h2>
-        <p class="text-carbon-text-secondary leading-relaxed mb-4">
+    <section id="posters" class="ds-part">
+        <div class="ds-section__head">
+            <span class="ds-label">05 · CALL FOR POSTERS</span>
+            <h2 class="ds-h2"><i class="fas fa-clipboard-list mr-2"></i>Call for posters</h2>
+        </div>
+        <div class="ds-prose">
+        <p>
             We invite posters on ML and computer vision for fire and emergency services. Posters are shown during lunch next to the live demos, and presenters can join the whole day. PhD candidates, postdocs and emergency-service staff are especially welcome.
         </p>
 
-        <h3 class="font-semibold mb-3 mt-8"><i class="fas fa-tags mr-2"></i>Topics</h3>
-        <p class="text-carbon-text-secondary leading-relaxed mb-3">Work on either direction above, for example:</p>
-        <ul class="space-y-2 text-carbon-text-secondary leading-relaxed list-disc pl-5 mb-4">
+        <h3><i class="fas fa-tags mr-2"></i>Topics</h3>
+        <p>Work on either direction above, for example:</p>
+        <ul class="list-disc">
             <li>Detecting people, fire, smoke or hotspots</li>
             <li>Drones, robots and body cameras</li>
             <li>3D mapping of incident sites</li>
@@ -216,11 +190,11 @@
             <li>Law, ethics and governance: data protection, archiving, sharing and consent</li>
             <li>Experience from practice: needs, and what has and has not worked</li>
         </ul>
-        <p class="text-carbon-text-secondary leading-relaxed mb-4">Work in progress and posters shown elsewhere are welcome.</p>
+        <p>Work in progress and posters shown elsewhere are welcome.</p>
 
-        <h3 class="font-semibold mb-3 mt-8"><i class="fas fa-paper-plane mr-2"></i>How to submit</h3>
-        <p class="text-carbon-text-secondary leading-relaxed mb-3">Send an email to <a href="mailto:contact@synapsismasking.org?subject=fireML%20poster" class="underline">contact@synapsismasking.org</a> with the subject "fireML poster" and:</p>
-        <ul class="space-y-2 text-carbon-text-secondary leading-relaxed list-disc pl-5 mb-4">
+        <h3><i class="fas fa-paper-plane mr-2"></i>How to submit</h3>
+        <p>Send an email to <a href="mailto:contact@synapsismasking.org?subject=fireML%20poster">contact@synapsismasking.org</a> with the subject "fireML poster" and:</p>
+        <ul class="list-disc">
             <li>Poster title</li>
             <li>Abstract of at most 200 words</li>
             <li>Names and affiliations of the authors, and who will present</li>
@@ -228,18 +202,19 @@
             <li>Whether you would like travel support</li>
         </ul>
 
-        <h3 class="font-semibold mb-3 mt-8"><i class="fas fa-train mr-2"></i>Travel support</h3>
-        <p class="text-carbon-text-secondary leading-relaxed mb-4">
+        <h3><i class="fas fa-train mr-2"></i>Travel support</h3>
+        <p>
             Up to 10 poster presenters can get up to €150 each towards travel to Tilburg, with priority for early-career researchers and presenters without other travel funding.
         </p>
 
-        <h3 class="font-semibold mb-3 mt-8"><i class="fas fa-list-check mr-2"></i>Selection</h3>
-        <p class="text-carbon-text-secondary leading-relaxed mb-4">
+        <h3><i class="fas fa-list-check mr-2"></i>Selection</h3>
+        <p>
             Posters are selected on fit with the event, aiming for a mix of topics, career stages, and research and practice backgrounds.
         </p>
+        </div>
 
-        <div class="scroll-x">
-        <table class="spec">
+        <div class="ds-table-wrap mt-6">
+        <table class="ds-table">
             <thead><tr><th>Step</th><th>Date</th></tr></thead>
             <tbody>
                 <tr><td><i class="fas fa-calendar-day mr-2"></i>Abstract deadline</td><td>To be announced with the event date</td></tr>
@@ -251,11 +226,13 @@
     </section>
 
     <!-- Programme -->
-    <section class="container mx-auto px-6 pb-20 max-w-4xl">
-        <div class="stage-rule"><span class="num">06 · DRAFT PROGRAMME</span><span class="line"></span></div>
-        <h2 class="text-2xl font-semibold mb-6"><i class="fas fa-clock mr-2"></i>Draft programme</h2>
-        <div class="scroll-x">
-        <table class="spec">
+    <section class="ds-part">
+        <div class="ds-section__head">
+            <span class="ds-label">06 · DRAFT PROGRAMME</span>
+            <h2 class="ds-h2"><i class="fas fa-clock mr-2"></i>Draft programme</h2>
+        </div>
+        <div class="ds-table-wrap">
+        <table class="ds-table">
             <thead><tr><th>Time</th><th>Session</th></tr></thead>
             <tbody>
                 <tr><td>09:30</td><td><i class="fas fa-door-open mr-2"></i>Welcome and aims</td></tr>
@@ -269,15 +246,18 @@
             </tbody>
         </table>
         </div>
-        <p class="text-sm text-carbon-text-secondary mt-4"><i class="fas fa-circle-info mr-2"></i>Date, room and registration will follow.</p>
+        <p class="ds-small ds-muted mt-4"><i class="fas fa-circle-info mr-2"></i>Date, room and registration will follow.</p>
     </section>
+
+    </div>
+    </div>
 
     <footer class="ds-footer">
         <div class="ds-container">
             <div class="ds-footer__inner">
                 <div class="ds-footer__brand">
                     <div class="ds-brand"><img src="../../logo-mark.svg" alt="" class="ds-brand__logo">SYNAPSIS</div>
-                    <p>Masking tools, training and infrastructure for audiovisual research data. Funded by <a href="https://www.nwo.nl/en/projects/zazlb40252">NWO</a> through <a href="https://tdcc.nl/tdcc-ssh-challenge-projects/synapsis/">TDCC-SSH</a>.</p>
+                    <p>Masking tools, training and infrastructure for audiovisual research data. Funded by <a href="https://www.nwo.nl/en/projects/zazlb40252">NWO</a> through <a href="https://tdcc.nl/tdcc-ssh-challenge-projects/synapsis/">TDCC-SSH</a> (ICT.001.TDCC.013).</p>
                 </div>
                 <div>
                     <p class="ds-footer__title">Site</p>
@@ -292,7 +272,6 @@
                 <div>
                     <p class="ds-footer__title">Project</p>
                     <ul class="ds-footer__links">
-                        <li><a href="../../network.html">Network</a></li>
                         <li><a href="../../guides/index.html">Setup guides</a></li>
                         <li><a href="../../terms.html">Terms of use</a></li>
                         <li><a href="https://zenodo.org/records/16996002">Zenodo</a></li>

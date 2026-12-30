@@ -20,42 +20,12 @@
                     fontFamily: {
                         'sans': ['Source Sans 3', 'sans-serif'],
                         'mono': ['IBM Plex Mono', 'monospace'],
-                    },
-                    colors: {
-                        'carbon': {
-                            'bg': 'var(--color-bg)',
-                            'bg-hover': 'var(--color-bg-hover)',
-                            'border': 'var(--color-border)',
-                            'text': 'var(--color-text)',
-                            'text-secondary': 'var(--color-text-secondary)',
-                        }
                     }
                 }
             }
         }
     </script>
     <style>
-        .accent-bar {
-            height: 3px;
-            background: var(--color-accent);
-        }
-        .nav-link {
-            position: relative;
-            padding-bottom: 4px;
-        }
-        .nav-link::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 0;
-            height: 2px;
-            background: var(--color-accent);
-            transition: width 0.2s ease;
-        }
-        .nav-link:hover::after {
-            width: 100%;
-        }
         /* Embedded video frame with a label (kept: no ds equivalent) */
         .video-container {
             position: relative;
@@ -96,39 +66,6 @@
         }
         .video-coming-soon i { font-size: 48px; line-height: 1; color: #6f6f6f; }
         .video-coming-soon span { font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.12em; color: #a8a8a8; }
-        /* DS-CANDIDATE: numbered step list */
-        .workflow-step {
-            position: relative;
-            padding-left: 60px;
-        }
-        .workflow-step::before {
-            content: attr(data-step);
-            position: absolute;
-            left: 0;
-            top: 0;
-            width: 40px;
-            height: 40px;
-            background: var(--ds-text);
-            color: var(--ds-inverse);
-            border-radius: var(--ds-radius-sm);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: 600;
-            font-family: 'IBM Plex Mono', monospace;
-        }
-        .workflow-step::after {
-            content: '';
-            position: absolute;
-            left: 19px;
-            top: 50px;
-            width: 2px;
-            height: calc(100% - 40px);
-            background: var(--ds-border);
-        }
-        .workflow-step:last-child::after {
-            display: none;
-        }
     </style>
     <meta name="description" content="Open tools for masking research video and audio: Masking Lite in the browser, MaskAnyone for precision masking, Masked-Piper in Python, and MaskBench as the evidence. See them in action, then choose where to run them.">
     <link rel="canonical" href="https://synapsismasking.org/tools.html">
@@ -197,7 +134,7 @@
                         <span class="ds-label"><i class="fas fa-bolt mr-1"></i>Try it now — no install</span>
                         <h2 class="ds-card__title mt-2 mb-2"><i class="fas fa-window-maximize"></i>Masking Lite + Maskot</h2>
                         <p class="ds-card__text max-w-xl">
-                            <strong style="color: var(--ds-text)">Masking Lite</strong> masks a video in your browser; nothing is uploaded. <strong style="color: var(--ds-text)">Maskot</strong>, the built-in assistant, helps you choose a masking strategy and check the result.
+                            <strong class="ds-strong">Masking Lite</strong> masks a video in your browser; nothing is uploaded. <strong class="ds-strong">Maskot</strong>, the built-in assistant, helps you choose a masking strategy and check the result.
                         </p>
                     </div>
                     <a href="masking-lite/" class="ds-btn ds-btn--primary whitespace-nowrap" data-goatcounter-click="masking-lite:demo.html">
@@ -364,7 +301,7 @@
                     </a>
                 </div>
                 <p class="ds-small ds-muted mt-6 max-w-3xl">
-                    <i class="fas fa-gears mr-2"></i><span class="font-semibold" style="color: var(--ds-text)">Models used:</span> MaskAnyone uses pre-trained models for detection (YOLO), segmentation and tracking (SAM2) and pose (MediaPipe, OpenPose), for inference only: your videos do not train or change a model. Details in the
+                    <i class="fas fa-gears mr-2"></i><span class="ds-strong">Models used:</span> MaskAnyone uses pre-trained models for detection (YOLO), segmentation and tracking (SAM2) and pose (MediaPipe, OpenPose), for inference only: your videos do not train or change a model. Details in the
                     <a href="https://doi.org/10.5281/zenodo.20624439" target="_blank" rel="noopener" class="underline">MaskingOPS tutorial</a> (preprint).
                 </p>
             </div>
@@ -430,28 +367,28 @@
                     <h2 class="ds-h2 mt-4"><i class="fas fa-list-ol mr-2"></i>From recording to archive</h2>
                 </div>
                 <div class="grid md:grid-cols-2 gap-12 items-start">
-                    <div class="space-y-8">
-                        <div class="workflow-step" data-step="1">
+                    <ol class="ds-steps">
+                        <li>
                             <h3 class="ds-h3 mb-2"><i class="fas fa-upload mr-2"></i>Upload</h3>
                             <p class="ds-small ds-muted">Upload recordings over HTTPS, or work on your own machine. Common video formats are supported.</p>
-                        </div>
-                        <div class="workflow-step" data-step="2">
+                        </li>
+                        <li>
                             <h3 class="ds-h3 mb-2"><i class="fas fa-sliders mr-2"></i>Configure masking</h3>
                             <p class="ds-small ds-muted">Choose a preset or your own settings, and preview the result.</p>
-                        </div>
-                        <div class="workflow-step" data-step="3">
+                        </li>
+                        <li>
                             <h3 class="ds-h3 mb-2"><i class="fas fa-gears mr-2"></i>Process and export</h3>
                             <p class="ds-small ds-muted">Detection and masking run automatically. Pose data can be exported with the masked video.</p>
-                        </div>
-                        <div class="workflow-step" data-step="4">
+                        </li>
+                        <li>
                             <h3 class="ds-h3 mb-2"><i class="fas fa-magnifying-glass mr-2"></i>Check quality</h3>
                             <p class="ds-small ds-muted">Check that people are hidden and the data is still usable.</p>
-                        </div>
-                        <div class="workflow-step" data-step="5">
+                        </li>
+                        <li>
                             <h3 class="ds-h3 mb-2"><i class="fas fa-box-archive mr-2"></i>Archive and share</h3>
                             <p class="ds-small ds-muted">Archive the masked videos and pose data, for example with DANS. Our templates help you document the masking.</p>
-                        </div>
-                    </div>
+                        </li>
+                    </ol>
                     <div class="ds-card">
                         <h3 class="ds-h3 mb-3"><i class="fas fa-circle-check mr-2"></i>Benefits</h3>
                         <div class="space-y-5">
@@ -541,7 +478,7 @@
             <div class="ds-footer__inner">
                 <div class="ds-footer__brand">
                     <div class="ds-brand"><img src="logo-mark.svg" alt="" class="ds-brand__logo">SYNAPSIS</div>
-                    <p>Masking tools, training and infrastructure for audiovisual research data. Funded by <a href="https://www.nwo.nl/en/projects/zazlb40252">NWO</a> through <a href="https://tdcc.nl/tdcc-ssh-challenge-projects/synapsis/">TDCC-SSH</a>.</p>
+                    <p>Masking tools, training and infrastructure for audiovisual research data. Funded by <a href="https://www.nwo.nl/en/projects/zazlb40252">NWO</a> through <a href="https://tdcc.nl/tdcc-ssh-challenge-projects/synapsis/">TDCC-SSH</a> (ICT.001.TDCC.013).</p>
                 </div>
                 <div>
                     <p class="ds-footer__title">Site</p>
@@ -556,7 +493,6 @@
                 <div>
                     <p class="ds-footer__title">Project</p>
                     <ul class="ds-footer__links">
-                        <li><a href="network.html">Network</a></li>
                         <li><a href="guides/index.html">Setup guides</a></li>
                         <li><a href="terms.html">Terms of use</a></li>
                         <li><a href="https://zenodo.org/records/16996002">Zenodo</a></li>

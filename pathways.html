@@ -17,25 +17,12 @@
                     fontFamily: {
                         'sans': ['Source Sans 3', 'sans-serif'],
                         'mono': ['IBM Plex Mono', 'monospace'],
-                    },
-                    colors: {
-                        'carbon': {
-                            'bg': 'var(--color-bg)',
-                            'bg-hover': 'var(--color-bg-hover)',
-                            'border': 'var(--color-border)',
-                            'text': 'var(--color-text)',
-                            'text-secondary': 'var(--color-text-secondary)',
-                        }
                     }
                 }
             }
         }
     </script>
     <style>
-        .accent-bar { height: 3px; background: var(--color-accent); }
-        .nav-link { position: relative; padding-bottom: 4px; }
-        .nav-link::after { content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 2px; background: var(--color-accent); transition: width 0.2s ease; }
-        .nav-link:hover::after { width: 100%; }
         :root {
             --ok: #24a148;
             --warn: #b28600;
@@ -61,47 +48,51 @@
             --t-blind: #a6c8ff;
             --tile-alpha: 0.18;
         }
-        body {
-            font-family: 'Source Sans 3', sans-serif;
-            background-color: var(--color-bg);
-            color: var(--color-text);
-        }
+        /* DS-CANDIDATE: choice-card (selectable card button with an active state) */
         .scenario-btn {
-            border: 1px solid var(--color-border);
-            color: var(--color-text-secondary);
+            background: var(--ds-surface);
+            border: 1px solid var(--ds-border);
+            border-radius: var(--ds-radius);
+            color: var(--ds-text-2);
             transition: all 0.15s ease;
             cursor: pointer;
         }
-        .scenario-btn:hover { border-color: var(--color-text); color: var(--color-text); }
+        .scenario-btn:hover { border-color: var(--ds-border-strong); color: var(--ds-text); }
         .scenario-btn.active {
-            background: var(--color-accent);
-            color: var(--color-inverse);
-            border-color: var(--color-accent);
+            background: var(--ds-text);
+            color: var(--ds-inverse);
+            border-color: var(--ds-text);
         }
+        /* DS-CANDIDATE: status-row (card with a coloured left edge, dimmed when blocked) */
         .tier-row {
-            border: 1px solid var(--color-border);
-            border-left: 3px solid var(--tier-color, var(--color-border));
+            background: var(--ds-surface);
+            border: 1px solid var(--ds-border);
+            border-left: 3px solid var(--tier-color, var(--ds-border));
             transition: opacity 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
         }
         .tier-row.admissible {
             border-color: var(--tier-color);
-            box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+            box-shadow: var(--ds-shadow-hover);
         }
         .tier-row.blocked { opacity: 0.7; }
         .tier-row.blocked .tier-tile { filter: grayscale(1); opacity: 0.6; }
+        /* icon box tinted with the tier colour */
         .tier-tile {
             width: 40px; height: 40px;
             display: flex; align-items: center; justify-content: center;
+            border-radius: var(--ds-radius-sm);
             color: var(--tier-color);
             background: color-mix(in srgb, var(--tier-color) calc(var(--tile-alpha) * 100%), transparent);
             font-size: 1.1rem;
             flex-shrink: 0;
             transition: filter 0.35s ease, opacity 0.35s ease;
         }
-        .scenario-icon { color: var(--scenario-color, var(--color-text)); }
-        .scenario-btn.active .scenario-icon { color: var(--color-inverse); }
+        .scenario-icon { color: var(--scenario-color, var(--ds-text)); }
+        .scenario-btn.active .scenario-icon { color: var(--ds-inverse); }
+        /* DS-CANDIDATE: status-chip (ok / caveat / blocked; the page script sets its class, so ds-tag cannot be used) */
         .chip {
-            border: 1px solid var(--color-border);
+            border: 1px solid var(--ds-border);
+            border-radius: var(--ds-radius-xs);
             transition: border-color 0.35s ease;
             white-space: nowrap;
         }
@@ -113,26 +104,28 @@
         .chip.warn { border-color: var(--warn); }
         .chip.bad  { border-color: var(--bad); }
         .badge-admissible {
-            background: var(--tier-color, var(--color-accent));
-            color: var(--color-bg);
+            background: var(--tier-color, var(--ds-accent));
+            color: var(--ds-bg);
+            border-radius: var(--ds-radius-xs);
         }
         /* animated pathway on admissible rows */
         .path-line {
-            stroke: var(--tier-color, var(--color-text));
+            stroke: var(--tier-color, var(--ds-text));
             stroke-width: 2;
             stroke-dasharray: 6 6;
             animation: flow 1.2s linear infinite;
         }
         @keyframes flow { to { stroke-dashoffset: -12; } }
-        .reason { color: var(--color-text-secondary); }
-        .verdict { border-left: 3px solid var(--color-accent); background: var(--color-bg-hover); }
+        .reason { color: var(--ds-text-2); }
+        /* DS-CANDIDATE: block callout (ds-callout is flex; the verdict holds inline rich text) */
+        .verdict.ds-callout:not(.hidden) { display: block; }
     </style>
     <meta name="tdm-reservation" content="1">
     <link rel="stylesheet" href="brand.css">
     <link rel="stylesheet" href="ds/ds.css">
     <meta name="robots" content="noindex, nofollow">
 </head>
-<body class="min-h-screen">
+<body class="ds-page min-h-screen">
 
     <header class="ds-header">
         <div class="ds-container ds-header__inner">
@@ -160,35 +153,35 @@
         </nav>
     </header>
 
-    <main class="max-w-5xl mx-auto px-4 py-8">
+    <main class="ds-container pt-12 pb-16">
 
-        <h1 class="text-3xl font-semibold mb-2">Where can a masking job run?</h1>
-        <p class="mb-1" style="color: var(--color-text-secondary);">
-            Six Dutch compute tiers, one placement rule. A tier is <strong style="color: var(--color-text);">admissible</strong>
+        <h1 class="ds-h1 mb-4">Where can a masking job run?</h1>
+        <p class="ds-lead">
+            Six Dutch compute tiers, one placement rule. A tier is <strong class="ds-strong">admissible</strong>
             only if all three conditions hold:
         </p>
-        <div class="flex flex-wrap gap-3 mt-3 mb-8 text-sm">
+        <div class="flex flex-wrap gap-3 mt-4 mb-10 text-sm">
             <span class="chip px-3 py-1"><i class="fa-solid fa-file-import chip-icon mr-1"></i><strong>C1</strong> input admissible</span>
             <span class="chip px-3 py-1"><i class="fa-solid fa-file-export chip-icon mr-1"></i><strong>C2</strong> output releasable</span>
             <span class="chip px-3 py-1"><i class="fa-solid fa-microchip chip-icon mr-1"></i><strong>C3</strong> resources sufficient</span>
         </div>
 
         <!-- Scenario picker -->
-        <h2 class="text-sm font-semibold uppercase tracking-wide mb-3" style="color: var(--color-text-secondary);">
-            <i class="fa-solid fa-hand-pointer mr-1"></i>Pick your data
+        <h2 class="ds-label mb-3">
+            <i class="fa-solid fa-hand-pointer"></i>Pick your data
         </h2>
         <div id="scenarios" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-8"></div>
 
         <!-- Verdict -->
-        <div id="verdict" class="verdict px-4 py-3 mb-8 text-sm hidden"></div>
+        <div id="verdict" class="verdict ds-callout ds-callout--info mb-10 hidden"></div>
 
         <!-- Tier map -->
-        <h2 class="text-sm font-semibold uppercase tracking-wide mb-3" style="color: var(--color-text-secondary);">
-            <i class="fa-solid fa-layer-group mr-1"></i>The tiers
+        <h2 class="ds-label mb-3">
+            <i class="fa-solid fa-layer-group"></i>The tiers
         </h2>
         <div id="tiers" class="space-y-3"></div>
 
-        <p class="text-xs mt-8" style="color: var(--color-text-secondary);">
+        <p class="ds-muted text-xs mt-8">
             <i class="fa-solid fa-circle-info mr-1"></i>
             States derived from provider documentation (October 2026). Scenario judgments are
             illustrative; your data-protection agreement decides C1.
@@ -200,7 +193,7 @@
             <div class="ds-footer__inner">
                 <div class="ds-footer__brand">
                     <div class="ds-brand"><img src="logo-mark.svg" alt="" class="ds-brand__logo">SYNAPSIS</div>
-                    <p>Masking tools, training and infrastructure for audiovisual research data. Funded by <a href="https://www.nwo.nl/en/projects/zazlb40252">NWO</a> through <a href="https://tdcc.nl/tdcc-ssh-challenge-projects/synapsis/">TDCC-SSH</a>.</p>
+                    <p>Masking tools, training and infrastructure for audiovisual research data. Funded by <a href="https://www.nwo.nl/en/projects/zazlb40252">NWO</a> through <a href="https://tdcc.nl/tdcc-ssh-challenge-projects/synapsis/">TDCC-SSH</a> (ICT.001.TDCC.013).</p>
                 </div>
                 <div>
                     <p class="ds-footer__title">Site</p>
@@ -215,7 +208,6 @@
                 <div>
                     <p class="ds-footer__title">Project</p>
                     <ul class="ds-footer__links">
-                        <li><a href="network.html">Network</a></li>
                         <li><a href="guides/index.html">Setup guides</a></li>
                         <li><a href="terms.html">Terms of use</a></li>
                         <li><a href="https://zenodo.org/records/16996002">Zenodo</a></li>

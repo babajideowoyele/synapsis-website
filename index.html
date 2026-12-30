@@ -42,14 +42,11 @@
                     },
                     colors: {
                         'carbon': {
-                            'bg': 'var(--color-bg)',
                             'bg-hover': 'var(--color-bg-hover)',
                             'border': 'var(--color-border)',
                             'text': 'var(--color-text)',
                             'text-secondary': 'var(--color-text-secondary)',
                             'interactive': '#0f62fe',
-                            'support-error': '#da1e28',
-                            'support-success': '#198038',
                         }
                     }
                 }
@@ -69,27 +66,6 @@
         /* ds.css paints .ds-page with --ds-bg; keep the body clear so the
            point-cloud layer (z-index -1) still shows through. */
         body.ds-page { background: transparent; }
-        .accent-bar {
-            height: 3px;
-            background: var(--color-accent);
-        }
-        .nav-link {
-            position: relative;
-            padding-bottom: 4px;
-        }
-        .nav-link::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 0;
-            height: 2px;
-            background: var(--color-accent);
-            transition: width 0.2s ease;
-        }
-        .nav-link:hover::after {
-            width: 100%;
-        }
         [hidden] { display: none !important; }
     </style>
     <meta name="description" content="SYNAPSIS builds privacy-aware infrastructure for audiovisual research data: people, policies and open tools to mask faces, bodies and voices while preserving analytic value, from consent to FAIR archiving.">
@@ -701,7 +677,7 @@
             <div class="ds-footer__inner">
                 <div class="ds-footer__brand">
                     <div class="ds-brand"><img src="logo-mark.svg" alt="" class="ds-brand__logo">SYNAPSIS</div>
-                    <p>Masking tools, training and infrastructure for audiovisual research data. Funded by <a href="https://www.nwo.nl/en/projects/zazlb40252">NWO</a> through <a href="https://tdcc.nl/tdcc-ssh-challenge-projects/synapsis/">TDCC-SSH</a>.</p>
+                    <p>Masking tools, training and infrastructure for audiovisual research data. Funded by <a href="https://www.nwo.nl/en/projects/zazlb40252">NWO</a> through <a href="https://tdcc.nl/tdcc-ssh-challenge-projects/synapsis/">TDCC-SSH</a> (ICT.001.TDCC.013).</p>
                 </div>
                 <div>
                     <p class="ds-footer__title">Site</p>
@@ -716,7 +692,6 @@
                 <div>
                     <p class="ds-footer__title">Project</p>
                     <ul class="ds-footer__links">
-                        <li><a href="network.html">Network</a></li>
                         <li><a href="guides/index.html">Setup guides</a></li>
                         <li><a href="terms.html">Terms of use</a></li>
                         <li><a href="https://zenodo.org/records/16996002">Zenodo</a></li>

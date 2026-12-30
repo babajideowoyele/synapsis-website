@@ -21,91 +21,11 @@
                     fontFamily: {
                         'sans': ['Source Sans 3', 'sans-serif'],
                         'mono': ['IBM Plex Mono', 'monospace'],
-                    },
-                    colors: {
-                        'carbon': {
-                            'bg': 'var(--color-bg)',
-                            'bg-hover': 'var(--color-bg-hover)',
-                            'border': 'var(--color-border)',
-                            'text': 'var(--color-text)',
-                            'text-secondary': 'var(--color-text-secondary)',
-                        }
                     }
                 }
             }
         }
     </script>
-    <style>
-        body {
-            font-family: 'Source Sans 3', sans-serif;
-            background-color: var(--color-bg);
-            color: var(--color-text);
-        }
-        .accent-bar {
-            height: 3px;
-            background: var(--color-accent);
-        }
-        .card {
-            border: 1px solid var(--color-border);
-            transition: all 0.15s ease;
-        }
-        .card:hover {
-            border-color: var(--color-text);
-            box-shadow: 0 4px 14px rgba(0,0,0,0.1);
-        }
-        .btn-primary {
-            background: var(--color-accent);
-            color: var(--color-inverse);
-            transition: all 0.15s ease;
-        }
-        .btn-primary:hover {
-            background: var(--color-accent-hover);
-        }
-        .btn-secondary {
-            background: var(--color-bg);
-            color: var(--color-text);
-            border: 1px solid var(--color-accent);
-            transition: all 0.15s ease;
-        }
-        .btn-secondary:hover {
-            background: var(--color-bg-hover);
-        }
-        .nav-link {
-            position: relative;
-            padding-bottom: 4px;
-        }
-        .nav-link::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 0;
-            height: 2px;
-            background: var(--color-accent);
-            transition: width 0.2s ease;
-        }
-        .nav-link:hover::after {
-            width: 100%;
-        }
-        .section-card {
-            position: relative;
-            padding-left: 60px;
-        }
-        .section-number {
-            position: absolute;
-            left: 0;
-            top: 0;
-            width: 40px;
-            height: 40px;
-            background: var(--color-accent);
-            color: white;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-family: 'IBM Plex Mono', monospace;
-            font-weight: 600;
-        }
-    </style>
     <meta name="description" content="The SYNAPSIS community survey: current practices, needs and bottlenecks in masking and sharing audiovisual research data.">
     <link rel="canonical" href="https://synapsismasking.org/survey.html">
     <meta property="og:type" content="website">
@@ -119,7 +39,7 @@
     <link rel="stylesheet" href="brand.css">
     <link rel="stylesheet" href="ds/ds.css">
 </head>
-<body class="min-h-screen">
+<body class="ds-page min-h-screen">
     <!-- Header -->
     <header class="ds-header">
         <div class="ds-container ds-header__inner">
@@ -149,22 +69,20 @@
 
     <main>
         <!-- Hero -->
-        <section class="py-20 px-6">
-            <div class="container mx-auto max-w-5xl">
-                <div class="mb-4">
-                    <span class="text-xs font-mono uppercase tracking-widest text-carbon-text-secondary">Community Survey</span>
-                </div>
-                <h1 class="text-5xl font-semibold leading-tight mb-6">
+        <section class="pt-16 pb-12">
+            <div class="ds-container">
+                <span class="ds-label">Community Survey</span>
+                <h1 class="ds-h1 mt-3 mb-5">
                     The Community Consultation
                 </h1>
-                <p class="text-xl text-carbon-text-secondary max-w-2xl mb-10 leading-relaxed">
+                <p class="ds-lead mb-8">
                     Throughout 2026, SYNAPSIS gathered input from researchers, data stewards and infrastructure staff — through the Open Science Festival workshop and the Masking Lab. A planned online survey was retired without collecting responses. That input now informs platform development. Thank you to everyone who contributed.
                 </p>
-                <div class="flex flex-wrap gap-4">
-                    <a href="#about" class="btn-primary px-6 py-3 font-medium">
-                        What we asked <i class="fas fa-arrow-down ml-2"></i>
+                <div class="ds-row">
+                    <a href="#about" class="ds-btn ds-btn--primary">
+                        What we asked <i class="fas fa-arrow-down"></i>
                     </a>
-                    <a href="training.html" class="btn-secondary px-6 py-3 font-medium">
+                    <a href="training.html" class="ds-btn ds-btn--secondary">
                         Training &amp; events
                     </a>
                 </div>
@@ -172,85 +90,85 @@
         </section>
 
         <!-- Quick Stats -->
-        <section class="py-12 px-6 bg-carbon-bg-hover border-y border-carbon-border">
-            <div class="container mx-auto max-w-5xl">
+        <section class="py-10 ds-section--tint">
+            <div class="ds-container">
                 <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
                     <div class="text-center">
                         <div class="text-3xl font-mono font-semibold">15-20</div>
-                        <div class="text-sm text-carbon-text-secondary">Minutes</div>
+                        <div class="ds-small ds-muted">Minutes</div>
                     </div>
                     <div class="text-center">
                         <div class="text-3xl font-mono font-semibold">10</div>
-                        <div class="text-sm text-carbon-text-secondary">Sections</div>
+                        <div class="ds-small ds-muted">Sections</div>
                     </div>
                     <div class="text-center">
                         <div class="text-3xl font-mono font-semibold">~50</div>
-                        <div class="text-sm text-carbon-text-secondary">Questions</div>
+                        <div class="ds-small ds-muted">Questions</div>
                     </div>
                     <div class="text-center">
                         <div class="text-3xl font-mono font-semibold">Free</div>
-                        <div class="text-sm text-carbon-text-secondary">Anonymous</div>
+                        <div class="ds-small ds-muted">Anonymous</div>
                     </div>
                 </div>
             </div>
         </section>
 
         <!-- About Survey -->
-        <section id="about" class="py-20 px-6">
-            <div class="container mx-auto max-w-5xl">
-                <div class="grid md:grid-cols-2 gap-16">
+        <section id="about" class="ds-section">
+            <div class="ds-container">
+                <div class="grid md:grid-cols-2 gap-12">
                     <div>
-                        <span class="text-xs font-mono uppercase tracking-widest text-carbon-text-secondary">Purpose</span>
-                        <h2 class="text-3xl font-semibold mt-4 mb-6">Why This Survey?</h2>
-                        <p class="text-carbon-text-secondary leading-relaxed mb-4">
+                        <span class="ds-label">Purpose</span>
+                        <h2 class="ds-h2 mt-3 mb-5">Why This Survey?</h2>
+                        <p class="ds-muted mb-4">
                             SYNAPSIS is developing tools and training for privacy-aware audiovisual data management. A survey was planned to gather input from researchers, data stewards and infrastructure staff; it was retired before it opened, and the input came from the workshops instead.</p>
-                        <p class="text-carbon-text-secondary leading-relaxed mb-6">
+                        <p class="ds-muted mb-6">
                             Responses help prioritize features, design effective training programs, and understand the challenges researchers face with audiovisual research data.
                         </p>
-                        <div class="border-l-4 border-carbon-text pl-4">
-                            <p class="text-sm text-carbon-text-secondary italic">
+                        <div class="ds-callout">
+                            <p class="ds-muted italic">
                                 "The survey is part of WP2 community engagement and was meant to inform tool development through 2026-2027."
                             </p>
                         </div>
                     </div>
                     <div>
-                        <span class="text-xs font-mono uppercase tracking-widest text-carbon-text-secondary">Who Should Participate</span>
-                        <h2 class="text-3xl font-semibold mt-4 mb-6">Target Audience</h2>
-                        <div class="space-y-4">
+                        <span class="ds-label">Who Should Participate</span>
+                        <h2 class="ds-h2 mt-3 mb-5">Target Audience</h2>
+                        <div class="ds-stack">
                             <div class="flex items-start gap-4">
-                                <div class="w-10 h-10 border border-carbon-border flex items-center justify-center flex-shrink-0">
+                                <div class="ds-icon-box">
                                     <i class="fas fa-user-graduate"></i>
                                 </div>
                                 <div>
-                                    <h3 class="font-medium">SSH Researchers</h3>
-                                    <p class="text-sm text-carbon-text-secondary">Working with video/audio data in social sciences or humanities</p>
+                                    <h3>SSH Researchers</h3>
+                                    <p class="ds-small ds-muted">Working with video/audio data in social sciences or humanities</p>
                                 </div>
                             </div>
                             <div class="flex items-start gap-4">
-                                <div class="w-10 h-10 border border-carbon-border flex items-center justify-center flex-shrink-0">
+                                <div class="ds-icon-box">
                                     <i class="fas fa-database"></i>
                                 </div>
                                 <div>
-                                    <h3 class="font-medium">Data Stewards</h3>
-                                    <p class="text-sm text-carbon-text-secondary">Supporting researchers with data management and GDPR compliance</p>
+                                    <h3>Data Stewards</h3>
+                                    <p class="ds-small ds-muted">Supporting researchers with data management and GDPR compliance</p>
                                 </div>
                             </div>
                             <div class="flex items-start gap-4">
-                                <div class="w-10 h-10 border border-carbon-border flex items-center justify-center flex-shrink-0">
+                                <div class="ds-icon-box">
                                     <i class="fas fa-code"></i>
                                 </div>
                                 <div>
-                                    <h3 class="font-medium">Technical Staff</h3>
-                                    <p class="text-sm text-carbon-text-secondary">RSEs, IT support, and infrastructure providers</p>
+                                    <h3>Technical Staff</h3>
+                                    <p class="ds-small ds-muted">RSEs, IT support, and infrastructure providers</p>
                                 </div>
                             </div>
                             <div class="flex items-start gap-4">
-                                <div class="w-10 h-10 border border-carbon-border flex items-center justify-center flex-shrink-0">
+                                <div class="ds-icon-box">
                                     <i class="fas fa-scale-balanced"></i>
                                 </div>
                                 <div>
-                                    <h3 class="font-medium">Ethics Officers</h3>
-                                    <p class="text-sm text-carbon-text-secondary">IRB members and privacy officers</p>
+                                    <h3>Ethics Officers</h3>
+                                    <p class="ds-small ds-muted">IRB members and privacy officers</p>
                                 </div>
                             </div>
                         </div>
@@ -260,91 +178,127 @@
         </section>
 
         <!-- Survey Sections -->
-        <section class="py-20 px-6 bg-carbon-bg-hover border-y border-carbon-border">
-            <div class="container mx-auto max-w-5xl">
-                <div class="mb-12">
-                    <span class="text-xs font-mono uppercase tracking-widest text-carbon-text-secondary">Contents</span>
-                    <h2 class="text-3xl font-semibold mt-4">Survey Sections</h2>
+        <section class="ds-section ds-section--tint">
+            <div class="ds-container">
+                <div class="ds-section__head">
+                    <span class="ds-label">Contents</span>
+                    <h2 class="ds-h2">Survey Sections</h2>
                 </div>
-                <div class="grid md:grid-cols-2 gap-6">
-                    <div class="section-card border border-carbon-border bg-white p-6">
-                        <div class="section-number">1</div>
-                        <h3 class="font-semibold mb-2">Respondent Background</h3>
-                        <p class="text-sm text-carbon-text-secondary">Your role, discipline, and experience with audiovisual data</p>
+                <div class="ds-grid ds-grid--2">
+                    <div class="ds-card ds-card--compact">
+                        <div class="flex items-start gap-4">
+                            <div class="ds-icon-box ds-icon-box--solid font-mono font-semibold">1</div>
+                            <div>
+                                <h3 class="ds-card__title">Respondent Background</h3>
+                                <p class="ds-card__text">Your role, discipline, and experience with audiovisual data</p>
+                            </div>
+                        </div>
                     </div>
-                    <div class="section-card border border-carbon-border bg-white p-6">
-                        <div class="section-number">2</div>
-                        <h3 class="font-semibold mb-2">Current Practices & Challenges</h3>
-                        <p class="text-sm text-carbon-text-secondary">Tools you use and barriers you face</p>
+                    <div class="ds-card ds-card--compact">
+                        <div class="flex items-start gap-4">
+                            <div class="ds-icon-box ds-icon-box--solid font-mono font-semibold">2</div>
+                            <div>
+                                <h3 class="ds-card__title">Current Practices & Challenges</h3>
+                                <p class="ds-card__text">Tools you use and barriers you face</p>
+                            </div>
+                        </div>
                     </div>
-                    <div class="section-card border border-carbon-border bg-white p-6">
-                        <div class="section-number">3</div>
-                        <h3 class="font-semibold mb-2">Privacy & Ethics</h3>
-                        <p class="text-sm text-carbon-text-secondary">GDPR compliance, consent, and ethical considerations</p>
+                    <div class="ds-card ds-card--compact">
+                        <div class="flex items-start gap-4">
+                            <div class="ds-icon-box ds-icon-box--solid font-mono font-semibold">3</div>
+                            <div>
+                                <h3 class="ds-card__title">Privacy & Ethics</h3>
+                                <p class="ds-card__text">GDPR compliance, consent, and ethical considerations</p>
+                            </div>
+                        </div>
                     </div>
-                    <div class="section-card border border-carbon-border bg-white p-6">
-                        <div class="section-number">4</div>
-                        <h3 class="font-semibold mb-2">Masking Requirements</h3>
-                        <p class="text-sm text-carbon-text-secondary">Face, voice, and body de-identification needs</p>
+                    <div class="ds-card ds-card--compact">
+                        <div class="flex items-start gap-4">
+                            <div class="ds-icon-box ds-icon-box--solid font-mono font-semibold">4</div>
+                            <div>
+                                <h3 class="ds-card__title">Masking Requirements</h3>
+                                <p class="ds-card__text">Face, voice, and body de-identification needs</p>
+                            </div>
+                        </div>
                     </div>
-                    <div class="section-card border border-carbon-border bg-white p-6">
-                        <div class="section-number">5</div>
-                        <h3 class="font-semibold mb-2">Data Sharing & Archiving</h3>
-                        <p class="text-sm text-carbon-text-secondary">Reuse, FAIR principles, and long-term preservation</p>
+                    <div class="ds-card ds-card--compact">
+                        <div class="flex items-start gap-4">
+                            <div class="ds-icon-box ds-icon-box--solid font-mono font-semibold">5</div>
+                            <div>
+                                <h3 class="ds-card__title">Data Sharing & Archiving</h3>
+                                <p class="ds-card__text">Reuse, FAIR principles, and long-term preservation</p>
+                            </div>
+                        </div>
                     </div>
-                    <div class="section-card border border-carbon-border bg-white p-6">
-                        <div class="section-number">6</div>
-                        <h3 class="font-semibold mb-2">Platform Features</h3>
-                        <p class="text-sm text-carbon-text-secondary">Desired functionality and user interface preferences</p>
+                    <div class="ds-card ds-card--compact">
+                        <div class="flex items-start gap-4">
+                            <div class="ds-icon-box ds-icon-box--solid font-mono font-semibold">6</div>
+                            <div>
+                                <h3 class="ds-card__title">Platform Features</h3>
+                                <p class="ds-card__text">Desired functionality and user interface preferences</p>
+                            </div>
+                        </div>
                     </div>
-                    <div class="section-card border border-carbon-border bg-white p-6">
-                        <div class="section-number">7</div>
-                        <h3 class="font-semibold mb-2">Training Needs</h3>
-                        <p class="text-sm text-carbon-text-secondary">Skill gaps and preferred learning formats</p>
+                    <div class="ds-card ds-card--compact">
+                        <div class="flex items-start gap-4">
+                            <div class="ds-icon-box ds-icon-box--solid font-mono font-semibold">7</div>
+                            <div>
+                                <h3 class="ds-card__title">Training Needs</h3>
+                                <p class="ds-card__text">Skill gaps and preferred learning formats</p>
+                            </div>
+                        </div>
                     </div>
-                    <div class="section-card border border-carbon-border bg-white p-6">
-                        <div class="section-number">8</div>
-                        <h3 class="font-semibold mb-2">Infrastructure</h3>
-                        <p class="text-sm text-carbon-text-secondary">Cloud vs local, storage, and computing needs</p>
+                    <div class="ds-card ds-card--compact">
+                        <div class="flex items-start gap-4">
+                            <div class="ds-icon-box ds-icon-box--solid font-mono font-semibold">8</div>
+                            <div>
+                                <h3 class="ds-card__title">Infrastructure</h3>
+                                <p class="ds-card__text">Cloud vs local, storage, and computing needs</p>
+                            </div>
+                        </div>
                     </div>
-                    <div class="section-card border border-carbon-border bg-white p-6">
-                        <div class="section-number">9</div>
-                        <h3 class="font-semibold mb-2">Community Engagement</h3>
-                        <p class="text-sm text-carbon-text-secondary">Interest in workshops, events, and collaboration</p>
+                    <div class="ds-card ds-card--compact">
+                        <div class="flex items-start gap-4">
+                            <div class="ds-icon-box ds-icon-box--solid font-mono font-semibold">9</div>
+                            <div>
+                                <h3 class="ds-card__title">Community Engagement</h3>
+                                <p class="ds-card__text">Interest in workshops, events, and collaboration</p>
+                            </div>
+                        </div>
                     </div>
-                    <div class="section-card border border-carbon-border bg-white p-6">
-                        <div class="section-number">10</div>
-                        <h3 class="font-semibold mb-2">Additional Input</h3>
-                        <p class="text-sm text-carbon-text-secondary">Open feedback and follow-up interest</p>
+                    <div class="ds-card ds-card--compact">
+                        <div class="flex items-start gap-4">
+                            <div class="ds-icon-box ds-icon-box--solid font-mono font-semibold">10</div>
+                            <div>
+                                <h3 class="ds-card__title">Additional Input</h3>
+                                <p class="ds-card__text">Open feedback and follow-up interest</p>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
         </section>
 
         <!-- Privacy Notice -->
-        <section class="py-20 px-6">
-            <div class="container mx-auto max-w-3xl">
-                <div class="border border-carbon-border p-8">
-                    <div class="flex items-start gap-4 mb-6">
-                        <div class="w-12 h-12 bg-carbon-text text-white flex items-center justify-center flex-shrink-0">
-                            <i class="fas fa-shield-halved text-xl"></i>
-                        </div>
-                        <div>
-                            <h3 class="text-xl font-semibold mb-2">Privacy & Data Use</h3>
-                            <p class="text-carbon-text-secondary">No data was collected: the survey was retired before it opened for responses.</p>
-                        </div>
+        <section class="ds-section">
+            <div class="ds-container">
+                <div class="ds-callout ds-callout--info">
+                    <i class="fas fa-shield-halved"></i>
+                    <div>
+                        <h3 class="ds-callout__title">Privacy & Data Use</h3>
+                        <p>No data was collected: the survey was retired before it opened for responses.</p>
                     </div>
                 </div>
             </div>
         </section>
 
         <!-- CTA -->
-        <section class="py-20 px-6 bg-carbon-text text-white">
-            <div class="container mx-auto max-w-5xl text-center">
-                <h2 class="text-3xl font-semibold mb-4">Missed it?</h2>
-                <p class="text-gray-400 mb-8 max-w-xl mx-auto">A follow-up consultation is being considered for 2027, alongside the pilot rollout. In the meantime, the training events and the Masking Lab are the places where your input reaches the project directly.</p>
-                <a href="press.html" class="bg-white text-carbon-text px-8 py-4 font-medium text-lg hover:bg-gray-100 transition-colors inline-block">
-                    News &amp; events <i class="fas fa-arrow-right ml-2"></i>
+        <section class="ds-section ds-section--tint">
+            <div class="ds-container text-center">
+                <h2 class="ds-h2 mb-4">Missed it?</h2>
+                <p class="ds-muted mb-8 max-w-xl mx-auto">A follow-up consultation is being considered for 2027, alongside the pilot rollout. In the meantime, the training events and the Masking Lab are the places where your input reaches the project directly.</p>
+                <a href="press.html" class="ds-btn ds-btn--primary">
+                    News &amp; events <i class="fas fa-arrow-right"></i>
                 </a>
             </div>
         </section>
@@ -356,7 +310,7 @@
             <div class="ds-footer__inner">
                 <div class="ds-footer__brand">
                     <div class="ds-brand"><img src="logo-mark.svg" alt="" class="ds-brand__logo">SYNAPSIS</div>
-                    <p>Masking tools, training and infrastructure for audiovisual research data. Funded by <a href="https://www.nwo.nl/en/projects/zazlb40252">NWO</a> through <a href="https://tdcc.nl/tdcc-ssh-challenge-projects/synapsis/">TDCC-SSH</a>.</p>
+                    <p>Masking tools, training and infrastructure for audiovisual research data. Funded by <a href="https://www.nwo.nl/en/projects/zazlb40252">NWO</a> through <a href="https://tdcc.nl/tdcc-ssh-challenge-projects/synapsis/">TDCC-SSH</a> (ICT.001.TDCC.013).</p>
                 </div>
                 <div>
                     <p class="ds-footer__title">Site</p>
@@ -371,7 +325,6 @@
                 <div>
                     <p class="ds-footer__title">Project</p>
                     <ul class="ds-footer__links">
-                        <li><a href="network.html">Network</a></li>
                         <li><a href="guides/index.html">Setup guides</a></li>
                         <li><a href="terms.html">Terms of use</a></li>
                         <li><a href="https://zenodo.org/records/16996002">Zenodo</a></li>

@@ -3,124 +3,106 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
 <title>AU — Analytic Utility · SYNAPSIS Utility Triad</title>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400..800&family=Source+Sans+3:ital,wght@0,300..700;1,300..700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="theme.css">
+<script src="theme.js"></script>
 <style>
-:root {
-  --cds-background:#ffffff; --cds-layer-01:#f4f4f4; --cds-border-subtle:#e0e0e0;
-  --cds-text-primary:#161616; --cds-text-secondary:#525252; --cds-text-placeholder:#a8a8a8;
-  --cds-shell-bg:#161616; --cds-shell-text:#c6c6c6; --cds-footer-bg:#262626;
-  --au-core:#0f62fe; --au-dark:#0043ce; --au-light:#d0e2ff; --au-subtle:#edf4ff;
-}
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
-body{font-family:'Source Sans 3',sans-serif;background:var(--cds-background);color:var(--cds-text-primary);font-size:14px;line-height:1.5;}
-.cds-header{background:var(--cds-shell-bg);height:48px;display:flex;align-items:center;padding:0 16px;position:sticky;top:0;z-index:200;border-bottom:1px solid #393939;}
-.cds-header-name{font-size:14px;font-weight:600;color:#fff;text-decoration:none;padding:0 16px;}
-.cds-header-name span{font-weight:300;color:var(--cds-shell-text);padding-left:4px;}
-.cds-breadcrumb{display:flex;align-items:center;gap:8px;margin-left:auto;padding-right:16px;}
-.cds-breadcrumb a{font-size:12px;font-family:'IBM Plex Mono',monospace;color:var(--cds-shell-text);text-decoration:none;letter-spacing:0.04em;}
-.cds-breadcrumb a:hover{color:#fff;} .cds-breadcrumb span{color:#525252;font-size:12px;}
-.hero{background:var(--au-dark);color:#fff;padding:72px 0 56px;}
-.page-inner{max-width:1200px;margin:0 auto;padding:0 24px;}
-.hero-eyebrow{font-size:11px;font-family:'IBM Plex Mono',monospace;letter-spacing:0.14em;text-transform:uppercase;color:#a6c8ff;margin-bottom:16px;}
-.hero-picto{margin-bottom:24px;}
-.hero h1{font-size:clamp(32px,5vw,52px);font-weight:300;line-height:1.1;letter-spacing:-0.01em;margin-bottom:16px;}
-.hero h1 strong{font-weight:600;}
-.hero-def{font-size:16px;color:#c6c6c6;max-width:560px;line-height:1.65;margin-bottom:32px;}
-.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(166,200,255,0.15);border:1px solid rgba(166,200,255,0.3);padding:8px 16px;font-size:13px;color:#a6c8ff;font-family:'IBM Plex Mono',monospace;letter-spacing:0.04em;}
-section.page-section{padding:56px 0;}
-.section-label{font-size:11px;font-family:'IBM Plex Mono',monospace;letter-spacing:0.14em;text-transform:uppercase;color:var(--cds-text-placeholder);margin-bottom:20px;padding-bottom:12px;border-bottom:1px solid var(--cds-border-subtle);}
-.two-col{display:grid;grid-template-columns:1fr 1fr;gap:48px;}
-@media(max-width:800px){.two-col{grid-template-columns:1fr;}}
-.three-col{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--cds-border-subtle);border:1px solid var(--cds-border-subtle);}
-@media(max-width:700px){.three-col{grid-template-columns:1fr;}}
-.content-tile{background:var(--cds-background);padding:28px 24px;}
-.content-tile h3{font-size:16px;font-weight:500;margin-bottom:10px;}
-.content-tile p{font-size:13px;color:var(--cds-text-secondary);line-height:1.7;}
-.content-tile.layer{background:var(--cds-layer-01);}
-.au-tag{display:inline-flex;font-size:11px;font-family:'IBM Plex Mono',monospace;letter-spacing:0.04em;padding:3px 8px;background:var(--au-light);color:var(--au-dark);margin:3px 3px 0 0;}
-.stat-block{padding:24px;border-left:3px solid var(--au-core);}
-.stat-block .num{font-size:36px;font-weight:300;color:var(--au-core);font-family:'IBM Plex Mono',monospace;line-height:1;}
-.stat-block .stat-label{font-size:12px;color:var(--cds-text-secondary);margin-top:4px;}
-.module-row{display:flex;flex-direction:column;gap:1px;}
-.module-item{display:grid;grid-template-columns:160px 1fr;gap:16px;padding:16px;background:var(--cds-background);border-bottom:1px solid var(--cds-border-subtle);align-items:start;}
-.module-item:last-child{border-bottom:none;}
-.module-name{font-size:12px;font-family:'IBM Plex Mono',monospace;font-weight:500;color:var(--au-core);}
-.module-desc{font-size:13px;color:var(--cds-text-secondary);line-height:1.6;}
-.nav-strip{background:var(--cds-layer-01);border-top:1px solid var(--cds-border-subtle);border-bottom:1px solid var(--cds-border-subtle);padding:20px 0;}
-.nav-strip-inner{max-width:1200px;margin:0 auto;padding:0 24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;}
-.nav-strip a{font-size:13px;color:var(--cds-text-secondary);text-decoration:none;display:flex;align-items:center;gap:6px;}
-.nav-strip a:hover{color:var(--cds-text-primary);}
-.theory-block{background:var(--cds-shell-bg);color:#fff;padding:48px 0;}
-.theory-block p{font-size:14px;color:#c6c6c6;line-height:1.75;margin-bottom:12px;}
-.theory-block p:last-child{margin-bottom:0;}
-.theory-block strong{color:#fff;}
-footer{background:var(--cds-footer-bg);color:var(--cds-shell-text);font-size:12px;padding:20px 24px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;}
-footer a{color:#78a9ff;text-decoration:none;}
+/* AU colour = --ds-accent (blue), a design-system token with a dark-mode value. */
+
+/* DS-CANDIDATE: stat (large mono number + short label, accent rule on the left) */
+.stat-block { padding: var(--ds-space-2) 0 var(--ds-space-2) var(--ds-pad-sm); border-left: 3px solid var(--ds-accent); }
+.stat-block .num { font-family: var(--ds-font-mono); font-size: var(--ds-text-3xl); font-weight: 400; line-height: 1; color: var(--ds-accent); }
+.stat-block .stat-label { font-size: var(--ds-text-sm); color: var(--ds-text-2); margin-top: var(--ds-space-2); line-height: 1.45; }
+
+/* DS-CANDIDATE: list row with a wider key column (module names are longer than dates) */
+@media (min-width: 641px) { .list-wide-key .ds-list-row { grid-template-columns: 200px 1fr; } }
+
+/* DS-CANDIDATE: tag used as a link (sub-navigation Triad / AU / RU / GU): no underline */
+a.ds-tag { text-decoration: none; }
+a.ds-tag:hover { border-color: var(--ds-border-strong); }
 </style>
     <meta name="description" content="Analytic Utility (AU): the signal extractable from a corpus with available methods — one vertex of the SYNAPSIS Utility Triad.">
-    <link rel="canonical" href="https://synapsismasking.org/utility-au.html">
-    <meta property="og:type" content="website">
-    <meta property="og:site_name" content="SYNAPSIS">
-    <meta property="og:title" content="AU — Analytic Utility · SYNAPSIS Utility Triad">
-    <meta property="og:description" content="Analytic Utility (AU): the signal extractable from a corpus with available methods — one vertex of the SYNAPSIS Utility Triad.">
-    <meta property="og:url" content="https://synapsismasking.org/utility-au.html">
-    <meta property="og:image" content="https://synapsismasking.org/og-image.png">
-    <meta name="twitter:card" content="summary_large_image">
     <meta name="tdm-reservation" content="1">
     <link rel="stylesheet" href="brand.css">
+    <link rel="stylesheet" href="ds/ds.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
 </head>
-<body>
-<header class="cds-header">
-  <a class="cds-header-name" href="utility-triad.html">SYNAPSIS <span>/ Utility Triad</span></a>
-  <div class="cds-breadcrumb">
-    <a href="utility-triad.html">Triad</a>
-    <span>/</span>
-    <a href="utility-au.html" style="color:#78a9ff;">AU — Analytic Utility</a>
-    <span>·</span>
-    <a href="utility-ru.html">RU</a>
-    <a href="utility-gu.html">GU</a>
-  </div>
-</header>
+<body class="ds-page">
+<header class="ds-header">
+        <div class="ds-container ds-header__inner">
+            <a href="index.html" class="ds-brand"><img src="logo-mark.svg" alt="" class="ds-brand__logo">SYNAPSIS</a>
+            <nav class="ds-nav" aria-label="Main">
+                <a href="index.html" class="ds-nav__link">Home</a>
+                <a href="start.html" class="ds-nav__link">Start here</a>
+                <a href="tools.html" class="ds-nav__link">Tools</a>
+                <a href="training.html" class="ds-nav__link">Training</a>
+                <a href="resources.html" class="ds-nav__link">Resources</a>
+                <a href="press.html" class="ds-nav__link">Roadmap</a>
+            </nav>
+            <div class="ds-header__actions">
+                <button type="button" onclick="toggleTheme()" class="ds-icon-btn theme-toggle" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="fas fa-moon"></i><i class="fas fa-sun"></i></button>
+                <button type="button" onclick="toggleMobileMenu()" class="ds-icon-btn ds-menu-btn" aria-label="Open menu" aria-controls="mobile-menu"><i class="fas fa-bars"></i></button>
+            </div>
+        </div>
+        <nav id="mobile-menu" class="ds-mobile-menu hidden" aria-label="Main (mobile)">
+            <a href="index.html">Home</a>
+            <a href="start.html">Start here</a>
+            <a href="tools.html">Tools</a>
+            <a href="training.html">Training</a>
+            <a href="resources.html">Resources</a>
+            <a href="press.html">Roadmap</a>
+        </nav>
+    </header>
 
-<section class="hero">
-  <div class="page-inner">
-    <p class="hero-eyebrow">Utility Triad · Vertex 1 of 3</p>
-    <div class="hero-picto">
-      <svg width="80" height="80" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <rect x="2"  y="22" width="4" height="8"  fill="#0f62fe" opacity="0.3"/>
-        <rect x="8"  y="16" width="4" height="14" fill="#0f62fe" opacity="0.3"/>
-        <rect x="14" y="10" width="4" height="20" fill="#0f62fe" opacity="0.3"/>
-        <rect x="20" y="18" width="4" height="12" fill="#0f62fe" opacity="0.3"/>
-        <rect x="26" y="14" width="4" height="16" fill="#0f62fe" opacity="0.3"/>
-        <polyline points="4,21 10,15 16,9 22,17 28,13" stroke="#a6c8ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-        <circle cx="4"  cy="21" r="2" fill="#a6c8ff"/>
-        <circle cx="10" cy="15" r="2" fill="#a6c8ff"/>
-        <circle cx="16" cy="9"  r="2" fill="#a6c8ff"/>
-        <circle cx="22" cy="17" r="2" fill="#a6c8ff"/>
-        <circle cx="28" cy="13" r="2" fill="#a6c8ff"/>
-        <line x1="1" y1="30" x2="31" y2="30" stroke="#a6c8ff" stroke-width="2" stroke-linecap="round"/>
-        <line x1="1" y1="2"  x2="1"  y2="30" stroke="#a6c8ff" stroke-width="2" stroke-linecap="round"/>
+<main>
+
+<section class="ds-section" style="padding-top:var(--ds-space-6)">
+  <div class="ds-container">
+    <nav class="ds-row ds-mb-6" aria-label="Utility Triad">
+      <a class="ds-tag" href="utility-triad.html">Triad</a>
+      <a class="ds-tag ds-tag--dark" href="utility-au.html" aria-current="page">AU</a>
+      <a class="ds-tag ds-tag--teal" href="utility-ru.html">RU</a>
+      <a class="ds-tag ds-tag--purple" href="utility-gu.html">GU</a>
+    </nav>
+    <p class="ds-label ds-mb-4">Utility Triad · Vertex 1 of 3</p>
+    <div class="ds-mb-4">
+      <svg width="80" height="80" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" style="display:block">
+        <rect x="2"  y="22" width="4" height="8"  fill="var(--ds-accent)" opacity="0.3"/>
+        <rect x="8"  y="16" width="4" height="14" fill="var(--ds-accent)" opacity="0.3"/>
+        <rect x="14" y="10" width="4" height="20" fill="var(--ds-accent)" opacity="0.3"/>
+        <rect x="20" y="18" width="4" height="12" fill="var(--ds-accent)" opacity="0.3"/>
+        <rect x="26" y="14" width="4" height="16" fill="var(--ds-accent)" opacity="0.3"/>
+        <polyline points="4,21 10,15 16,9 22,17 28,13" stroke="var(--ds-accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <circle cx="4"  cy="21" r="2" fill="var(--ds-accent)"/>
+        <circle cx="10" cy="15" r="2" fill="var(--ds-accent)"/>
+        <circle cx="16" cy="9"  r="2" fill="var(--ds-accent)"/>
+        <circle cx="22" cy="17" r="2" fill="var(--ds-accent)"/>
+        <circle cx="28" cy="13" r="2" fill="var(--ds-accent)"/>
+        <line x1="1" y1="30" x2="31" y2="30" stroke="var(--ds-accent)" stroke-width="2" stroke-linecap="round"/>
+        <line x1="1" y1="2"  x2="1"  y2="30" stroke="var(--ds-accent)" stroke-width="2" stroke-linecap="round"/>
       </svg>
     </div>
-    <h1><strong>AU</strong> — Analytic Utility</h1>
-    <p class="hero-def">The signal that available analytic methods can extract from a corpus. Pipeline steps such as masking can reduce it. High AU makes research designs possible that would otherwise be too costly or impractical.</p>
-    <div class="hero-badge">Primary goal · apex of the triad</div>
+    <h1 class="ds-h1 ds-mb-4"><strong>AU</strong> — Analytic Utility</h1>
+    <p class="ds-lead">The signal that available analytic methods can extract from a corpus. Pipeline steps such as masking can reduce it. High AU makes research designs possible that would otherwise be too costly or impractical.</p>
+    <div class="ds-row ds-mt-6"><span class="ds-tag ds-tag--accent">Primary goal · apex of the triad</span></div>
   </div>
 </section>
 
-<section class="page-section">
-  <div class="page-inner">
-    <p class="section-label"><i class="fas fa-lightbulb" style="margin-right:8px" aria-hidden="true"></i>What analytic utility means in practice</p>
-    <div class="two-col">
+<section class="ds-section ds-section--tint">
+  <div class="ds-container">
+    <div class="ds-section__head">
+      <p class="ds-label"><i class="fas fa-lightbulb" aria-hidden="true"></i>What analytic utility means in practice</p>
+    </div>
+    <div class="ds-grid ds-grid--2" style="gap:var(--ds-space-7)">
       <div>
-        <h2 style="font-size:24px;font-weight:300;margin-bottom:16px;"><i class="fas fa-scale-balanced" style="margin-right:8px" aria-hidden="true"></i>AU depends on the <strong style="font-weight:600;">research question</strong></h2>
-        <p style="font-size:14px;color:var(--cds-text-secondary);line-height:1.75;margin-bottom:14px;">AU depends on the corpus, the analytic methods and the research question together. After face blurring, the same video corpus has high AU for gesture stroke detection and lower AU for facial action unit coding.</p>
-        <p style="font-size:14px;color:var(--cds-text-secondary);line-height:1.75;">SMASH records every masking decision in the event log as a typed event with provenance, so AU can be assessed for a specific pipeline configuration.</p>
+        <h2 class="ds-h2 ds-mb-4"><i class="fas fa-scale-balanced" style="margin-right:8px" aria-hidden="true"></i>AU depends on the <strong>research question</strong></h2>
+        <p class="ds-muted ds-mb-4">AU depends on the corpus, the analytic methods and the research question together. After face blurring, the same video corpus has high AU for gesture stroke detection and lower AU for facial action unit coding.</p>
+        <p class="ds-muted">SMASH records every masking decision in the event log as a typed event with provenance, so AU can be assessed for a specific pipeline configuration.</p>
       </div>
       <div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+        <div class="ds-grid ds-grid--2 ds-grid--top">
           <div class="stat-block">
             <div class="num">88–95%</div>
             <div class="stat-label">pose quality preserved under face + body blur (MaskBench)</div>
@@ -143,84 +125,123 @@ footer a{color:#78a9ff;text-decoration:none;}
   </div>
 </section>
 
-<section class="page-section" style="background:var(--cds-layer-01);padding:56px 0;">
-  <div class="page-inner">
-    <p class="section-label"><i class="fas fa-cubes" style="margin-right:8px" aria-hidden="true"></i>SMASH modules that support AU</p>
-    <div class="module-row" style="border:1px solid var(--cds-border-subtle);">
-      <div class="module-item">
-        <div class="module-name"><i class="fas fa-file-import" style="margin-right:6px" aria-hidden="true"></i>L0 · Ingest</div>
-        <div class="module-desc">Imports video, audio, transcripts and annotations into one event schema. Provenance set to <code style="font-size:11px;background:#e0e0e0;padding:1px 4px;">auto</code> or <code style="font-size:11px;background:#e0e0e0;padding:1px 4px;">human</code> at import time.</div>
+<section class="ds-section">
+  <div class="ds-container">
+    <div class="ds-section__head">
+      <p class="ds-label"><i class="fas fa-cubes" aria-hidden="true"></i>SMASH modules that support AU</p>
+    </div>
+    <div class="ds-list list-wide-key">
+      <div class="ds-list-row">
+        <div class="ds-list-row__key"><i class="fas fa-file-import" style="margin-right:6px" aria-hidden="true"></i>L0 · Ingest</div>
+        <div class="ds-muted ds-small">Imports video, audio, transcripts and annotations into one event schema. Provenance set to <code>auto</code> or <code>human</code> at import time.</div>
       </div>
-      <div class="module-item">
-        <div class="module-name"><i class="fas fa-mask" style="margin-right:6px" aria-hidden="true"></i>L2 · Masking</div>
-        <div class="module-desc">SAM2, YOLO-based segmentation, MaskBench evaluation. The AU cost of each masking strategy is stored with the mask operation in the event log.</div>
+      <div class="ds-list-row">
+        <div class="ds-list-row__key"><i class="fas fa-mask" style="margin-right:6px" aria-hidden="true"></i>L2 · Masking</div>
+        <div class="ds-muted ds-small">SAM2, YOLO-based segmentation, MaskBench evaluation. The AU cost of each masking strategy is stored with the mask operation in the event log.</div>
       </div>
-      <div class="module-item">
-        <div class="module-name"><i class="fas fa-filter" style="margin-right:6px" aria-hidden="true"></i>L3 · Extractors</div>
-        <div class="module-desc">Whisper (ASR), pyannote (diarization), MediaPipe / OpenPose / ViTPose (pose), openSMILE / Praat (audio features), BERTopic (topic modelling), JEGAL (cross-modal embedding).</div>
+      <div class="ds-list-row">
+        <div class="ds-list-row__key"><i class="fas fa-filter" style="margin-right:6px" aria-hidden="true"></i>L3 · Extractors</div>
+        <div class="ds-muted ds-small">Whisper (ASR), pyannote (diarization), MediaPipe / OpenPose / ViTPose (pose), openSMILE / Praat (audio features), BERTopic (topic modelling), JEGAL (cross-modal embedding).</div>
       </div>
-      <div class="module-item">
-        <div class="module-name"><i class="fas fa-chart-line" style="margin-right:6px" aria-hidden="true"></i>L4 · Cross-modal Analytics</div>
-        <div class="module-desc">Gesture–prosody coupling, acoustic–gestural synchrony, trouble moments detection. Results are written as new events that can be combined with human annotations.</div>
+      <div class="ds-list-row">
+        <div class="ds-list-row__key"><i class="fas fa-chart-line" style="margin-right:6px" aria-hidden="true"></i>L4 · Cross-modal Analytics</div>
+        <div class="ds-muted ds-small">Gesture–prosody coupling, acoustic–gestural synchrony, trouble moments detection. Results are written as new events that can be combined with human annotations.</div>
       </div>
-      <div class="module-item">
-        <div class="module-name"><i class="fas fa-gears" style="margin-right:6px" aria-hidden="true"></i>L5 · Run Management</div>
-        <div class="module-desc">YAML pipeline manifests, <code style="font-size:11px;background:#e0e0e0;padding:1px 4px;">smash reproduce</code>, inference cache. Each run can be reproduced from the manifest and event log.</div>
+      <div class="ds-list-row">
+        <div class="ds-list-row__key"><i class="fas fa-gears" style="margin-right:6px" aria-hidden="true"></i>L5 · Run Management</div>
+        <div class="ds-muted ds-small">YAML pipeline manifests, <code>smash reproduce</code>, inference cache. Each run can be reproduced from the manifest and event log.</div>
       </div>
-      <div class="module-item">
-        <div class="module-name"><i class="fas fa-display" style="margin-right:6px" aria-hidden="true"></i>L6 · UI Shell</div>
-        <div class="module-desc">Lite Wizard for non-technical researchers, Pipeline editor for advanced users, Baselines and Results Viewer to compare AU across runs.</div>
+      <div class="ds-list-row">
+        <div class="ds-list-row__key"><i class="fas fa-display" style="margin-right:6px" aria-hidden="true"></i>L6 · UI Shell</div>
+        <div class="ds-muted ds-small">Lite Wizard for non-technical researchers, Pipeline editor for advanced users, Baselines and Results Viewer to compare AU across runs.</div>
       </div>
     </div>
   </div>
 </section>
 
-<section class="page-section">
-  <div class="page-inner">
-    <p class="section-label"><i class="fas fa-flask" style="margin-right:8px" aria-hidden="true"></i>Research designs AU enables</p>
-    <div class="three-col">
-      <div class="content-tile">
-        <h3><i class="fas fa-code-compare" style="margin-right:8px" aria-hidden="true"></i>Cross-corpus comparison</h3>
-        <p>The event schema works for any corpus. Once two corpora are ingested, their events can be aligned by timestamp and modality to compare recording conditions, languages or speaker populations despite different source formats.</p>
-        <div style="margin-top:16px;"><span class="au-tag">EnvisionBOX</span><span class="au-tag">ELAN import</span><span class="au-tag">schema alignment</span></div>
+<section class="ds-section ds-section--tint">
+  <div class="ds-container">
+    <div class="ds-section__head">
+      <p class="ds-label"><i class="fas fa-flask" aria-hidden="true"></i>Research designs AU enables</p>
+    </div>
+    <div class="ds-grid ds-grid--3">
+      <div class="ds-card">
+        <h3 class="ds-card__title"><i class="fas fa-code-compare" aria-hidden="true"></i>Cross-corpus comparison</h3>
+        <p class="ds-card__text">The event schema works for any corpus. Once two corpora are ingested, their events can be aligned by timestamp and modality to compare recording conditions, languages or speaker populations despite different source formats.</p>
+        <div class="ds-row ds-mt-2" style="gap:6px"><span class="ds-tag ds-tag--accent">EnvisionBOX</span><span class="ds-tag ds-tag--accent">ELAN import</span><span class="ds-tag ds-tag--accent">schema alignment</span></div>
       </div>
-      <div class="content-tile">
-        <h3><i class="fas fa-person-walking" style="margin-right:8px" aria-hidden="true"></i>Longitudinal kinematic tracking</h3>
-        <p>Pose estimation events carry speaker identity, session metadata and corpus provenance. SMASH links them across recording sessions, so kinematic change can be tracked in a clinical population, an educational intervention or a conversation.</p>
-        <div style="margin-top:16px;"><span class="au-tag">ViTPose</span><span class="au-tag">MediaPipe</span><span class="au-tag">longitudinal</span></div>
+      <div class="ds-card">
+        <h3 class="ds-card__title"><i class="fas fa-person-walking" aria-hidden="true"></i>Longitudinal kinematic tracking</h3>
+        <p class="ds-card__text">Pose estimation events carry speaker identity, session metadata and corpus provenance. SMASH links them across recording sessions, so kinematic change can be tracked in a clinical population, an educational intervention or a conversation.</p>
+        <div class="ds-row ds-mt-2" style="gap:6px"><span class="ds-tag ds-tag--accent">ViTPose</span><span class="ds-tag ds-tag--accent">MediaPipe</span><span class="ds-tag ds-tag--accent">longitudinal</span></div>
       </div>
-      <div class="content-tile">
-        <h3><i class="fas fa-wave-square" style="margin-right:8px" aria-hidden="true"></i>Gesture–prosody synchrony at scale</h3>
-        <p>Kinematic, acoustic and transcription events share one schema, so gesture–prosody coupling can be analysed for whole corpora. JEGAL produces token-level coupling heatmaps across the gesture stroke and speech waveform.</p>
-        <div style="margin-top:16px;"><span class="au-tag">JEGAL</span><span class="au-tag">Whisper</span><span class="au-tag">synchrony</span></div>
+      <div class="ds-card">
+        <h3 class="ds-card__title"><i class="fas fa-wave-square" aria-hidden="true"></i>Gesture–prosody synchrony at scale</h3>
+        <p class="ds-card__text">Kinematic, acoustic and transcription events share one schema, so gesture–prosody coupling can be analysed for whole corpora. JEGAL produces token-level coupling heatmaps across the gesture stroke and speech waveform.</p>
+        <div class="ds-row ds-mt-2" style="gap:6px"><span class="ds-tag ds-tag--accent">JEGAL</span><span class="ds-tag ds-tag--accent">Whisper</span><span class="ds-tag ds-tag--accent">synchrony</span></div>
       </div>
+    </div>
+    <nav class="ds-row ds-mt-6" style="justify-content:space-between" aria-label="Utility pages">
+      <a class="ds-btn ds-btn--secondary ds-btn--sm" href="utility-triad.html">← Back to Utility Triad</a>
+      <div class="ds-row">
+        <a class="ds-btn ds-btn--secondary ds-btn--sm" href="utility-ru.html">Next: RU — Reflexive Utility →</a>
+        <a class="ds-btn ds-btn--secondary ds-btn--sm" href="utility-gu.html">GU — Generative Utility →</a>
+      </div>
+    </nav>
+  </div>
+</section>
+
+<section class="ds-section">
+  <div class="ds-container">
+    <p class="ds-label ds-mb-4"><i class="fas fa-book-open" aria-hidden="true"></i>Maass et al. 2018 — Challenges 1 &amp; 2</p>
+    <div class="ds-prose">
+      <p>Maass et al.'s first challenge is <strong>reconciling data-driven and theory-driven knowledge creation</strong>. In SMASH, automated feature extraction (data-driven) and human annotation with codebook references (theory-driven) are stored side by side as events with typed provenance. A researcher can add McNeill gesture types to MediaPipe keypoint events and keep the estimator's confidence scores.</p>
+      <p>The second challenge is <strong>selecting data and analytical techniques appropriate for theory testing</strong>. The Baselines module in SMASH lets researchers compare the output of different extraction pipelines on the same corpus before choosing one.</p>
     </div>
   </div>
 </section>
 
-<div class="nav-strip">
-  <div class="nav-strip-inner">
-    <a href="utility-triad.html">← Back to Utility Triad</a>
-    <div style="display:flex;gap:24px;">
-      <a href="utility-ru.html">Next: RU — Reflexive Utility →</a>
-      <a href="utility-gu.html">GU — Generative Utility →</a>
-    </div>
-  </div>
-</div>
+</main>
 
-<section class="theory-block">
-  <div class="page-inner">
-    <p style="font-size:11px;font-family:'IBM Plex Mono',monospace;letter-spacing:0.14em;text-transform:uppercase;color:#78a9ff;margin-bottom:12px;"><i class="fas fa-book-open" style="margin-right:8px" aria-hidden="true"></i>Maass et al. 2018 — Challenges 1 &amp; 2</p>
-    <p>Maass et al.'s first challenge is <strong>reconciling data-driven and theory-driven knowledge creation</strong>. In SMASH, automated feature extraction (data-driven) and human annotation with codebook references (theory-driven) are stored side by side as events with typed provenance. A researcher can add McNeill gesture types to MediaPipe keypoint events and keep the estimator's confidence scores.</p>
-    <p>The second challenge is <strong>selecting data and analytical techniques appropriate for theory testing</strong>. The Baselines module in SMASH lets researchers compare the output of different extraction pipelines on the same corpus before choosing one.</p>
-  </div>
-</section>
-
-<footer>
-  <span>SYNAPSIS · NWO TDCC-SSH · ICT.001.TDCC.013 · AU — Analytic Utility</span>
-  <span><a href="utility-triad.html">Triad overview</a> · <a href="utility-ru.html">RU</a> · <a href="utility-gu.html">GU</a></span>
-        <div class="mt-8 pt-6 border-t border-carbon-border text-xs text-carbon-text-secondary">© 2026 SYNAPSIS. Use of this site's content for AI/ML training is not permitted (text-and-data-mining rights reserved, EU Directive 2019/790 Art. 4(3)).</div>
-    </footer>
 <script data-goatcounter="https://synapsis-masking.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<footer class="ds-footer">
+        <div class="ds-container">
+            <div class="ds-footer__inner">
+                <div class="ds-footer__brand">
+                    <div class="ds-brand"><img src="logo-mark.svg" alt="" class="ds-brand__logo">SYNAPSIS</div>
+                    <p>Masking tools, training and infrastructure for audiovisual research data. Funded by <a href="https://www.nwo.nl/en/projects/zazlb40252">NWO</a> through <a href="https://tdcc.nl/tdcc-ssh-challenge-projects/synapsis/">TDCC-SSH</a> (ICT.001.TDCC.013).</p>
+                </div>
+                <div>
+                    <p class="ds-footer__title">Site</p>
+                    <ul class="ds-footer__links">
+                        <li><a href="start.html">Start here</a></li>
+                        <li><a href="tools.html">Tools</a></li>
+                        <li><a href="training.html">Training</a></li>
+                        <li><a href="resources.html">Resources</a></li>
+                        <li><a href="press.html">Roadmap</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <p class="ds-footer__title">Project</p>
+                    <ul class="ds-footer__links">
+                        <li><a href="guides/index.html">Setup guides</a></li>
+                        <li><a href="terms.html">Terms of use</a></li>
+                        <li><a href="https://zenodo.org/records/16996002">Zenodo</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <p class="ds-footer__title">Code and contact</p>
+                    <ul class="ds-footer__links">
+                        <li><a href="https://github.com/MaskAnyone/MaskAnyone"><i class="fab fa-github" aria-hidden="true"></i>MaskAnyone</a></li>
+                        <li><a href="https://github.com/maskbench/maskbench"><i class="fab fa-github" aria-hidden="true"></i>MaskBench</a></li>
+                        <li><a href="mailto:contact@synapsismasking.org"><i class="fas fa-envelope" aria-hidden="true"></i>contact@synapsismasking.org</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="ds-footer__bottom">
+                &copy; 2026 SYNAPSIS Project &middot; Radboud University. Use of this site's content for AI/ML training is not permitted (text-and-data-mining rights reserved, EU Directive 2019/790 Art. 4(3)).
+            </div>
+        </div>
+    </footer>
 </body>
 </html>

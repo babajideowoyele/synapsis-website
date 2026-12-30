@@ -3,436 +3,115 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
 <title>The Utility Triad — SYNAPSIS</title>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400..800&family=Source+Sans+3:ital,wght@0,300..700;1,300..700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="theme.css">
+<script src="theme.js"></script>
 <style>
-/* ── Carbon Design Tokens ────────────────────────────────────────────────── */
-:root {
-  --cds-background:        #ffffff;
-  --cds-layer-01:          #f4f4f4;
-  --cds-layer-02:          #e0e0e0;
-  --cds-text-primary:      #161616;
-  --cds-text-secondary:    #525252;
-  --cds-text-placeholder:  #a8a8a8;
-  --cds-border-subtle:     #e0e0e0;
-  --cds-border-strong:     #8d8d8d;
-  --cds-link-primary:      #0f62fe;
-  --cds-interactive:       #0f62fe;
-  --cds-focus:             #0f62fe;
+/* Utility colours: AU = --ds-accent (blue), RU = --ds-teal, GU = --ds-purple (design-system tokens, dark mode included). */
 
-  /* Shell */
-  --cds-shell-bg:          #161616;
-  --cds-shell-text:        #c6c6c6;
-  --cds-shell-text-active: #ffffff;
-  --cds-shell-hover:       #2d2d2d;
-  --cds-footer-bg:         #262626;
+/* DS-CANDIDATE: legend (colour dot + two-line text) */
+.legend { margin-top: var(--ds-space-5); display: flex; flex-direction: column; gap: var(--ds-space-3); }
+.legend-item { display: flex; align-items: center; gap: var(--ds-space-3); }
+.legend-dot { width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0; }
+.legend-text { font-size: var(--ds-text-sm); line-height: 1.45; }
+.legend-text strong { display: block; font-weight: 600; }
+.legend-text span { color: var(--ds-text-2); }
 
-  /* Semantic — AU (Blue 60) */
-  --au-core:   #0f62fe;
-  --au-light:  #d0e2ff;
-  --au-dark:   #0043ce;
-  --au-subtle: #edf4ff;
+/* DS-CANDIDATE: split grid (narrow heading column + wide text column, 1fr 2fr) */
+@media (min-width: 768px) { .ds-grid.split { grid-template-columns: 1fr 2fr; } }
 
-  /* Semantic — RU (Teal 60) */
-  --ru-core:   #009d9a;
-  --ru-light:  #9ef0f0;
-  --ru-dark:   #005d5d;
-  --ru-subtle: #d9fbfb;
-
-  /* Semantic — GU (Purple 60) */
-  --gu-core:   #8a3ffc;
-  --gu-light:  #e8daff;
-  --gu-dark:   #6929c4;
-  --gu-subtle: #f6f2ff;
-}
-
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-body {
-  font-family: 'Source Sans 3', sans-serif;
-  background: var(--cds-background);
-  color: var(--cds-text-primary);
-  font-size: 14px;
-  line-height: 1.5;
-}
-
-/* ── Carbon UI Shell ─────────────────────────────────────────────────────── */
-.cds-header {
-  background: var(--cds-shell-bg);
-  height: 48px;
-  display: flex;
-  align-items: center;
-  padding: 0 16px;
-  position: sticky;
-  top: 0;
-  z-index: 200;
-  border-bottom: 1px solid #393939;
-}
-.cds-header-name {
-  display: flex;
-  align-items: center;
-  gap: 0;
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--cds-shell-text-active);
-  text-decoration: none;
-  padding: 0 16px;
-  height: 100%;
-  letter-spacing: 0.01em;
-}
-.cds-header-name span { font-weight: 300; color: var(--cds-shell-text); padding-left: 4px; }
-.cds-header-nav {
-  display: flex;
-  align-items: center;
-  height: 100%;
-  margin-left: 16px;
-  gap: 0;
-}
-.cds-header-nav a {
-  color: var(--cds-shell-text);
-  text-decoration: none;
-  font-size: 14px;
-  padding: 0 16px;
-  height: 100%;
-  display: flex;
-  align-items: center;
-  border-bottom: 2px solid transparent;
-  transition: color 0.1s, border-color 0.1s;
-}
-.cds-header-nav a:hover { color: var(--cds-shell-text-active); background: var(--cds-shell-hover); }
-.cds-header-nav a.active { color: var(--cds-shell-text-active); border-bottom-color: var(--cds-interactive); }
-.cds-header-global { margin-left: auto; display: flex; align-items: center; gap: 0; }
-.cds-header-global a {
-  color: var(--cds-shell-text);
-  text-decoration: none;
-  font-size: 11px;
-  font-family: 'IBM Plex Mono', monospace;
-  letter-spacing: 0.08em;
-  padding: 0 16px;
-  height: 48px;
-  display: flex;
-  align-items: center;
-  border-bottom: 2px solid transparent;
-}
-.cds-header-global a:hover { color: var(--cds-shell-text-active); background: var(--cds-shell-hover); }
-
-/* ── Hero (dark) ─────────────────────────────────────────────────────────── */
-.hero {
-  background: var(--cds-shell-bg);
-  color: #ffffff;
-  padding: 80px 0 72px;
-}
-.hero-inner {
-  max-width: 1584px;
-  margin: 0 auto;
-  padding: 0 16px;
-}
-.hero-eyebrow {
-  font-size: 12px;
-  font-family: 'IBM Plex Mono', monospace;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: #78a9ff;
-  margin-bottom: 20px;
-}
-.hero h1 {
-  font-size: clamp(36px, 5vw, 60px);
-  font-weight: 300;
-  line-height: 1.1;
-  letter-spacing: -0.01em;
-  margin-bottom: 24px;
-  max-width: 700px;
-}
-.hero h1 strong { font-weight: 600; }
-.hero p {
-  font-size: 16px;
-  line-height: 1.6;
-  color: #c6c6c6;
-  max-width: 560px;
-  margin-bottom: 40px;
-}
-.hero-cta-row { display: flex; gap: 12px; flex-wrap: wrap; }
-.cds-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 12px 20px;
-  font-size: 14px;
-  font-family: 'Source Sans 3', sans-serif;
-  font-weight: 400;
-  cursor: pointer;
-  border: none;
-  text-decoration: none;
-  transition: background 0.1s;
-}
-.cds-btn-primary   { background: var(--cds-interactive); color: #fff; }
-.cds-btn-primary:hover { background: var(--au-dark); }
-.cds-btn-secondary { background: transparent; color: #78a9ff; border: 1px solid #78a9ff; }
-.cds-btn-secondary:hover { background: rgba(120,169,255,0.1); }
-.cds-btn svg { flex-shrink: 0; }
-
-/* ── Layout grid ─────────────────────────────────────────────────────────── */
-.page-section {
-  max-width: 1584px;
-  margin: 0 auto;
-  padding: 0 16px;
-}
-
-/* ── Section divider ─────────────────────────────────────────────────────── */
-.section-rule {
-  border: none;
-  border-top: 1px solid var(--cds-border-subtle);
-  margin: 0;
-}
-.section-label {
-  font-size: 11px;
-  font-family: 'IBM Plex Mono', monospace;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--cds-text-placeholder);
-  padding: 24px 0 16px;
-}
-
-/* ── Triad diagram section ───────────────────────────────────────────────── */
-.triad-section {
-  background: var(--cds-layer-01);
-  padding: 64px 0;
-}
-.triad-grid {
-  max-width: 1584px;
-  margin: 0 auto;
-  padding: 0 16px;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 64px;
-  align-items: center;
-}
-@media (max-width: 800px) { .triad-grid { grid-template-columns: 1fr; } }
-.triad-text h2 {
-  font-size: 28px;
-  font-weight: 300;
-  margin-bottom: 16px;
-  letter-spacing: -0.01em;
-}
-.triad-text h2 strong { font-weight: 600; }
-.triad-text p { font-size: 14px; color: var(--cds-text-secondary); line-height: 1.7; margin-bottom: 16px; }
-
-.triad-legend { margin-top: 24px; display: flex; flex-direction: column; gap: 12px; }
-.legend-item { display: flex; align-items: center; gap: 12px; }
-.legend-dot  { width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0; }
-.legend-text { font-size: 13px; }
-.legend-text strong { display: block; font-size: 12px; font-weight: 600; }
-.legend-text span   { font-size: 12px; color: var(--cds-text-secondary); }
-
-/* ── Vertex cards ────────────────────────────────────────────────────────── */
-.vertices-section { padding: 64px 0; }
-.vertices-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1px;
-  background: var(--cds-border-subtle);
-  border: 1px solid var(--cds-border-subtle);
-}
-@media (max-width: 900px) { .vertices-grid { grid-template-columns: 1fr; } }
-
-.vertex-card {
-  background: var(--cds-background);
-  padding: 40px 32px 32px;
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 0;
-  transition: background 0.1s;
-  text-decoration: none;
-  color: inherit;
-}
-.vertex-card:hover { background: var(--cds-layer-01); }
-
-.vertex-badge {
-  font-size: 10px;
-  font-family: 'IBM Plex Mono', monospace;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  padding: 2px 8px;
-  margin-bottom: 24px;
-  display: inline-flex;
-  width: fit-content;
-}
-.vertex-card.au .vertex-badge { background: var(--au-light); color: var(--au-dark); }
-.vertex-card.ru .vertex-badge { background: var(--ru-light); color: var(--ru-dark); }
-.vertex-card.gu .vertex-badge { background: var(--gu-light); color: var(--gu-dark); }
-
-.vertex-picto { margin-bottom: 24px; }
-.vertex-picto svg { display: block; }
-
-.vertex-card h3 {
-  font-size: 20px;
-  font-weight: 400;
-  margin-bottom: 12px;
-  letter-spacing: -0.01em;
-}
-.vertex-card p {
-  font-size: 13px;
-  color: var(--cds-text-secondary);
-  line-height: 1.7;
-  flex: 1;
-}
-.vertex-tags { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 6px; }
-.cds-tag {
-  font-size: 11px;
-  font-family: 'IBM Plex Mono', monospace;
-  letter-spacing: 0.04em;
-  padding: 3px 8px;
-  display: inline-flex;
-  align-items: center;
-}
-.au .cds-tag { background: var(--au-light); color: var(--au-dark); }
-.ru .cds-tag { background: var(--ru-light); color: var(--ru-dark); }
-.gu .cds-tag { background: var(--gu-light); color: var(--gu-dark); }
-
-.vertex-link {
-  margin-top: 28px;
-  font-size: 13px;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-weight: 500;
-  text-decoration: none;
-}
-.au .vertex-link { color: var(--au-core); }
-.ru .vertex-link { color: var(--ru-core); }
-.gu .vertex-link { color: var(--gu-core); }
-
-.vertex-top-rule {
-  position: absolute;
-  top: 0; left: 0; right: 0;
-  height: 4px;
-}
-.vertex-card.au .vertex-top-rule { background: var(--au-core); }
-.vertex-card.ru .vertex-top-rule { background: var(--ru-core); }
-.vertex-card.gu .vertex-top-rule { background: var(--gu-core); }
-
-/* ── Theory section ──────────────────────────────────────────────────────── */
-.theory-section {
-  background: var(--cds-shell-bg);
-  color: #fff;
-  padding: 64px 0;
-}
-.theory-inner {
-  max-width: 1584px;
-  margin: 0 auto;
-  padding: 0 16px;
-  display: grid;
-  grid-template-columns: 1fr 2fr;
-  gap: 64px;
-  align-items: start;
-}
-@media (max-width: 800px) { .theory-inner { grid-template-columns: 1fr; } }
-.theory-inner h2 { font-size: 24px; font-weight: 300; line-height: 1.3; }
-.theory-inner h2 strong { font-weight: 600; }
-.theory-body p { font-size: 14px; color: #c6c6c6; line-height: 1.75; margin-bottom: 16px; }
-.theory-body p:last-child { margin-bottom: 0; }
-.theory-body strong { color: #fff; }
-.theory-cite {
-  margin-top: 24px;
-  padding: 16px 20px;
-  background: #262626;
-  border-left: 3px solid #78a9ff;
-  font-size: 12px;
-  font-family: 'IBM Plex Mono', monospace;
-  color: #a8a8a8;
-  line-height: 1.6;
-}
-
-/* ── Footer ──────────────────────────────────────────────────────────────── */
-footer {
-  background: var(--cds-footer-bg);
-  color: var(--cds-shell-text);
-  font-size: 12px;
-  padding: 24px 16px;
-  display: flex;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 8px;
-  max-width: 100%;
-}
-footer a { color: #78a9ff; text-decoration: none; }
-footer a:hover { text-decoration: underline; }
+/* DS-CANDIDATE: tag used as a link (sub-navigation Triad / AU / RU / GU): no underline */
+a.ds-tag { text-decoration: none; }
+a.ds-tag:hover { border-color: var(--ds-border-strong); }
 </style>
     <meta name="description" content="The Utility Triad — Analytic, Reflexive and Generative Utility: a framework for what researchers need from audiovisual data infrastructure at each tier.">
-    <link rel="canonical" href="https://synapsismasking.org/utility-triad.html">
-    <meta property="og:type" content="website">
-    <meta property="og:site_name" content="SYNAPSIS">
-    <meta property="og:title" content="The Utility Triad — SYNAPSIS">
-    <meta property="og:description" content="The Utility Triad — Analytic, Reflexive and Generative Utility: a framework for what researchers need from audiovisual data infrastructure at each tier.">
-    <meta property="og:url" content="https://synapsismasking.org/utility-triad.html">
-    <meta property="og:image" content="https://synapsismasking.org/og-image.png">
-    <meta name="twitter:card" content="summary_large_image">
     <meta name="tdm-reservation" content="1">
     <link rel="stylesheet" href="brand.css">
+    <link rel="stylesheet" href="ds/ds.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
 </head>
-<body>
+<body class="ds-page">
 
-<!-- ── Carbon UI Shell ──────────────────────────────────────────────────── -->
-<header class="cds-header">
-  <a class="cds-header-name" href="index.html">SYNAPSIS <span>/ Utility Triad</span></a>
-  <nav class="cds-header-nav">
-    <a href="utility-au.html">AU — Analytic</a>
-    <a href="utility-ru.html">RU — Reflexive</a>
-    <a href="utility-gu.html">GU — Generative</a>
-  </nav>
-  <div class="cds-header-global">
-    <a href="network.html">NL Network</a>
-    <a href="#preprint">Theory ↓</a>
-  </div>
-</header>
+<header class="ds-header">
+        <div class="ds-container ds-header__inner">
+            <a href="index.html" class="ds-brand"><img src="logo-mark.svg" alt="" class="ds-brand__logo">SYNAPSIS</a>
+            <nav class="ds-nav" aria-label="Main">
+                <a href="index.html" class="ds-nav__link">Home</a>
+                <a href="start.html" class="ds-nav__link">Start here</a>
+                <a href="tools.html" class="ds-nav__link">Tools</a>
+                <a href="training.html" class="ds-nav__link">Training</a>
+                <a href="resources.html" class="ds-nav__link">Resources</a>
+                <a href="press.html" class="ds-nav__link">Roadmap</a>
+            </nav>
+            <div class="ds-header__actions">
+                <button type="button" onclick="toggleTheme()" class="ds-icon-btn theme-toggle" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="fas fa-moon"></i><i class="fas fa-sun"></i></button>
+                <button type="button" onclick="toggleMobileMenu()" class="ds-icon-btn ds-menu-btn" aria-label="Open menu" aria-controls="mobile-menu"><i class="fas fa-bars"></i></button>
+            </div>
+        </div>
+        <nav id="mobile-menu" class="ds-mobile-menu hidden" aria-label="Main (mobile)">
+            <a href="index.html">Home</a>
+            <a href="start.html">Start here</a>
+            <a href="tools.html">Tools</a>
+            <a href="training.html">Training</a>
+            <a href="resources.html">Resources</a>
+            <a href="press.html">Roadmap</a>
+        </nav>
+    </header>
+
+<main>
 
 <!-- ── Hero ──────────────────────────────────────────────────────────────── -->
-<section class="hero">
-  <div class="hero-inner">
-    <p class="hero-eyebrow">SMASH · SYNAPSIS · NWO TDCC-SSH · 2026</p>
-    <h1>The <strong>Utility Triad</strong><br>for Multimodal<br>Data Infrastructure</h1>
-    <p>A framework for what researchers need from audiovisual data systems, and what infrastructure must provide at each tier.</p>
-    <div class="hero-cta-row">
-      <a href="#vertices" class="cds-btn cds-btn-primary">
+<section class="ds-section" style="padding-top:var(--ds-space-6)">
+  <div class="ds-container">
+    <nav class="ds-row ds-mb-6" aria-label="Utility Triad">
+      <a class="ds-tag ds-tag--dark" href="utility-triad.html" aria-current="page">Triad</a>
+      <a class="ds-tag ds-tag--accent" href="utility-au.html">AU</a>
+      <a class="ds-tag ds-tag--teal" href="utility-ru.html">RU</a>
+      <a class="ds-tag ds-tag--purple" href="utility-gu.html">GU</a>
+    </nav>
+    <p class="ds-label ds-mb-4">SMASH · SYNAPSIS · NWO TDCC-SSH · 2026</p>
+    <h1 class="ds-h1 ds-mb-4">The <strong>Utility Triad</strong><br>for Multimodal<br>Data Infrastructure</h1>
+    <p class="ds-lead">A framework for what researchers need from audiovisual data systems, and what infrastructure must provide at each tier.</p>
+    <div class="ds-row ds-mt-6">
+      <a href="#vertices" class="ds-btn ds-btn--primary">
         <svg width="16" height="16" viewBox="0 0 32 32" fill="currentColor"><path d="M16 4L28 24H4L16 4Z" fill="none" stroke="currentColor" stroke-width="2"/></svg>
         Explore the triad
       </a>
-      <a href="#preprint" class="cds-btn cds-btn-secondary">Read the theory →</a>
+      <a href="#preprint" class="ds-btn ds-btn--secondary">Read the theory →</a>
     </div>
   </div>
 </section>
 
 <!-- ── Triad diagram ─────────────────────────────────────────────────────── -->
-<section class="triad-section">
-  <div class="triad-grid">
+<section class="ds-section ds-section--tint">
+  <div class="ds-container ds-grid ds-grid--2" style="align-items:center">
 
     <!-- Left: text + legend -->
-    <div class="triad-text">
-      <h2><i class="fas fa-circle-nodes" style="margin-right:8px" aria-hidden="true"></i><strong>Three utilities</strong> of data infrastructure</h2>
-      <p>The Utility Triad names three connected dimensions that a multimodal data system has to address: AU, RU and GU.</p>
-      <p>SMASH implements all three through its event log, MaskBench benchmarks and embeddings.</p>
-      <div class="triad-legend">
+    <div>
+      <h2 class="ds-h2 ds-mb-4"><i class="fas fa-circle-nodes" style="margin-right:8px" aria-hidden="true"></i><strong>Three utilities</strong> of data infrastructure</h2>
+      <p class="ds-muted ds-mb-4">The Utility Triad names three connected dimensions that a multimodal data system has to address: AU, RU and GU.</p>
+      <p class="ds-muted">SMASH implements all three through its event log, MaskBench benchmarks and embeddings.</p>
+      <div class="legend">
         <div class="legend-item">
-          <div class="legend-dot" style="background:var(--au-core)"></div>
+          <div class="legend-dot" style="background:var(--ds-accent)"></div>
           <div class="legend-text">
-            <strong style="color:var(--au-core)">AU — Analytic Utility</strong>
+            <strong style="color:var(--ds-accent)">AU — Analytic Utility</strong>
             <span>Signal extraction · new research designs</span>
           </div>
         </div>
         <div class="legend-item">
-          <div class="legend-dot" style="background:var(--ru-core)"></div>
+          <div class="legend-dot" style="background:var(--ds-teal)"></div>
           <div class="legend-text">
-            <strong style="color:var(--ru-core)">RU — Reflexive Utility</strong>
+            <strong style="color:var(--ds-teal)">RU — Reflexive Utility</strong>
             <span>Privacy and de-identification for SSH early career researchers</span>
           </div>
         </div>
         <div class="legend-item">
-          <div class="legend-dot" style="background:var(--gu-core)"></div>
+          <div class="legend-dot" style="background:var(--ds-purple)"></div>
           <div class="legend-text">
-            <strong style="color:var(--gu-core)">GU — Generative Utility</strong>
+            <strong style="color:var(--ds-purple)">GU — Generative Utility</strong>
             <span>Synthetic data · model training · deepfakes</span>
           </div>
         </div>
@@ -441,15 +120,15 @@ footer a:hover { text-decoration: underline; }
 
     <!-- Right: SVG triangle -->
     <div>
-      <svg viewBox="0 0 480 460" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:480px;display:block;margin:auto;">
+      <svg viewBox="0 0 480 460" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:480px;display:block;margin:auto;overflow:visible;">
 
         <!-- Triangle fill -->
-        <polygon points="240,40 60,400 420,400" fill="#f4f4f4" stroke="none"/>
+        <polygon points="240,40 60,400 420,400" fill="var(--ds-surface-alt)" stroke="none"/>
 
         <!-- Triangle edges -->
-        <line x1="240" y1="40"  x2="60"  y2="400" stroke="#e0e0e0" stroke-width="1" stroke-dasharray="5,4"/>
-        <line x1="240" y1="40"  x2="420" y2="400" stroke="#e0e0e0" stroke-width="1" stroke-dasharray="5,4"/>
-        <line x1="60"  y1="400" x2="420" y2="400" stroke="#e0e0e0" stroke-width="1" stroke-dasharray="5,4"/>
+        <line x1="240" y1="40"  x2="60"  y2="400" stroke="var(--ds-border)" stroke-width="1" stroke-dasharray="5,4"/>
+        <line x1="240" y1="40"  x2="420" y2="400" stroke="var(--ds-border)" stroke-width="1" stroke-dasharray="5,4"/>
+        <line x1="60"  y1="400" x2="420" y2="400" stroke="var(--ds-border)" stroke-width="1" stroke-dasharray="5,4"/>
 
         <!-- Edge labels -->
         <text font-family="'IBM Plex Mono',monospace" font-size="9" fill="#a8a8a8">
@@ -465,169 +144,166 @@ footer a:hover { text-decoration: underline; }
         <text x="240" y="430" font-family="'IBM Plex Mono',monospace" font-size="9" fill="#a8a8a8" text-anchor="middle">data-driven ↔ theory-driven</text>
 
         <!-- Centre: SMASH -->
-        <rect x="186" y="196" width="108" height="44" fill="#ffffff" stroke="#e0e0e0" stroke-width="1"/>
-        <text x="240" y="213" font-family="'Source Sans 3',sans-serif" font-size="12" font-weight="600" fill="#161616" text-anchor="middle">SMASH</text>
+        <rect x="186" y="196" width="108" height="44" rx="6" fill="var(--ds-surface)" stroke="var(--ds-border)" stroke-width="1"/>
+        <text x="240" y="213" font-family="'Source Sans 3',sans-serif" font-size="12" font-weight="600" fill="var(--ds-text)" text-anchor="middle">SMASH</text>
         <text x="240" y="230" font-family="'IBM Plex Mono',monospace" font-size="8" fill="#8d8d8d" text-anchor="middle">event log · MaskBench · JEGAL</text>
 
         <!-- AU vertex (top) -->
-        <circle cx="240" cy="40" r="36" fill="var(--au-light)" stroke="var(--au-core)" stroke-width="1.5"/>
+        <circle cx="240" cy="40" r="36" fill="var(--ds-accent-bg)" stroke="var(--ds-accent)" stroke-width="1.5"/>
         <!-- AU pictogram: analytics/chart -->
-        <g transform="translate(224,22)" fill="none" stroke="var(--au-core)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <g transform="translate(224,22)" fill="none" stroke="var(--ds-accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
           <line x1="2" y1="28" x2="2" y2="2"/>
           <line x1="2" y1="28" x2="30" y2="28"/>
-          <rect x="5"  y="18" width="4" height="10" fill="var(--au-core)" opacity="0.25" stroke="none"/>
-          <rect x="11" y="12" width="4" height="16" fill="var(--au-core)" opacity="0.25" stroke="none"/>
-          <rect x="17" y="8"  width="4" height="20" fill="var(--au-core)" opacity="0.25" stroke="none"/>
-          <rect x="23" y="14" width="4" height="14" fill="var(--au-core)" opacity="0.25" stroke="none"/>
-          <polyline points="7,17 13,11 19,7 25,13" stroke="var(--au-core)" stroke-width="1.5"/>
-          <circle cx="7"  cy="17" r="1.5" fill="var(--au-core)" stroke="none"/>
-          <circle cx="13" cy="11" r="1.5" fill="var(--au-core)" stroke="none"/>
-          <circle cx="19" cy="7"  r="1.5" fill="var(--au-core)" stroke="none"/>
-          <circle cx="25" cy="13" r="1.5" fill="var(--au-core)" stroke="none"/>
+          <rect x="5"  y="18" width="4" height="10" fill="var(--ds-accent)" opacity="0.25" stroke="none"/>
+          <rect x="11" y="12" width="4" height="16" fill="var(--ds-accent)" opacity="0.25" stroke="none"/>
+          <rect x="17" y="8"  width="4" height="20" fill="var(--ds-accent)" opacity="0.25" stroke="none"/>
+          <rect x="23" y="14" width="4" height="14" fill="var(--ds-accent)" opacity="0.25" stroke="none"/>
+          <polyline points="7,17 13,11 19,7 25,13" stroke="var(--ds-accent)" stroke-width="1.5"/>
+          <circle cx="7"  cy="17" r="1.5" fill="var(--ds-accent)" stroke="none"/>
+          <circle cx="13" cy="11" r="1.5" fill="var(--ds-accent)" stroke="none"/>
+          <circle cx="19" cy="7"  r="1.5" fill="var(--ds-accent)" stroke="none"/>
+          <circle cx="25" cy="13" r="1.5" fill="var(--ds-accent)" stroke="none"/>
         </g>
-        <text x="240" y="92"  font-family="'Source Sans 3',sans-serif" font-size="11" font-weight="600" fill="var(--au-core)"  text-anchor="middle">AU</text>
-        <text x="240" y="106" font-family="'Source Sans 3',sans-serif" font-size="10" fill="var(--cds-text-secondary)" text-anchor="middle">Analytic Utility</text>
+        <text x="240" y="92"  font-family="'Source Sans 3',sans-serif" font-size="11" font-weight="600" fill="var(--ds-accent)"  text-anchor="middle">AU</text>
+        <text x="240" y="106" font-family="'Source Sans 3',sans-serif" font-size="10" fill="var(--ds-text-2)" text-anchor="middle">Analytic Utility</text>
 
         <!-- RU vertex (bottom-left) -->
-        <circle cx="60" cy="400" r="36" fill="var(--ru-light)" stroke="var(--ru-core)" stroke-width="1.5"/>
+        <circle cx="60" cy="400" r="36" fill="var(--ds-teal-bg)" stroke="var(--ds-teal)" stroke-width="1.5"/>
         <!-- RU pictogram: shield with data lines -->
-        <g transform="translate(43,382)" fill="none" stroke="var(--ru-core)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M17 2L4 7v9c0 7 5 13 13 14 8-1 13-7 13-14V7L17 2z" fill="var(--ru-core)" opacity="0.1"/>
+        <g transform="translate(43,382)" fill="none" stroke="var(--ds-teal)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M17 2L4 7v9c0 7 5 13 13 14 8-1 13-7 13-14V7L17 2z" fill="var(--ds-teal)" opacity="0.1"/>
           <path d="M17 2L4 7v9c0 7 5 13 13 14 8-1 13-7 13-14V7L17 2z"/>
           <line x1="10" y1="14" x2="24" y2="14"/>
           <line x1="10" y1="18" x2="22" y2="18"/>
           <line x1="10" y1="22" x2="19" y2="22"/>
         </g>
-        <text x="60"  y="452" font-family="'Source Sans 3',sans-serif" font-size="11" font-weight="600" fill="var(--ru-core)"  text-anchor="middle">RU</text>
-        <text x="60"  y="466" font-family="'Source Sans 3',sans-serif" font-size="10" fill="var(--cds-text-secondary)" text-anchor="middle">Reflexive Utility</text>
+        <text x="60"  y="452" font-family="'Source Sans 3',sans-serif" font-size="11" font-weight="600" fill="var(--ds-teal)"  text-anchor="middle">RU</text>
+        <text x="60"  y="466" font-family="'Source Sans 3',sans-serif" font-size="10" fill="var(--ds-text-2)" text-anchor="middle">Reflexive Utility</text>
 
         <!-- GU vertex (bottom-right) -->
-        <circle cx="420" cy="400" r="36" fill="var(--gu-light)" stroke="var(--gu-core)" stroke-width="1.5"/>
+        <circle cx="420" cy="400" r="36" fill="var(--ds-purple-bg)" stroke="var(--ds-purple)" stroke-width="1.5"/>
         <!-- GU pictogram: cognitive/network -->
-        <g transform="translate(403,382)" fill="none" stroke="var(--gu-core)" stroke-width="1.5" stroke-linecap="round">
+        <g transform="translate(403,382)" fill="none" stroke="var(--ds-purple)" stroke-width="1.5" stroke-linecap="round">
           <!-- Head outline -->
-          <path d="M17 2 C9 2 4 8 4 15 C4 20 7 24 12 26 L12 30 L22 30 L22 26 C27 24 30 20 30 15 C30 8 25 2 17 2Z" fill="var(--gu-core)" opacity="0.08"/>
+          <path d="M17 2 C9 2 4 8 4 15 C4 20 7 24 12 26 L12 30 L22 30 L22 26 C27 24 30 20 30 15 C30 8 25 2 17 2Z" fill="var(--ds-purple)" opacity="0.08"/>
           <path d="M17 2 C9 2 4 8 4 15 C4 20 7 24 12 26 L12 30 L22 30 L22 26 C27 24 30 20 30 15 C30 8 25 2 17 2Z"/>
           <!-- Network nodes inside -->
-          <circle cx="17" cy="11" r="2" fill="var(--gu-core)" stroke="none"/>
-          <circle cx="11" cy="18" r="2" fill="var(--gu-core)" stroke="none"/>
-          <circle cx="23" cy="18" r="2" fill="var(--gu-core)" stroke="none"/>
-          <line x1="17" y1="13" x2="11" y2="16" stroke="var(--gu-core)" stroke-width="1"/>
-          <line x1="17" y1="13" x2="23" y2="16" stroke="var(--gu-core)" stroke-width="1"/>
-          <line x1="11" y1="18" x2="23" y2="18" stroke="var(--gu-core)" stroke-width="1"/>
+          <circle cx="17" cy="11" r="2" fill="var(--ds-purple)" stroke="none"/>
+          <circle cx="11" cy="18" r="2" fill="var(--ds-purple)" stroke="none"/>
+          <circle cx="23" cy="18" r="2" fill="var(--ds-purple)" stroke="none"/>
+          <line x1="17" y1="13" x2="11" y2="16" stroke="var(--ds-purple)" stroke-width="1"/>
+          <line x1="17" y1="13" x2="23" y2="16" stroke="var(--ds-purple)" stroke-width="1"/>
+          <line x1="11" y1="18" x2="23" y2="18" stroke="var(--ds-purple)" stroke-width="1"/>
         </g>
-        <text x="420" y="452" font-family="'Source Sans 3',sans-serif" font-size="11" font-weight="600" fill="var(--gu-core)"  text-anchor="middle">GU</text>
-        <text x="420" y="466" font-family="'Source Sans 3',sans-serif" font-size="10" fill="var(--cds-text-secondary)" text-anchor="middle">Generative Utility</text>
+        <text x="420" y="452" font-family="'Source Sans 3',sans-serif" font-size="11" font-weight="600" fill="var(--ds-purple)"  text-anchor="middle">GU</text>
+        <text x="420" y="466" font-family="'Source Sans 3',sans-serif" font-size="10" fill="var(--ds-text-2)" text-anchor="middle">Generative Utility</text>
       </svg>
     </div>
   </div>
 </section>
 
 <!-- ── Vertex cards ───────────────────────────────────────────────────────── -->
-<section class="vertices-section" id="vertices">
-  <div class="page-section">
-    <p class="section-label"><i class="fas fa-layer-group" style="margin-right:8px" aria-hidden="true"></i>Three vertices</p>
-  </div>
-  <div class="page-section" style="padding-bottom:64px;">
-    <div class="vertices-grid">
+<section class="ds-section" id="vertices">
+  <div class="ds-container">
+    <div class="ds-section__head">
+      <p class="ds-label"><i class="fas fa-layer-group" aria-hidden="true"></i>Three vertices</p>
+    </div>
+    <div class="ds-grid ds-grid--3">
 
       <!-- AU -->
-      <a class="vertex-card au" href="utility-au.html">
-        <div class="vertex-top-rule"></div>
-        <span class="vertex-badge">AU · Analytic Utility</span>
-        <div class="vertex-picto">
+      <a class="ds-card ds-card--feature ds-card--link" href="utility-au.html" style="border-top:4px solid var(--ds-accent)">
+        <span class="ds-tag ds-tag--accent" style="align-self:flex-start">AU · Analytic Utility</span>
+        <div>
           <!-- Carbon Analytics Reference pictogram 64×64 -->
-          <svg width="64" height="64" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Analytics pictogram">
-            <rect x="2" y="24" width="4"  height="6" fill="var(--au-core)" opacity="0.3"/>
-            <rect x="8" y="17" width="4"  height="13" fill="var(--au-core)" opacity="0.3"/>
-            <rect x="14" y="11" width="4" height="19" fill="var(--au-core)" opacity="0.3"/>
-            <rect x="20" y="19" width="4" height="11" fill="var(--au-core)" opacity="0.3"/>
-            <rect x="26" y="14" width="4" height="16" fill="var(--au-core)" opacity="0.3"/>
-            <polyline points="4,23 10,16 16,10 22,18 28,13" stroke="var(--au-core)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-            <circle cx="4"  cy="23" r="1.5" fill="var(--au-core)"/>
-            <circle cx="10" cy="16" r="1.5" fill="var(--au-core)"/>
-            <circle cx="16" cy="10" r="1.5" fill="var(--au-core)"/>
-            <circle cx="22" cy="18" r="1.5" fill="var(--au-core)"/>
-            <circle cx="28" cy="13" r="1.5" fill="var(--au-core)"/>
-            <line x1="1" y1="30" x2="31" y2="30" stroke="var(--au-core)" stroke-width="1.5" stroke-linecap="round"/>
-            <line x1="1" y1="2"  x2="1"  y2="30" stroke="var(--au-core)" stroke-width="1.5" stroke-linecap="round"/>
+          <svg width="64" height="64" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Analytics pictogram" style="display:block">
+            <rect x="2" y="24" width="4"  height="6" fill="var(--ds-accent)" opacity="0.3"/>
+            <rect x="8" y="17" width="4"  height="13" fill="var(--ds-accent)" opacity="0.3"/>
+            <rect x="14" y="11" width="4" height="19" fill="var(--ds-accent)" opacity="0.3"/>
+            <rect x="20" y="19" width="4" height="11" fill="var(--ds-accent)" opacity="0.3"/>
+            <rect x="26" y="14" width="4" height="16" fill="var(--ds-accent)" opacity="0.3"/>
+            <polyline points="4,23 10,16 16,10 22,18 28,13" stroke="var(--ds-accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="4"  cy="23" r="1.5" fill="var(--ds-accent)"/>
+            <circle cx="10" cy="16" r="1.5" fill="var(--ds-accent)"/>
+            <circle cx="16" cy="10" r="1.5" fill="var(--ds-accent)"/>
+            <circle cx="22" cy="18" r="1.5" fill="var(--ds-accent)"/>
+            <circle cx="28" cy="13" r="1.5" fill="var(--ds-accent)"/>
+            <line x1="1" y1="30" x2="31" y2="30" stroke="var(--ds-accent)" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="1" y1="2"  x2="1"  y2="30" stroke="var(--ds-accent)" stroke-width="1.5" stroke-linecap="round"/>
           </svg>
         </div>
-        <h3><i class="fas fa-chart-column" style="margin-right:8px" aria-hidden="true"></i>Analytic Utility</h3>
-        <p>The signal that available methods can extract from a corpus. Masking, segmentation and extraction can each reduce it. High AU allows cross-corpus comparisons, longitudinal kinematic tracking and gesture–prosody synchrony analysis at scale.</p>
-        <div class="vertex-tags">
-          <span class="cds-tag">pose estimation</span>
-          <span class="cds-tag">speech features</span>
-          <span class="cds-tag">kinematic sync</span>
-          <span class="cds-tag">novel research design</span>
+        <h3 class="ds-card__title"><i class="fas fa-chart-column" aria-hidden="true"></i>Analytic Utility</h3>
+        <p class="ds-card__text">The signal that available methods can extract from a corpus. Masking, segmentation and extraction can each reduce it. High AU allows cross-corpus comparisons, longitudinal kinematic tracking and gesture–prosody synchrony analysis at scale.</p>
+        <div class="ds-row" style="gap:6px">
+          <span class="ds-tag ds-tag--accent">pose estimation</span>
+          <span class="ds-tag ds-tag--accent">speech features</span>
+          <span class="ds-tag ds-tag--accent">kinematic sync</span>
+          <span class="ds-tag ds-tag--accent">novel research design</span>
         </div>
-        <span class="vertex-link">Explore AU →</span>
+        <span class="ds-card__go" style="color:var(--ds-accent)">Explore AU →</span>
       </a>
 
       <!-- RU -->
-      <a class="vertex-card ru" href="utility-ru.html">
-        <div class="vertex-top-rule"></div>
-        <span class="vertex-badge">RU · Reflexive Utility</span>
-        <div class="vertex-picto">
+      <a class="ds-card ds-card--feature ds-card--link" href="utility-ru.html" style="border-top:4px solid var(--ds-teal)">
+        <span class="ds-tag ds-tag--teal" style="align-self:flex-start">RU · Reflexive Utility</span>
+        <div>
           <!-- Carbon Data Privacy / Shield pictogram 64×64 -->
-          <svg width="64" height="64" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Privacy shield pictogram">
-            <path d="M16 2L3 7.5V16c0 8 5.5 14.5 13 16 7.5-1.5 13-8 13-16V7.5L16 2Z" fill="var(--ru-core)" opacity="0.12"/>
-            <path d="M16 2L3 7.5V16c0 8 5.5 14.5 13 16 7.5-1.5 13-8 13-16V7.5L16 2Z" stroke="var(--ru-core)" stroke-width="1.5" stroke-linejoin="round"/>
+          <svg width="64" height="64" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Privacy shield pictogram" style="display:block">
+            <path d="M16 2L3 7.5V16c0 8 5.5 14.5 13 16 7.5-1.5 13-8 13-16V7.5L16 2Z" fill="var(--ds-teal)" opacity="0.12"/>
+            <path d="M16 2L3 7.5V16c0 8 5.5 14.5 13 16 7.5-1.5 13-8 13-16V7.5L16 2Z" stroke="var(--ds-teal)" stroke-width="1.5" stroke-linejoin="round"/>
             <!-- Data lines inside shield -->
-            <line x1="9" y1="14" x2="23" y2="14" stroke="var(--ru-core)" stroke-width="1.5" stroke-linecap="round"/>
-            <line x1="9" y1="18" x2="21" y2="18" stroke="var(--ru-core)" stroke-width="1.5" stroke-linecap="round"/>
-            <line x1="9" y1="22" x2="17" y2="22" stroke="var(--ru-core)" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="9" y1="14" x2="23" y2="14" stroke="var(--ds-teal)" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="9" y1="18" x2="21" y2="18" stroke="var(--ds-teal)" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="9" y1="22" x2="17" y2="22" stroke="var(--ds-teal)" stroke-width="1.5" stroke-linecap="round"/>
             <!-- Lock indicator -->
-            <rect x="13" y="8" width="6" height="5" rx="1" stroke="var(--ru-core)" stroke-width="1.25"/>
-            <path d="M15 9.5 C15 8.5 17 8.5 17 9.5" stroke="var(--ru-core)" stroke-width="1.25" fill="none"/>
+            <rect x="13" y="8" width="6" height="5" rx="1" stroke="var(--ds-teal)" stroke-width="1.25"/>
+            <path d="M15 9.5 C15 8.5 17 8.5 17 9.5" stroke="var(--ds-teal)" stroke-width="1.25" fill="none"/>
           </svg>
         </div>
-        <h3><i class="fas fa-shield-halved" style="margin-right:8px" aria-hidden="true"></i>Reflexive Utility</h3>
-        <p>The ability to judge what each masking choice costs in analytic quality, made accessible to SSH early career researchers. SMASH supports RU with MaskBench benchmarks and provenance metadata stored with every event in the log.</p>
-        <div class="vertex-tags">
-          <span class="cds-tag">de-identification</span>
-          <span class="cds-tag">MaskBench</span>
-          <span class="cds-tag">provenance</span>
-          <span class="cds-tag">ECR-accessible</span>
-          <span class="cds-tag">FAIR</span>
+        <h3 class="ds-card__title"><i class="fas fa-shield-halved" aria-hidden="true"></i>Reflexive Utility</h3>
+        <p class="ds-card__text">The ability to judge what each masking choice costs in analytic quality, made accessible to SSH early career researchers. SMASH supports RU with MaskBench benchmarks and provenance metadata stored with every event in the log.</p>
+        <div class="ds-row" style="gap:6px">
+          <span class="ds-tag ds-tag--teal">de-identification</span>
+          <span class="ds-tag ds-tag--teal">MaskBench</span>
+          <span class="ds-tag ds-tag--teal">provenance</span>
+          <span class="ds-tag ds-tag--teal">ECR-accessible</span>
+          <span class="ds-tag ds-tag--teal">FAIR</span>
         </div>
-        <span class="vertex-link">Explore RU →</span>
+        <span class="ds-card__go" style="color:var(--ds-teal)">Explore RU →</span>
       </a>
 
       <!-- GU -->
-      <a class="vertex-card gu" href="utility-gu.html">
-        <div class="vertex-top-rule"></div>
-        <span class="vertex-badge">GU · Generative Utility</span>
-        <div class="vertex-picto">
+      <a class="ds-card ds-card--feature ds-card--link" href="utility-gu.html" style="border-top:4px solid var(--ds-purple)">
+        <span class="ds-tag ds-tag--purple" style="align-self:flex-start">GU · Generative Utility</span>
+        <div>
           <!-- Carbon Cognitive / AI pictogram 64×64 -->
-          <svg width="64" height="64" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Cognitive AI pictogram">
+          <svg width="64" height="64" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Cognitive AI pictogram" style="display:block">
             <!-- Head in profile -->
-            <path d="M16 2C9.4 2 4 7.4 4 14c0 4.4 2.4 8.3 6 10.4V28h12v-3.6c3.6-2.1 6-6 6-10.4C28 7.4 22.6 2 16 2Z" fill="var(--gu-core)" opacity="0.1"/>
-            <path d="M16 2C9.4 2 4 7.4 4 14c0 4.4 2.4 8.3 6 10.4V28h12v-3.6c3.6-2.1 6-6 6-10.4C28 7.4 22.6 2 16 2Z" stroke="var(--gu-core)" stroke-width="1.5" stroke-linejoin="round"/>
-            <line x1="10" y1="28" x2="22" y2="28" stroke="var(--gu-core)" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M16 2C9.4 2 4 7.4 4 14c0 4.4 2.4 8.3 6 10.4V28h12v-3.6c3.6-2.1 6-6 6-10.4C28 7.4 22.6 2 16 2Z" fill="var(--ds-purple)" opacity="0.1"/>
+            <path d="M16 2C9.4 2 4 7.4 4 14c0 4.4 2.4 8.3 6 10.4V28h12v-3.6c3.6-2.1 6-6 6-10.4C28 7.4 22.6 2 16 2Z" stroke="var(--ds-purple)" stroke-width="1.5" stroke-linejoin="round"/>
+            <line x1="10" y1="28" x2="22" y2="28" stroke="var(--ds-purple)" stroke-width="1.5" stroke-linecap="round"/>
             <!-- Neural network nodes -->
-            <circle cx="16" cy="9"  r="2" fill="var(--gu-core)"/>
-            <circle cx="10" cy="15" r="2" fill="var(--gu-core)"/>
-            <circle cx="22" cy="15" r="2" fill="var(--gu-core)"/>
-            <circle cx="16" cy="21" r="2" fill="var(--gu-core)"/>
+            <circle cx="16" cy="9"  r="2" fill="var(--ds-purple)"/>
+            <circle cx="10" cy="15" r="2" fill="var(--ds-purple)"/>
+            <circle cx="22" cy="15" r="2" fill="var(--ds-purple)"/>
+            <circle cx="16" cy="21" r="2" fill="var(--ds-purple)"/>
             <!-- Connections -->
-            <line x1="16" y1="11" x2="10" y2="13" stroke="var(--gu-core)" stroke-width="1"  stroke-linecap="round" opacity="0.7"/>
-            <line x1="16" y1="11" x2="22" y2="13" stroke="var(--gu-core)" stroke-width="1"  stroke-linecap="round" opacity="0.7"/>
-            <line x1="10" y1="17" x2="16" y2="19" stroke="var(--gu-core)" stroke-width="1"  stroke-linecap="round" opacity="0.7"/>
-            <line x1="22" y1="17" x2="16" y2="19" stroke="var(--gu-core)" stroke-width="1"  stroke-linecap="round" opacity="0.7"/>
-            <line x1="10" y1="15" x2="22" y2="15" stroke="var(--gu-core)" stroke-width="1"  stroke-linecap="round" opacity="0.7"/>
+            <line x1="16" y1="11" x2="10" y2="13" stroke="var(--ds-purple)" stroke-width="1"  stroke-linecap="round" opacity="0.7"/>
+            <line x1="16" y1="11" x2="22" y2="13" stroke="var(--ds-purple)" stroke-width="1"  stroke-linecap="round" opacity="0.7"/>
+            <line x1="10" y1="17" x2="16" y2="19" stroke="var(--ds-purple)" stroke-width="1"  stroke-linecap="round" opacity="0.7"/>
+            <line x1="22" y1="17" x2="16" y2="19" stroke="var(--ds-purple)" stroke-width="1"  stroke-linecap="round" opacity="0.7"/>
+            <line x1="10" y1="15" x2="22" y2="15" stroke="var(--ds-purple)" stroke-width="1"  stroke-linecap="round" opacity="0.7"/>
           </svg>
         </div>
-        <h3><i class="fas fa-wand-magic-sparkles" style="margin-right:8px" aria-hidden="true"></i>Generative Utility</h3>
-        <p>The capacity to create new data and representations with generative AI: synthetic data, model training on privacy-preserved corpora, and deepfakes that governance has to anticipate. GU needs safeguards against hallucination, re-identification and epistemic laundering.</p>
-        <div class="vertex-tags">
-          <span class="cds-tag">synthetic data</span>
-          <span class="cds-tag">model training</span>
-          <span class="cds-tag">deepfake risk</span>
-          <span class="cds-tag">JEGAL</span>
-          <span class="cds-tag">responsible AI</span>
+        <h3 class="ds-card__title"><i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i>Generative Utility</h3>
+        <p class="ds-card__text">The capacity to create new data and representations with generative AI: synthetic data, model training on privacy-preserved corpora, and deepfakes that governance has to anticipate. GU needs safeguards against hallucination, re-identification and epistemic laundering.</p>
+        <div class="ds-row" style="gap:6px">
+          <span class="ds-tag ds-tag--purple">synthetic data</span>
+          <span class="ds-tag ds-tag--purple">model training</span>
+          <span class="ds-tag ds-tag--purple">deepfake risk</span>
+          <span class="ds-tag ds-tag--purple">JEGAL</span>
+          <span class="ds-tag ds-tag--purple">responsible AI</span>
         </div>
-        <span class="vertex-link">Explore GU →</span>
+        <span class="ds-card__go" style="color:var(--ds-purple)">Explore GU →</span>
       </a>
 
     </div>
@@ -635,29 +311,64 @@ footer a:hover { text-decoration: underline; }
 </section>
 
 <!-- ── Theory grounding ───────────────────────────────────────────────────── -->
-<section class="theory-section" id="preprint">
-  <div class="theory-inner">
+<section class="ds-section ds-section--tint" id="preprint">
+  <div class="ds-container ds-grid split ds-grid--top">
     <div>
-      <p style="font-size:11px;font-family:'IBM Plex Mono',monospace;letter-spacing:0.12em;text-transform:uppercase;color:#78a9ff;margin-bottom:16px;"><i class="fas fa-book-open" style="margin-right:8px" aria-hidden="true"></i>Theoretical grounding</p>
-      <h2>How the triad builds on <strong>Maass et al. (2018)</strong></h2>
+      <p class="ds-label ds-mb-4"><i class="fas fa-book-open" aria-hidden="true"></i>Theoretical grounding</p>
+      <h2 class="ds-h2">How the triad builds on <strong>Maass et al. (2018)</strong></h2>
     </div>
-    <div class="theory-body">
+    <div class="ds-prose">
       <p>The Utility Triad applies the <strong>data-driven / theory-driven framework</strong> of Maass, Parsons, Purao, Storey &amp; Woo (2018, <em>JAIS</em>) to multimodal data infrastructure. Their four IS challenges are reconciling knowledge creation modes, selecting data for theory testing, solving cross-disciplinary problems and sharing data across teams. AU addresses challenges 1 and 2, RU addresses challenge 4 (sharing under privacy constraints), and GU adds a fifth challenge, synthesis, which was outside the 2018 scope.</p>
       <p>The base edge of the triangle (RU–GU) covers governance. The more synthetic data generative AI can produce, the more it matters to audit and limit that production, so infrastructure that supports AU or GU should also support RU.</p>
       <p>In SMASH, the event log records every automated extraction, masking operation and synthetic generation, so each one can be traced, audited and reversed.</p>
-      <div class="theory-cite">
-        Maass, W., Parsons, J., Purao, S., Storey, V. C., &amp; Woo, C. (2018). Data-Driven Meets Theory-Driven Research in the Era of Big Data. <em>Journal of the Association for Information Systems</em>, 19(12), 1253–1273. doi:10.17705/1jais.00526
+      <div class="ds-callout ds-callout--info ds-muted" style="font-family:var(--ds-font-mono);font-size:var(--ds-text-xs);line-height:1.6">
+        <div>Maass, W., Parsons, J., Purao, S., Storey, V. C., &amp; Woo, C. (2018). Data-Driven Meets Theory-Driven Research in the Era of Big Data. <em>Journal of the Association for Information Systems</em>, 19(12), 1253–1273. doi:10.17705/1jais.00526</div>
       </div>
     </div>
   </div>
 </section>
 
-<footer>
-  <span>SYNAPSIS · NWO TDCC-SSH · ICT.001.TDCC.013 · Project lead: Babajide Owoyele</span>
-  <span><a href="mailto:contact@synapsismasking.org">contact@synapsismasking.org</a> · <a href="utility-au.html">AU</a> · <a href="utility-ru.html">RU</a> · <a href="utility-gu.html">GU</a></span>
-        <div class="mt-8 pt-6 border-t border-carbon-border text-xs text-carbon-text-secondary">© 2026 SYNAPSIS. Use of this site's content for AI/ML training is not permitted (text-and-data-mining rights reserved, EU Directive 2019/790 Art. 4(3)).</div>
-    </footer>
+</main>
 
 <script data-goatcounter="https://synapsis-masking.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<footer class="ds-footer">
+        <div class="ds-container">
+            <div class="ds-footer__inner">
+                <div class="ds-footer__brand">
+                    <div class="ds-brand"><img src="logo-mark.svg" alt="" class="ds-brand__logo">SYNAPSIS</div>
+                    <p>Masking tools, training and infrastructure for audiovisual research data. Funded by <a href="https://www.nwo.nl/en/projects/zazlb40252">NWO</a> through <a href="https://tdcc.nl/tdcc-ssh-challenge-projects/synapsis/">TDCC-SSH</a> (ICT.001.TDCC.013).</p>
+                </div>
+                <div>
+                    <p class="ds-footer__title">Site</p>
+                    <ul class="ds-footer__links">
+                        <li><a href="start.html">Start here</a></li>
+                        <li><a href="tools.html">Tools</a></li>
+                        <li><a href="training.html">Training</a></li>
+                        <li><a href="resources.html">Resources</a></li>
+                        <li><a href="press.html">Roadmap</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <p class="ds-footer__title">Project</p>
+                    <ul class="ds-footer__links">
+                        <li><a href="guides/index.html">Setup guides</a></li>
+                        <li><a href="terms.html">Terms of use</a></li>
+                        <li><a href="https://zenodo.org/records/16996002">Zenodo</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <p class="ds-footer__title">Code and contact</p>
+                    <ul class="ds-footer__links">
+                        <li><a href="https://github.com/MaskAnyone/MaskAnyone"><i class="fab fa-github" aria-hidden="true"></i>MaskAnyone</a></li>
+                        <li><a href="https://github.com/maskbench/maskbench"><i class="fab fa-github" aria-hidden="true"></i>MaskBench</a></li>
+                        <li><a href="mailto:contact@synapsismasking.org"><i class="fas fa-envelope" aria-hidden="true"></i>contact@synapsismasking.org</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="ds-footer__bottom">
+                &copy; 2026 SYNAPSIS Project &middot; Radboud University. Use of this site's content for AI/ML training is not permitted (text-and-data-mining rights reserved, EU Directive 2019/790 Art. 4(3)).
+            </div>
+        </div>
+    </footer>
 </body>
 </html>

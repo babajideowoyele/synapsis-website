@@ -11,45 +11,9 @@
     <script src="../../theme.js"></script>
     <script>
         tailwind.config = { theme: { extend: {
-            fontFamily: { 'sans': ['Source Sans 3', 'sans-serif'], 'mono': ['IBM Plex Mono', 'monospace'] },
-            colors: { 'carbon': {
-                'bg': 'var(--color-bg)', 'bg-hover': 'var(--color-bg-hover)',
-                'border': 'var(--color-border)', 'text': 'var(--color-text)',
-                'text-secondary': 'var(--color-text-secondary)', 'interactive': '#0f62fe',
-            }}
+            fontFamily: { 'sans': ['Source Sans 3', 'sans-serif'], 'mono': ['IBM Plex Mono', 'monospace'] }
         }}}
     </script>
-    <style>
-        body { font-family: 'Source Sans 3', sans-serif; background-color: var(--color-bg); color: var(--color-text); line-height: 1.6; }
-        .accent-bar { height: 3px; background: var(--color-accent); width: 48px; margin-bottom: 14px; }
-        .badge { display: inline-block; padding: 3px 10px; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: .04em; text-transform: uppercase; }
-        .badge-draft { background: var(--color-bg-hover); color: var(--color-text-secondary); border: 1px solid var(--color-border); }
-        .badge-deepdive { background: var(--color-bg-hover); color: var(--color-text); border: 1px solid var(--color-border); }
-        .video-placeholder { background: var(--color-bg-hover); border: 1px solid var(--color-border); aspect-ratio: 16 / 9; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 12px; color: var(--color-text-secondary); }
-        .video-placeholder i { font-size: 48px; }
-        .transcript h3 { font-size: 1.25rem; font-weight: 600; margin-top: 2.5rem; margin-bottom: 0.75rem; }
-        .transcript p { margin-bottom: 1.25rem; color: var(--color-text); }
-        .transcript p.lede { font-size: 1.1rem; }
-        .transcript strong { color: var(--color-text); font-weight: 600; }
-        .transcript blockquote { border-left: 3px solid var(--color-accent); padding-left: 1rem; margin: 1.5rem 0; color: var(--color-text-secondary); font-style: italic; }
-        .transcript code { font-family: 'IBM Plex Mono', monospace; font-size: .9em; background: var(--color-bg-hover); padding: 2px 6px; }
-        .transcript pre { font-family: 'IBM Plex Mono', monospace; font-size: .85em; background: var(--color-bg-hover); padding: 12px 16px; border-left: 3px solid var(--color-text-secondary); margin: 1rem 0; overflow-x: auto; }
-        .meta-row { font-size: 13px; color: var(--color-text-secondary); font-family: 'IBM Plex Mono', monospace; }
-        .meta-row a { color: var(--color-text); text-decoration: underline; text-underline-offset: 3px; }
-        .sidebar-section { border: 1px solid var(--color-border); padding: 18px 20px; margin-bottom: 16px; }
-        .sidebar-section h4 { font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--color-text-secondary); margin-bottom: 10px; }
-        .sidebar-section ul { list-style: none; padding: 0; margin: 0; font-size: 14px; }
-        .sidebar-section li { padding: 6px 0; border-bottom: 1px solid var(--color-border); }
-        .sidebar-section li:last-child { border-bottom: none; }
-        .sidebar-section a { color: var(--color-text); text-decoration: none; }
-        .sidebar-section a:hover { text-decoration: underline; }
-        .nav-pager { display: flex; justify-content: space-between; gap: 24px; margin-top: 4rem; padding-top: 2rem; border-top: 1px solid var(--color-border); }
-        .nav-pager a { flex: 1; padding: 18px 22px; border: 1px solid var(--color-border); text-decoration: none; color: var(--color-text); transition: all .15s; }
-        .nav-pager a:hover { border-color: var(--color-text); }
-        .nav-pager .label { font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: .04em; text-transform: uppercase; color: var(--color-text-secondary); margin-bottom: 4px; display: block; }
-        .nav-pager .title { font-weight: 600; }
-        .nav-pager .next { text-align: right; }
-    </style>
     <meta name="description" content="Deep dive: installing the SYNAPSIS masking stack — requirements, setup paths and common pitfalls.">
     <link rel="canonical" href="https://synapsismasking.org/training/tutorials/deepdive-installation.html">
     <meta property="og:type" content="website">
@@ -63,7 +27,7 @@
     <link rel="stylesheet" href="../../brand.css">
     <link rel="stylesheet" href="../../ds/ds.css">
 </head>
-<body>
+<body class="ds-page">
     <header class="ds-header">
         <div class="ds-container ds-header__inner">
             <a href="../../index.html" class="ds-brand"><img src="../../logo-mark.svg" alt="" class="ds-brand__logo">SYNAPSIS</a>
@@ -90,100 +54,101 @@
         </nav>
     </header>
 
-    <main class="container mx-auto max-w-5xl px-6 py-12">
-        <div class="meta-row mb-6"><a href="index.html">Tutorials</a> &nbsp;/&nbsp; <span>Deep dive · Installation</span></div>
-        <div class="flex items-center gap-3 mb-4">
-            <span class="badge badge-deepdive">Deep dive</span>
-            <span class="badge badge-draft">Script drafted</span>
-            <span class="meta-row"><i class="fa fa-clock mr-1"></i> ~5 min</span>
-            <span class="meta-row">Companion to <a href="02-maskanyone.html">02 · MaskAnyone</a></span>
+    <main class="ds-container py-12">
+        <div class="ds-label ds-mb-6"><a href="index.html" class="ds-link">Tutorials</a> &nbsp;/&nbsp; <span>Deep dive · Installation</span></div>
+        <div class="ds-row ds-mb-4">
+            <span class="ds-tag ds-tag--accent">Deep dive</span>
+            <span class="ds-tag">Script drafted</span>
+            <span class="ds-label"><i class="fa fa-clock"></i> ~5 min</span>
+            <span class="ds-label">Companion to <a href="02-maskanyone.html" class="ds-link">02 · MaskAnyone</a></span>
         </div>
-        <span class="accent-bar"></span>
-        <h1 class="text-4xl font-semibold mb-4 leading-tight">Installation &amp; setup</h1>
-        <p class="text-lg text-carbon-text-secondary max-w-3xl">
+        <h1 class="ds-h1 ds-mb-4">Installation &amp; setup</h1>
+        <p class="ds-lead">
             Docker, GPU support, starting the MaskAnyone stack, and recognising a healthy install.
         </p>
 
         <div class="grid md:grid-cols-3 gap-12 mt-12">
-            <article class="md:col-span-2 transcript">
-                <h2 class="text-2xl font-semibold mb-2">Goal</h2>
-                <p class="lede">After this tutorial, you can install Docker, start the MaskAnyone stack, and reach the web interface on your own machine. You know how to recognise a successful install and where to look when things break.</p>
+            <article class="md:col-span-2 min-w-0">
+                <h2 class="ds-h2 ds-mb-2">Goal</h2>
+                <p class="ds-lead">After this tutorial, you can install Docker, start the MaskAnyone stack, and reach the web interface on your own machine. You know how to recognise a successful install and where to look when things break.</p>
 
-                <h2 class="text-2xl font-semibold mt-12 mb-2">Transcript</h2>
-                <p>Let's get MaskAnyone running on your own machine.</p>
+                <h2 class="ds-h2 ds-mt-6 ds-mb-4">Transcript</h2>
+                <div class="ds-prose">
+                    <p>Let's get MaskAnyone running on your own machine.</p>
 
-                <h3>Check your hardware</h3>
-                <p>Two checkpoints before you start. <strong>Minimum</strong>: 16 GB RAM, modern multi-core CPU, 50 GB free disk. <strong>Recommended for serious work</strong>: 32 GB RAM, an NVIDIA GPU with 8 GB or more of VRAM, an SSD. CPU-only works — it's just slow.</p>
-                <p>No GPU? MaskAnyone still runs with <code>docker-compose-local.yml</code>, just more slowly and without SAM2 and OpenPose. For sensitive recordings, use hardware your ethics approval covers, such as your university's GPU server, or try Masking Lite in the browser.</p>
+                    <h3>Check your hardware</h3>
+                    <p>Two checkpoints before you start. <strong>Minimum</strong>: 16 GB RAM, modern multi-core CPU, 50 GB free disk. <strong>Recommended for serious work</strong>: 32 GB RAM, an NVIDIA GPU with 8 GB or more of VRAM, an SSD. CPU-only works — it's just slow.</p>
+                    <p>No GPU? MaskAnyone still runs with <code>docker-compose-local.yml</code>, just more slowly and without SAM2 and OpenPose. For sensitive recordings, use hardware your ethics approval covers, such as your university's GPU server, or try Masking Lite in the browser.</p>
 
-                <h3>Install Docker</h3>
-                <p>Step one — install Docker Desktop. Go to <code>docker.com/products/docker-desktop</code>, download for your operating system, run the installer.</p>
-                <p>On Windows, enable WSL 2 when prompted, then restart. On Mac, drag Docker into Applications and grant the permissions it asks for. On Linux, install via your package manager.</p>
-                <p>Verify with the version check and a test container:</p>
-                <pre tabindex="0">docker --version
+                    <h3>Install Docker</h3>
+                    <p>Step one — install Docker Desktop. Go to <code>docker.com/products/docker-desktop</code>, download for your operating system, run the installer.</p>
+                    <p>On Windows, enable WSL 2 when prompted, then restart. On Mac, drag Docker into Applications and grant the permissions it asks for. On Linux, install via your package manager.</p>
+                    <p>Verify with the version check and a test container:</p>
+                    <pre class="ds-pre" tabindex="0">docker --version
 docker run hello-world</pre>
-                <p>If you see "Hello from Docker", you're done with step one.</p>
+                    <p>If you see "Hello from Docker", you're done with step one.</p>
 
-                <h3>GPU support — optional</h3>
-                <p>If you don't have an NVIDIA GPU, skip this section. Everyone else, this is where you wire your GPU into Docker.</p>
-                <p>On Linux, four commands install the NVIDIA Container Toolkit and configure Docker to use it. On Windows with WSL 2, GPU access is automatic if your NVIDIA drivers are current.</p>
-                <pre tabindex="0">docker run --rm --gpus all nvidia/cuda:12.4.1-base-ubuntu22.04 nvidia-smi</pre>
-                <p>If that command returns a GPU table, you're set.</p>
+                    <h3>GPU support — optional</h3>
+                    <p>If you don't have an NVIDIA GPU, skip this section. Everyone else, this is where you wire your GPU into Docker.</p>
+                    <p>On Linux, four commands install the NVIDIA Container Toolkit and configure Docker to use it. On Windows with WSL 2, GPU access is automatic if your NVIDIA drivers are current.</p>
+                    <pre class="ds-pre" tabindex="0">docker run --rm --gpus all nvidia/cuda:12.4.1-base-ubuntu22.04 nvidia-smi</pre>
+                    <p>If that command returns a GPU table, you're set.</p>
 
-                <h3>Start MaskAnyone</h3>
-                <p>Step two — get the infrastructure repo and set a database password. Copy the example settings file, open <code>.env</code> and replace the password placeholder with your own.</p>
-                <pre tabindex="0">git clone https://github.com/MaskAnyone/MaskAnyoneProdInfrastructure.git maskanyone
+                    <h3>Start MaskAnyone</h3>
+                    <p>Step two — get the infrastructure repo and set a database password. Copy the example settings file, open <code>.env</code> and replace the password placeholder with your own.</p>
+                    <pre class="ds-pre" tabindex="0">git clone https://github.com/MaskAnyone/MaskAnyoneProdInfrastructure.git maskanyone
 cd maskanyone
 cp .env.dist .env</pre>
-                <p>Step three — pull the images, start the database, wait about ten seconds, then start everything else. Use <code>docker-compose-local.yml</code> without a GPU, or <code>docker-compose-local-gpu.yml</code> with one (that version adds SAM2 and OpenPose).</p>
-                <pre tabindex="0">docker compose -f docker-compose-local.yml pull
+                    <p>Step three — pull the images, start the database, wait about ten seconds, then start everything else. Use <code>docker-compose-local.yml</code> without a GPU, or <code>docker-compose-local-gpu.yml</code> with one (that version adds SAM2 and OpenPose).</p>
+                    <pre class="ds-pre" tabindex="0">docker compose -f docker-compose-local.yml pull
 docker compose -f docker-compose-local.yml up -d postgres
 docker compose -f docker-compose-local.yml up -d</pre>
-                <p><strong>Heads-up</strong>: the first pull downloads several gigabytes of images and models (the setup guide recommends 50 GB of free disk). Depending on your internet this can take a while. After this, future starts are quick.</p>
-                <p>Once it's done, <code>docker compose -f docker-compose-local.yml ps</code> should show the containers up: proxy, frontend, postgres, backend and the workers (plus SAM2 and OpenPose in the GPU version). If any say "restarting" or "exited", you have a problem — see the <a href="deepdive-troubleshooting.html">troubleshooting deep-dive</a>.</p>
+                    <p><strong>Heads-up</strong>: the first pull downloads several gigabytes of images and models (the setup guide recommends 50 GB of free disk). Depending on your internet this can take a while. After this, future starts are quick.</p>
+                    <p>Once it's done, <code>docker compose -f docker-compose-local.yml ps</code> should show the containers up: proxy, frontend, postgres, backend and the workers (plus SAM2 and OpenPose in the GPU version). If any say "restarting" or "exited", you have a problem — see the <a href="deepdive-troubleshooting.html">troubleshooting deep-dive</a>.</p>
 
-                <h3>Open the interface</h3>
-                <p>Open <code>https://localhost</code> in your browser. You should see the MaskAnyone dashboard, with the upload area and the list of your videos. Your browser may warn about the certificate on first visit; that is expected for a local install. <strong>You're done.</strong></p>
+                    <h3>Open the interface</h3>
+                    <p>Open <code>https://localhost</code> in your browser. You should see the MaskAnyone dashboard, with the upload area and the list of your videos. Your browser may warn about the certificate on first visit; that is expected for a local install. <strong>You're done.</strong></p>
 
-                <h3>Recap</h3>
-                <p>Three things to remember. <strong>One</strong>: Docker is the foundation — install it first, run hello-world, prove it works. <strong>Two</strong>: <code>docker compose -f docker-compose-local.yml up -d</code> from the MaskAnyone infrastructure repo brings the whole stack up. <strong>Three</strong>: first run is slow, every run after is fast.</p>
-                <blockquote>If anything failed — port collision, memory error, GPU not detected — the <a href="deepdive-troubleshooting.html">troubleshooting deep-dive</a> walks through every common installation problem we've seen.</blockquote>
+                    <h3>Recap</h3>
+                    <p>Three things to remember. <strong>One</strong>: Docker is the foundation — install it first, run hello-world, prove it works. <strong>Two</strong>: <code>docker compose -f docker-compose-local.yml up -d</code> from the MaskAnyone infrastructure repo brings the whole stack up. <strong>Three</strong>: first run is slow, every run after is fast.</p>
+                    <blockquote>If anything failed — port collision, memory error, GPU not detected — the <a href="deepdive-troubleshooting.html">troubleshooting deep-dive</a> walks through every common installation problem we've seen.</blockquote>
+                </div>
             </article>
 
             <aside>
-                <div class="sidebar-section">
-                    <h4>Details</h4>
-                    <ul>
-                        <li><span class="meta-row">Duration target</span><br>~5 min</li>
-                        <li><span class="meta-row">Audience</span><br>Basic command-line comfort</li>
-                        <li><span class="meta-row">Prereqs</span><br><a href="01-what-is-masking.html">01 · Concepts</a></li>
+                <div class="ds-mb-6">
+                    <h4 class="ds-label ds-mb-2">Details</h4>
+                    <ul class="ds-spec">
+                        <li class="ds-spec__row"><span class="ds-spec__key">Duration target</span>~5 min</li>
+                        <li class="ds-spec__row"><span class="ds-spec__key">Audience</span>Basic command-line comfort</li>
+                        <li class="ds-spec__row"><span class="ds-spec__key">Prereqs</span><a href="01-what-is-masking.html">01 · Concepts</a></li>
                     </ul>
                 </div>
-                <div class="sidebar-section">
-                    <h4>Companion to</h4>
-                    <ul>
-                        <li><a href="02-maskanyone.html">→ 02 · MaskAnyone</a></li>
+                <div class="ds-mb-6">
+                    <h4 class="ds-label ds-mb-2">Companion to</h4>
+                    <ul class="ds-spec">
+                        <li class="ds-spec__row"><a href="02-maskanyone.html">→ 02 · MaskAnyone</a></li>
                     </ul>
                 </div>
-                <div class="sidebar-section">
-                    <h4>Related deep dives</h4>
-                    <ul>
-                        <li><a href="deepdive-first-masking-job.html">→ Your first masking job</a></li>
-                        <li><a href="deepdive-troubleshooting.html">→ When something goes wrong</a></li>
+                <div class="ds-mb-6">
+                    <h4 class="ds-label ds-mb-2">Related deep dives</h4>
+                    <ul class="ds-spec">
+                        <li class="ds-spec__row"><a href="deepdive-first-masking-job.html">→ Your first masking job</a></li>
+                        <li class="ds-spec__row"><a href="deepdive-troubleshooting.html">→ When something goes wrong</a></li>
                     </ul>
                 </div>
-                <div class="sidebar-section">
-                    <h4>Source</h4>
-                    <ul>
-                        <li><a href="https://github.com/MaskAnyone/MaskAnyoneProdInfrastructure" target="_blank" rel="noopener"><i class="fab fa-github mr-2"></i>MaskAnyone production setup guide</a></li>
+                <div class="ds-mb-6">
+                    <h4 class="ds-label ds-mb-2">Source</h4>
+                    <ul class="ds-spec">
+                        <li class="ds-spec__row"><a href="https://github.com/MaskAnyone/MaskAnyoneProdInfrastructure" target="_blank" rel="noopener"><i class="fab fa-github mr-2"></i>MaskAnyone production setup guide</a></li>
                     </ul>
                 </div>
             </aside>
         </div>
 
-        <nav class="nav-pager">
-            <a href="02-maskanyone.html"><span class="label">↑ Pipeline page</span><span class="title">02 · MaskAnyone</span></a>
-            <a href="deepdive-first-masking-job.html" class="next"><span class="label">Next deep dive →</span><span class="title">Your first masking job</span></a>
+        <nav class="ds-part ds-grid ds-grid--2">
+            <a href="02-maskanyone.html" class="ds-card ds-card--compact ds-card--link"><span class="ds-label">↑ Pipeline page</span><span class="ds-card__title">02 · MaskAnyone</span></a>
+            <a href="deepdive-first-masking-job.html" class="ds-card ds-card--compact ds-card--link items-end text-right"><span class="ds-label">Next deep dive →</span><span class="ds-card__title">Your first masking job</span></a>
         </nav>
     </main>
 <script data-goatcounter="https://synapsis-masking.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
@@ -192,7 +157,7 @@ docker compose -f docker-compose-local.yml up -d</pre>
             <div class="ds-footer__inner">
                 <div class="ds-footer__brand">
                     <div class="ds-brand"><img src="../../logo-mark.svg" alt="" class="ds-brand__logo">SYNAPSIS</div>
-                    <p>Masking tools, training and infrastructure for audiovisual research data. Funded by <a href="https://www.nwo.nl/en/projects/zazlb40252">NWO</a> through <a href="https://tdcc.nl/tdcc-ssh-challenge-projects/synapsis/">TDCC-SSH</a>.</p>
+                    <p>Masking tools, training and infrastructure for audiovisual research data. Funded by <a href="https://www.nwo.nl/en/projects/zazlb40252">NWO</a> through <a href="https://tdcc.nl/tdcc-ssh-challenge-projects/synapsis/">TDCC-SSH</a> (ICT.001.TDCC.013).</p>
                 </div>
                 <div>
                     <p class="ds-footer__title">Site</p>
@@ -207,7 +172,6 @@ docker compose -f docker-compose-local.yml up -d</pre>
                 <div>
                     <p class="ds-footer__title">Project</p>
                     <ul class="ds-footer__links">
-                        <li><a href="../../network.html">Network</a></li>
                         <li><a href="../../guides/index.html">Setup guides</a></li>
                         <li><a href="../../terms.html">Terms of use</a></li>
                         <li><a href="https://zenodo.org/records/16996002">Zenodo</a></li>

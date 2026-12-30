@@ -3,192 +3,201 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
 <title>RU — Reflexive Utility · SYNAPSIS Utility Triad</title>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400..800&family=Source+Sans+3:ital,wght@0,300..700;1,300..700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="theme.css">
+<script src="theme.js"></script>
 <style>
-:root{
-  --cds-background:#ffffff;--cds-layer-01:#f4f4f4;--cds-border-subtle:#e0e0e0;
-  --cds-text-primary:#161616;--cds-text-secondary:#525252;--cds-text-placeholder:#a8a8a8;
-  --cds-shell-bg:#161616;--cds-shell-text:#c6c6c6;--cds-footer-bg:#262626;
-  --ru-core:#009d9a;--ru-dark:#005d5d;--ru-light:#9ef0f0;--ru-subtle:#d9fbfb;
-}
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
-body{font-family:'Source Sans 3',sans-serif;background:var(--cds-background);color:var(--cds-text-primary);font-size:14px;line-height:1.5;}
-.cds-header{background:var(--cds-shell-bg);height:48px;display:flex;align-items:center;padding:0 16px;position:sticky;top:0;z-index:200;border-bottom:1px solid #393939;}
-.cds-header-name{font-size:14px;font-weight:600;color:#fff;text-decoration:none;padding:0 16px;}
-.cds-header-name span{font-weight:300;color:var(--cds-shell-text);padding-left:4px;}
-.cds-breadcrumb{display:flex;align-items:center;gap:8px;margin-left:auto;padding-right:16px;}
-.cds-breadcrumb a{font-size:12px;font-family:'IBM Plex Mono',monospace;color:var(--cds-shell-text);text-decoration:none;letter-spacing:0.04em;}
-.cds-breadcrumb a:hover{color:#fff;}.cds-breadcrumb span{color:#525252;font-size:12px;}
-.hero{background:var(--ru-dark);color:#fff;padding:72px 0 56px;}
-.page-inner{max-width:1200px;margin:0 auto;padding:0 24px;}
-.hero-eyebrow{font-size:11px;font-family:'IBM Plex Mono',monospace;letter-spacing:0.14em;text-transform:uppercase;color:#3ddbd9;margin-bottom:16px;}
-.hero-picto{margin-bottom:24px;}
-.hero h1{font-size:clamp(32px,5vw,52px);font-weight:300;line-height:1.1;letter-spacing:-0.01em;margin-bottom:16px;}
-.hero h1 strong{font-weight:600;}
-.hero-def{font-size:16px;color:#c6c6c6;max-width:600px;line-height:1.65;margin-bottom:32px;}
-.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(61,219,217,0.12);border:1px solid rgba(61,219,217,0.3);padding:8px 16px;font-size:13px;color:#3ddbd9;font-family:'IBM Plex Mono',monospace;letter-spacing:0.04em;}
-section.page-section{padding:56px 0;}
-.section-label{font-size:11px;font-family:'IBM Plex Mono',monospace;letter-spacing:0.14em;text-transform:uppercase;color:var(--cds-text-placeholder);margin-bottom:20px;padding-bottom:12px;border-bottom:1px solid var(--cds-border-subtle);}
-.two-col{display:grid;grid-template-columns:1fr 1fr;gap:48px;}
-@media(max-width:800px){.two-col{grid-template-columns:1fr;}}
-.three-col{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--cds-border-subtle);border:1px solid var(--cds-border-subtle);}
-@media(max-width:700px){.three-col{grid-template-columns:1fr;}}
-.content-tile{background:var(--cds-background);padding:28px 24px;}
-.content-tile h3{font-size:16px;font-weight:500;margin-bottom:10px;}
-.content-tile p{font-size:13px;color:var(--cds-text-secondary);line-height:1.7;}
-.ru-tag{display:inline-flex;font-size:11px;font-family:'IBM Plex Mono',monospace;letter-spacing:0.04em;padding:3px 8px;background:var(--ru-light);color:var(--ru-dark);margin:3px 3px 0 0;}
-.maskbench-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--cds-border-subtle);border:1px solid var(--cds-border-subtle);margin-top:24px;}
-@media(max-width:700px){.maskbench-grid{grid-template-columns:1fr 1fr;}}
-.mb-cell{background:var(--cds-background);padding:20px 16px;}
-.mb-cell .pct{font-size:28px;font-weight:300;color:var(--ru-core);font-family:'IBM Plex Mono',monospace;line-height:1;}
-.mb-cell .mb-label{font-size:11px;color:var(--cds-text-secondary);margin-top:4px;line-height:1.4;}
-.mb-cell.high .pct{color:var(--ru-core);}
-.mb-cell.med .pct{color:#f1c21b;}
-.mb-cell.low .pct{color:#da1e28;}
-.workflow-steps{display:flex;flex-direction:column;gap:0;border:1px solid var(--cds-border-subtle);}
-.workflow-step{display:grid;grid-template-columns:48px 1fr;gap:0;border-bottom:1px solid var(--cds-border-subtle);}
-.workflow-step:last-child{border-bottom:none;}
-.step-num{background:var(--ru-core);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-family:'IBM Plex Mono',monospace;font-weight:500;}
-.step-body{padding:16px 20px;background:var(--cds-background);}
-.step-body h4{font-size:13px;font-weight:600;margin-bottom:4px;}
-.step-body p{font-size:12px;color:var(--cds-text-secondary);line-height:1.6;}
-.nav-strip{background:var(--cds-layer-01);border-top:1px solid var(--cds-border-subtle);border-bottom:1px solid var(--cds-border-subtle);padding:20px 0;}
-.nav-strip-inner{max-width:1200px;margin:0 auto;padding:0 24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;}
-.nav-strip a{font-size:13px;color:var(--cds-text-secondary);text-decoration:none;display:flex;align-items:center;gap:6px;}
-.nav-strip a:hover{color:var(--cds-text-primary);}
-.theory-block{background:var(--cds-shell-bg);color:#fff;padding:48px 0;}
-.theory-block p{font-size:14px;color:#c6c6c6;line-height:1.75;margin-bottom:12px;}
-.theory-block strong{color:#fff;}
-footer{background:var(--cds-footer-bg);color:var(--cds-shell-text);font-size:12px;padding:20px 24px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;}
-footer a{color:#78a9ff;text-decoration:none;}
+/* Utility colour (RU = teal); used by the pictogram tile */
+:root{--ru-core:#009d9a;--ru-dark:#005d5d;--ru-light:#9ef0f0;}
+.utility-nav a{text-decoration:none;}
+/* DS-CANDIDATE: picto tile (large pictogram on a coloured square) */
+.utility-picto{width:96px;height:96px;border-radius:var(--ds-radius);background:var(--ru-dark);display:flex;align-items:center;justify-content:center;}
+/* DS-CANDIDATE: stat figure (big number with a quality colour) */
+.mb-pct{font-family:var(--ds-font-mono);font-size:var(--ds-text-2xl);line-height:1;}
+.mb-pct.high{color:var(--ds-teal);}
+.mb-pct.med{color:var(--ds-warning);}
+.mb-pct.low{color:var(--ds-error);}
+/* DS-CANDIDATE: pager (previous / next links in a strip) */
+.utility-pager{justify-content:space-between;padding-top:var(--ds-space-4);padding-bottom:var(--ds-space-4);}
 </style>
     <meta name="description" content="Reflexive Utility (RU): what a masking strategy costs a specific analysis pipeline — one vertex of the SYNAPSIS Utility Triad.">
-    <link rel="canonical" href="https://synapsismasking.org/utility-ru.html">
-    <meta property="og:type" content="website">
-    <meta property="og:site_name" content="SYNAPSIS">
-    <meta property="og:title" content="RU — Reflexive Utility · SYNAPSIS Utility Triad">
-    <meta property="og:description" content="Reflexive Utility (RU): what a masking strategy costs a specific analysis pipeline — one vertex of the SYNAPSIS Utility Triad.">
-    <meta property="og:url" content="https://synapsismasking.org/utility-ru.html">
-    <meta property="og:image" content="https://synapsismasking.org/og-image.png">
-    <meta name="twitter:card" content="summary_large_image">
     <meta name="tdm-reservation" content="1">
     <link rel="stylesheet" href="brand.css">
+    <link rel="stylesheet" href="ds/ds.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
 </head>
-<body>
-<header class="cds-header">
-  <a class="cds-header-name" href="utility-triad.html">SYNAPSIS <span>/ Utility Triad</span></a>
-  <div class="cds-breadcrumb">
-    <a href="utility-triad.html">Triad</a>
-    <span>/</span>
-    <a href="utility-au.html">AU</a>
-    <span>/</span>
-    <a href="utility-ru.html" style="color:#3ddbd9;">RU — Reflexive Utility</a>
-    <span>·</span>
-    <a href="utility-gu.html">GU</a>
-  </div>
-</header>
-
-<section class="hero">
-  <div class="page-inner">
-    <p class="hero-eyebrow">Utility Triad · Vertex 2 of 3 · Bottom-left</p>
-    <div class="hero-picto">
-      <svg width="80" height="80" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M16 2L3 7.5V16c0 8 5.5 14.5 13 16 7.5-1.5 13-8 13-16V7.5L16 2Z" fill="#009d9a" opacity="0.18"/>
-        <path d="M16 2L3 7.5V16c0 8 5.5 14.5 13 16 7.5-1.5 13-8 13-16V7.5L16 2Z" stroke="#3ddbd9" stroke-width="1.5" stroke-linejoin="round"/>
-        <line x1="9" y1="14" x2="23" y2="14" stroke="#3ddbd9" stroke-width="1.5" stroke-linecap="round"/>
-        <line x1="9" y1="18" x2="21" y2="18" stroke="#3ddbd9" stroke-width="1.5" stroke-linecap="round"/>
-        <line x1="9" y1="22" x2="17" y2="22" stroke="#3ddbd9" stroke-width="1.5" stroke-linecap="round"/>
-        <rect x="13" y="7" width="6" height="5" rx="1" stroke="#3ddbd9" stroke-width="1.25"/>
-        <path d="M15 8.5C15 7.5 17 7.5 17 8.5" stroke="#3ddbd9" stroke-width="1.25" fill="none"/>
-      </svg>
-    </div>
-    <h1><strong>RU</strong> — Reflexive Utility</h1>
-    <p class="hero-def">Privacy and de-identification made accessible to SSH early career researchers: the ability to judge what each masking choice costs in analytic quality, so researchers can weigh privacy against analysis.</p>
-    <div class="hero-badge">Enabling condition · bottom-left vertex</div>
-  </div>
-</section>
-
-<section class="page-section">
-  <div class="page-inner">
-    <p class="section-label"><i class="fas fa-vial" style="margin-right:8px" aria-hidden="true"></i>MaskBench — measuring reflexive utility</p>
-    <div class="two-col">
-      <div>
-        <h2 style="font-size:24px;font-weight:300;margin-bottom:16px;"><i class="fas fa-scale-balanced" style="margin-right:8px" aria-hidden="true"></i>Measuring the <strong style="font-weight:600;">cost of masking</strong></h2>
-        <p style="font-size:14px;color:var(--cds-text-secondary);line-height:1.75;margin-bottom:14px;">RU asks <em>what a given masking strategy costs a given analysis pipeline</em>. MaskBench measures this.</p>
-        <p style="font-size:14px;color:var(--cds-text-secondary);line-height:1.75;margin-bottom:14px;">With high RU, a researcher can say, for example: "face-blur preserves 91% of MediaPipe pose quality but only 78% of ViTPose quality on this corpus", and choose a masking strategy that suits her estimator as well as her institution's IRB template.</p>
-        <p style="font-size:14px;color:var(--cds-text-secondary);line-height:1.75;">This helps <strong>SSH early career researchers</strong> who cannot assess masking costs themselves. Without that, they tend to over-protect (no data sharing at all) or under-protect (minimal masking without knowing the re-identification risk).</p>
-      </div>
-      <div>
-        <p style="font-size:12px;font-family:'IBM Plex Mono',monospace;color:var(--cds-text-placeholder);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:8px;"><i class="fas fa-chart-simple" style="margin-right:6px" aria-hidden="true"></i>MaskBench · Pose quality preserved by masking strategy</p>
-        <div class="maskbench-grid">
-          <div class="mb-cell high"><div class="pct">88–95%</div><div class="mb-label">Face + body blur · MediaPipe</div></div>
-          <div class="mb-cell high"><div class="pct">91%</div><div class="mb-label">Face blur only · OpenPose</div></div>
-          <div class="mb-cell med"><div class="pct">72%</div><div class="mb-label">Pixelation · ViTPose</div></div>
-          <div class="mb-cell low"><div class="pct">58%</div><div class="mb-label">Solid fill · ViTPose</div></div>
+<body class="ds-page">
+<header class="ds-header">
+        <div class="ds-container ds-header__inner">
+            <a href="index.html" class="ds-brand"><img src="logo-mark.svg" alt="" class="ds-brand__logo">SYNAPSIS</a>
+            <nav class="ds-nav" aria-label="Main">
+                <a href="index.html" class="ds-nav__link">Home</a>
+                <a href="start.html" class="ds-nav__link">Start here</a>
+                <a href="tools.html" class="ds-nav__link">Tools</a>
+                <a href="training.html" class="ds-nav__link">Training</a>
+                <a href="resources.html" class="ds-nav__link">Resources</a>
+                <a href="press.html" class="ds-nav__link">Roadmap</a>
+            </nav>
+            <div class="ds-header__actions">
+                <button type="button" onclick="toggleTheme()" class="ds-icon-btn theme-toggle" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="fas fa-moon"></i><i class="fas fa-sun"></i></button>
+                <button type="button" onclick="toggleMobileMenu()" class="ds-icon-btn ds-menu-btn" aria-label="Open menu" aria-controls="mobile-menu"><i class="fas fa-bars"></i></button>
+            </div>
         </div>
-        <p style="font-size:11px;color:var(--cds-text-placeholder);margin-top:10px;font-family:'IBM Plex Mono',monospace;">Illustrative MaskBench results — full benchmark in MaskingOPS (paper in preparation)</p>
+        <nav id="mobile-menu" class="ds-mobile-menu hidden" aria-label="Main (mobile)">
+            <a href="index.html">Home</a>
+            <a href="start.html">Start here</a>
+            <a href="tools.html">Tools</a>
+            <a href="training.html">Training</a>
+            <a href="resources.html">Resources</a>
+            <a href="press.html">Roadmap</a>
+        </nav>
+    </header>
+
+<main>
+<section class="ds-section">
+  <div class="ds-container">
+    <nav class="ds-row ds-mb-6" aria-label="Utility Triad">
+      <a class="ds-tag" href="utility-triad.html">Triad</a>
+      <a class="ds-tag ds-tag--accent" href="utility-au.html">AU</a>
+      <a class="ds-tag ds-tag--dark" href="utility-ru.html" aria-current="page">RU</a>
+      <a class="ds-tag ds-tag--purple" href="utility-gu.html">GU</a>
+    </nav>
+    <div class="ds-stack">
+      <p class="ds-label">Utility Triad · Vertex 2 of 3 · Bottom-left</p>
+      <div class="utility-picto">
+        <svg width="80" height="80" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M16 2L3 7.5V16c0 8 5.5 14.5 13 16 7.5-1.5 13-8 13-16V7.5L16 2Z" fill="#009d9a" opacity="0.18"/>
+          <path d="M16 2L3 7.5V16c0 8 5.5 14.5 13 16 7.5-1.5 13-8 13-16V7.5L16 2Z" stroke="#3ddbd9" stroke-width="1.5" stroke-linejoin="round"/>
+          <line x1="9" y1="14" x2="23" y2="14" stroke="#3ddbd9" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="9" y1="18" x2="21" y2="18" stroke="#3ddbd9" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="9" y1="22" x2="17" y2="22" stroke="#3ddbd9" stroke-width="1.5" stroke-linecap="round"/>
+          <rect x="13" y="7" width="6" height="5" rx="1" stroke="#3ddbd9" stroke-width="1.25"/>
+          <path d="M15 8.5C15 7.5 17 7.5 17 8.5" stroke="#3ddbd9" stroke-width="1.25" fill="none"/>
+        </svg>
+      </div>
+      <h1 class="ds-h1"><strong>RU</strong> — Reflexive Utility</h1>
+      <p class="ds-lead">Privacy and de-identification made accessible to SSH early career researchers: the ability to judge what each masking choice costs in analytic quality, so researchers can weigh privacy against analysis.</p>
+      <div class="ds-row"><span class="ds-tag ds-tag--teal">Enabling condition · bottom-left vertex</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="ds-section ds-section--tint">
+  <div class="ds-container">
+    <div class="ds-section__head"><p class="ds-label"><i class="fas fa-vial" aria-hidden="true"></i>MaskBench — measuring reflexive utility</p></div>
+    <div class="ds-grid ds-grid--2 ds-grid--top">
+      <div class="ds-stack">
+        <h2 class="ds-h2"><i class="fas fa-scale-balanced" style="margin-right:8px" aria-hidden="true"></i>Measuring the <strong>cost of masking</strong></h2>
+        <p class="ds-muted">RU asks <em>what a given masking strategy costs a given analysis pipeline</em>. MaskBench measures this.</p>
+        <p class="ds-muted">With high RU, a researcher can say, for example: "face-blur preserves 91% of MediaPipe pose quality but only 78% of ViTPose quality on this corpus", and choose a masking strategy that suits her estimator as well as her institution's IRB template.</p>
+        <p class="ds-muted">This helps <strong class="ds-strong">SSH early career researchers</strong> who cannot assess masking costs themselves. Without that, they tend to over-protect (no data sharing at all) or under-protect (minimal masking without knowing the re-identification risk).</p>
+      </div>
+      <div class="ds-stack">
+        <p class="ds-label"><i class="fas fa-chart-simple" aria-hidden="true"></i>MaskBench · Pose quality preserved by masking strategy</p>
+        <div class="ds-grid ds-grid--2">
+          <div class="ds-card ds-card--compact"><div class="mb-pct high">88–95%</div><div class="ds-card__text">Face + body blur · MediaPipe</div></div>
+          <div class="ds-card ds-card--compact"><div class="mb-pct high">91%</div><div class="ds-card__text">Face blur only · OpenPose</div></div>
+          <div class="ds-card ds-card--compact"><div class="mb-pct med">72%</div><div class="ds-card__text">Pixelation · ViTPose</div></div>
+          <div class="ds-card ds-card--compact"><div class="mb-pct low">58%</div><div class="ds-card__text">Solid fill · ViTPose</div></div>
+        </div>
+        <p class="ds-small ds-muted">Illustrative MaskBench results — full benchmark in MaskingOPS (paper in preparation)</p>
       </div>
     </div>
   </div>
 </section>
 
-<section class="page-section" style="background:var(--cds-layer-01);padding:56px 0;">
-  <div class="page-inner">
-    <p class="section-label"><i class="fas fa-list-check" style="margin-right:8px" aria-hidden="true"></i>RU workflow for SSH early career researchers</p>
-    <div class="workflow-steps">
-      <div class="workflow-step"><div class="step-num">1</div><div class="step-body"><h4><i class="fas fa-magnifying-glass" style="margin-right:6px" aria-hidden="true"></i>Assess your data</h4><p>List your modalities (face, body, audio, transcript) and what your IRB or GDPR obligations require. SMASH's Ingest module creates a provenance record at import.</p></div></div>
-      <div class="workflow-step"><div class="step-num">2</div><div class="step-body"><h4><i class="fas fa-vial" style="margin-right:6px" aria-hidden="true"></i>Run MaskBench on a sample</h4><p>Run MaskBench on a representative 10-minute sample to get analytic utility scores for each masking strategy × extractor. Takes ~15 minutes on CPU.</p></div></div>
-      <div class="workflow-step"><div class="step-num">3</div><div class="step-body"><h4><i class="fas fa-sliders" style="margin-right:6px" aria-hidden="true"></i>Choose your masking strategy</h4><p>Pick the strategy that keeps enough AU for your research question and meets your institution's minimum requirement. SMASH records the choice as a typed event.</p></div></div>
-      <div class="workflow-step"><div class="step-num">4</div><div class="step-body"><h4><i class="fas fa-mask" style="margin-right:6px" aria-hidden="true"></i>Apply masking with provenance</h4><p>SMASH runs the masking and logs each operation (frame, algorithm, confidence threshold). You can submit this log to your IRB.</p></div></div>
-      <div class="workflow-step"><div class="step-num">5</div><div class="step-body"><h4><i class="fas fa-box-archive" style="margin-right:6px" aria-hidden="true"></i>Archive and deposit</h4><p>The masked corpus and event log form a FAIR deposit package that DANS / SURF / OSF accept. Future users can see what was applied.</p></div></div>
+<section class="ds-section">
+  <div class="ds-container">
+    <div class="ds-section__head"><p class="ds-label"><i class="fas fa-list-check" aria-hidden="true"></i>RU workflow for SSH early career researchers</p></div>
+    <ol class="ds-steps">
+      <li><h3 class="ds-h3"><i class="fas fa-magnifying-glass" style="margin-right:6px" aria-hidden="true"></i>Assess your data</h3><p class="ds-muted ds-small">List your modalities (face, body, audio, transcript) and what your IRB or GDPR obligations require. SMASH's Ingest module creates a provenance record at import.</p></li>
+      <li><h3 class="ds-h3"><i class="fas fa-vial" style="margin-right:6px" aria-hidden="true"></i>Run MaskBench on a sample</h3><p class="ds-muted ds-small">Run MaskBench on a representative 10-minute sample to get analytic utility scores for each masking strategy × extractor. Takes ~15 minutes on CPU.</p></li>
+      <li><h3 class="ds-h3"><i class="fas fa-sliders" style="margin-right:6px" aria-hidden="true"></i>Choose your masking strategy</h3><p class="ds-muted ds-small">Pick the strategy that keeps enough AU for your research question and meets your institution's minimum requirement. SMASH records the choice as a typed event.</p></li>
+      <li><h3 class="ds-h3"><i class="fas fa-mask" style="margin-right:6px" aria-hidden="true"></i>Apply masking with provenance</h3><p class="ds-muted ds-small">SMASH runs the masking and logs each operation (frame, algorithm, confidence threshold). You can submit this log to your IRB.</p></li>
+      <li><h3 class="ds-h3"><i class="fas fa-box-archive" style="margin-right:6px" aria-hidden="true"></i>Archive and deposit</h3><p class="ds-muted ds-small">The masked corpus and event log form a FAIR deposit package that DANS / SURF / OSF accept. Future users can see what was applied.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="ds-section ds-section--tint">
+  <div class="ds-container">
+    <div class="ds-section__head"><p class="ds-label"><i class="fas fa-unlock" aria-hidden="true"></i>What RU makes possible</p></div>
+    <div class="ds-grid ds-grid--3">
+      <div class="ds-card">
+        <h3 class="ds-card__title"><i class="fas fa-share-nodes" aria-hidden="true"></i>Corpus sharing across institutions</h3>
+        <p class="ds-card__text">The provenance chain in the event log gives receiving institutions what they need to assess the dataset for their own IRB, which makes the corpus easier to share, re-use and cite.</p>
+        <div class="ds-row ds-mt-2"><span class="ds-tag ds-tag--teal">FAIR</span><span class="ds-tag ds-tag--teal">DANS</span><span class="ds-tag ds-tag--teal">provenance chain</span></div>
+      </div>
+      <div class="ds-card">
+        <h3 class="ds-card__title"><i class="fas fa-diagram-project" aria-hidden="true"></i>Masking-aware analysis pipelines</h3>
+        <p class="ds-card__text">Masking events and extraction events share one log, so analysis can be filtered by masking type. Comparing gesture detection in masked and unmasked recordings is a standard query.</p>
+        <div class="ds-row ds-mt-2"><span class="ds-tag ds-tag--teal">conditional analysis</span><span class="ds-tag ds-tag--teal">event log query</span></div>
+      </div>
+      <div class="ds-card">
+        <h3 class="ds-card__title"><i class="fas fa-file-shield" aria-hidden="true"></i>Ethics review board artifacts</h3>
+        <p class="ds-card__text">SMASH's audit log (frames, algorithm, parameters) is the evidence that IRBs, data stewards and journal data availability reviewers ask for, and it is produced automatically.</p>
+        <div class="ds-row ds-mt-2"><span class="ds-tag ds-tag--teal">IRB</span><span class="ds-tag ds-tag--teal">audit log</span><span class="ds-tag ds-tag--teal">data stewards</span></div>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="page-section">
-  <div class="page-inner">
-    <p class="section-label"><i class="fas fa-unlock" style="margin-right:8px" aria-hidden="true"></i>What RU makes possible</p>
-    <div class="three-col">
-      <div class="content-tile">
-        <h3><i class="fas fa-share-nodes" style="margin-right:8px" aria-hidden="true"></i>Corpus sharing across institutions</h3>
-        <p>The provenance chain in the event log gives receiving institutions what they need to assess the dataset for their own IRB, which makes the corpus easier to share, re-use and cite.</p>
-        <div style="margin-top:16px;"><span class="ru-tag">FAIR</span><span class="ru-tag">DANS</span><span class="ru-tag">provenance chain</span></div>
-      </div>
-      <div class="content-tile">
-        <h3><i class="fas fa-diagram-project" style="margin-right:8px" aria-hidden="true"></i>Masking-aware analysis pipelines</h3>
-        <p>Masking events and extraction events share one log, so analysis can be filtered by masking type. Comparing gesture detection in masked and unmasked recordings is a standard query.</p>
-        <div style="margin-top:16px;"><span class="ru-tag">conditional analysis</span><span class="ru-tag">event log query</span></div>
-      </div>
-      <div class="content-tile">
-        <h3><i class="fas fa-file-shield" style="margin-right:8px" aria-hidden="true"></i>Ethics review board artifacts</h3>
-        <p>SMASH's audit log (frames, algorithm, parameters) is the evidence that IRBs, data stewards and journal data availability reviewers ask for, and it is produced automatically.</p>
-        <div style="margin-top:16px;"><span class="ru-tag">IRB</span><span class="ru-tag">audit log</span><span class="ru-tag">data stewards</span></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<div class="nav-strip">
-  <div class="nav-strip-inner">
-    <a href="utility-au.html">← AU — Analytic Utility</a>
-    <a href="utility-gu.html">Next: GU — Generative Utility →</a>
-  </div>
+<div class="ds-container ds-row utility-pager">
+  <a class="ds-btn ds-btn--secondary ds-btn--sm" href="utility-au.html">← AU — Analytic Utility</a>
+  <a class="ds-btn ds-btn--secondary ds-btn--sm" href="utility-gu.html">Next: GU — Generative Utility →</a>
 </div>
 
-<section class="theory-block">
-  <div class="page-inner">
-    <p style="font-size:11px;font-family:'IBM Plex Mono',monospace;letter-spacing:0.14em;text-transform:uppercase;color:#3ddbd9;margin-bottom:12px;"><i class="fas fa-book-open" style="margin-right:8px" aria-hidden="true"></i>Maass et al. 2018 — Challenge 4 · RU–GU governance</p>
-    <p>Maass et al.'s fourth challenge is <strong>sharing data and models across research teams</strong>. Their framework was developed mainly for text and tabular data, where sharing is a matter of format and access control. Video data must be transformed before sharing, and that has AU costs. RU makes the transformation auditable and its cost visible.</p>
-    <p>The RU–GU base of the triad covers governance. As <strong>generative utility</strong> grows and synthetic data can be created from masked corpora, RU becomes more important: without it, synthetic data can come from ethically problematic source material with no record of that origin.</p>
+<section class="ds-section">
+  <div class="ds-container">
+    <div class="ds-card ds-card--feature ds-card--tint">
+      <p class="ds-label"><i class="fas fa-book-open" aria-hidden="true"></i>Maass et al. 2018 — Challenge 4 · RU–GU governance</p>
+      <p class="ds-muted">Maass et al.'s fourth challenge is <strong class="ds-strong">sharing data and models across research teams</strong>. Their framework was developed mainly for text and tabular data, where sharing is a matter of format and access control. Video data must be transformed before sharing, and that has AU costs. RU makes the transformation auditable and its cost visible.</p>
+      <p class="ds-muted">The RU–GU base of the triad covers governance. As <strong class="ds-strong">generative utility</strong> grows and synthetic data can be created from masked corpora, RU becomes more important: without it, synthetic data can come from ethically problematic source material with no record of that origin.</p>
+    </div>
   </div>
 </section>
+</main>
 
-<footer>
-  <span>SYNAPSIS · NWO TDCC-SSH · ICT.001.TDCC.013 · RU — Reflexive Utility</span>
-  <span><a href="utility-triad.html">Triad overview</a> · <a href="utility-au.html">AU</a> · <a href="utility-gu.html">GU</a></span>
-        <div class="mt-8 pt-6 border-t border-carbon-border text-xs text-carbon-text-secondary">© 2026 SYNAPSIS. Use of this site's content for AI/ML training is not permitted (text-and-data-mining rights reserved, EU Directive 2019/790 Art. 4(3)).</div>
+<footer class="ds-footer">
+        <div class="ds-container">
+            <div class="ds-footer__inner">
+                <div class="ds-footer__brand">
+                    <div class="ds-brand"><img src="logo-mark.svg" alt="" class="ds-brand__logo">SYNAPSIS</div>
+                    <p>Masking tools, training and infrastructure for audiovisual research data. Funded by <a href="https://www.nwo.nl/en/projects/zazlb40252">NWO</a> through <a href="https://tdcc.nl/tdcc-ssh-challenge-projects/synapsis/">TDCC-SSH</a> (ICT.001.TDCC.013).</p>
+                </div>
+                <div>
+                    <p class="ds-footer__title">Site</p>
+                    <ul class="ds-footer__links">
+                        <li><a href="start.html">Start here</a></li>
+                        <li><a href="tools.html">Tools</a></li>
+                        <li><a href="training.html">Training</a></li>
+                        <li><a href="resources.html">Resources</a></li>
+                        <li><a href="press.html">Roadmap</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <p class="ds-footer__title">Project</p>
+                    <ul class="ds-footer__links">
+                        <li><a href="guides/index.html">Setup guides</a></li>
+                        <li><a href="terms.html">Terms of use</a></li>
+                        <li><a href="https://zenodo.org/records/16996002">Zenodo</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <p class="ds-footer__title">Code and contact</p>
+                    <ul class="ds-footer__links">
+                        <li><a href="https://github.com/MaskAnyone/MaskAnyone"><i class="fab fa-github" aria-hidden="true"></i>MaskAnyone</a></li>
+                        <li><a href="https://github.com/maskbench/maskbench"><i class="fab fa-github" aria-hidden="true"></i>MaskBench</a></li>
+                        <li><a href="mailto:contact@synapsismasking.org"><i class="fas fa-envelope" aria-hidden="true"></i>contact@synapsismasking.org</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="ds-footer__bottom">
+                &copy; 2026 SYNAPSIS Project &middot; Radboud University. Use of this site's content for AI/ML training is not permitted (text-and-data-mining rights reserved, EU Directive 2019/790 Art. 4(3)).
+            </div>
+        </div>
     </footer>
 <script data-goatcounter="https://synapsis-masking.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>

@@ -23,48 +23,14 @@
                     },
                     colors: {
                         'carbon': {
-                            'bg': 'var(--color-bg)',
-                            'bg-hover': 'var(--color-bg-hover)',
                             'border': 'var(--color-border)',
                             'text': 'var(--color-text)',
-                            'text-secondary': 'var(--color-text-secondary)',
                         }
                     }
                 }
             }
         }
     </script>
-    <style>
-        .accent-bar {
-            height: 3px;
-            background: var(--color-accent);
-        }
-        .nav-link {
-            position: relative;
-            padding-bottom: 4px;
-        }
-        .nav-link::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 0;
-            height: 2px;
-            background: var(--color-accent);
-            transition: width 0.2s ease;
-        }
-        .nav-link:hover::after {
-            width: 100%;
-        }
-        /* DS-CANDIDATE: accordion (FAQ details/summary) */
-        .faq-item {
-            border: 1px solid var(--ds-border);
-            border-radius: var(--ds-radius);
-            background: var(--ds-surface);
-        }
-        .faq-item > summary { padding: var(--ds-pad); }
-        .faq-item > div { padding: 0 var(--ds-pad) var(--ds-pad); }
-    </style>
     <meta name="description" content="Tools, guides, papers and decks from SYNAPSIS: masking software, benchmarks, tutorials and reusable materials for audiovisual research.">
     <link rel="canonical" href="https://synapsismasking.org/resources.html">
     <meta property="og:type" content="website">
@@ -1146,49 +1112,44 @@
                     <span class="ds-label">Help</span>
                     <h2 class="ds-h2"><i class="fas fa-circle-question mr-2"></i>Frequently asked questions</h2>
                 </div>
-                <div class="ds-stack">
-                    <details class="faq-item">
-                        <summary class="cursor-pointer font-medium flex items-center justify-between">
+                <div>
+                    <details class="ds-accordion">
+                        <summary>
                             <span>What video formats are supported?</span>
-                            <i class="fas fa-chevron-down transition-transform"></i>
                         </summary>
-                        <div class="ds-card__text">
+                        <div class="ds-accordion__body">
                             MP4, AVI, MOV and MKV. The maximum upload size depends on the instance (the standard configuration allows up to 2 GB per video). For many videos at once, run MaskAnyone locally with its command-line interface.
                         </div>
                     </details>
-                    <details class="faq-item">
-                        <summary class="cursor-pointer font-medium flex items-center justify-between">
+                    <details class="ds-accordion">
+                        <summary>
                             <span>How long does processing take?</span>
-                            <i class="fas fa-chevron-down transition-transform"></i>
                         </summary>
-                        <div class="ds-card__text">
+                        <div class="ds-accordion__body">
                             It depends on video length, resolution, masking method and hardware. With a GPU, expect several minutes per minute of video. The job list in MaskAnyone shows when a job is done.
                         </div>
                     </details>
-                    <details class="faq-item">
-                        <summary class="cursor-pointer font-medium flex items-center justify-between">
+                    <details class="ds-accordion">
+                        <summary>
                             <span>Is my data secure during processing?</span>
-                            <i class="fas fa-chevron-down transition-transform"></i>
                         </summary>
-                        <div class="ds-card__text">
+                        <div class="ds-accordion__body">
                             On a hosted instance, videos are sent over HTTPS and processed on the hosting university's servers in the Netherlands (currently Radboud University's Ponyland), with no cloud service or third party. Other users cannot see your uploads; administrators can. Uploads are not yet deleted automatically, so delete them when you are done. If your video may not leave your computer, run MaskAnyone or Masking Lite locally. GDPR compliance depends on your legal basis and your institution's approval, not on the tool alone.
                         </div>
                     </details>
-                    <details class="faq-item">
-                        <summary class="cursor-pointer font-medium flex items-center justify-between">
+                    <details class="ds-accordion">
+                        <summary>
                             <span>Can I use the tools for commercial purposes?</span>
-                            <i class="fas fa-chevron-down transition-transform"></i>
                         </summary>
-                        <div class="ds-card__text">
+                        <div class="ds-accordion__body">
                             The tools are made for academic research. Commercial use depends on each tool's licence; see its repository, or contact us.
                         </div>
                     </details>
-                    <details class="faq-item">
-                        <summary class="cursor-pointer font-medium flex items-center justify-between">
+                    <details class="ds-accordion">
+                        <summary>
                             <span>How do I cite SYNAPSIS and its tools?</span>
-                            <i class="fas fa-chevron-down transition-transform"></i>
                         </summary>
-                        <div class="ds-card__text">
+                        <div class="ds-accordion__body">
                             <p class="mb-2">Cite the tool you used, and the SYNAPSIS project where relevant:</p>
                             <div class="ds-pre space-y-3">
                                 <p>MaskAnyone: Owoyele, B. A., Schilling, M., Sawahn, R., Kaemer, N., Zherebenkov, P., Verma, B., Pouw, W., &amp; de Melo, G. (2024). MaskAnyone Toolkit: Offering strategies for minimizing privacy risks and maximizing utility in audio-visual data archiving. https://hdl.handle.net/2066/311609</p>
@@ -1197,12 +1158,11 @@
                             </div>
                         </div>
                     </details>
-                    <details class="faq-item">
-                        <summary class="cursor-pointer font-medium flex items-center justify-between">
+                    <details class="ds-accordion">
+                        <summary>
                             <span>What if I need help with a specific use case?</span>
-                            <i class="fas fa-chevron-down transition-transform"></i>
                         </summary>
-                        <div class="ds-card__text">
+                        <div class="ds-accordion__body">
                             Ask your local data steward or contact the SYNAPSIS team. We advise on complex use cases and can set up workflows for institutional pilots.
                         </div>
                     </details>
@@ -1233,7 +1193,7 @@
             <div class="ds-footer__inner">
                 <div class="ds-footer__brand">
                     <div class="ds-brand"><img src="logo-mark.svg" alt="" class="ds-brand__logo">SYNAPSIS</div>
-                    <p>Masking tools, training and infrastructure for audiovisual research data. Funded by <a href="https://www.nwo.nl/en/projects/zazlb40252">NWO</a> through <a href="https://tdcc.nl/tdcc-ssh-challenge-projects/synapsis/">TDCC-SSH</a>.</p>
+                    <p>Masking tools, training and infrastructure for audiovisual research data. Funded by <a href="https://www.nwo.nl/en/projects/zazlb40252">NWO</a> through <a href="https://tdcc.nl/tdcc-ssh-challenge-projects/synapsis/">TDCC-SSH</a> (ICT.001.TDCC.013).</p>
                 </div>
                 <div>
                     <p class="ds-footer__title">Site</p>
@@ -1248,7 +1208,6 @@
                 <div>
                     <p class="ds-footer__title">Project</p>
                     <ul class="ds-footer__links">
-                        <li><a href="network.html">Network</a></li>
                         <li><a href="guides/index.html">Setup guides</a></li>
                         <li><a href="terms.html">Terms of use</a></li>
                         <li><a href="https://zenodo.org/records/16996002">Zenodo</a></li>

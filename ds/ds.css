@@ -23,6 +23,10 @@
   --ds-success-bg: #defbe6;
   --ds-warning-bg: #fcf4d6;
   --ds-error-bg: #fff1f1;
+  --ds-purple: #8a3ffc;
+  --ds-purple-bg: #f6f2ff;
+  --ds-teal: #007d79;
+  --ds-teal-bg: #d9fbfb;
 
   /* Type */
   --ds-font-text: 'Source Sans 3', system-ui, sans-serif;
@@ -81,6 +85,10 @@ html.dark {
   --ds-success-bg: #0d3321;
   --ds-warning-bg: #3a3000;
   --ds-error-bg: #3a0d10;
+  --ds-purple: #be95ff;
+  --ds-purple-bg: #1c0f30;
+  --ds-teal: #3ddbd9;
+  --ds-teal-bg: #022b30;
   --ds-shadow-hover: 0 6px 18px rgba(0, 0, 0, .4);
 }
 
@@ -139,7 +147,8 @@ html.dark {
   .ds-grid--3 { grid-template-columns: repeat(3, 1fr); }
   .ds-grid--4 { grid-template-columns: repeat(2, 1fr); }
 }
-@media (min-width: 1024px) { .ds-grid--4 { grid-template-columns: repeat(4, 1fr); } }
+@media (min-width: 768px) { .ds-grid--5 { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 1024px) { .ds-grid--4 { grid-template-columns: repeat(4, 1fr); } .ds-grid--5 { grid-template-columns: repeat(5, 1fr); } }
 .ds-grid--top { align-items: start; }   /* boxes keep their own height */
 .ds-stack { display: flex; flex-direction: column; gap: var(--ds-space-4); }
 .ds-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ds-space-3); }
@@ -221,6 +230,12 @@ html.dark {
 .ds-tag--success { color: var(--ds-success); border-color: currentColor; background: var(--ds-success-bg); }
 .ds-tag--warning { color: var(--ds-warning); border-color: currentColor; background: var(--ds-warning-bg); }
 .ds-tag--error   { color: var(--ds-error);   border-color: currentColor; background: var(--ds-error-bg); }
+.ds-tag--purple  { color: var(--ds-purple);  border-color: currentColor; background: var(--ds-purple-bg); }
+.ds-tag--teal    { color: var(--ds-teal);    border-color: currentColor; background: var(--ds-teal-bg); }
+.ds-tag--dark    { color: var(--ds-inverse); border-color: var(--ds-text); background: var(--ds-text); }
+a.ds-tag { text-decoration: none; transition: border-color .15s ease; }
+a.ds-tag:hover { border-color: var(--ds-border-strong); }
+a.ds-tag--dark:hover { border-color: var(--ds-text); }
 
 /* Callout: a short note set off from the text */
 .ds-callout {
@@ -323,6 +338,34 @@ html.dark {
 .ds-spec__row:first-child { border-top: 0; }
 .ds-spec__key { display: block; font-family: var(--ds-font-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--ds-text-2); margin-bottom: 2px; }
 
+
+/* Numbered steps: <ol class="ds-steps"><li><h3 class="ds-h3">…</h3><p>…</p></li></ol> */
+.ds-steps { list-style: none; margin: 0; padding: 0; counter-reset: ds-step; display: flex; flex-direction: column; gap: var(--ds-space-5); }
+.ds-steps > li { counter-increment: ds-step; position: relative; padding-left: 52px; min-height: 36px; }
+.ds-steps > li::before { content: counter(ds-step); position: absolute; left: 0; top: 0; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; border-radius: var(--ds-radius-sm); background: var(--ds-text); color: var(--ds-inverse); font: 700 var(--ds-text-sm)/1 var(--ds-font-mono); }
+.ds-steps > li > :first-child { margin-top: 6px; }
+
+/* Accordion: <details class="ds-accordion"><summary>Question</summary><div class="ds-accordion__body">…</div></details> */
+.ds-accordion { border: 1px solid var(--ds-border); border-radius: var(--ds-radius); background: var(--ds-surface); }
+.ds-accordion + .ds-accordion { margin-top: var(--ds-space-3); }
+.ds-accordion > summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: var(--ds-space-3); padding: var(--ds-pad-sm) var(--ds-pad); font-weight: 600; }
+.ds-accordion > summary::-webkit-details-marker { display: none; }
+.ds-accordion > summary::after { content: "\f078"; font-family: "Font Awesome 6 Free"; font-weight: 900; font-size: 12px; color: var(--ds-text-2); transition: transform .15s ease; }
+.ds-accordion[open] > summary::after { transform: rotate(180deg); }
+.ds-accordion__body { padding: 0 var(--ds-pad) var(--ds-pad); font-size: var(--ds-text-sm); color: var(--ds-text-2); line-height: 1.6; }
+
+/* Prose: long running text (articles, press releases, tutorials) */
+.ds-prose { font-size: var(--ds-text-md); line-height: 1.7; color: var(--ds-text); max-width: 72ch; }
+.ds-prose > * + * { margin-top: var(--ds-space-4); }
+.ds-prose h2 { font-size: var(--ds-text-xl); margin-top: var(--ds-space-6); }
+.ds-prose h3 { font-size: var(--ds-text-lg); margin-top: var(--ds-space-5); }
+.ds-prose ul, .ds-prose ol { padding-left: 1.4em; }
+.ds-prose li + li { margin-top: var(--ds-space-1); }
+.ds-prose a { color: var(--ds-accent); text-decoration: underline; text-underline-offset: 3px; }
+.ds-prose blockquote { margin-left: 0; padding: var(--ds-space-2) 0 var(--ds-space-2) var(--ds-space-4); border-left: 3px solid var(--ds-border-strong); color: var(--ds-text-2); }
+.ds-prose blockquote footer { font-size: var(--ds-text-sm); margin-top: var(--ds-space-1); }
+.ds-prose hr { border: 0; border-top: 1px solid var(--ds-border); margin: var(--ds-space-6) 0; }
+.ds-strong { color: var(--ds-text); font-weight: 600; }
 
 /* Utilities that pages need often */
 .ds-mt-0 { margin-top: 0; } .ds-mt-2 { margin-top: var(--ds-space-2); } .ds-mt-4 { margin-top: var(--ds-space-4); } .ds-mt-6 { margin-top: var(--ds-space-6); }

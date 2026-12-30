@@ -28,9 +28,6 @@
                             'border': 'var(--color-border)',
                             'text': 'var(--color-text)',
                             'text-secondary': 'var(--color-text-secondary)',
-                            'interactive': '#0f62fe',
-                            'support-error': '#da1e28',
-                            'support-success': '#198038',
                         }
                     }
                 }
@@ -38,125 +35,51 @@
         }
     </script>
     <style>
-        body {
-            font-family: 'Source Sans 3', sans-serif;
-            background-color: var(--color-bg);
-            color: var(--color-text);
-        }
-        .accent-bar {
-            height: 3px;
-            background: var(--color-accent);
-        }
-        .card {
-            border: 1px solid var(--color-border);
-            transition: all 0.15s ease;
-        }
-        .card:hover {
-            border-color: var(--color-text);
-            box-shadow: 0 4px 14px rgba(0,0,0,0.1);
-        }
-        .btn-primary {
-            background: var(--color-accent);
-            color: var(--color-inverse);
-            transition: all 0.15s ease;
-        }
-        .btn-primary:hover {
-            background: var(--color-accent-hover);
-        }
-        .btn-secondary {
-            background: var(--color-bg);
-            color: var(--color-text);
-            border: 1px solid var(--color-accent);
-            transition: all 0.15s ease;
-        }
-        .btn-secondary:hover {
-            background: var(--color-bg-hover);
-        }
-        .nav-link {
-            position: relative;
-            padding-bottom: 4px;
-        }
-        .nav-link::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 0;
-            height: 2px;
-            background: var(--color-accent);
-            transition: width 0.2s ease;
-        }
-        .nav-link:hover::after {
-            width: 100%;
-        }
+        /* DS-CANDIDATE: stat (large mono number above a short caption) */
         .stat-number {
-            font-family: 'IBM Plex Mono', monospace;
+            font-family: var(--ds-font-mono);
+            font-size: var(--ds-text-2xl);
+            font-weight: 600;
+            line-height: 1.2;
         }
 
-        /* Pipeline visualization */
-        .pipeline-step {
-            position: relative;
-            border: 1px solid var(--color-border);
-            transition: all 0.15s ease;
-        }
-        .pipeline-step:hover {
-            border-color: var(--color-text);
-            box-shadow: 0 4px 14px rgba(0,0,0,0.1);
-        }
+        /* DS-CANDIDATE: flow-arrow (arrow between stacked step cards) */
         .pipeline-connector {
             display: flex;
             align-items: center;
             justify-content: center;
-            color: var(--color-text-secondary);
-        }
-        .step-number {
-            font-family: 'IBM Plex Mono', monospace;
-            font-size: 12px;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            color: var(--color-text-secondary);
+            font-size: var(--ds-text-lg);
+            color: var(--ds-text-2);
         }
 
-        /* Metric cards */
+        /* DS-CANDIDATE: metric (large coloured number with a coloured side rule) */
         .metric-card {
-            border-left: 4px solid var(--color-accent);
-            padding: 24px;
-            background: var(--color-bg-hover);
+            padding: var(--ds-pad);
+            background: var(--ds-surface-alt);
+            border: 1px solid var(--ds-border);
+            border-left: 4px solid var(--ds-border-strong);
+            border-radius: var(--ds-radius);
         }
         .metric-value {
-            font-family: 'IBM Plex Mono', monospace;
-            font-size: 36px;
+            font-family: var(--ds-font-mono);
+            font-size: var(--ds-text-3xl);
             font-weight: 600;
             line-height: 1;
         }
+        .metric-card--success { border-left-color: var(--ds-success); }
+        .metric-card--success .metric-value { color: var(--ds-success); }
+        .metric-card--warning { border-left-color: var(--ds-warning); }
+        .metric-card--warning .metric-value { color: var(--ds-warning); }
+        .metric-card--error { border-left-color: var(--ds-error); }
+        .metric-card--error .metric-value { color: var(--ds-error); }
 
-        /* Strategy comparison table */
-        .strategy-table {
-            width: 100%;
-            border-collapse: collapse;
-        }
-        .strategy-table th {
-            text-align: left;
-            font-size: 12px;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            color: var(--color-text-secondary);
-            padding: 12px 16px;
-            border-bottom: 2px solid var(--color-text);
-        }
-        .strategy-table td {
-            padding: 16px;
-            border-bottom: 1px solid var(--color-border);
-            font-size: 14px;
-        }
-        .strategy-table tr:hover td {
-            background: var(--color-bg-hover);
-        }
+        /* DS-CANDIDATE: meter (small horizontal bar for a percentage, in the strategy table) */
         .quality-bar {
             height: 8px;
-            background: var(--color-bg-hover);
-            border: 1px solid var(--color-border);
+            background: var(--ds-surface-alt);
+            border: 1px solid var(--ds-border);
+            border-radius: 4px;
+            overflow: hidden;
             position: relative;
         }
         .quality-fill {
@@ -164,26 +87,7 @@
             top: 0;
             left: 0;
             height: 100%;
-            background: var(--color-accent);
-        }
-
-        /* Archive/callout box */
-        .callout-box {
-            background: var(--color-bg-hover);
-            border-left: 4px solid #198038;
-            padding: 24px;
-        }
-
-        /* Tool badge */
-        .tool-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            padding: 4px 12px;
-            font-family: 'IBM Plex Mono', monospace;
-            font-size: 12px;
-            border: 1px solid var(--color-border);
-            color: var(--color-text-secondary);
+            background: var(--ds-text);
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -192,12 +96,6 @@
                 transition-duration: 0.01ms !important;
             }
         }
-
-        /* Dark mode: metric-value red needs lighter shade for contrast */
-        html.dark .metric-value[style*="da1e28"] { color: #ff8389 !important; }
-        html.dark .metric-green { color: #42be65 !important; }
-        /* Dark mode: metric-value amber/yellow */
-        html.dark .metric-value[style*="b28600"] { color: #f1c21b !important; }
     </style>
     <meta name="description" content="MaskingOPS: the end-to-end privacy-preserving video workflow — consent, upload, masking, quality benchmarks and archiving in one operational pipeline.">
     <link rel="canonical" href="https://synapsismasking.org/maskingops.html">
@@ -212,7 +110,7 @@
     <link rel="stylesheet" href="brand.css">
     <link rel="stylesheet" href="ds/ds.css">
 </head>
-<body class="min-h-screen">
+<body class="min-h-screen ds-page">
     <!-- Header -->
     <header class="ds-header">
         <div class="ds-container ds-header__inner">
@@ -240,96 +138,93 @@
         </nav>
     </header>
 
+    <main>
     <!-- Hero Section -->
-    <section class="py-24 px-6 border-b border-carbon-border">
+    <section class="pt-16 pb-12 px-6 border-b border-carbon-border">
         <div class="container mx-auto max-w-5xl">
             <div class="mb-4 flex items-center gap-3">
-                <span class="text-xs font-mono uppercase tracking-widest text-carbon-text-secondary">Privacy Operations</span>
-                <span class="tool-badge">Open Source</span>
+                <span class="ds-label">Privacy Operations</span>
+                <span class="ds-tag">Open Source</span>
             </div>
-            <h1 class="text-5xl md:text-6xl font-semibold leading-tight mb-6">
+            <h1 class="ds-h1 mb-4">
                 MaskingOPS
             </h1>
-            <p class="text-xl text-carbon-text-secondary max-w-3xl mb-4 leading-relaxed">
+            <p class="ds-lead mb-4">
                 A workflow to mask research videos, check the result and archive it,
                 for behavioral research.
             </p>
-            <p class="text-base text-carbon-text-secondary max-w-2xl mb-10 leading-relaxed">
-                <strong class="text-carbon-text">MaskAnyone</strong> masks the video,
-                <strong class="text-carbon-text">MaskBench</strong> checks pose quality,
-                and the output is archived with <strong class="text-carbon-text">FAIR</strong> metadata.
+            <p class="ds-muted max-w-2xl mb-8">
+                <strong class="ds-strong">MaskAnyone</strong> masks the video,
+                <strong class="ds-strong">MaskBench</strong> checks pose quality,
+                and the output is archived with <strong class="ds-strong">FAIR</strong> metadata.
             </p>
             <div class="flex flex-wrap gap-4">
                 <a href="https://github.com/MaskAnyone/MaskAnyone" target="_blank" rel="noopener"
-                   class="btn-primary px-6 py-3 font-medium inline-flex items-center gap-2">
+                   class="ds-btn ds-btn--primary">
                     <i class="fab fa-github"></i> Get Started
                 </a>
-                <a href="#pipeline" class="btn-secondary px-6 py-3 font-medium">
-                    See the Pipeline <i class="fas fa-arrow-down ml-2"></i>
+                <a href="#pipeline" class="ds-btn ds-btn--secondary">
+                    See the Pipeline <i class="fas fa-arrow-down"></i>
                 </a>
             </div>
         </div>
     </section>
 
     <!-- Stats Bar -->
-    <section class="border-b border-carbon-border bg-carbon-bg-hover py-8">
-        <div class="container mx-auto px-6">
+    <section class="ds-section--tint py-8 px-6 border-t-0">
+        <div class="container mx-auto max-w-5xl">
             <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
                 <div class="text-center">
-                    <div class="stat-number text-3xl font-semibold">~93%</div>
-                    <div class="text-sm text-carbon-text-secondary mt-1"><i class="fas fa-person-walking mr-1"></i>Pose preserved (blur)</div>
+                    <div class="stat-number">~93%</div>
+                    <div class="ds-small ds-muted mt-1"><i class="fas fa-person-walking mr-1"></i>Pose preserved (blur)</div>
                 </div>
                 <div class="text-center">
-                    <div class="stat-number text-3xl font-semibold">7</div>
-                    <div class="text-sm text-carbon-text-secondary mt-1"><i class="fas fa-microchip mr-1"></i>Pose estimators</div>
+                    <div class="stat-number">7</div>
+                    <div class="ds-small ds-muted mt-1"><i class="fas fa-microchip mr-1"></i>Pose estimators</div>
                 </div>
                 <div class="text-center">
-                    <div class="stat-number text-3xl font-semibold">5</div>
-                    <div class="text-sm text-carbon-text-secondary mt-1"><i class="fas fa-mask mr-1"></i>Masking strategies</div>
+                    <div class="stat-number">5</div>
+                    <div class="ds-small ds-muted mt-1"><i class="fas fa-mask mr-1"></i>Masking strategies</div>
                 </div>
                 <div class="text-center">
-                    <div class="stat-number text-3xl font-semibold">FAIR</div>
-                    <div class="text-sm text-carbon-text-secondary mt-1"><i class="fas fa-box-archive mr-1"></i>Outputs ready to archive</div>
+                    <div class="stat-number">FAIR</div>
+                    <div class="ds-small ds-muted mt-1"><i class="fas fa-box-archive mr-1"></i>Outputs ready to archive</div>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- The Problem -->
-    <section class="py-20 px-6">
+    <section class="ds-section px-6">
         <div class="container mx-auto max-w-5xl">
-            <div class="grid md:grid-cols-2 gap-16 items-start">
-                <div>
-                    <span class="text-xs font-mono uppercase tracking-widest text-carbon-text-secondary">The Challenge</span>
-                    <h2 class="text-3xl font-semibold mt-2 mb-6"><i class="fas fa-circle-question mr-2"></i>What MaskingOPS addresses</h2>
-                    <p class="text-base text-carbon-text-secondary leading-relaxed mb-6">
+            <div class="grid md:grid-cols-2 gap-12 items-start">
+                <div class="ds-section__head ds-mb-0">
+                    <span class="ds-label">The Challenge</span>
+                    <h2 class="ds-h2"><i class="fas fa-circle-question mr-2"></i>What MaskingOPS addresses</h2>
+                    <p class="ds-muted">
                         Video is central to behavioral research, but privacy concerns
                         limit sharing and reproducibility. This raises two questions.
                     </p>
                 </div>
-                <div class="space-y-6">
-                    <div class="card p-6">
+                <div class="ds-stack">
+                    <div class="ds-card">
                         <div class="flex items-start gap-4">
-                            <div class="w-10 h-10 bg-carbon-bg-hover flex items-center justify-center flex-shrink-0">
-                                <i class="fas fa-user-shield text-lg"></i>
-                            </div>
-                            <div>
-                                <h3 class="font-semibold mb-2">Challenge 1: De-identification</h3>
-                                <p class="text-sm text-carbon-text-secondary leading-relaxed">
+                            <span class="ds-icon-box"><i class="fas fa-user-shield"></i></span>
+                            <div class="ds-stack" style="gap: var(--ds-space-2)">
+                                <h3 class="ds-card__title">Challenge 1: De-identification</h3>
+                                <p class="ds-card__text">
                                     How do you remove identifying information from video and
                                     keep the behavioral signals you study?
                                 </p>
                             </div>
                         </div>
                     </div>
-                    <div class="card p-6">
+                    <div class="ds-card">
                         <div class="flex items-start gap-4">
-                            <div class="w-10 h-10 bg-carbon-bg-hover flex items-center justify-center flex-shrink-0">
-                                <i class="fas fa-chart-line text-lg"></i>
-                            </div>
-                            <div>
-                                <h3 class="font-semibold mb-2">Challenge 2: Quality Assurance</h3>
-                                <p class="text-sm text-carbon-text-secondary leading-relaxed">
+                            <span class="ds-icon-box"><i class="fas fa-chart-line"></i></span>
+                            <div class="ds-stack" style="gap: var(--ds-space-2)">
+                                <h3 class="ds-card__title">Challenge 2: Quality Assurance</h3>
+                                <p class="ds-card__text">
                                     How do you check that masking has not harmed later
                                     analyses such as pose estimation?
                                 </p>
@@ -342,130 +237,122 @@
     </section>
 
     <!-- Pipeline Section -->
-    <section id="pipeline" class="py-20 px-6 border-t border-carbon-border bg-carbon-bg-hover">
+    <section id="pipeline" class="ds-section ds-section--tint px-6">
         <div class="container mx-auto max-w-5xl">
-            <div class="mb-12">
-                <span class="text-xs font-mono uppercase tracking-widest text-carbon-text-secondary">The Pipeline</span>
-                <h2 class="text-3xl font-semibold mt-2 mb-4"><i class="fas fa-diagram-project mr-2"></i>How MaskingOPS works</h2>
-                <p class="text-base text-carbon-text-secondary max-w-2xl leading-relaxed">
+            <div class="ds-section__head">
+                <span class="ds-label">The Pipeline</span>
+                <h2 class="ds-h2"><i class="fas fa-diagram-project mr-2"></i>How MaskingOPS works</h2>
+                <p class="ds-muted max-w-2xl">
                     Four steps: masking, quality check, review and archiving.
                 </p>
             </div>
 
-            <div class="space-y-4">
+            <div>
                 <!-- Step 1 -->
-                <div class="pipeline-step p-6 bg-white">
+                <div class="ds-card ds-card--feature">
                     <div class="flex items-start gap-6">
-                        <div class="flex flex-col items-center flex-shrink-0">
-                            <span class="step-number">Step 01</span>
-                            <div class="w-12 h-12 bg-carbon-text text-white flex items-center justify-center mt-2">
-                                <i class="fas fa-mask text-xl"></i>
-                            </div>
+                        <div class="flex flex-col items-center flex-shrink-0 gap-2">
+                            <span class="ds-label">Step 01</span>
+                            <span class="ds-icon-box ds-icon-box--solid"><i class="fas fa-mask"></i></span>
                         </div>
-                        <div class="flex-1">
-                            <div class="flex items-center gap-3 mb-2">
-                                <h3 class="text-lg font-semibold">De-identify with MaskAnyone</h3>
-                                <span class="tool-badge"><i class="fas fa-circle text-[8px]" style="color: #42be65;"></i> MaskAnyone</span>
+                        <div class="flex-1 ds-stack" style="gap: var(--ds-space-3)">
+                            <div class="flex flex-wrap items-center gap-3">
+                                <h3 class="ds-card__title">De-identify with MaskAnyone</h3>
+                                <span class="ds-tag ds-tag--success"><i class="fas fa-circle text-[8px]"></i> MaskAnyone</span>
                             </div>
-                            <p class="text-sm text-carbon-text-secondary leading-relaxed mb-3">
+                            <p class="ds-card__text">
                                 Upload a video and choose a masking strategy (blur, pixelation, solid fill,
                                 contour or skeleton). SAM2 segmentation detects and tracks people;
                                 you correct tracking errors in the editor.
                             </p>
                             <div class="flex flex-wrap gap-2">
-                                <span class="text-xs font-mono px-2 py-1 bg-carbon-bg-hover">SAM2 backbone</span>
-                                <span class="text-xs font-mono px-2 py-1 bg-carbon-bg-hover">YOLO prompting</span>
-                                <span class="text-xs font-mono px-2 py-1 bg-carbon-bg-hover">Interactive refinement</span>
-                                <span class="text-xs font-mono px-2 py-1 bg-carbon-bg-hover">Docker deployment</span>
+                                <span class="ds-tag">SAM2 backbone</span>
+                                <span class="ds-tag">YOLO prompting</span>
+                                <span class="ds-tag">Interactive refinement</span>
+                                <span class="ds-tag">Docker deployment</span>
                             </div>
                         </div>
                     </div>
                 </div>
 
                 <div class="pipeline-connector py-2">
-                    <i class="fas fa-arrow-down text-xl"></i>
+                    <i class="fas fa-arrow-down"></i>
                 </div>
 
                 <!-- Step 2 -->
-                <div class="pipeline-step p-6 bg-white">
+                <div class="ds-card ds-card--feature">
                     <div class="flex items-start gap-6">
-                        <div class="flex flex-col items-center flex-shrink-0">
-                            <span class="step-number">Step 02</span>
-                            <div class="w-12 h-12 bg-carbon-text text-white flex items-center justify-center mt-2">
-                                <i class="fas fa-vials text-xl"></i>
-                            </div>
+                        <div class="flex flex-col items-center flex-shrink-0 gap-2">
+                            <span class="ds-label">Step 02</span>
+                            <span class="ds-icon-box ds-icon-box--solid"><i class="fas fa-vials"></i></span>
                         </div>
-                        <div class="flex-1">
-                            <div class="flex items-center gap-3 mb-2">
-                                <h3 class="text-lg font-semibold">Benchmark with MaskBench</h3>
-                                <span class="tool-badge"><i class="fas fa-circle text-[8px]" style="color: #78a9ff;"></i> MaskBench</span>
+                        <div class="flex-1 ds-stack" style="gap: var(--ds-space-3)">
+                            <div class="flex flex-wrap items-center gap-3">
+                                <h3 class="ds-card__title">Benchmark with MaskBench</h3>
+                                <span class="ds-tag ds-tag--accent"><i class="fas fa-circle text-[8px]"></i> MaskBench</span>
                             </div>
-                            <p class="text-sm text-carbon-text-secondary leading-relaxed mb-3">
+                            <p class="ds-card__text">
                                 Run raw and masked videos through several pose estimators.
                                 MaskBench reports accuracy (PCK, RMSE) and smoothness
                                 (velocity, acceleration, jerk).
                             </p>
                             <div class="flex flex-wrap gap-2">
-                                <span class="text-xs font-mono px-2 py-1 bg-carbon-bg-hover">7 estimators</span>
-                                <span class="text-xs font-mono px-2 py-1 bg-carbon-bg-hover">PCK &amp; RMSE</span>
-                                <span class="text-xs font-mono px-2 py-1 bg-carbon-bg-hover">Kinematic metrics</span>
-                                <span class="text-xs font-mono px-2 py-1 bg-carbon-bg-hover">Automated reports</span>
+                                <span class="ds-tag">7 estimators</span>
+                                <span class="ds-tag">PCK &amp; RMSE</span>
+                                <span class="ds-tag">Kinematic metrics</span>
+                                <span class="ds-tag">Automated reports</span>
                             </div>
                         </div>
                     </div>
                 </div>
 
                 <div class="pipeline-connector py-2">
-                    <i class="fas fa-arrow-down text-xl"></i>
+                    <i class="fas fa-arrow-down"></i>
                 </div>
 
                 <!-- Step 3 -->
-                <div class="pipeline-step p-6 bg-white">
+                <div class="ds-card ds-card--feature">
                     <div class="flex items-start gap-6">
-                        <div class="flex flex-col items-center flex-shrink-0">
-                            <span class="step-number">Step 03</span>
-                            <div class="w-12 h-12 bg-carbon-text text-white flex items-center justify-center mt-2">
-                                <i class="fas fa-check-double text-xl"></i>
-                            </div>
+                        <div class="flex flex-col items-center flex-shrink-0 gap-2">
+                            <span class="ds-label">Step 03</span>
+                            <span class="ds-icon-box ds-icon-box--solid"><i class="fas fa-check-double"></i></span>
                         </div>
-                        <div class="flex-1">
-                            <h3 class="text-lg font-semibold mb-2">Review and adjust</h3>
-                            <p class="text-sm text-carbon-text-secondary leading-relaxed mb-3">
+                        <div class="flex-1 ds-stack" style="gap: var(--ds-space-3)">
+                            <h3 class="ds-card__title">Review and adjust</h3>
+                            <p class="ds-card__text">
                                 Read the quality report. If pose accuracy is below your
                                 threshold, change the masking strategy and run again.
                             </p>
                             <div class="flex flex-wrap gap-2">
-                                <span class="text-xs font-mono px-2 py-1 bg-carbon-bg-hover">Quality threshold</span>
-                                <span class="text-xs font-mono px-2 py-1 bg-carbon-bg-hover">Strategy adjustment</span>
-                                <span class="text-xs font-mono px-2 py-1 bg-carbon-bg-hover">Decision support</span>
+                                <span class="ds-tag">Quality threshold</span>
+                                <span class="ds-tag">Strategy adjustment</span>
+                                <span class="ds-tag">Decision support</span>
                             </div>
                         </div>
                     </div>
                 </div>
 
                 <div class="pipeline-connector py-2">
-                    <i class="fas fa-arrow-down text-xl"></i>
+                    <i class="fas fa-arrow-down"></i>
                 </div>
 
                 <!-- Step 4 -->
-                <div class="pipeline-step p-6 bg-white">
+                <div class="ds-card ds-card--feature">
                     <div class="flex items-start gap-6">
-                        <div class="flex flex-col items-center flex-shrink-0">
-                            <span class="step-number">Step 04</span>
-                            <div class="w-12 h-12 bg-carbon-text text-white flex items-center justify-center mt-2">
-                                <i class="fas fa-box-archive text-xl"></i>
-                            </div>
+                        <div class="flex flex-col items-center flex-shrink-0 gap-2">
+                            <span class="ds-label">Step 04</span>
+                            <span class="ds-icon-box ds-icon-box--solid"><i class="fas fa-box-archive"></i></span>
                         </div>
-                        <div class="flex-1">
-                            <h3 class="text-lg font-semibold mb-2">Archive with FAIR metadata</h3>
-                            <p class="text-sm text-carbon-text-secondary leading-relaxed mb-3">
+                        <div class="flex-1 ds-stack" style="gap: var(--ds-space-3)">
+                            <h3 class="ds-card__title">Archive with FAIR metadata</h3>
+                            <p class="ds-card__text">
                                 Export masked videos with provenance metadata: what was masked, strategy, parameters and quality scores (planned; for now, use our masking-report template). Deposit in DANS, an institutional repository or another FAIR archive.
                             </p>
                             <div class="flex flex-wrap gap-2">
-                                <span class="text-xs font-mono px-2 py-1 bg-carbon-bg-hover">FAIR metadata</span>
-                                <span class="text-xs font-mono px-2 py-1 bg-carbon-bg-hover">GDPR documentation</span>
-                                <span class="text-xs font-mono px-2 py-1 bg-carbon-bg-hover">Provenance trail</span>
-                                <span class="text-xs font-mono px-2 py-1 bg-carbon-bg-hover">DANS / ODISSEI</span>
+                                <span class="ds-tag">FAIR metadata</span>
+                                <span class="ds-tag">GDPR documentation</span>
+                                <span class="ds-tag">Provenance trail</span>
+                                <span class="ds-tag">DANS / ODISSEI</span>
                             </div>
                         </div>
                     </div>
@@ -475,35 +362,35 @@
     </section>
 
     <!-- Key Findings -->
-    <section class="py-20 px-6">
+    <section class="ds-section px-6">
         <div class="container mx-auto max-w-5xl">
-            <div class="mb-12">
-                <span class="text-xs font-mono uppercase tracking-widest text-carbon-text-secondary">Results</span>
-                <h2 class="text-3xl font-semibold mt-2 mb-4"><i class="fas fa-chart-column mr-2"></i>Results by masking strategy</h2>
-                <p class="text-base text-carbon-text-secondary max-w-2xl leading-relaxed">
+            <div class="ds-section__head">
+                <span class="ds-label">Results</span>
+                <h2 class="ds-h2"><i class="fas fa-chart-column mr-2"></i>Results by masking strategy</h2>
+                <p class="ds-muted max-w-2xl">
                     The masking strategy strongly affects how well pose estimation works afterwards.
                 </p>
             </div>
 
             <!-- Metric highlights -->
-            <div class="grid md:grid-cols-3 gap-6 mb-12">
-                <div class="metric-card" style="border-left-color: #198038;">
-                    <div class="metric-value metric-green" style="color: #198038;">~93%</div>
-                    <p class="text-sm text-carbon-text-secondary mt-2">Pose preserved with <strong class="text-carbon-text">Gaussian blur</strong></p>
+            <div class="ds-grid ds-grid--3 mb-12">
+                <div class="metric-card metric-card--success">
+                    <div class="metric-value">~93%</div>
+                    <p class="ds-small ds-muted mt-2">Pose preserved with <strong class="ds-strong">Gaussian blur</strong></p>
                 </div>
-                <div class="metric-card" style="border-left-color: #f1c21b;">
-                    <div class="metric-value" style="color: #b28600;">~41%</div>
-                    <p class="text-sm text-carbon-text-secondary mt-2">Pose preserved with <strong class="text-carbon-text">pixelation</strong></p>
+                <div class="metric-card metric-card--warning">
+                    <div class="metric-value">~41%</div>
+                    <p class="ds-small ds-muted mt-2">Pose preserved with <strong class="ds-strong">pixelation</strong></p>
                 </div>
-                <div class="metric-card" style="border-left-color: #da1e28;">
-                    <div class="metric-value" style="color: #da1e28;">~19%</div>
-                    <p class="text-sm text-carbon-text-secondary mt-2">Pose preserved with <strong class="text-carbon-text">solid fill</strong></p>
+                <div class="metric-card metric-card--error">
+                    <div class="metric-value">~19%</div>
+                    <p class="ds-small ds-muted mt-2">Pose preserved with <strong class="ds-strong">solid fill</strong></p>
                 </div>
             </div>
 
             <!-- Strategy comparison table -->
-            <div class="border border-carbon-border overflow-x-auto">
-                <table class="strategy-table">
+            <div class="ds-table-wrap">
+                <table class="ds-table">
                     <thead>
                         <tr>
                             <th>Strategy</th>
@@ -514,9 +401,9 @@
                     </thead>
                     <tbody>
                         <tr>
-                            <td class="font-medium">Gaussian Blur</td>
+                            <td class="ds-strong">Gaussian Blur</td>
                             <td>
-                                <span class="text-xs font-mono px-2 py-1 bg-carbon-bg-hover">Moderate</span>
+                                <span class="ds-tag">Moderate</span>
                             </td>
                             <td>
                                 <div class="flex items-center gap-3">
@@ -524,12 +411,12 @@
                                     <span class="text-xs font-mono">93%</span>
                                 </div>
                             </td>
-                            <td class="text-sm text-carbon-text-secondary">Gesture &amp; movement research</td>
+                            <td class="ds-muted">Gesture &amp; movement research</td>
                         </tr>
                         <tr>
-                            <td class="font-medium">Contour</td>
+                            <td class="ds-strong">Contour</td>
                             <td>
-                                <span class="text-xs font-mono px-2 py-1 bg-carbon-bg-hover">Moderate-High</span>
+                                <span class="ds-tag">Moderate-High</span>
                             </td>
                             <td>
                                 <div class="flex items-center gap-3">
@@ -537,12 +424,12 @@
                                     <span class="text-xs font-mono">53%</span>
                                 </div>
                             </td>
-                            <td class="text-sm text-carbon-text-secondary">Spatial interaction studies</td>
+                            <td class="ds-muted">Spatial interaction studies</td>
                         </tr>
                         <tr>
-                            <td class="font-medium">Pixelation</td>
+                            <td class="ds-strong">Pixelation</td>
                             <td>
-                                <span class="text-xs font-mono px-2 py-1 bg-carbon-bg-hover">High</span>
+                                <span class="ds-tag">High</span>
                             </td>
                             <td>
                                 <div class="flex items-center gap-3">
@@ -550,12 +437,12 @@
                                     <span class="text-xs font-mono">41%</span>
                                 </div>
                             </td>
-                            <td class="text-sm text-carbon-text-secondary">Moderate privacy needs</td>
+                            <td class="ds-muted">Moderate privacy needs</td>
                         </tr>
                         <tr>
-                            <td class="font-medium">Skeleton Overlay</td>
+                            <td class="ds-strong">Skeleton Overlay</td>
                             <td>
-                                <span class="text-xs font-mono px-2 py-1 bg-carbon-bg-hover">Very High</span>
+                                <span class="ds-tag">Very High</span>
                             </td>
                             <td>
                                 <div class="flex items-center gap-3">
@@ -563,12 +450,12 @@
                                     <span class="text-xs font-mono">not measured</span>
                                 </div>
                             </td>
-                            <td class="text-sm text-carbon-text-secondary">Maximum privacy with motion</td>
+                            <td class="ds-muted">Maximum privacy with motion</td>
                         </tr>
                         <tr>
-                            <td class="font-medium">Solid Fill</td>
+                            <td class="ds-strong">Solid Fill</td>
                             <td>
-                                <span class="text-xs font-mono px-2 py-1 bg-carbon-bg-hover">Maximum</span>
+                                <span class="ds-tag">Maximum</span>
                             </td>
                             <td>
                                 <div class="flex items-center gap-3">
@@ -576,108 +463,74 @@
                                     <span class="text-xs font-mono">19%</span>
                                 </div>
                             </td>
-                            <td class="text-sm text-carbon-text-secondary">Clinical / highly sensitive</td>
+                            <td class="ds-muted">Clinical / highly sensitive</td>
                         </tr>
                     </tbody>
                 </table>
             </div>
-                <p class="text-xs text-carbon-text-secondary mt-3">Share of pose keypoints still found after masking (PCK@0.2), averaged over four pose estimators and three test videos; skeleton overlays not tested. Source: <a href="https://doi.org/10.5281/zenodo.20624439" class="underline">MaskingOPS tutorial</a> (preprint).</p>
+            <p class="ds-small ds-muted mt-3">Share of pose keypoints still found after masking (PCK@0.2), averaged over four pose estimators and three test videos; skeleton overlays not tested. Source: <a href="https://doi.org/10.5281/zenodo.20624439" class="ds-link">MaskingOPS tutorial</a> (preprint).</p>
         </div>
     </section>
 
     <!-- Tools Section -->
-    <section class="py-20 px-6 border-t border-carbon-border">
+    <section class="ds-section px-6 border-t border-carbon-border">
         <div class="container mx-auto max-w-5xl">
-            <div class="mb-12">
-                <span class="text-xs font-mono uppercase tracking-widest text-carbon-text-secondary">Components</span>
-                <h2 class="text-3xl font-semibold mt-2 mb-4"><i class="fas fa-toolbox mr-2"></i>The two tools</h2>
+            <div class="ds-section__head">
+                <span class="ds-label">Components</span>
+                <h2 class="ds-h2"><i class="fas fa-toolbox mr-2"></i>The two tools</h2>
             </div>
 
-            <div class="grid md:grid-cols-2 gap-8">
+            <div class="ds-grid ds-grid--2">
                 <!-- MaskAnyone -->
-                <div class="card p-0 overflow-hidden">
-                    <div class="p-6 border-b border-carbon-border bg-carbon-bg-hover">
-                        <div class="flex items-center gap-3 mb-1">
-                            <div class="w-10 h-10 bg-carbon-text text-white flex items-center justify-center">
-                                <i class="fas fa-mask"></i>
-                            </div>
-                            <h3 class="text-xl font-semibold">MaskAnyone</h3>
+                <div class="ds-card ds-card--feature">
+                    <div class="flex items-center gap-3">
+                        <span class="ds-icon-box ds-icon-box--solid"><i class="fas fa-mask"></i></span>
+                        <div>
+                            <h3 class="ds-card__title">MaskAnyone</h3>
+                            <p class="ds-label">De-identification framework</p>
                         </div>
-                        <p class="text-xs font-mono text-carbon-text-secondary mt-2">De-identification framework</p>
                     </div>
-                    <div class="p-6">
-                        <p class="text-sm text-carbon-text-secondary leading-relaxed mb-6">
-                            Video de-identification built on Segment Anything Model 2 (SAM2), with
-                            multi-person tracking and a web editor for corrections.
-                        </p>
-                        <ul class="space-y-3 mb-6">
-                            <li class="flex items-start gap-3 text-sm">
-                                <i class="fas fa-check text-xs mt-1" style="color: #42be65;"></i>
-                                <span>SAM2-based segmentation with YOLO pose prompting</span>
-                            </li>
-                            <li class="flex items-start gap-3 text-sm">
-                                <i class="fas fa-check text-xs mt-1" style="color: #42be65;"></i>
-                                <span>5 masking strategies: blur, pixelation, solid, contour, skeleton</span>
-                            </li>
-                            <li class="flex items-start gap-3 text-sm">
-                                <i class="fas fa-check text-xs mt-1" style="color: #42be65;"></i>
-                                <span>Editor to correct tracking errors</span>
-                            </li>
-                            <li class="flex items-start gap-3 text-sm">
-                                <i class="fas fa-check text-xs mt-1" style="color: #42be65;"></i>
-                                <span>Batch processing (CLI or web)</span>
-                            </li>
-                            <li class="flex items-start gap-3 text-sm">
-                                <i class="fas fa-check text-xs mt-1" style="color: #42be65;"></i>
-                                <span>Docker deployment</span>
-                            </li>
-                        </ul>
+                    <p class="ds-card__text">
+                        Video de-identification built on Segment Anything Model 2 (SAM2), with
+                        multi-person tracking and a web editor for corrections.
+                    </p>
+                    <ul class="ds-check-list">
+                        <li class="is-pro"><span>SAM2-based segmentation with YOLO pose prompting</span></li>
+                        <li class="is-pro"><span>5 masking strategies: blur, pixelation, solid, contour, skeleton</span></li>
+                        <li class="is-pro"><span>Editor to correct tracking errors</span></li>
+                        <li class="is-pro"><span>Batch processing (CLI or web)</span></li>
+                        <li class="is-pro"><span>Docker deployment</span></li>
+                    </ul>
+                    <div class="mt-auto pt-2">
                         <a href="https://github.com/MaskAnyone/MaskAnyone" target="_blank" rel="noopener"
-                           class="btn-primary px-4 py-2 text-sm font-medium inline-flex items-center gap-2">
+                           class="ds-btn ds-btn--primary ds-btn--sm">
                             <i class="fab fa-github"></i> GitHub
                         </a>
                     </div>
                 </div>
 
                 <!-- MaskBench -->
-                <div class="card p-0 overflow-hidden">
-                    <div class="p-6 border-b border-carbon-border bg-carbon-bg-hover">
-                        <div class="flex items-center gap-3 mb-1">
-                            <div class="w-10 h-10 bg-carbon-text text-white flex items-center justify-center">
-                                <i class="fas fa-chart-bar"></i>
-                            </div>
-                            <h3 class="text-xl font-semibold">MaskBench</h3>
+                <div class="ds-card ds-card--feature">
+                    <div class="flex items-center gap-3">
+                        <span class="ds-icon-box ds-icon-box--solid"><i class="fas fa-chart-bar"></i></span>
+                        <div>
+                            <h3 class="ds-card__title">MaskBench</h3>
+                            <p class="ds-label">Benchmarking framework</p>
                         </div>
-                        <p class="text-xs font-mono text-carbon-text-secondary mt-2">Benchmarking framework</p>
                     </div>
-                    <div class="p-6">
-                        <p class="text-sm text-carbon-text-secondary leading-relaxed mb-6">
-                            Open-source framework that compares pose estimation on raw and masked
-                            videos, using several estimators and standard metrics.
-                        </p>
-                        <ul class="space-y-3 mb-6">
-                            <li class="flex items-start gap-3 text-sm">
-                                <i class="fas fa-check text-xs mt-1" style="color: #42be65;"></i>
-                                <span>7 pose estimators: YOLOv11, MediaPipe, OpenPose, MaskAnyone (4)</span>
-                            </li>
-                            <li class="flex items-start gap-3 text-sm">
-                                <i class="fas fa-check text-xs mt-1" style="color: #42be65;"></i>
-                                <span>Accuracy metrics: PCK, RMSE per keypoint</span>
-                            </li>
-                            <li class="flex items-start gap-3 text-sm">
-                                <i class="fas fa-check text-xs mt-1" style="color: #42be65;"></i>
-                                <span>Kinematic metrics: velocity, acceleration, jerk</span>
-                            </li>
-                            <li class="flex items-start gap-3 text-sm">
-                                <i class="fas fa-check text-xs mt-1" style="color: #42be65;"></i>
-                                <span>Automatic comparison reports</span>
-                            </li>
-                            <li class="flex items-start gap-3 text-sm">
-                                <i class="fas fa-check text-xs mt-1" style="color: #42be65;"></i>
-                                <span>Add your own datasets, metrics and estimators</span>
-                            </li>
-                        </ul>
-                        <a href="https://github.com/maskbench/maskbench" target="_blank" rel="noopener" class="btn-primary px-4 py-2 text-sm font-medium inline-flex items-center gap-2">
+                    <p class="ds-card__text">
+                        Open-source framework that compares pose estimation on raw and masked
+                        videos, using several estimators and standard metrics.
+                    </p>
+                    <ul class="ds-check-list">
+                        <li class="is-pro"><span>7 pose estimators: YOLOv11, MediaPipe, OpenPose, MaskAnyone (4)</span></li>
+                        <li class="is-pro"><span>Accuracy metrics: PCK, RMSE per keypoint</span></li>
+                        <li class="is-pro"><span>Kinematic metrics: velocity, acceleration, jerk</span></li>
+                        <li class="is-pro"><span>Automatic comparison reports</span></li>
+                        <li class="is-pro"><span>Add your own datasets, metrics and estimators</span></li>
+                    </ul>
+                    <div class="mt-auto pt-2">
+                        <a href="https://github.com/maskbench/maskbench" target="_blank" rel="noopener" class="ds-btn ds-btn--primary ds-btn--sm">
                             <i class="fab fa-github"></i> GitHub
                         </a>
                     </div>
@@ -687,80 +540,72 @@
     </section>
 
     <!-- Use Cases / Recommendations -->
-    <section class="py-20 px-6 border-t border-carbon-border bg-carbon-bg-hover">
+    <section class="ds-section ds-section--tint px-6">
         <div class="container mx-auto max-w-5xl">
-            <div class="mb-12">
-                <span class="text-xs font-mono uppercase tracking-widest text-carbon-text-secondary">Recommendations</span>
-                <h2 class="text-3xl font-semibold mt-2 mb-4"><i class="fas fa-sliders mr-2"></i>Recommended settings by research type</h2>
-                <p class="text-base text-carbon-text-secondary max-w-2xl leading-relaxed">
+            <div class="ds-section__head">
+                <span class="ds-label">Recommendations</span>
+                <h2 class="ds-h2"><i class="fas fa-sliders mr-2"></i>Recommended settings by research type</h2>
+                <p class="ds-muted max-w-2xl">
                     Each type of study needs a different balance of privacy and data quality.
                 </p>
             </div>
 
-            <div class="grid md:grid-cols-2 gap-6">
-                <div class="card p-6 bg-white">
-                    <div class="flex items-center gap-3 mb-4">
-                        <div class="w-10 h-10 bg-carbon-bg-hover flex items-center justify-center">
-                            <i class="fas fa-hand text-lg"></i>
-                        </div>
-                        <h3 class="font-semibold">Gesture &amp; Movement Research</h3>
+            <div class="ds-grid ds-grid--2">
+                <div class="ds-card">
+                    <div class="flex items-center gap-3">
+                        <span class="ds-icon-box"><i class="fas fa-hand"></i></span>
+                        <h3 class="ds-card__title">Gesture &amp; Movement Research</h3>
                     </div>
-                    <p class="text-sm text-carbon-text-secondary leading-relaxed mb-4">
+                    <p class="ds-card__text">
                         Full-body movement must stay intact. Blur keeps the most pose
                         information, with moderate privacy.
                     </p>
-                    <div class="flex flex-wrap gap-2">
-                        <span class="text-xs font-mono px-2 py-1 border border-carbon-border">Blur</span>
-                        <span class="text-xs font-mono px-2 py-1 border border-carbon-border">YOLOv11-Pose</span>
+                    <div class="flex flex-wrap gap-2 mt-auto pt-2">
+                        <span class="ds-tag">Blur</span>
+                        <span class="ds-tag">YOLOv11-Pose</span>
                     </div>
                 </div>
 
-                <div class="card p-6 bg-white">
-                    <div class="flex items-center gap-3 mb-4">
-                        <div class="w-10 h-10 bg-carbon-bg-hover flex items-center justify-center">
-                            <i class="fas fa-comments text-lg"></i>
-                        </div>
-                        <h3 class="font-semibold">Face-Focused Interaction</h3>
+                <div class="ds-card">
+                    <div class="flex items-center gap-3">
+                        <span class="ds-icon-box"><i class="fas fa-comments"></i></span>
+                        <h3 class="ds-card__title">Face-Focused Interaction</h3>
                     </div>
-                    <p class="text-sm text-carbon-text-secondary leading-relaxed mb-4">
+                    <p class="ds-card__text">
                         Faces fully hidden; body orientation and position kept.
                     </p>
-                    <div class="flex flex-wrap gap-2">
-                        <span class="text-xs font-mono px-2 py-1 border border-carbon-border">Solid fill</span>
-                        <span class="text-xs font-mono px-2 py-1 border border-carbon-border">Careful QA</span>
+                    <div class="flex flex-wrap gap-2 mt-auto pt-2">
+                        <span class="ds-tag">Solid fill</span>
+                        <span class="ds-tag">Careful QA</span>
                     </div>
                 </div>
 
-                <div class="card p-6 bg-white">
-                    <div class="flex items-center gap-3 mb-4">
-                        <div class="w-10 h-10 bg-carbon-bg-hover flex items-center justify-center">
-                            <i class="fas fa-database text-lg"></i>
-                        </div>
-                        <h3 class="font-semibold">Large-Scale Archiving</h3>
+                <div class="ds-card">
+                    <div class="flex items-center gap-3">
+                        <span class="ds-icon-box"><i class="fas fa-database"></i></span>
+                        <h3 class="ds-card__title">Large-Scale Archiving</h3>
                     </div>
-                    <p class="text-sm text-carbon-text-secondary leading-relaxed mb-4">
+                    <p class="ds-card__text">
                         For whole corpora, use the default preset with batch processing.
                     </p>
-                    <div class="flex flex-wrap gap-2">
-                        <span class="text-xs font-mono px-2 py-1 border border-carbon-border">Default preset</span>
-                        <span class="text-xs font-mono px-2 py-1 border border-carbon-border">Batch CLI</span>
+                    <div class="flex flex-wrap gap-2 mt-auto pt-2">
+                        <span class="ds-tag">Default preset</span>
+                        <span class="ds-tag">Batch CLI</span>
                     </div>
                 </div>
 
-                <div class="card p-6 bg-white">
-                    <div class="flex items-center gap-3 mb-4">
-                        <div class="w-10 h-10 bg-carbon-bg-hover flex items-center justify-center">
-                            <i class="fas fa-hospital text-lg"></i>
-                        </div>
-                        <h3 class="font-semibold">Clinical / Sensitive Data</h3>
+                <div class="ds-card">
+                    <div class="flex items-center gap-3">
+                        <span class="ds-icon-box"><i class="fas fa-hospital"></i></span>
+                        <h3 class="ds-card__title">Clinical / Sensitive Data</h3>
                     </div>
-                    <p class="text-sm text-carbon-text-secondary leading-relaxed mb-4">
+                    <p class="ds-card__text">
                         Maximum privacy. A person checks every frame for anything
                         still identifiable.
                     </p>
-                    <div class="flex flex-wrap gap-2">
-                        <span class="text-xs font-mono px-2 py-1 border border-carbon-border">Solid fill / Skeleton</span>
-                        <span class="text-xs font-mono px-2 py-1 border border-carbon-border">Manual QA</span>
+                    <div class="flex flex-wrap gap-2 mt-auto pt-2">
+                        <span class="ds-tag">Solid fill / Skeleton</span>
+                        <span class="ds-tag">Manual QA</span>
                     </div>
                 </div>
             </div>
@@ -768,74 +613,72 @@
     </section>
 
     <!-- FAIR & GDPR -->
-    <section class="py-20 px-6">
+    <section class="ds-section px-6">
         <div class="container mx-auto max-w-5xl">
-            <div class="grid md:grid-cols-2 gap-16 items-start">
+            <div class="grid md:grid-cols-2 gap-12 items-start">
                 <div>
-                    <span class="text-xs font-mono uppercase tracking-widest text-carbon-text-secondary">Compliance</span>
-                    <h2 class="text-3xl font-semibold mt-2 mb-6"><i class="fas fa-scale-balanced mr-2"></i>FAIR and GDPR</h2>
-                    <p class="text-base text-carbon-text-secondary leading-relaxed mb-6">
-                        MaskingOPS is in development (alpha). The aim is that every masked dataset comes with provenance documentation, processing metadata and quality reports.
-                    </p>
-                    <ul class="space-y-4">
+                    <div class="ds-section__head">
+                        <span class="ds-label">Compliance</span>
+                        <h2 class="ds-h2"><i class="fas fa-scale-balanced mr-2"></i>FAIR and GDPR</h2>
+                        <p class="ds-muted">
+                            MaskingOPS is in development (alpha). The aim is that every masked dataset comes with provenance documentation, processing metadata and quality reports.
+                        </p>
+                    </div>
+                    <ul class="ds-stack">
                         <li class="flex items-start gap-3">
-                            <div class="w-8 h-8 bg-carbon-bg-hover flex items-center justify-center flex-shrink-0 mt-0.5">
-                                <span class="text-xs font-bold">F</span>
-                            </div>
+                            <span class="ds-icon-box"><span class="text-xs font-bold">F</span></span>
                             <div>
-                                <span class="font-medium text-sm">Findable</span>
-                                <p class="text-xs text-carbon-text-secondary mt-1">Persistent identifiers and metadata for masked datasets</p>
+                                <span class="ds-strong ds-small">Findable</span>
+                                <p class="ds-small ds-muted">Persistent identifiers and metadata for masked datasets</p>
                             </div>
                         </li>
                         <li class="flex items-start gap-3">
-                            <div class="w-8 h-8 bg-carbon-bg-hover flex items-center justify-center flex-shrink-0 mt-0.5">
-                                <span class="text-xs font-bold">A</span>
-                            </div>
+                            <span class="ds-icon-box"><span class="text-xs font-bold">A</span></span>
                             <div>
-                                <span class="font-medium text-sm">Accessible</span>
-                                <p class="text-xs text-carbon-text-secondary mt-1">Compatible with DANS, ODISSEI, and institutional repositories</p>
+                                <span class="ds-strong ds-small">Accessible</span>
+                                <p class="ds-small ds-muted">Compatible with DANS, ODISSEI, and institutional repositories</p>
                             </div>
                         </li>
                         <li class="flex items-start gap-3">
-                            <div class="w-8 h-8 bg-carbon-bg-hover flex items-center justify-center flex-shrink-0 mt-0.5">
-                                <span class="text-xs font-bold">I</span>
-                            </div>
+                            <span class="ds-icon-box"><span class="text-xs font-bold">I</span></span>
                             <div>
-                                <span class="font-medium text-sm">Interoperable</span>
-                                <p class="text-xs text-carbon-text-secondary mt-1">JSON and CSV output with documented schemas</p>
+                                <span class="ds-strong ds-small">Interoperable</span>
+                                <p class="ds-small ds-muted">JSON and CSV output with documented schemas</p>
                             </div>
                         </li>
                         <li class="flex items-start gap-3">
-                            <div class="w-8 h-8 bg-carbon-bg-hover flex items-center justify-center flex-shrink-0 mt-0.5">
-                                <span class="text-xs font-bold">R</span>
-                            </div>
+                            <span class="ds-icon-box"><span class="text-xs font-bold">R</span></span>
                             <div>
-                                <span class="font-medium text-sm">Reusable</span>
-                                <p class="text-xs text-carbon-text-secondary mt-1">Licenses, provenance and quality scores attached</p>
+                                <span class="ds-strong ds-small">Reusable</span>
+                                <p class="ds-small ds-muted">Licenses, provenance and quality scores attached</p>
                             </div>
                         </li>
                     </ul>
                 </div>
-                <div>
-                    <div class="callout-box mb-6">
-                        <h3 class="font-semibold mb-2 flex items-center gap-2">
-                            <i class="fas fa-shield-halved" style="color: #42be65;"></i>
-                            GDPR
-                        </h3>
-                        <p class="text-sm text-carbon-text-secondary leading-relaxed">
-                            MaskingOPS helps researchers document the safeguards that GDPR
-                            Article 89 asks for in scientific research: data minimisation and
-                            the privacy measures taken.
-                        </p>
+                <div class="ds-stack">
+                    <div class="ds-callout">
+                        <div>
+                            <h3 class="ds-callout__title flex items-center gap-2">
+                                <i class="fas fa-shield-halved" style="color: var(--ds-success);"></i>
+                                GDPR
+                            </h3>
+                            <p class="ds-muted">
+                                MaskingOPS helps researchers document the safeguards that GDPR
+                                Article 89 asks for in scientific research: data minimisation and
+                                the privacy measures taken.
+                            </p>
+                        </div>
                     </div>
-                    <div class="callout-box" style="border-left-color: #0f62fe;">
-                        <h3 class="font-semibold mb-2 flex items-center gap-2">
-                            <i class="fas fa-file-contract" style="color: #78a9ff;"></i>
-                            Informed Consent
-                        </h3>
-                        <p class="text-sm text-carbon-text-secondary leading-relaxed">
-                            Masking does not replace informed consent. Planned: consent-aware processing, where each participant's masking level follows their consent.
-                        </p>
+                    <div class="ds-callout ds-callout--info">
+                        <div>
+                            <h3 class="ds-callout__title flex items-center gap-2">
+                                <i class="fas fa-file-contract" style="color: var(--ds-accent);"></i>
+                                Informed Consent
+                            </h3>
+                            <p class="ds-muted">
+                                Masking does not replace informed consent. Planned: consent-aware processing, where each participant's masking level follows their consent.
+                            </p>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -843,68 +686,63 @@
     </section>
 
     <!-- Tutorial Paper / Getting Started -->
-    <section class="py-20 px-6 border-t border-carbon-border bg-carbon-bg-hover">
+    <section class="ds-section ds-section--tint px-6">
         <div class="container mx-auto max-w-5xl">
-            <div class="mb-12">
-                <span class="text-xs font-mono uppercase tracking-widest text-carbon-text-secondary">Documentation</span>
-                <h2 class="text-3xl font-semibold mt-2 mb-4"><i class="fas fa-graduation-cap mr-2"></i>Learn MaskingOPS</h2>
+            <div class="ds-section__head">
+                <span class="ds-label">Documentation</span>
+                <h2 class="ds-h2"><i class="fas fa-graduation-cap mr-2"></i>Learn MaskingOPS</h2>
             </div>
 
-            <div class="grid md:grid-cols-3 gap-6">
-                <div class="card p-6 bg-white">
-                    <div class="w-10 h-10 bg-carbon-bg-hover flex items-center justify-center mb-4">
-                        <i class="fas fa-book text-lg"></i>
-                    </div>
-                    <h3 class="font-semibold mb-2">Tutorial Paper</h3>
-                    <p class="text-sm text-carbon-text-secondary leading-relaxed mb-4">
+            <div class="ds-grid ds-grid--3">
+                <div class="ds-card">
+                    <span class="ds-icon-box"><i class="fas fa-book"></i></span>
+                    <h3 class="ds-card__title">Tutorial Paper</h3>
+                    <p class="ds-card__text">
                         Step-by-step guide to the MaskingOPS pipeline, with worked examples.
                     </p>
-                    <span class="text-xs font-mono text-carbon-text-secondary">In preparation</span>
+                    <span class="ds-card__go ds-muted">In preparation</span>
                 </div>
-                <div class="card p-6 bg-white">
-                    <div class="w-10 h-10 bg-carbon-bg-hover flex items-center justify-center mb-4">
-                        <i class="fas fa-circle-play text-lg"></i>
-                    </div>
-                    <h3 class="font-semibold mb-2">Video Walkthrough</h3>
-                    <p class="text-sm text-carbon-text-secondary leading-relaxed mb-4">
+                <div class="ds-card">
+                    <span class="ds-icon-box"><i class="fas fa-circle-play"></i></span>
+                    <h3 class="ds-card__title">Video Walkthrough</h3>
+                    <p class="ds-card__text">
                         The workflow from upload to quality check to FAIR archiving.
                     </p>
-                    <a href="tools.html#see" class="text-sm font-medium hover:underline">Watch demo &rarr;</a>
+                    <a href="tools.html#see" class="ds-card__go hover:underline">Watch demo &rarr;</a>
                 </div>
-                <div class="card p-6 bg-white">
-                    <div class="w-10 h-10 bg-carbon-bg-hover flex items-center justify-center mb-4">
-                        <i class="fas fa-chalkboard-user text-lg"></i>
-                    </div>
-                    <h3 class="font-semibold mb-2">Masking Lab</h3>
-                    <p class="text-sm text-carbon-text-secondary leading-relaxed mb-4">
+                <div class="ds-card">
+                    <span class="ds-icon-box"><i class="fas fa-chalkboard-user"></i></span>
+                    <h3 class="ds-card__title">Masking Lab</h3>
+                    <p class="ds-card__text">
                         Hands-on training with MaskingOPS on your own data.
                     </p>
-                    <a href="training.html" class="text-sm font-medium hover:underline">View schedule &rarr;</a>
+                    <a href="training.html" class="ds-card__go hover:underline">View schedule &rarr;</a>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- CTA / Getting Started -->
-    <section class="py-20 px-6 border-t border-carbon-border">
-        <div class="container mx-auto max-w-3xl text-center">
-            <h2 class="text-3xl font-semibold mb-4"><i class="fas fa-play mr-2"></i>Get started</h2>
-            <p class="text-base text-carbon-text-secondary mb-8 leading-relaxed">
+    <section class="ds-section px-6">
+        <div class="container mx-auto max-w-5xl text-center">
+            <h2 class="ds-h2 mb-4"><i class="fas fa-play mr-2"></i>Get started</h2>
+            <p class="ds-muted max-w-2xl mx-auto mb-8">
                 MaskingOPS is free and open source. Deploy with Docker, process a video
                 and check the results.
             </p>
             <div class="flex flex-wrap justify-center gap-4">
                 <a href="https://github.com/MaskAnyone/MaskAnyone" target="_blank" rel="noopener"
-                   class="btn-primary px-8 py-3 font-medium inline-flex items-center gap-2">
+                   class="ds-btn ds-btn--primary">
                     <i class="fab fa-github"></i> MaskAnyone on GitHub
                 </a>
                 <a href="tools.html"
-                   class="btn-secondary px-8 py-3 font-medium inline-flex items-center gap-2">
+                   class="ds-btn ds-btn--secondary">
                     Tools
                 </a>
             </div>
         </div>
     </section>
+    </main>
 
     <!-- Footer -->
     <footer class="ds-footer">
@@ -912,7 +750,7 @@
             <div class="ds-footer__inner">
                 <div class="ds-footer__brand">
                     <div class="ds-brand"><img src="logo-mark.svg" alt="" class="ds-brand__logo">SYNAPSIS</div>
-                    <p>Masking tools, training and infrastructure for audiovisual research data. Funded by <a href="https://www.nwo.nl/en/projects/zazlb40252">NWO</a> through <a href="https://tdcc.nl/tdcc-ssh-challenge-projects/synapsis/">TDCC-SSH</a>.</p>
+                    <p>Masking tools, training and infrastructure for audiovisual research data. Funded by <a href="https://www.nwo.nl/en/projects/zazlb40252">NWO</a> through <a href="https://tdcc.nl/tdcc-ssh-challenge-projects/synapsis/">TDCC-SSH</a> (ICT.001.TDCC.013).</p>
                 </div>
                 <div>
                     <p class="ds-footer__title">Site</p>
@@ -927,7 +765,6 @@
                 <div>
                     <p class="ds-footer__title">Project</p>
                     <ul class="ds-footer__links">
-                        <li><a href="network.html">Network</a></li>
                         <li><a href="guides/index.html">Setup guides</a></li>
                         <li><a href="terms.html">Terms of use</a></li>
                         <li><a href="https://zenodo.org/records/16996002">Zenodo</a></li>

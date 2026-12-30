@@ -23,12 +23,7 @@
                     },
                     colors: {
                         'carbon': {
-                            'bg': 'var(--color-bg)',
-                            'bg-hover': 'var(--color-bg-hover)',
-                            'border': 'var(--color-border)',
                             'text': 'var(--color-text)',
-                            'text-secondary': 'var(--color-text-secondary)',
-                            'interactive': '#0f62fe',
                         }
                     }
                 }
@@ -36,29 +31,6 @@
         }
     </script>
     <style>
-        /* Header (shared header comes later) */
-        .accent-bar { height: 3px; background: var(--color-accent); }
-        .nav-link { position: relative; padding-bottom: 4px; }
-        .nav-link::after { content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 2px; background: var(--color-accent); transition: width .2s ease; }
-        .nav-link:hover::after { width: 100%; }
-
-        /* DS-CANDIDATE: section-divider (detail section with a rule above and anchor offset) */
-        .route-detail { border-top: 1px solid var(--ds-border); padding-top: var(--ds-space-7); margin-top: var(--ds-space-7); scroll-margin-top: 90px; }
-
-        /* DS-CANDIDATE: pros-cons list */
-        .pc-list { list-style: none; padding: 0; margin: 0; font-size: var(--ds-text-sm); line-height: 1.5; }
-        .pc-list li { display: flex; gap: 10px; padding: 7px 0; border-bottom: 1px solid var(--ds-border); }
-        .pc-list li:last-child { border-bottom: none; }
-        .pc-list i { flex-shrink: 0; margin-top: 4px; font-size: 12px; }
-        .pro i { color: var(--ds-success); }
-        .con i { color: var(--ds-warning); }
-
-        /* DS-CANDIDATE: spec-list (key above value, stacked rows in one box) */
-        .spec { border: 1px solid var(--ds-border); border-radius: var(--ds-radius); }
-        .spec div { padding: var(--ds-space-3) var(--ds-space-4); border-bottom: 1px solid var(--ds-border); font-size: var(--ds-text-sm); }
-        .spec div:last-child { border-bottom: none; }
-        .spec .k { font-family: var(--ds-font-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--ds-text-2); display: block; margin-bottom: 3px; }
-
         /* Comparison table: wide columns scroll on small screens; sub-line under column heads */
         table.compare { min-width: 720px; }
         table.compare .compare-sub { font-family: var(--ds-font-text); text-transform: none; letter-spacing: 0; font-weight: 400; }
@@ -195,7 +167,7 @@
         <div class="container mx-auto max-w-5xl px-6 pb-24">
 
             <!-- ROUTE 1 -->
-            <section id="route-1" class="route-detail">
+            <section id="route-1" class="ds-part">
                 <span class="ds-label">Route 01</span>
                 <h2 class="ds-h2 mt-3 mb-4"><i class="fas fa-book-open mr-2"></i>I need to learn about masking</h2>
                 <p class="ds-muted max-w-3xl mb-8">
@@ -213,12 +185,6 @@
                         <span class="ds-label">Overview</span>
                         <h3 class="ds-card__title"><i class="fas fa-diagram-project"></i>The MaskingOPS workflow</h3>
                         <p class="ds-card__text">The four steps (de-identify, benchmark, evaluate, archive), with worked examples per research context.</p>
-                        <span class="ds-card__go">Read <i class="fas fa-arrow-right"></i></span>
-                    </a>
-                    <a href="utility-triad.html" class="ds-card ds-card--link">
-                        <span class="ds-label">Concept</span>
-                        <h3 class="ds-card__title"><i class="fas fa-scale-balanced"></i>The utility triad</h3>
-                        <p class="ds-card__text">How masking affects your data differently depending on whether you analyse gestures, faces or annotations.</p>
                         <span class="ds-card__go">Read <i class="fas fa-arrow-right"></i></span>
                     </a>
                     <a href="training/tutorials/index.html" class="ds-card ds-card--link">
@@ -243,24 +209,24 @@
             </section>
 
             <!-- ROUTE 2 -->
-            <section id="route-2" class="route-detail">
+            <section id="route-2" class="ds-part">
                 <span class="ds-label">Route 02</span>
                 <h2 class="ds-h2 mt-3 mb-4"><i class="fas fa-file-signature mr-2"></i>I need resources for a data management plan or ethics review</h2>
                 <p class="ds-muted max-w-3xl mb-8">
                     Editable templates for DMPs, consent forms and privacy reviews, written for SSH audiovisual data.
                 </p>
                 <div class="grid md:grid-cols-2 gap-4 mb-6">
-                    <div class="spec">
-                        <div><span class="k">Consent</span><a href="downloads/templates/informed-consent-EN.md" class="hover:underline">Informed consent template (EN)</a> &middot; <a href="downloads/templates/informed-consent-NL.md" class="hover:underline">(NL)</a></div>
-                        <div><span class="k">Planning</span><a href="downloads/templates/data-management-plan.md" class="hover:underline">Data management plan template</a></div>
-                        <div><span class="k">Risk</span><a href="downloads/templates/dpia-screening-audiovisual.md" class="hover:underline">DPIA screening for audiovisual research</a></div>
-                        <div><span class="k">Decision</span><a href="downloads/templates/data-sharing-decision-tree.md" class="hover:underline">Data sharing decision tree</a></div>
+                    <div class="ds-spec">
+                        <div class="ds-spec__row"><span class="ds-spec__key">Consent</span><a href="downloads/templates/informed-consent-EN.md" class="hover:underline">Informed consent template (EN)</a> &middot; <a href="downloads/templates/informed-consent-NL.md" class="hover:underline">(NL)</a></div>
+                        <div class="ds-spec__row"><span class="ds-spec__key">Planning</span><a href="downloads/templates/data-management-plan.md" class="hover:underline">Data management plan template</a></div>
+                        <div class="ds-spec__row"><span class="ds-spec__key">Risk</span><a href="downloads/templates/dpia-screening-audiovisual.md" class="hover:underline">DPIA screening for audiovisual research</a></div>
+                        <div class="ds-spec__row"><span class="ds-spec__key">Decision</span><a href="downloads/templates/data-sharing-decision-tree.md" class="hover:underline">Data sharing decision tree</a></div>
                     </div>
-                    <div class="spec">
-                        <div><span class="k">Reporting</span><a href="downloads/templates/masking-report.md" class="hover:underline">Masking report template</a> &mdash; what you did, to which files, with which settings</div>
-                        <div><span class="k">FAIR</span><a href="downloads/templates/fair-assessment-audiovisual.md" class="hover:underline">FAIR self-assessment for audiovisual data</a></div>
-                        <div><span class="k">Metadata</span><a href="downloads/templates/metadata-schema.json" class="hover:underline">Masking metadata schema (JSON)</a></div>
-                        <div><span class="k">Software</span><a href="downloads/templates/software-management-plan.md" class="hover:underline">Software management plan</a></div>
+                    <div class="ds-spec">
+                        <div class="ds-spec__row"><span class="ds-spec__key">Reporting</span><a href="downloads/templates/masking-report.md" class="hover:underline">Masking report template</a> &mdash; what you did, to which files, with which settings</div>
+                        <div class="ds-spec__row"><span class="ds-spec__key">FAIR</span><a href="downloads/templates/fair-assessment-audiovisual.md" class="hover:underline">FAIR self-assessment for audiovisual data</a></div>
+                        <div class="ds-spec__row"><span class="ds-spec__key">Metadata</span><a href="downloads/templates/metadata-schema.json" class="hover:underline">Masking metadata schema (JSON)</a></div>
+                        <div class="ds-spec__row"><span class="ds-spec__key">Software</span><a href="downloads/templates/software-management-plan.md" class="hover:underline">Software management plan</a></div>
                     </div>
                 </div>
                 <p class="ds-callout ds-callout--warning mb-6">
@@ -271,7 +237,7 @@
             </section>
 
             <!-- ROUTE 3 -->
-            <section id="route-3" class="route-detail">
+            <section id="route-3" class="ds-part">
                 <div class="flex flex-wrap items-center gap-3 mb-3">
                     <span class="ds-label">Route 03</span>
                     <span class="ds-tag ds-tag--success">Available now</span>
@@ -288,32 +254,32 @@
                     <div class="md:col-span-2 grid sm:grid-cols-2 gap-8">
                         <div>
                             <h3 class="ds-h3 mb-3">Pros</h3>
-                            <ul class="pc-list pro">
-                                <li><i class="fas fa-check"></i><span>Runs on any laptop without GPU, Docker or admin rights</span></li>
-                                <li><i class="fas fa-check"></i><span>Data stays local; no upload, no account, works offline</span></li>
-                                <li><i class="fas fa-check"></i><span>Scriptable over a whole folder</span></li>
-                                <li><i class="fas fa-check"></i><span>Exports pose JSON for analysis</span></li>
-                                <li><i class="fas fa-check"></i><span>Ten minutes from <code>pip install</code> to first masked video</span></li>
+                            <ul class="ds-check-list">
+                                <li class="is-pro"><span>Runs on any laptop without GPU, Docker or admin rights</span></li>
+                                <li class="is-pro"><span>Data stays local; no upload, no account, works offline</span></li>
+                                <li class="is-pro"><span>Scriptable over a whole folder</span></li>
+                                <li class="is-pro"><span>Exports pose JSON for analysis</span></li>
+                                <li class="is-pro"><span>Ten minutes from <code>pip install</code> to first masked video</span></li>
                             </ul>
                         </div>
                         <div>
                             <h3 class="ds-h3 mb-3">Cons</h3>
-                            <ul class="pc-list con">
-                                <li><i class="fas fa-circle-exclamation"></i><span>Segmentation is MediaPipe / bounding box, not pixel-accurate SAM2</span></li>
-                                <li><i class="fas fa-circle-exclamation"></i><span>No graphical interface; terminal only</span></li>
-                                <li><i class="fas fa-circle-exclamation"></i><span>Limited control when several people overlap in frame</span></li>
-                                <li><i class="fas fa-circle-exclamation"></i><span>CPU speed: roughly 3&ndash;15 fps, so long recordings run overnight</span></li>
-                                <li><i class="fas fa-circle-exclamation"></i><span>You check the output yourself; no review queue</span></li>
+                            <ul class="ds-check-list">
+                                <li class="is-con"><span>Segmentation is MediaPipe / bounding box, not pixel-accurate SAM2</span></li>
+                                <li class="is-con"><span>No graphical interface; terminal only</span></li>
+                                <li class="is-con"><span>Limited control when several people overlap in frame</span></li>
+                                <li class="is-con"><span>CPU speed: roughly 3&ndash;15 fps, so long recordings run overnight</span></li>
+                                <li class="is-con"><span>You check the output yourself; no review queue</span></li>
                             </ul>
                         </div>
                     </div>
                     <div>
-                        <div class="spec">
-                            <div><span class="k">Needs</span>Python 3.10&ndash;3.12, ~2 GB disk</div>
-                            <div><span class="k">GPU</span>Not required</div>
-                            <div><span class="k">Setup time</span>~10 minutes</div>
-                            <div><span class="k">Data leaves machine</span>No</div>
-                            <div><span class="k">Best for</span>Gesture and movement corpora, large batches</div>
+                        <div class="ds-spec">
+                            <div class="ds-spec__row"><span class="ds-spec__key">Needs</span>Python 3.10&ndash;3.12, ~2 GB disk</div>
+                            <div class="ds-spec__row"><span class="ds-spec__key">GPU</span>Not required</div>
+                            <div class="ds-spec__row"><span class="ds-spec__key">Setup time</span>~10 minutes</div>
+                            <div class="ds-spec__row"><span class="ds-spec__key">Data leaves machine</span>No</div>
+                            <div class="ds-spec__row"><span class="ds-spec__key">Best for</span>Gesture and movement corpora, large batches</div>
                         </div>
                         <a href="guides/masked-piper.html" class="ds-btn ds-btn--primary flex w-full mt-4">Get started <i class="fas fa-arrow-right"></i></a>
                     </div>
@@ -321,7 +287,7 @@
             </section>
 
             <!-- ROUTE 4 -->
-            <section id="route-4" class="route-detail">
+            <section id="route-4" class="ds-part">
                 <div class="flex flex-wrap items-center gap-3 mb-3">
                     <span class="ds-label">Route 04</span>
                     <span class="ds-tag ds-tag--success">Available now</span>
@@ -338,32 +304,32 @@
                     <div class="md:col-span-2 grid sm:grid-cols-2 gap-8">
                         <div>
                             <h3 class="ds-h3 mb-3">Pros</h3>
-                            <ul class="pc-list pro">
-                                <li><i class="fas fa-check"></i><span>Pixel-accurate SAM2 masks that track people across frames</span></li>
-                                <li><i class="fas fa-check"></i><span>Graphical interface: preview, correct, re-run per clip</span></li>
-                                <li><i class="fas fa-check"></i><span>Fine control with multiple people in frame</span></li>
-                                <li><i class="fas fa-check"></i><span>Face, body and voice in one tool</span></li>
-                                <li><i class="fas fa-check"></i><span>Fully offline after setup; data never leaves your machine</span></li>
+                            <ul class="ds-check-list">
+                                <li class="is-pro"><span>Pixel-accurate SAM2 masks that track people across frames</span></li>
+                                <li class="is-pro"><span>Graphical interface: preview, correct, re-run per clip</span></li>
+                                <li class="is-pro"><span>Fine control with multiple people in frame</span></li>
+                                <li class="is-pro"><span>Face, body and voice in one tool</span></li>
+                                <li class="is-pro"><span>Fully offline after setup; data never leaves your machine</span></li>
                             </ul>
                         </div>
                         <div>
                             <h3 class="ds-h3 mb-3">Cons</h3>
-                            <ul class="pc-list con">
-                                <li><i class="fas fa-circle-exclamation"></i><span>Needs an NVIDIA GPU (6 GB VRAM minimum) &mdash; rules out most managed laptops</span></li>
-                                <li><i class="fas fa-circle-exclamation"></i><span>Docker Desktop plus ~50 GB free disk</span></li>
-                                <li><i class="fas fa-circle-exclamation"></i><span>30&ndash;60 minutes of setup, mostly downloading</span></li>
-                                <li><i class="fas fa-circle-exclamation"></i><span>Single machine, single user</span></li>
-                                <li><i class="fas fa-circle-exclamation"></i><span>You handle updates and backups</span></li>
+                            <ul class="ds-check-list">
+                                <li class="is-con"><span>Needs an NVIDIA GPU (6 GB VRAM minimum) &mdash; rules out most managed laptops</span></li>
+                                <li class="is-con"><span>Docker Desktop plus ~50 GB free disk</span></li>
+                                <li class="is-con"><span>30&ndash;60 minutes of setup, mostly downloading</span></li>
+                                <li class="is-con"><span>Single machine, single user</span></li>
+                                <li class="is-con"><span>You handle updates and backups</span></li>
                             </ul>
                         </div>
                     </div>
                     <div>
-                        <div class="spec">
-                            <div><span class="k">Needs</span>Docker Desktop, 16 GB RAM, ~50 GB disk</div>
-                            <div><span class="k">GPU</span>NVIDIA, 6 GB VRAM minimum</div>
-                            <div><span class="k">Setup time</span>30&ndash;60 minutes</div>
-                            <div><span class="k">Data leaves machine</span>No</div>
-                            <div><span class="k">Best for</span>Clinical and face-focused data under a strict DPIA</div>
+                        <div class="ds-spec">
+                            <div class="ds-spec__row"><span class="ds-spec__key">Needs</span>Docker Desktop, 16 GB RAM, ~50 GB disk</div>
+                            <div class="ds-spec__row"><span class="ds-spec__key">GPU</span>NVIDIA, 6 GB VRAM minimum</div>
+                            <div class="ds-spec__row"><span class="ds-spec__key">Setup time</span>30&ndash;60 minutes</div>
+                            <div class="ds-spec__row"><span class="ds-spec__key">Data leaves machine</span>No</div>
+                            <div class="ds-spec__row"><span class="ds-spec__key">Best for</span>Clinical and face-focused data under a strict DPIA</div>
                         </div>
                         <a href="guides/local-docker.html" class="ds-btn ds-btn--primary flex w-full mt-4">Get started <i class="fas fa-arrow-right"></i></a>
                     </div>
@@ -371,10 +337,10 @@
             </section>
 
             <!-- ROUTE 5 -->
-            <section id="route-5" class="route-detail">
+            <section id="route-5" class="ds-part">
                 <div class="flex flex-wrap items-center gap-3 mb-3">
                     <span class="ds-label">Route 05</span>
-                    <span class="ds-tag ds-tag--accent">Pilot deployments running</span>
+                    <span class="ds-tag ds-tag--purple">Pilot deployments running</span>
                     <span class="ds-tag">Account required</span>
                 </div>
                 <h2 class="ds-h2 mb-4"><i class="fas fa-server mr-2"></i>Masking server for a department</h2>
@@ -387,32 +353,32 @@
                     <div class="md:col-span-2 grid sm:grid-cols-2 gap-8">
                         <div>
                             <h3 class="ds-h3 mb-3">Pros</h3>
-                            <ul class="pc-list pro">
-                                <li><i class="fas fa-check"></i><span>One GPU serves the whole group; no hardware per researcher</span></li>
-                                <li><i class="fas fa-check"></i><span>Researchers need only a browser and their institutional login</span></li>
-                                <li><i class="fas fa-check"></i><span>Data stays inside your network and your security policy</span></li>
-                                <li><i class="fas fa-check"></i><span>Central access control and audit logs for your DPIA</span></li>
-                                <li><i class="fas fa-check"></i><span>IT handles backups, updates and capacity</span></li>
+                            <ul class="ds-check-list">
+                                <li class="is-pro"><span>One GPU serves the whole group; no hardware per researcher</span></li>
+                                <li class="is-pro"><span>Researchers need only a browser and their institutional login</span></li>
+                                <li class="is-pro"><span>Data stays inside your network and your security policy</span></li>
+                                <li class="is-pro"><span>Central access control and audit logs for your DPIA</span></li>
+                                <li class="is-pro"><span>IT handles backups, updates and capacity</span></li>
                             </ul>
                         </div>
                         <div>
                             <h3 class="ds-h3 mb-3">Cons</h3>
-                            <ul class="pc-list con">
-                                <li><i class="fas fa-circle-exclamation"></i><span>Needs a GPU server and a named owner in IT</span></li>
-                                <li><i class="fas fa-circle-exclamation"></i><span>Institutional login (SSO/Keycloak) integration takes time</span></li>
-                                <li><i class="fas fa-circle-exclamation"></i><span>A security and classification review is usually required first</span></li>
-                                <li><i class="fas fa-circle-exclamation"></i><span>Lead time of several weeks</span></li>
-                                <li><i class="fas fa-circle-exclamation"></i><span>Shared GPU: jobs queue at busy times</span></li>
+                            <ul class="ds-check-list">
+                                <li class="is-con"><span>Needs a GPU server and a named owner in IT</span></li>
+                                <li class="is-con"><span>Institutional login (SSO/Keycloak) integration takes time</span></li>
+                                <li class="is-con"><span>A security and classification review is usually required first</span></li>
+                                <li class="is-con"><span>Lead time of several weeks</span></li>
+                                <li class="is-con"><span>Shared GPU: jobs queue at busy times</span></li>
                             </ul>
                         </div>
                     </div>
                     <div>
-                        <div class="spec">
-                            <div><span class="k">Needs</span>GPU server, Ansible, an IT owner</div>
-                            <div><span class="k">Who sets it up</span>Your IT / research engineer</div>
-                            <div><span class="k">Lead time</span>Weeks</div>
-                            <div><span class="k">Data leaves machine</span>Stays within your institution</div>
-                            <div><span class="k">Best for</span>Departments with recurring video work</div>
+                        <div class="ds-spec">
+                            <div class="ds-spec__row"><span class="ds-spec__key">Needs</span>GPU server, Ansible, an IT owner</div>
+                            <div class="ds-spec__row"><span class="ds-spec__key">Who sets it up</span>Your IT / research engineer</div>
+                            <div class="ds-spec__row"><span class="ds-spec__key">Lead time</span>Weeks</div>
+                            <div class="ds-spec__row"><span class="ds-spec__key">Data leaves machine</span>Stays within your institution</div>
+                            <div class="ds-spec__row"><span class="ds-spec__key">Best for</span>Departments with recurring video work</div>
                         </div>
                         <a href="guides/ponyland.html" class="ds-btn ds-btn--primary flex w-full mt-4">See a live deployment <i class="fas fa-arrow-right"></i></a>
                         <a href="downloads/templates/deployment-checklist.md" class="ds-btn ds-btn--secondary flex w-full mt-3">Deployment checklist</a>
@@ -425,10 +391,10 @@
             </section>
 
             <!-- ROUTE 6 -->
-            <section id="route-6" class="route-detail">
+            <section id="route-6" class="ds-part">
                 <div class="flex flex-wrap items-center gap-3 mb-3">
                     <span class="ds-label">Route 06</span>
-                    <span class="ds-tag ds-tag--accent">Radboud &amp; partners now</span>
+                    <span class="ds-tag ds-tag--purple">Radboud &amp; partners now</span>
                     <span class="ds-tag ds-tag--warning">National rollout in WP3</span>
                     <span class="ds-tag">Account required</span>
                 </div>
@@ -443,32 +409,32 @@
                     <div class="md:col-span-2 grid sm:grid-cols-2 gap-8">
                         <div>
                             <h3 class="ds-h3 mb-3">Pros</h3>
-                            <ul class="pc-list pro">
-                                <li><i class="fas fa-check"></i><span>Nothing to install and no hardware to buy</span></li>
-                                <li><i class="fas fa-check"></i><span>Full-precision masking on GPUs</span></li>
-                                <li><i class="fas fa-check"></i><span>Roughly fifteen minutes from request to first masked video</span></li>
-                                <li><i class="fas fa-check"></i><span>We handle updates, models and monitoring</span></li>
-                                <li><i class="fas fa-check"></i><span>Suits bulk jobs that would take a laptop weeks</span></li>
+                            <ul class="ds-check-list">
+                                <li class="is-pro"><span>Nothing to install and no hardware to buy</span></li>
+                                <li class="is-pro"><span>Full-precision masking on GPUs</span></li>
+                                <li class="is-pro"><span>Roughly fifteen minutes from request to first masked video</span></li>
+                                <li class="is-pro"><span>We handle updates, models and monitoring</span></li>
+                                <li class="is-pro"><span>Suits bulk jobs that would take a laptop weeks</span></li>
                             </ul>
                         </div>
                         <div>
                             <h3 class="ds-h3 mb-3">Cons</h3>
-                            <ul class="pc-list con">
-                                <li><i class="fas fa-circle-exclamation"></i><span>Unmasked footage leaves your machine; the host must fit your DPIA and processing agreement</span></li>
-                                <li><i class="fas fa-circle-exclamation"></i><span>Access is granted per person; expect 2&ndash;3 working days</span></li>
-                                <li><i class="fas fa-circle-exclamation"></i><span>Currently Radboud first; other institutions join as pilot partners</span></li>
-                                <li><i class="fas fa-circle-exclamation"></i><span>Shared cluster: queueing at peak times</span></li>
-                                <li><i class="fas fa-circle-exclamation"></i><span>Some ethics approvals do not allow this route</span></li>
+                            <ul class="ds-check-list">
+                                <li class="is-con"><span>Unmasked footage leaves your machine; the host must fit your DPIA and processing agreement</span></li>
+                                <li class="is-con"><span>Access is granted per person; expect 2&ndash;3 working days</span></li>
+                                <li class="is-con"><span>Currently Radboud first; other institutions join as pilot partners</span></li>
+                                <li class="is-con"><span>Shared cluster: queueing at peak times</span></li>
+                                <li class="is-con"><span>Some ethics approvals do not allow this route</span></li>
                             </ul>
                         </div>
                     </div>
                     <div>
-                        <div class="spec">
-                            <div><span class="k">Needs</span>An institutional account and a sample clip</div>
-                            <div><span class="k">GPU</span>Provided by the host</div>
-                            <div><span class="k">Lead time</span>2&ndash;3 working days for access</div>
-                            <div><span class="k">Data leaves machine</span>Yes &mdash; check your DPIA first</div>
-                            <div><span class="k">Best for</span>Bulk jobs without local hardware</div>
+                        <div class="ds-spec">
+                            <div class="ds-spec__row"><span class="ds-spec__key">Needs</span>An institutional account and a sample clip</div>
+                            <div class="ds-spec__row"><span class="ds-spec__key">GPU</span>Provided by the host</div>
+                            <div class="ds-spec__row"><span class="ds-spec__key">Lead time</span>2&ndash;3 working days for access</div>
+                            <div class="ds-spec__row"><span class="ds-spec__key">Data leaves machine</span>Yes &mdash; check your DPIA first</div>
+                            <div class="ds-spec__row"><span class="ds-spec__key">Best for</span>Bulk jobs without local hardware</div>
                         </div>
                         <a href="guides/ponyland.html" class="ds-btn ds-btn--primary flex w-full mt-4">Request access <i class="fas fa-arrow-right"></i></a>
                         <a href="downloads/templates/dpia-screening-audiovisual.md" class="ds-btn ds-btn--secondary flex w-full mt-3">Check your DPIA first</a>
@@ -477,7 +443,7 @@
             </section>
 
             <!-- ROUTE 7 -->
-            <section id="route-7" class="route-detail">
+            <section id="route-7" class="ds-part">
                 <span class="ds-label">Route 07</span>
                 <h2 class="ds-h2 mt-3 mb-4"><i class="fas fa-calendar-days mr-2"></i>Events</h2>
                 <p class="ds-muted max-w-3xl mb-8">
@@ -515,7 +481,7 @@
             </section>
 
             <!-- COMPARISON -->
-            <section id="compare" class="route-detail">
+            <section id="compare" class="ds-part">
                 <span class="ds-label">Side by side</span>
                 <h2 class="ds-h2 mt-3 mb-4"><i class="fas fa-table-columns mr-2"></i>Comparing the four masking routes</h2>
                 <p class="ds-muted max-w-3xl mb-8">
@@ -623,7 +589,7 @@
             </section>
 
             <!-- HELP -->
-            <section class="route-detail">
+            <section class="ds-part">
                 <span class="ds-label">Help</span>
                 <h2 class="ds-h2 mt-3 mb-4"><i class="fas fa-life-ring mr-2"></i>None of these fit?</h2>
                 <p class="ds-muted max-w-3xl mb-8">
@@ -644,7 +610,7 @@
             <div class="ds-footer__inner">
                 <div class="ds-footer__brand">
                     <div class="ds-brand"><img src="logo-mark.svg" alt="" class="ds-brand__logo">SYNAPSIS</div>
-                    <p>Masking tools, training and infrastructure for audiovisual research data. Funded by <a href="https://www.nwo.nl/en/projects/zazlb40252">NWO</a> through <a href="https://tdcc.nl/tdcc-ssh-challenge-projects/synapsis/">TDCC-SSH</a>.</p>
+                    <p>Masking tools, training and infrastructure for audiovisual research data. Funded by <a href="https://www.nwo.nl/en/projects/zazlb40252">NWO</a> through <a href="https://tdcc.nl/tdcc-ssh-challenge-projects/synapsis/">TDCC-SSH</a> (ICT.001.TDCC.013).</p>
                 </div>
                 <div>
                     <p class="ds-footer__title">Site</p>
@@ -659,7 +625,6 @@
                 <div>
                     <p class="ds-footer__title">Project</p>
                     <ul class="ds-footer__links">
-                        <li><a href="network.html">Network</a></li>
                         <li><a href="guides/index.html">Setup guides</a></li>
                         <li><a href="terms.html">Terms of use</a></li>
                         <li><a href="https://zenodo.org/records/16996002">Zenodo</a></li>
