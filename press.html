@@ -46,9 +46,8 @@
     <!-- Header -->
     <header class="ds-header">
         <div class="ds-container ds-header__inner">
-            <a href="index.html" class="ds-brand"><img src="logo-mark.svg" alt="" class="ds-brand__logo">SYNAPSIS</a>
+            <a href="index.html" class="ds-brand" aria-label="SYNAPSIS home"><img src="logo-mark.svg" alt="" class="ds-brand__logo">SYNAPSIS</a>
             <nav class="ds-nav" aria-label="Main">
-                <a href="index.html" class="ds-nav__link">Home</a>
                 <a href="start.html" class="ds-nav__link">Start here</a>
                 <a href="tools.html" class="ds-nav__link">Tools</a>
                 <a href="training.html" class="ds-nav__link">Training</a>
@@ -61,7 +60,6 @@
             </div>
         </div>
         <nav id="mobile-menu" class="ds-mobile-menu hidden" aria-label="Main (mobile)">
-            <a href="index.html">Home</a>
             <a href="start.html">Start here</a>
             <a href="tools.html">Tools</a>
             <a href="training.html">Training</a>
@@ -80,7 +78,7 @@
                     Roadmap
                 </h1>
                 <p class="ds-lead">
-                    What is planned for 2027, followed by past events, milestones and press coverage.
+                    What is planned for 2027, how the project is organised and who takes part, followed by past events, milestones and press coverage.
                 </p>
 
                 <!-- Network visualizer box -->
@@ -157,6 +155,91 @@
                     </div>
                 </div>
             </div>
+        </section>
+
+        <!-- Work Packages -->
+        <section class="ds-section ds-section--tint px-6">
+            <div class="container mx-auto max-w-5xl">
+                <div class="ds-section__head">
+                    <span class="ds-label">Project Structure</span>
+                    <h2 class="ds-h2"><i class="fas fa-diagram-project mr-2"></i>Work Packages</h2>
+                </div>
+                <div class="ds-list">
+                    <div class="ds-list-row">
+                        <div class="ds-list-row__key">WP1</div>
+                        <div>
+                            <h3 class="ds-card__title"><i class="fas fa-cubes"></i>Platform Foundation & Community Engagement</h3>
+                            <p class="ds-card__text">Months 1-12 | MaskAnyone integration, pilot deployment, Masking School workshops</p>
+                        </div>
+                    </div>
+                    <div class="ds-list-row">
+                        <div class="ds-list-row__key">WP2</div>
+                        <div>
+                            <h3 class="ds-card__title"><i class="fas fa-people-group"></i>Platform Expansion & Co-Creation</h3>
+                            <p class="ds-card__text">Months 7-20 | Community input from workshops, Masking Lab, policy paper, metadata standards</p>
+                        </div>
+                    </div>
+                    <div class="ds-list-row">
+                        <div class="ds-list-row__key">WP3</div>
+                        <div>
+                            <h3 class="ds-card__title"><i class="fas fa-rocket"></i>Platform Rollout & Roadmap</h3>
+                            <p class="ds-card__text">Months 18-24 | SURF deployment, Maskathon (mid-2027, RSSF fellowship), sustainability planning</p>
+                        </div>
+                    </div>
+                </div>
+                <p class="ds-small ds-muted mt-8">
+                    <strong class="text-carbon-text">Related projects:</strong> SMASHFIRE (NWO Impact Explorer, 2026) and REDES Surveillance Sandbox (TSHD, 2026) apply MaskingOPS to safety-critical and surveillance settings.
+                </p>
+            </div>
+        </section>
+
+        <!-- Partners -->
+        <section class="ds-section px-6">
+            <div class="container mx-auto max-w-5xl">
+                <div class="ds-section__head">
+                    <span class="ds-label">Collaboration</span>
+                    <h2 class="ds-h2"><i class="fas fa-handshake mr-2"></i>Partners</h2>
+                </div>
+                <div class="ds-grid ds-grid--3">
+                        <div class="ds-card ds-card--compact text-center">
+                            <div class="ds-card__title justify-center">Radboud University</div>
+                            <div class="ds-card__text">Lead institution</div>
+                        </div>
+                        <div class="ds-card ds-card--compact text-center">
+                            <div class="ds-card__title justify-center">VU Amsterdam</div>
+                            <div class="ds-card__text">Masking Lab</div>
+                        </div>
+                        <div class="ds-card ds-card--compact text-center">
+                            <div class="ds-card__title justify-center">University of Amsterdam</div>
+                            <div class="ds-card__text">Masking Lab</div>
+                        </div>
+                        <div class="ds-card ds-card--compact text-center">
+                            <div class="ds-card__title justify-center">Hasso Plattner Institute</div>
+                            <div class="ds-card__text">Tool development</div>
+                        </div>
+                        <div class="ds-card ds-card--compact text-center">
+                            <div class="ds-card__title justify-center">Tilburg University</div>
+                            <div class="ds-card__text">Pilot · body kinematics</div>
+                        </div>
+                        <div class="ds-card ds-card--compact text-center">
+                            <div class="ds-card__title justify-center">SURF</div>
+                            <div class="ds-card__text">Infrastructure</div>
+                        </div>
+                        <div class="ds-card ds-card--compact text-center">
+                            <div class="ds-card__title justify-center">DANS</div>
+                            <div class="ds-card__text">Archiving</div>
+                        </div>
+                        <div class="ds-card ds-card--compact text-center">
+                            <div class="ds-card__title justify-center">ODISSEI</div>
+                            <div class="ds-card__text">Secure analysis (SANE)</div>
+                        </div>
+                        <div class="ds-card ds-card--compact text-center">
+                            <div class="ds-card__title justify-center">eScience Center</div>
+                            <div class="ds-card__text">Fellowship · Maskathon</div>
+                        </div>
+                    </div>
+                    <p class="ds-small ds-muted mt-6"><span class="font-medium text-carbon-text">Pilots:</span> University of Groningen · Tilburg University · TU Eindhoven · TU Delft · Maastricht University · Leiden University · Erasmus University Rotterdam (potential) · <a href="network.html" class="underline">network</a></p>
+                </div>
         </section>
 
         <!-- Upcoming events -->
